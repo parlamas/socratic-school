@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gorm and Carla Invite Guests</title>
+<meta property="og:title" content="Gorm and Carla Invite Guests">
+<meta property="og:description" content="Tap each sentence to see and hear the Danish.">
+<meta property="og:url" content="https://socratic-school.com/panormos/gc.html">
+<meta property="og:image" content="https://socratic-school.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   body {
     font-family: -apple-system, Georgia, serif;
@@ -215,6 +222,21 @@
     pickVoice();
     speechSynthesis.onvoiceschanged = pickVoice;
   }
+  function placeMiddle() {
+    var bar = document.getElementById('middle');
+    var wrap = document.querySelector('.wrap');
+    var kids = [].slice.call(wrap.children).filter(function (k) {
+      return k !== bar && !k.classList.contains('btns') && !k.classList.contains('hint');
+    });
+    var mid = document.documentElement.scrollHeight / 2;
+    var best = null, bestDiff = Infinity;
+    kids.forEach(function (k) {
+      var d = Math.abs(k.getBoundingClientRect().top + window.scrollY - mid);
+      if (d < bestDiff) { bestDiff = d; best = k; }
+    });
+    if (best) wrap.insertBefore(bar, best);
+  }
+  window.addEventListener('load', placeMiddle);
   function toMiddle() {
     document.getElementById('middle').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
