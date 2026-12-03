@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gorm and Carla Invite Guests</title>
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 16px 60px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hint">Tap a sentence to switch between English and Danish</div>
+  <div class="btns">
+    <button onclick="setAll(false)">All English</button>
+    <button onclick="setAll(true)">All Danish</button>
+  </div>
+
+  <h1><span class="s" data-da="Gorm og Carla inviterer gæster">Gorm and Carla Invite Guests</span></h1>
+
+  <p>
+    <span class="s" data-da="Gorm og Carla er lige flyttet.">Gorm and Carla have just moved.</span>
+    <span class="s" data-da="De har købt et hus uden for byen.">They have bought a house outside the city.</span>
+    <span class="s" data-da="Før boede de i en lille lejlighed inde i centrum.">Before, they lived in a small apartment in the city centre.</span>
+    <span class="s" data-da="De var glade for at bo centralt, og de var glade for deres naboer, men de var trætte af byens støj.">They were happy living centrally, and they were happy with their neighbours, but they were tired of the city's noise.</span>
+    <span class="s" data-da="De havde også brug for mere plads, og de ville gerne have deres eget hus.">They also needed more space, and they wanted to have a house of their own.</span>
+  </p>
+
+  <p>
+    <span class="s" data-da="Nu bor de i et stort hus med en dejlig have.">Now they live in a large house with a lovely garden.</span>
+    <span class="s" data-da="Det ligger i nærheden af en sø og en skov.">It is located near a lake and a forest.</span>
+    <span class="s" data-da="Gorm og Carla er glade for huset, og de nyder at have god plads.">Gorm and Carla are happy with the house, and they enjoy having plenty of space.</span>
+    <span class="s" data-da="Men de kender ikke nogen i nærheden, og de savner deres gamle naboer.">But they don't know anyone nearby, and they miss their old neighbours.</span>
+    <span class="s" data-da="'Skal vi ikke invitere Mads og Line?', spørger Carla.">"Shall we invite Mads and Line?" Carla asks.</span>
+    <span class="s" data-da="'Jo, det kan vi godt', siger Gorm.">"Yes, we can do that," Gorm says.</span>
+    <span class="s" data-da="Carla går ind og ringer, og Line tager telefonen.">Carla goes inside and calls them, and Line answers the phone.</span>
+  </p>
+</div>
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      show(el, !el.classList.contains('da'));
+    });
+  });
+  function show(el, danish) {
+    el.textContent = danish ? el.dataset.da : el.dataset.en;
+    el.classList.toggle('da', danish);
+  }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+  }
+</script>
+</body>
+</html>
