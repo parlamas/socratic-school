@@ -61,7 +61,7 @@
   <div class="btns">
     <button onclick="setAll(false)">All English</button>
     <button onclick="setAll(true)">All Danish</button>
-    <button id="voiceBtn" onclick="toggleVoice()">🔊 Voice on</button>
+    <button class="voiceBtn" onclick="toggleVoice()">🔊 Voice on</button>
   </div>
 
   <h1><span class="s" data-da="Gorm og Carla inviterer gæster">Gorm and Carla Invite Guests</span></h1>
@@ -145,6 +145,12 @@
   <div class="line"><span class="who">B:</span><span class="s" data-da="Det var så lidt.">You're very welcome.</span></div>
   <div class="line"><span class="who">D:</span><span class="s" data-da="Kom godt hjem, og hils omkring jer.">Have a safe journey home, and say hello to everyone.</span></div>
   <div class="line"><span class="who">C:</span><span class="s" data-da="Det skal vi nok.">We certainly will.</span></div>
+
+  <div class="btns" style="margin-top:30px">
+    <button onclick="setAll(false)">All English</button>
+    <button onclick="setAll(true)">All Danish</button>
+    <button class="voiceBtn" onclick="toggleVoice()">🔊 Voice on</button>
+  </div>
 </div>
 
 <script>
@@ -171,7 +177,9 @@
   var voiceOn = true;
   function toggleVoice() {
     voiceOn = !voiceOn;
-    document.getElementById('voiceBtn').textContent = voiceOn ? '🔊 Voice on' : '🔇 Voice off';
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = voiceOn ? '🔊 Voice on' : '🔇 Voice off';
+    });
     if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
   }
   function speak(text) {
