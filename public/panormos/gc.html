@@ -57,7 +57,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="hint">Tap a sentence to switch between English and Danish</div>
+  <div class="hint">Tap a sentence to see and hear the Danish. Tap again for English.</div>
   <div class="btns">
     <button onclick="setAll(false)">All English</button>
     <button onclick="setAll(true)">All Danish</button>
@@ -151,9 +151,31 @@
   spans.forEach(function (el) {
     el.dataset.en = el.textContent;
     el.addEventListener('click', function () {
-      show(el, !el.classList.contains('da'));
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (toDanish) speak(el.dataset.da);
     });
   });
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function speak(text) {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text.replace(/['"]/g, ''));
+    u.lang = 'da-DK';
+    if (daVoice) u.voice = daVoice;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
   function show(el, danish) {
     el.textContent = danish ? el.dataset.da : el.dataset.en;
     el.classList.toggle('da', danish);
