@@ -61,6 +61,7 @@
   <div class="btns">
     <button onclick="setAll(false)">All English</button>
     <button onclick="setAll(true)">All Danish</button>
+    <button id="voiceBtn" onclick="toggleVoice()">🔊 Voice on</button>
   </div>
 
   <h1><span class="s" data-da="Gorm og Carla inviterer gæster">Gorm and Carla Invite Guests</span></h1>
@@ -167,8 +168,14 @@
     pickVoice();
     speechSynthesis.onvoiceschanged = pickVoice;
   }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.getElementById('voiceBtn').textContent = voiceOn ? '🔊 Voice on' : '🔇 Voice off';
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
   function speak(text) {
-    if (!window.speechSynthesis) return;
+    if (!voiceOn || !window.speechSynthesis) return;
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text.replace(/['"]/g, ''));
     u.lang = 'da-DK';
