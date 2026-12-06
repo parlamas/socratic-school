@@ -53,6 +53,14 @@
   .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
   .gbar { position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
     width: 74px; display: flex; flex-direction: column; gap: 6px; }
+  .gbar .flag { width: 24px; height: 16px; display: block; margin: 0 auto; border: 1px solid #bbb; box-sizing: border-box; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 6px 0; font-size: 15px; min-width: 0; }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 7px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
   .gbar button { margin: 0; padding: 8px 2px; font-size: 12px; line-height: 1.2; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
   .panel { margin: 8px 0 14px; text-indent: 0; font-style: normal; background: #fff; border: 1px solid #a8832f;
     border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px; display: none; }
@@ -60,6 +68,8 @@
   .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
   .panel .da { color: #222; margin: 0 0 10px; }
   .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
   .panel .note { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
   .panel .sameNote { margin: 10px 0 0; }
   .panel ul { margin: 0; padding-left: 20px; }
@@ -83,14 +93,8 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="hint">Tap a sentence to see and hear the French. Tap again for English.</div>
-  <div class="btns" id="top">
-    <button onclick="setAll(false)">All English</button>
-    <button onclick="setAll(true)">All French</button>
-    <button class="voiceBtn" onclick="toggleVoice()">🔊 Voice on</button>
-    <button onclick="toMiddle()">↕ Middle</button>
-    <button onclick="document.getElementById('end').scrollIntoView({behavior:'smooth'})">⬇ End</button>
-  </div>
+  <div class="hint">Tap a sentence to select it. Tap it again to see and hear the French, and again for English.</div>
+  <div id="top"></div>
 
   <h1><span class="s" data-da="Leçon 1 : À Paris">Lesson 1: In Paris</span></h1>
   <div class="line"><span class="s" data-n="1" data-da="Pardon, madame. Où est le métro Saint-Michel ?">Excuse me, madam. Where is the Saint-Michel metro station?</span></div>
@@ -191,10 +195,6 @@
   <div class="line"><span class="s" data-n="77" data-da="Est-ce qu&#x27;il arrive à trois heures ?">Is he arriving at three o&#x27;clock?</span></div>
   <div class="line"><span class="s" data-n="78" data-da="Les Français préfèrent les histoires romantiques.">The French prefer romantic stories.</span></div>
   <hr>
-  <div class="btns" id="middle" style="margin-top:30px">
-    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Top</button>
-    <button onclick="document.getElementById('end').scrollIntoView({behavior:'smooth'})">⬇ End</button>
-  </div>
   <h1><span class="s" data-da="Leçon 6 : Les achats">Lesson 6: Shopping</span></h1>
   <div class="line"><span class="s" data-n="79" data-da="Bonjour, Monsieur Lefèvre. Comment ça va ?">Good morning, Monsieur Lefèvre. How are things?</span></div>
   <div class="line"><span class="s" data-n="80" data-da="Bien, merci, et vous ? – Ça va, merci.">Well, thanks, and you? – Fine, thanks.</span></div>
@@ -293,17 +293,13 @@
   <div class="line"><span class="s" data-n="155" data-da="Tout de suite !">Right away!</span></div>
   <div class="cue lesson">Sentences 153 and 154 have the same words. Said to a friend, “Nous voulons deux cafés” only states a want: <b>indicative</b>, <b>internal</b>. Said to the waiter, it hopes he will bring the coffee: <b>optative</b>, <b>active</b>. Form does not decide; meaning does. Tap each one and compare.</div>
 
-  <div class="btns" id="end" style="margin-top:30px">
-    <button onclick="setAll(false)">All English</button>
-    <button onclick="setAll(true)">All French</button>
-    <button class="voiceBtn" onclick="toggleVoice()">🔊 Voice on</button>
-    <button onclick="toMiddle()">↕ Middle</button>
-    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Top</button>
-  </div>
+  <div id="end"></div>
 </div>
 
 <div class="panel" id="panel"></div>
 <div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="All English" aria-label="All English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukS"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukS)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button><button onclick="setAll(true)" title="All French" aria-label="All French"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
   <button onclick="showG('mood')">Mood</button>
   <button onclick="showG('diath')">Diathesis</button>
   <button onclick="showG('aspect')">Aspect</button>
@@ -311,6 +307,8 @@
   <button onclick="showG('clause')">Clauses</button>
   <button onclick="showG('syntax')">Syntax</button>
   <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
 </div>
 
 <script>
@@ -318,6 +316,11 @@
   spans.forEach(function (el) {
     el.dataset.en = el.textContent;
     el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
       selectSentence(el);
       var toForeign = !el.classList.contains('da');
       show(el, toForeign);
@@ -336,24 +339,12 @@
     pickVoice();
     speechSynthesis.onvoiceschanged = pickVoice;
   }
-  function placeMiddle() {
-    var bar = document.getElementById('middle');
-    var wrap = document.querySelector('.wrap');
-    var kids = [].slice.call(wrap.children).filter(function (k) {
-      return k !== bar && !k.classList.contains('btns') && !k.classList.contains('hint');
-    });
-    var mid = document.documentElement.scrollHeight / 2;
-    var best = null, bestDiff = Infinity;
-    kids.forEach(function (k) {
-      var d = Math.abs(k.getBoundingClientRect().top + window.scrollY - mid);
-      if (d < bestDiff) { bestDiff = d; best = k; }
-    });
-    if (best) wrap.insertBefore(bar, best);
-  }
-  window.addEventListener('load', placeMiddle);
   function toMiddle() {
-    document.getElementById('middle').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
   }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
   var voiceOn = true;
   function toggleVoice() {
     voiceOn = !voiceOn;
@@ -389,7 +380,8 @@
     });
   })();
   var selEl = null, selN = 0, openArea = null;
-  var GNAME = { mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax' };
+  var GNAME = { mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {"1": [["pardon", "excuse me"], ["madame", "madam"], ["où est … ?", "where is …?"], ["le métro", "the underground, the metro"]], "2": [["attendez", "wait (attendre)"], ["une minute", "a minute"]], "3": [["nous sommes", "we are (être)"], ["au boulevard", "on the boulevard"], ["la fontaine", "the fountain"], ["là-bas", "over there"]], "4": [["d'accord", "OK, agreed"], ["mais", "but"], ["s'il vous plaît", "please"]], "5": [["bien sûr", "of course"], ["voilà", "there is"], ["voici", "here is"], ["le pont", "the bridge"]], "6": [["c'est joli", "it's pretty"]], "7": [["à gauche", "on the left"], ["alors", "so, then"], ["à droite", "on the right"]], "8": [["voilà", "there you are"]], "9": [["vous êtes sûre ?", "are you sure? (to a woman)"]], "10": [["je suis", "I am"], ["touriste", "tourist"], ["aussi", "too, also"]], "11": [["à Paris", "in Paris"]], "12": [["sûr", "sure"]], "13": [["attendez une minute", "wait a minute"]], "14": [["voilà … et voici …", "there is … and here is …"]], "15": [["mais bien sûr !", "but of course!"]], "16": [["est-ce que … ?", "(question marker)"], ["cher", "expensive"], ["ce chapeau", "this hat"]], "17": [["il n'est pas cher", "it's not expensive (ne … pas = not)"], ["le prix", "the price"], ["très raisonnable", "very reasonable"]], "18": [["bon", "well, right"], ["où sont … ?", "where are …?"], ["les gants", "the gloves"]], "19": [["vous voyez ?", "do you see? (voir)"]], "20": [["merci", "thank you"], ["en laine", "(made of) wool"]], "21": [["en acrylique", "(made of) acrylic"]], "22": [["euh", "er, um"], ["cinq heures", "five o'clock"]], "23": [["comment ?", "sorry?, what?"], ["je comprends", "I see (comprendre)"], ["vous attendez", "you're waiting for"], ["votre mari", "your husband"]], "24": [["c'est ça", "that's right"], ["il pleut", "it's raining (pleuvoir)"], ["dehors", "outside"]], "25": [["il n'est pas cinq heures", "it's not five o'clock"]], "26": [["est-ce que vous êtes sûr ?", "are you sure?"]], "27": [["ce chapeau", "this hat"]], "28": [["vous voyez", "you see"]], "29": [["il n'est pas", "it is not"]], "30": [["raisonnable", "reasonable"]], "31": [["messieurs", "gentlemen"], ["vous désirez ?", "what would you like? (désirer)"]], "32": [["deux cafés", "two coffees"], ["des croissants chauds", "hot croissants"]], "33": [["Anglais", "English"], ["je suis de", "I'm from"], ["pardon", "sorry (correcting oneself)"], ["Londres", "London"]], "34": [["vous parlez bien", "you speak well (parler)"], ["le français", "French"], ["gentil", "kind"]], "35": [["nous, les Français", "we French"], ["tous", "all"]], "36": [["les tartines beurrées", "slices of bread and butter"]], "37": [["et alors ?", "so what?"]], "38": [["excusez-moi", "excuse me, I'm sorry"], ["dépêchez-vous", "hurry up (se dépêcher)"]], "39": [["vous êtes sûr que … ?", "are you sure that …?"], ["toujours", "always"]], "40": [["vous parlez bien le français", "you speak French well"]], "41": [["deux cafés", "two coffees"]], "42": [["voici", "here are"]], "43": [["c'est ça", "that's right"]], "44": [["toujours gentil", "always nice"]], "45": [["commandons", "let's order (commander)"]], "46": [["noirs", "black"]], "47": [["trois bières allemandes", "three German beers"], ["un verre de vin blanc", "a glass of white wine"]], "48": [["un paquet de cigarettes brunes", "a packet of dark-tobacco cigarettes"], ["un cigare hollandais", "a Dutch cigar"]], "49": [["c'est tout ?", "is that all?"]], "50": [["vous avez … ?", "do you have …? (avoir)"], ["un briquet rouge", "a red lighter"]], "51": [["monsieur", "sir"], ["je suis désolé", "I'm sorry"]], "52": [["du feu", "a light"]], "53": [["je ne fume pas", "I don't smoke (fumer)"]], "54": [["moi non plus", "neither do I"]], "55": [["un paquet de", "a packet of"]], "56": [["du feu", "a light"]], "57": [["désolé", "sorry"]], "58": [["deux cafés noirs", "two black coffees"]], "59": [["rouge", "red"]], "60": [["une voiture", "a car"], ["vert, verte", "green"]], "61": [["une table", "a table"], ["rond, ronde", "round"]], "62": [["une route", "a road"], ["court, courte", "short"]], "63": [["un arbre", "a tree"], ["haut", "high, tall"]], "64": [["un homme", "a man"], ["intelligent", "intelligent"]], "65": [["bonjour", "good morning, hello"], ["est là", "is there, is in"]], "66": [["absent", "out, away"], ["pour le moment", "at the moment"]], "67": [["ah bon", "I see, oh really"], ["cet après-midi", "this afternoon"]], "68": [["il arrive", "he arrives (arriver)"], ["à trois heures", "at three o'clock"]], "69": [["merci beaucoup", "thank you very much"], ["mademoiselle", "miss"], ["de rien", "you're welcome"]], "70": [["aiment", "like, love (aimer)"], ["les histoires romantiques", "romantic stories"]], "71": [["préfèrent", "prefer (préférer)"], ["drôles", "funny"]], "72": [["les bons comptes font les bons amis", "short reckonings make long friends (proverb)"], ["un compte", "an account, a reckoning"]], "73": [["une hirondelle", "a swallow"], ["le printemps", "spring"], ["ne fait pas", "does not make"]], "74": [["les histoires drôles", "funny stories"]], "75": [["est là", "is in"]], "76": [["de rien", "you're welcome"]], "77": [["il arrive", "he arrives"]], "78": [["préfèrent", "prefer"]], "79": [["comment ça va ?", "how are things?"]], "80": [["bien", "well, fine"], ["et vous ?", "and you?"], ["ça va", "fine, OK"]], "81": [["du beurre", "some butter"], ["bien sûr", "of course"]], "82": [["une plaquette de beurre", "a pack of butter"], ["du fromage italien", "some Italian cheese"]], "83": [["du parmesan", "Parmesan"], ["je n'ai pas de …", "I don't have any …"], ["dommage !", "what a pity!"]], "84": [["eh bien", "well then"], ["donnez-moi", "give me (donner)"], ["du fromage ordinaire", "ordinary cheese"]], "85": [["nous n'avons pas de …", "we don't have any …"], ["en France", "in France"]], "86": [["pour chaque jour de l'année", "for every day of the year"]], "87": [["le fromage d'aujourd'hui", "today's cheese"]], "88": [["aujourd'hui", "today"]], "89": [["comment ça va ?", "how are you?"]], "90": [["bien, merci", "fine, thanks"]], "91": [["de la bière", "some beer"]], "92": [["des cigarettes anglaises", "English cigarettes"]], "93": [["je suis de", "I'm from"]], "94": [["il est gentil", "he is kind"]], "95": [["des touristes", "tourists"]], "96": [["Français", "French"]], "97": [["Anglais", "English"]], "98": [["un briquet", "a lighter"]], "99": [["du fromage", "some cheese"]], "100": [["il fait", "he does (faire)"], ["un exercice", "an exercise"]], "101": [["ils font de bons amis", "they make good friends"]], "102": [["anglais", "English (the language)"]], "103": [["votre père", "your father"], ["à la maison", "at home"]], "104": [["au bureau", "at the office"]], "105": [["vous voulez … ?", "would you like …? (vouloir)"], ["parler à", "speak to"], ["ma mère", "my mother"]], "106": [["ne la dérangez pas", "don't disturb her (déranger)"]], "107": [["à quelle heure", "at what time"], ["il rentre", "he comes home (rentrer)"], ["normalement", "normally"]], "108": [["pas avant", "not before"], ["huit heures", "eight o'clock"]], "109": [["l'adresse", "the address"], ["son bureau", "his office"]], "110": [["je la cherche", "I'm looking for it (chercher)"]], "111": [["sept rue Marbeuf", "7 rue Marbeuf"], ["le huitième", "the 8th (district)"]], "112": [["au revoir", "goodbye"]], "113": [["de rien", "you're welcome"]], "114": [["votre mère", "your mother"]], "115": [["ne la dérangez pas", "don't disturb her"]], "116": [["il habite", "he lives (habiter)"], ["le sixième", "the 6th (district)"]], "117": [["merci beaucoup", "thank you very much"]], "118": [["il rentre", "he comes home"]], "119": [["pas avant", "not before"]], "120": [["s'appelle", "is called (s'appeler)"], ["cette dame", "this lady"], ["sa femme", "his wife"]], "121": [["la mairie", "the town hall"], ["pour demander", "to ask for"], ["une nouvelle carte d'identité", "a new identity card"], ["leur fils", "their son"]], "122": [["cet enfant", "this child"], ["il a quel âge ?", "how old is he?"], ["il a huit ans", "he is eight"]], "123": [["votre enfant", "your child"]], "124": [["il habite chez vous ?", "does he live with you?"], ["évidemment", "obviously"]], "125": [["d'accord", "OK"], ["je fais mon travail", "I'm doing my job"], ["c'est tout", "that's all"]], "126": [["le formulaire", "the form"]], "127": [["nous l'avons", "we have it"], ["l'imprimé", "the (printed) form"]], "128": [["ça aussi", "that too"], ["ah bon ?", "really?"], ["son extrait de naissance", "his birth certificate"]], "129": [["même", "even"], ["une photo", "a photo"]], "130": [["très bien", "very good"], ["je vous fais la carte", "I'll make the card for you"], ["vous réglez", "you pay (régler)"], ["à la caisse", "at the cash desk"]], "131": [["zut !", "damn!"], ["j'ai oublié", "I've forgotten (oublier)"], ["mon portefeuille", "my wallet"]], "132": [["quel âge a … ?", "how old is …?"], ["il a neuf ans", "he is nine"]], "133": [["s'appelle", "is called"]], "134": [["j'habite chez un ami", "I live at a friend's"]], "135": [["je règle", "I pay"]], "136": [["une photo", "a photo"]], "137": [["rentre chez lui", "goes home"], ["à sept heures", "at seven o'clock"], ["tous les soirs", "every evening"]], "138": [["d'habitude", "usually"], ["il achète", "he buys (acheter)"], ["quelque chose à manger", "something to eat"], ["au supermarché", "at the supermarket"], ["il monte", "he goes up (monter)"], ["son appartement", "his flat"]], "139": [["d'abord", "first"], ["il met", "he puts on (mettre)"], ["le répondeur téléphonique", "the answering machine"], ["parce que", "because"], ["être dérangé", "to be disturbed"]], "140": [["puis", "then"], ["il dîne", "he has dinner (dîner)"], ["les assiettes", "the plates"], ["le lave-vaisselle", "the dishwasher"], ["il allume", "he turns on (allumer)"], ["la télévision", "the television"]], "141": [["il regarde", "he watches (regarder)"], ["les informations", "the news"], ["quelquefois", "sometimes"], ["un film", "a film"]], "142": [["il se couche", "he goes to bed (se coucher)"], ["avant minuit", "before midnight"]], "143": [["cette vie", "this life"], ["tranquille", "quiet"], ["paisible", "peaceful"]], "144": [["ce soir", "this evening"], ["malgré", "despite"], ["quatre-vingts", "eighty"], ["les chaînes", "the channels"], ["disponibles", "available"], ["le câble", "cable"]], "145": [["il ne trouve pas", "he can't find (trouver)"], ["une émission", "a programme"], ["intéressante", "interesting"]], "146": [["je vais écouter", "I'm going to listen to"], ["de la musique", "some music"], ["passer une soirée calme", "spend a quiet evening"]], "147": [["il allume", "he turns on"], ["il regarde", "he watches"]], "148": [["au magasin", "at the shop"]], "149": [["d'habitude", "usually"]], "150": [["il n'y a pas de …", "there is no …"], ["ce soir", "this evening"]], "151": [["je n'aime pas", "I don't like"]], "152": [["qu'est-ce que … ?", "what …?"], ["vous voulez", "you want (vouloir)"]], "153": [["nous voulons", "we want"]], "154": [["nous voulons", "we want"]], "155": [["tout de suite", "right away"]]};
   function selectSentence(el) {
     var i = numbered.indexOf(el);
     if (i < 0) return;
@@ -411,7 +403,11 @@
       if (area === 'aspect') h += '<p class="note">Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one.</p>';
       if (area === 'syntax') h += '<p class="note">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in “I like fish” and “Me gusta el pescado” the subject is I / me.</p>';
       var g = (isFr ? GRAM : GRAM_EN)[selN];
-      if (!g) h += '<p>Not analysed yet.</p>';
+      if (area === 'voc') {
+        var v = VOC[selN];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g) h += '<p>Not analysed yet.</p>';
       else if (area === 'pos') {
         h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
       } else {
@@ -429,6 +425,23 @@
     spans.forEach(function (el) { show(el, foreign); });
     if (openArea && selEl) showG(openArea, true);
   }
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
 </script>
 </body>
 </html>
