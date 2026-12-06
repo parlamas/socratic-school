@@ -59,6 +59,11 @@
     position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
     width: 74px; display: flex; flex-direction: column; gap: 6px;
   }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 7px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
   .gbar button {
     margin: 0; padding: 8px 2px; font-size: 12px; line-height: 1.2;
     box-shadow: 0 2px 6px rgba(0,0,0,0.2);
@@ -470,6 +475,7 @@
   <button onclick="showG('clause')">Clauses</button>
   <button onclick="showG('syntax')">Syntax</button>
   <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
 </div>
 
 <script>
@@ -30170,6 +30176,24 @@ var GRAM_EN = {
     spans.forEach(function (el) { show(el, danish); });
     if (openArea && selEl) showG(openArea, true);
   }
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
 </script>
 </body>
 </html>
