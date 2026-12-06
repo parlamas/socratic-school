@@ -240,7 +240,7 @@
       var toForeign = !el.classList.contains('da');
       show(el, toForeign);
       if (openArea) showG(openArea, true);
-      if (toForeign) speak(el.dataset.da);
+      if (toForeign) speak(el.dataset.da); else speak(el.dataset.en, true);
     });
   });
   var frVoice = null;
@@ -268,12 +268,20 @@
     });
     if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
   }
-  function speak(text) {
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
     if (!voiceOn || !window.speechSynthesis) return;
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text.replace(/["„”–]/g, ' '));
-    u.lang = 'el-GR';
-    if (frVoice) u.voice = frVoice;
+    u.lang = en ? 'en-GB' : 'el-GR';
+    var v = en ? enVoice : frVoice;
+    if (v) u.voice = v;
     u.rate = 0.85;
     speechSynthesis.speak(u);
   }
