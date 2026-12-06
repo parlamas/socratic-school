@@ -91,7 +91,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="hint">Tap a sentence to select it. Tap it again to see and hear the Polish, and again for English.</div>
+  <div class="hint">Tap a sentence to select it. Tap again to see and hear the Polish, and again to hear the English.</div>
   <div id="top"></div>
 
   <h1><span class="s" data-da="Lekcja 1: To nie problem">Lesson 1: It&#x27;s not a problem</span></h1>
@@ -313,7 +313,7 @@
       var toForeign = !el.classList.contains('da');
       show(el, toForeign);
       if (openArea) showG(openArea, true);
-      if (toForeign) speak(el.dataset.da);
+      if (toForeign) speak(el.dataset.da); else speak(el.dataset.en, true);
     });
   });
   var frVoice = null;
@@ -341,12 +341,20 @@
     });
     if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
   }
-  function speak(text) {
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
     if (!voiceOn || !window.speechSynthesis) return;
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text.replace(/["„”–]/g, ' '));
-    u.lang = 'pl-PL';
-    if (frVoice) u.voice = frVoice;
+    u.lang = en ? 'en-GB' : 'pl-PL';
+    var v = en ? enVoice : frVoice;
+    if (v) u.voice = v;
     u.rate = 0.85;
     speechSynthesis.speak(u);
   }
