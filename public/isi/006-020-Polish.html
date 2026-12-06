@@ -53,6 +53,14 @@
   .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
   .gbar { position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
     width: 74px; display: flex; flex-direction: column; gap: 6px; }
+  .gbar .flag { width: 24px; height: 16px; display: block; margin: 0 auto; border: 1px solid #bbb; box-sizing: border-box; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 6px 0; font-size: 15px; min-width: 0; }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 7px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
   .gbar button { margin: 0; padding: 8px 2px; font-size: 12px; line-height: 1.2; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
   .panel { margin: 8px 0 14px; text-indent: 0; font-style: normal; background: #fff; border: 1px solid #a8832f;
     border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px; display: none; }
@@ -60,6 +68,8 @@
   .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
   .panel .da { color: #222; margin: 0 0 10px; }
   .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
   .panel .note { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
   .panel .sameNote { margin: 10px 0 0; }
   .panel ul { margin: 0; padding-left: 20px; }
@@ -81,14 +91,8 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="hint">Tap a sentence to see and hear the Polish. Tap again for English.</div>
-  <div class="btns" id="top">
-    <button onclick="setAll(false)">All English</button>
-    <button onclick="setAll(true)">All Polish</button>
-    <button class="voiceBtn" onclick="toggleVoice()">🔊 Voice on</button>
-    <button onclick="toMiddle()">↕ Middle</button>
-    <button onclick="document.getElementById('end').scrollIntoView({behavior:'smooth'})">⬇ End</button>
-  </div>
+  <div class="hint">Tap a sentence to select it. Tap it again to see and hear the Polish, and again for English.</div>
+  <div id="top"></div>
 
   <h1><span class="s" data-da="Lekcja 1: To nie problem">Lesson 1: It&#x27;s not a problem</span></h1>
   <div class="line"><span class="s" data-n="1" data-da="Ewa! Telefon!">Ewa! Telephone!</span></div>
@@ -185,10 +189,6 @@
   <div class="line"><span class="s" data-n="79" data-da="Czy to jest nowy spektakl?">Is this a new show?</span></div>
   <div class="line"><span class="s" data-n="80" data-da="Mam dwa bilety.">I have two tickets.</span></div>
   <hr>
-  <div class="btns" id="middle" style="margin-top:30px">
-    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Top</button>
-    <button onclick="document.getElementById('end').scrollIntoView({behavior:'smooth'})">⬇ End</button>
-  </div>
   <h1><span class="s" data-da="Lekcja 6: To wystarczy?">Lesson 6: Is that enough?</span></h1>
   <div class="line"><span class="s" data-n="81" data-da="Mówi pan po polsku?">Do you speak Polish?</span></div>
   <div class="line"><span class="s" data-n="82" data-da="Mówię źle, ale dobrze rozumiem.">I speak badly, but I understand well.</span></div>
@@ -281,17 +281,13 @@
   <div class="line"><span class="s" data-n="155" data-da="Ja też nie. Czekam na rezultaty.">Me neither. I&#x27;m waiting for the results.</span></div>
   <div class="line"><span class="s" data-n="156" data-da="Jakie rezultaty?">What results?</span></div>
 
-  <div class="btns" id="end" style="margin-top:30px">
-    <button onclick="setAll(false)">All English</button>
-    <button onclick="setAll(true)">All Polish</button>
-    <button class="voiceBtn" onclick="toggleVoice()">🔊 Voice on</button>
-    <button onclick="toMiddle()">↕ Middle</button>
-    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Top</button>
-  </div>
+  <div id="end"></div>
 </div>
 
 <div class="panel" id="panel"></div>
 <div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="All English" aria-label="All English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukS"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukS)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button><button onclick="setAll(true)" title="All Polish" aria-label="All Polish"><svg class="flag" viewBox="0 0 8 5" aria-hidden="true"><rect width="8" height="5" fill="#DC143C"/><rect width="8" height="2.5" fill="#fff"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
   <button onclick="showG('mood')">Mood</button>
   <button onclick="showG('diath')">Diathesis</button>
   <button onclick="showG('aspect')">Aspect</button>
@@ -299,6 +295,8 @@
   <button onclick="showG('clause')">Clauses</button>
   <button onclick="showG('syntax')">Syntax</button>
   <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
 </div>
 
 <script>
@@ -306,6 +304,11 @@
   spans.forEach(function (el) {
     el.dataset.en = el.textContent;
     el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
       selectSentence(el);
       var toForeign = !el.classList.contains('da');
       show(el, toForeign);
@@ -324,24 +327,12 @@
     pickVoice();
     speechSynthesis.onvoiceschanged = pickVoice;
   }
-  function placeMiddle() {
-    var bar = document.getElementById('middle');
-    var wrap = document.querySelector('.wrap');
-    var kids = [].slice.call(wrap.children).filter(function (k) {
-      return k !== bar && !k.classList.contains('btns') && !k.classList.contains('hint');
-    });
-    var mid = document.documentElement.scrollHeight / 2;
-    var best = null, bestDiff = Infinity;
-    kids.forEach(function (k) {
-      var d = Math.abs(k.getBoundingClientRect().top + window.scrollY - mid);
-      if (d < bestDiff) { bestDiff = d; best = k; }
-    });
-    if (best) wrap.insertBefore(bar, best);
-  }
-  window.addEventListener('load', placeMiddle);
   function toMiddle() {
-    document.getElementById('middle').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
   }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
   var voiceOn = true;
   function toggleVoice() {
     voiceOn = !voiceOn;
@@ -377,7 +368,8 @@
     });
   })();
   var selEl = null, selN = 0, openArea = null;
-  var GNAME = { mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax' };
+  var GNAME = { mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {"1": [["telefon", "telephone (call)"]], "2": [["tak", "yes"], ["halo", "hello (on the phone)"]], "3": [["cześć", "hi"], ["mówi Marek", "Marek speaking (mówić = to speak)"]], "4": [["a", "oh"], ["dzień dobry", "good morning, hello"]], "5": [["mam", "I have (mieć)"], ["problem", "problem"]], "6": [["masz", "you have"], ["jaki?", "what (kind of)?"]], "7": [["jutro", "tomorrow"], ["jest", "there is (być)"], ["egzamin", "exam"], ["i", "and"]], "8": [["i co?", "so what?"], ["to nie problem", "that's not a problem"], ["profesor", "professor"], ["sympatyczny", "nice, likeable"]], "9": [["ty też", "you too"], ["dziękuję bardzo", "thank you very much (dziękować)"]], "10": [["mam", "I have"], ["masz", "you have"]], "11": [["to jest", "it is, this is"], ["to nie jest", "it isn't"]], "12": [["dzień dobry", "good morning"], ["dziękuję", "thank you"], ["jutro", "tomorrow"]], "13": [["to jest", "this is"]], "14": [["nie jest", "is not"]], "15": [["jaki masz problem?", "what problem do you have?"]], "16": [["jutro mam egzamin", "tomorrow I have an exam"]], "17": [["o", "oh"], ["nowy telewizor", "a new TV"]], "18": [["co jest?", "what's on?"], ["teraz", "now"]], "19": [["moment", "just a moment"], ["gdzie?", "where?"], ["program", "TV guide"]], "20": [["już", "here it is, already"], ["jest film", "there's a film"]], "21": [["jaki?", "which one?"]], "22": [["seria", "series"], ["amerykańska", "American"]], "23": [["a potem?", "and after that?"]], "24": [["koncert", "concert"], ["muzyka klasyczna", "classical music"]], "25": [["to wszystko?", "is that all?"]], "26": [["nie", "no"], ["też", "also"], ["magazyn", "magazine programme"]], "27": [["właśnie", "exactly, just so"], ["bardzo dobrze", "very good"]], "28": [["co", "what"], ["gdzie", "where"], ["już", "already"]], "29": [["teraz", "now"], ["potem", "afterwards"]], "30": [["mam nowy telewizor", "I have a new TV"]], "31": [["masz program?", "do you have the TV guide?"]], "32": [["teraz jest film", "now there's a film"]], "33": [["potem jest koncert", "afterwards there's a concert"]], "34": [["pani", "madam (also formal 'you' to a woman)"]], "35": [["pan dyrektor", "director (polite address)"], ["jak wakacje?", "how was the holiday?"]], "36": [["dziękuję", "thank you"], ["co nowego?", "what's new?"]], "37": [["nic specjalnego", "nothing special"], ["mamy", "we have"], ["już", "already"], ["biuro", "office"]], "38": [["tak?", "really?"], ["gdzie?", "where?"]], "39": [["w centrum", "in the centre"], ["koło hotelu", "next to the hotel (koło + genitive)"]], "40": [["to praktycznie", "that's practical"], ["bank", "bank"], ["daleko", "far"]], "41": [["blisko", "close, near"], ["poczta", "post office"], ["też", "too"]], "42": [["i nawet", "and even"], ["biblioteka", "library"]], "43": [["pan", "sir"], ["pani", "madam"]], "44": [["nic", "nothing"], ["blisko", "near"], ["daleko", "far"]], "45": [["mamy", "we have"], ["też", "also"]], "46": [["gdzie jest biuro?", "where is the office?"]], "47": [["biblioteka jest blisko", "the library is close"]], "48": [["w centrum", "in the centre"]], "49": [["poczta jest daleko", "the post office is far"]], "50": [["mamy wakacje", "we're on holiday"], ["teraz", "now"]], "51": [["cześć", "hi"], ["dziś", "today"], ["dobry humor", "a good mood"]], "52": [["jestem", "I am (być)"], ["zadowolony", "happy, pleased"]], "53": [["dlaczego?", "why?"]], "54": [["bo", "because"], ["nowe mieszkanie", "a new flat"]], "55": [["to świetnie", "that's great"], ["gdzie mieszkasz?", "where do you live? (mieszkać)"]], "56": [["mieszkam", "I live"], ["niedaleko stąd", "not far from here"], ["oto", "here is"], ["mój nowy adres", "my new address"]], "57": [["czy", "(question word)"], ["jesteś w domu", "you are at home"]], "58": [["no to", "well then"], ["do jutra", "see you tomorrow (lit. until tomorrow)"]], "59": [["mieszkam, mieszkasz, mieszka", "I live, you live, he/she lives"]], "60": [["zadowolona", "happy (feminine)"]], "61": [["ma", "she has"]], "62": [["gdzie pan mieszka?", "where do you live, sir?"]], "63": [["daleko", "far away"]], "64": [["jutro", "tomorrow"], ["w domu", "at home"]], "65": [["jestem w domu", "I'm at home"]], "66": [["co pani woli?", "what do you prefer, madam? (woleć)"], ["kino", "cinema"], ["czy", "or"], ["teatr", "theatre"]], "67": [["wolę", "I prefer"]], "68": [["to dobrze", "good"], ["dobry spektakl", "a good show"], ["chodźmy", "let's go (chodzić)"]], "69": [["bardzo chętnie", "with pleasure"]], "70": [["kasa", "box office"], ["tutaj", "here"]], "71": [["proszę", "please, I ask for (prosić)"], ["dwa bilety", "two tickets"]], "72": [["parter", "stalls"], ["balkon", "balcony"]], "73": [["a pan?", "and you, sir?"]], "74": [["ja też", "me too"], ["ile płacę?", "how much do I pay? (płacić)"]], "75": [["sto złotych", "a hundred zlotys"], ["miłego wieczoru", "have a nice evening"]], "76": [["a pani?", "and you, madam?"]], "77": [["niedaleko", "not far"]], "78": [["woli pan …?", "do you prefer …, sir?"]], "79": [["nowy spektakl", "a new show"]], "80": [["dwa bilety", "two tickets"]], "81": [["mówi pan po polsku?", "do you speak Polish? (mówić po polsku)"]], "82": [["źle", "badly"], ["ale", "but"], ["dobrze", "well"], ["rozumiem", "I understand (rozumieć)"]], "83": [["polski", "Polish (the language)"], ["trudny", "difficult"]], "84": [["to zależy", "it depends (zależeć)"], ["dla mnie", "for me"], ["łatwy", "easy"]], "85": [["ciekawe", "interesting"], ["jak pan to robi?", "how do you do it? (robić)"]], "86": [["po prostu", "simply"], ["pracuję", "I work (pracować)"]], "87": [["dużo", "a lot"]], "88": [["nie dużo", "not a lot"], ["regularnie", "regularly"]], "89": [["na przykład", "for example"]], "90": [["piętnaście minut", "fifteen minutes"], ["dziennie", "a day, daily"]], "91": [["wystarczy", "is enough (wystarczyć)"]], "92": [["niech pan spróbuje", "try it (spróbować)"]], "93": [["mówię dobrze po polsku", "I speak Polish well"]], "94": [["nie mówi", "doesn't speak"]], "95": [["dużo pracuje", "works a lot"]], "96": [["łatwy", "easy"]], "97": [["trudny", "difficult"]], "98": [["dla mnie", "for me"]], "99": [["kasa", "box office"]], "100": [["film", "film"]], "101": [["koło hotelu", "next to the hotel"]], "102": [["dzień", "day"], ["cześć", "hi"], ["dziś", "today"]], "103": [["dużo", "a lot"], ["już", "already"]], "104": [["ten blondyn", "that blond man"], ["twój kolega", "your friend"]], "105": [["ależ nie", "oh no"], ["mój kuzyn", "my cousin"]], "106": [["sam", "alone, on his own"]], "107": [["nie wiem", "I don't know (wiedzieć)"], ["dlaczego?", "why?"]], "108": [["tak sobie", "no reason, just so"], ["bardzo sympatyczny", "very nice"]], "109": [["przepraszam", "excuse me, sorry (przepraszać)"], ["gra pan w karty?", "do you play cards? (grać)"]], "110": [["gram", "I play"], ["trochę", "a little"]], "111": [["organizuję", "I'm organising"], ["partię pokera", "a game of poker"]], "112": [["świetnie", "great"], ["moja żona", "my wife"], ["bardzo to lubi", "really likes it (lubić)"]], "113": [["mój, twój", "my, your (masculine)"], ["moja, twoja", "my, your (feminine)"]], "114": [["gram, grasz, gra", "I play, you play, he/she plays"]], "115": [["to mój kolega", "this is my friend"]], "116": [["twój kuzyn", "your cousin"]], "117": [["jesteś sam?", "are you on your own?"]], "118": [["nie gram w karty", "I don't play cards"]], "119": [["grasz w pokera?", "do you play poker?"]], "120": [["twoja żona", "your wife"], ["w domu", "at home"]], "121": [["często", "often"], ["tenisa", "tennis (grać w tenisa)"]], "122": [["a co", "why"], ["szukasz", "you're looking for (szukać + genitive)"], ["partnera", "a partner"]], "123": [["to fantastycznie", "that's fantastic"], ["ja też", "so am I"]], "124": [["to kiedy", "so when"], ["gramy", "we play"]], "125": [["co robisz?", "what are you doing? (robić)"], ["na przykład", "for example"]], "126": [["jestem wolna", "I'm free (feminine)"], ["to chodźmy", "then let's go"]], "127": [["no i jak?", "well, how was it?"], ["zmęczona", "tired (feminine)"]], "128": [["trochę", "a little"], ["może", "maybe"], ["na dzisiaj", "for today"]], "129": [["dobrze", "fine"], ["okazję na rewanż", "a chance for a rematch"]], "130": [["szukam, szukasz", "I'm looking for, you're looking for"]], "131": [["nowy dyrektor", "the new director"]], "132": [["nowa biblioteka", "the new library"]], "133": [["szukam profesora", "I'm looking for the professor"]], "134": [["hotelu", "a hotel (genitive)"]], "135": [["dziś wieczorem", "this evening"]], "136": [["dobra okazja", "a good opportunity"]], "137": [["idę", "I'm going (iść)"], ["do kiosku", "to the kiosk"]], "138": [["kup", "buy (kupić)"], ["jakiś żurnal", "a magazine"], ["aspirynę", "aspirin"]], "139": [["pieniądze", "money"]], "140": [["właśnie", "just"], ["portfela", "wallet (genitive)"], ["o, jest", "ah, here it is"], ["zaraz wracam", "I'll be right back (wracać)"]], "141": [["idziesz już?", "are you going already?"], ["papierosy", "cigarettes"]], "142": [["dobrze", "OK"], ["już?", "already?"], ["co to jest?", "what's that?"]], "143": [["Magazyn Literacki", "the Literary Magazine"], ["fantastyczny artykuł", "a fantastic article"]], "144": [["informatyka", "computing"], ["a", "and (contrast)"], ["poezja", "poetry"]], "145": [["tytuł", "title"], ["oryginalny", "original"], ["nie dla mnie", "not for me"]], "146": [["idę, idziesz", "I go, you go"], ["papierosy", "cigarettes"], ["pieniądze", "money"]], "147": [["do banku", "to the bank"]], "148": [["do teatru", "to the theatre"]], "149": [["mój portfel", "my wallet"]], "150": [["ten artykuł", "this article"]], "151": [["masz papierosy?", "do you have cigarettes?"]], "152": [["co masz dla mnie?", "what do you have for me?"]], "153": [["plany", "plans"], ["na wakacje", "for the holidays"], ["już", "yet"]], "154": [["jeszcze nie", "not yet"], ["a ty?", "and you?"]], "155": [["ja też nie", "me neither"], ["czekam na", "I'm waiting for (czekać)"], ["rezultaty", "results"]], "156": [["jakie?", "what (kind of)?"]]};
   function selectSentence(el) {
     var i = numbered.indexOf(el);
     if (i < 0) return;
@@ -399,7 +391,11 @@
       if (area === 'aspect') h += '<p class="note">Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one.</p>';
       if (area === 'syntax') h += '<p class="note">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in “I like fish” and “Me gusta el pescado” the subject is I / me.</p>';
       var g = (isFr ? GRAM : GRAM_EN)[selN];
-      if (!g) h += '<p>Not analysed yet.</p>';
+      if (area === 'voc') {
+        var v = VOC[selN];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g) h += '<p>Not analysed yet.</p>';
       else if (area === 'pos') {
         h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
       } else {
@@ -417,6 +413,23 @@
     spans.forEach(function (el) { show(el, foreign); });
     if (openArea && selEl) showG(openArea, true);
   }
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
 </script>
 </body>
 </html>

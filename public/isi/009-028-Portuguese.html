@@ -53,6 +53,14 @@
   .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
   .gbar { position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
     width: 74px; display: flex; flex-direction: column; gap: 6px; }
+  .gbar .flag { width: 24px; height: 16px; display: block; margin: 0 auto; border: 1px solid #bbb; box-sizing: border-box; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 6px 0; font-size: 15px; min-width: 0; }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 7px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
   .gbar button { margin: 0; padding: 8px 2px; font-size: 12px; line-height: 1.2; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
   .panel { margin: 8px 0 14px; text-indent: 0; font-style: normal; background: #fff; border: 1px solid #a8832f;
     border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px; display: none; }
@@ -60,6 +68,8 @@
   .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
   .panel .da { color: #222; margin: 0 0 10px; }
   .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
   .panel .note { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
   .panel .sameNote { margin: 10px 0 0; }
   .panel ul { margin: 0; padding-left: 20px; }
@@ -81,14 +91,8 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="hint">Tap a sentence to see and hear the Portuguese. Tap again for English.</div>
-  <div class="btns" id="top">
-    <button onclick="setAll(false)">All English</button>
-    <button onclick="setAll(true)">All Portuguese</button>
-    <button class="voiceBtn" onclick="toggleVoice()">🔊 Voice on</button>
-    <button onclick="toMiddle()">↕ Middle</button>
-    <button onclick="document.getElementById('end').scrollIntoView({behavior:'smooth'})">⬇ End</button>
-  </div>
+  <div class="hint">Tap a sentence to select it. Tap it again to see and hear the Portuguese, and again for English.</div>
+  <div id="top"></div>
 
   <h1><span class="s" data-da="Lição 1: Na livraria">Lesson 1: In the bookshop</span></h1>
   <div class="line"><span class="s" data-n="1" data-da="Bom-dia!">Good morning!</span></div>
@@ -200,10 +204,6 @@
   <div class="line"><span class="s" data-n="94" data-da="A que horas é a consulta, por favor?">What time is the appointment, please?</span></div>
   <div class="line"><span class="s" data-n="95" data-da="É às quatro horas.">It&#x27;s at four o&#x27;clock.</span></div>
   <hr>
-  <div class="btns" id="middle" style="margin-top:30px">
-    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Top</button>
-    <button onclick="document.getElementById('end').scrollIntoView({behavior:'smooth'})">⬇ End</button>
-  </div>
   <h1><span class="s" data-da="Lição 6: A consulta (continuação)">Lesson 6: The appointment (continued)</span></h1>
   <div class="line"><span class="s" data-n="96" data-da="Não, não é nada disso.">No, it&#x27;s nothing of the sort.</span></div>
   <div class="line"><span class="s" data-n="97" data-da="É que o senhor tem orelhas muito compridas.">It&#x27;s that you have very long ears.</span></div>
@@ -328,17 +328,13 @@
   <div class="line"><span class="s" data-n="202" data-da="Não, estou muito carregado.">No, I&#x27;m carrying too much.</span></div>
   <div class="line"><span class="s" data-n="203" data-da="Podemos tomar um táxi. Não queres?">We can take a taxi. Don&#x27;t you want to?</span></div>
 
-  <div class="btns" id="end" style="margin-top:30px">
-    <button onclick="setAll(false)">All English</button>
-    <button onclick="setAll(true)">All Portuguese</button>
-    <button class="voiceBtn" onclick="toggleVoice()">🔊 Voice on</button>
-    <button onclick="toMiddle()">↕ Middle</button>
-    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Top</button>
-  </div>
+  <div id="end"></div>
 </div>
 
 <div class="panel" id="panel"></div>
 <div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="All English" aria-label="All English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukS"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukS)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button><button onclick="setAll(true)" title="All Portuguese" aria-label="All Portuguese"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#FF0000"/><rect width="12" height="20" fill="#006600"/><circle cx="12" cy="10" r="4.2" fill="#FFCC00"/><circle cx="12" cy="10" r="2.6" fill="#FF0000"/><rect x="10.6" y="8.3" width="2.8" height="3.6" rx="0.6" fill="#fff"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
   <button onclick="showG('mood')">Mood</button>
   <button onclick="showG('diath')">Diathesis</button>
   <button onclick="showG('aspect')">Aspect</button>
@@ -346,6 +342,8 @@
   <button onclick="showG('clause')">Clauses</button>
   <button onclick="showG('syntax')">Syntax</button>
   <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
 </div>
 
 <script>
@@ -353,6 +351,11 @@
   spans.forEach(function (el) {
     el.dataset.en = el.textContent;
     el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
       selectSentence(el);
       var toForeign = !el.classList.contains('da');
       show(el, toForeign);
@@ -374,24 +377,12 @@
     pickVoice();
     speechSynthesis.onvoiceschanged = pickVoice;
   }
-  function placeMiddle() {
-    var bar = document.getElementById('middle');
-    var wrap = document.querySelector('.wrap');
-    var kids = [].slice.call(wrap.children).filter(function (k) {
-      return k !== bar && !k.classList.contains('btns') && !k.classList.contains('hint');
-    });
-    var mid = document.documentElement.scrollHeight / 2;
-    var best = null, bestDiff = Infinity;
-    kids.forEach(function (k) {
-      var d = Math.abs(k.getBoundingClientRect().top + window.scrollY - mid);
-      if (d < bestDiff) { bestDiff = d; best = k; }
-    });
-    if (best) wrap.insertBefore(bar, best);
-  }
-  window.addEventListener('load', placeMiddle);
   function toMiddle() {
-    document.getElementById('middle').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
   }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
   var voiceOn = true;
   function toggleVoice() {
     voiceOn = !voiceOn;
@@ -427,7 +418,8 @@
     });
   })();
   var selEl = null, selN = 0, openArea = null;
-  var GNAME = { mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax' };
+  var GNAME = { mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {"1": [["bom-dia", "good morning"]], "2": [["o senhor", "you (formal, to a man)"], ["é", "are, is (ser)"], ["português", "Portuguese"]], "3": [["sou, sim", "yes, I am"], ["que deseja?", "what would you like? (desejar)"]], "4": [["procuro", "I'm looking for (procurar)"], ["um livro", "a book"], ["para estudar", "to study"]], "5": [["como é …?", "what is … like?"], ["grande", "big"], ["pequeno", "small"]], "6": [["pequeno", "small"]], "7": [["mas", "but"], ["já", "already"], ["fala", "speak (falar)"]], "8": [["não falo bem", "I don't speak well"], ["estrangeiro", "foreigner"]], "9": [["inglês", "English"]], "10": [["francês", "French"], ["moro", "I live (morar)"]], "11": [["o livro", "the book"]], "12": [["pequeno", "small"]], "13": [["português", "Portuguese"]], "14": [["inglês", "English"]], "15": [["já fala", "do you already speak"]], "16": [["a senhora", "you (formal, to a woman)"]], "17": [["bem", "well"]], "18": [["a livraria", "the bookshop"], ["grande", "big"]], "19": [["pequena", "small (feminine)"]], "20": [["mora", "do you live (morar)"]], "21": [["moro, sim", "yes, I do"]], "22": [["desculpe", "excuse me (desculpar)"], ["onde", "where"], ["o professor", "the teacher"]], "23": [["na rua do Ouro", "on Rua do Ouro"]], "24": [["onde é …?", "where is …?"]], "25": [["na Baixa", "in the Baixa (downtown Lisbon)"]], "26": [["o que é …?", "what is …?"]], "27": [["uma parte de", "a part of"], ["perto do rio", "near the river"]], "28": [["qual é …?", "which/what is …?"], ["o rio", "the river"]], "29": [["o Tejo", "the Tagus"]], "30": [["as ruas", "the streets"], ["modernas", "modern"]], "31": [["antigas", "old"]], "32": [["a casa do professor", "the teacher's house"]], "33": [["antiga", "old"], ["mas", "but"], ["bonita", "pretty"]], "34": [["e o senhor?", "and you?"]], "35": [["eu moro", "I live"], ["no Bairro Alto", "in the Bairro Alto"]], "36": [["desculpe", "excuse me"]], "37": [["em Lisboa", "in Lisbon"]], "38": [["mora na rua do Ouro?", "do you live on Rua do Ouro?"]], "39": [["moro no Bairro Alto", "I live in the Bairro Alto"]], "40": [["as casas", "the houses"], ["modernas", "modern"]], "41": [["antigas", "old"]], "42": [["o rio de Lisboa", "Lisbon's river"]], "43": [["onde está …?", "where is …? (estar)"], ["o médico", "the doctor"]], "44": [["no hospital", "at the hospital"]], "45": [["sabe …?", "do you know …? (saber)"], ["a que horas", "at what time"], ["a consulta", "the appointment"]], "46": [["às quatro horas", "at four o'clock"]], "47": [["que horas são?", "what time is it?"], ["agora", "now"], ["por favor", "please"]], "48": [["é uma hora", "it's one o'clock"]], "49": [["fica perto", "is nearby (ficar)"]], "50": [["fica muito longe", "it's very far"]], "51": [["então", "then"], ["não tenho muito tempo", "I don't have much time"]], "52": [["são três e meia", "it's half past three"]], "53": [["está no hospital", "is at the hospital"]], "54": [["às cinco horas", "at five o'clock"]], "55": [["fica longe?", "is it far?"], ["fica", "yes, it is"]], "56": [["perto de", "near"]], "57": [["porque é que …?", "why …?"], ["não toma um táxi", "don't you take a taxi (tomar)"]], "58": [["é difícil", "it's hard"], ["arranjar", "get, find"], ["há muita gente", "there are a lot of people (haver)"], ["à espera", "waiting"]], "59": [["é verdade", "that's true"], ["há muito movimento", "it's very busy"], ["a hora de ponta", "rush hour"]], "60": [["o trânsito", "the traffic"], ["está terrível", "is terrible"], ["não sei", "I don't know (saber)"], ["que fazer", "what to do"]], "61": [["porque não vai …?", "why don't you go …? (ir)"], ["de metro", "by metro"]], "62": [["não gosto de", "I don't like (gostar de)"], ["andar de metro", "going by metro"], ["eléctricos", "trams"]], "63": [["não há", "there aren't"]], "64": [["autocarros", "buses"]], "65": [["também não", "not either"]], "66": [["então", "then"], ["vou a pé", "I'll walk (lit. I go on foot)"]], "67": [["eu sou", "I am"]], "68": [["você", "you"]], "69": [["nós estamos", "we are (estar)"]], "70": [["onde está a senhora?", "where are you (madam)?"]], "71": [["como está …?", "how is …?"]], "72": [["terrível", "terrible"]], "73": [["vai a Portugal", "are you going to Portugal (ir)"]], "74": [["vocês", "you (plural)"], ["vão", "are going"]], "75": [["vamos, sim", "yes, we are (going)"]], "76": [["não há autocarros?", "aren't there any buses?"]], "77": [["não, não há", "no, there aren't"]], "78": [["boa tarde", "good afternoon"], ["senhor doutor", "doctor (polite address)"]], "79": [["faz favor de", "please (lit. do the favour of)"], ["se sentar", "sit down (sentar-se)"]], "80": [["obrigado", "thank you (said by a man)"]], "81": [["a primeira vez", "the first time"], ["vem à consulta", "you come to the appointment (vir)"]], "82": [["é, sim", "yes, it is"]], "83": [["o seu nome", "your name"], ["por favor", "please"]], "84": [["chamo-me", "my name is (chamar-se)"]], "85": [["de que é que se queixa?", "what are you complaining of? (queixar-se)"]], "86": [["sinto-me doente", "I feel ill (sentir-se)"], ["sempre que", "every time"], ["ponho o meu chapéu", "I put on my hat (pôr)"], ["tenho dores de cabeça", "I get headaches"]], "87": [["talvez", "perhaps"], ["tirando o chapéu", "taking off the hat (tirar)"]], "88": [["como se chama?", "what's your name?"]], "89": [["chamo-me", "my name is"]], "90": [["também", "too"]], "91": [["não me chamo", "I'm not called"]], "92": [["então", "then"]], "93": [["chamo-me Isabel", "my name is Isabel"]], "94": [["a que horas é …?", "what time is …?"]], "95": [["é às quatro horas", "it's at four o'clock"]], "96": [["não é nada disso", "it's nothing of the sort"]], "97": [["é que", "it's that"], ["tem orelhas muito compridas", "you have very long ears"]], "98": [["ah, sim?", "oh, really?"]], "99": [["come bem?", "do you eat well? (comer)"]], "100": [["como", "I eat"], ["principalmente", "mainly"], ["cenouras", "carrots"], ["gosto muito de", "I like … very much"]], "101": [["carne", "meat"]], "102": [["não gosto de carne", "I don't like meat"]], "103": [["gosta de peixe?", "do you like fish?"]], "104": [["também não", "not … either"]], "105": [["com o seu nome", "with your name"], ["os seus gostos", "your tastes"], ["não precisa de", "you don't need (precisar de)"], ["um médico", "a doctor"]], "106": [["ah, não?", "oh, no?"]], "107": [["o que o senhor precisa", "what you need"], ["um veterinário", "a vet"]], "108": [["as orelhas dos coelhos", "rabbits' ears"], ["curtas", "short"]], "109": [["não são curtas", "they're not short"]], "110": [["compridas", "long"]], "111": [["sim", "yes"]], "112": [["gosta de cenouras?", "do you like carrots?"]], "113": [["gosto", "I do (like)"]], "114": [["gosta de comer?", "do you like eating?"]], "115": [["gosto muito", "very much"]], "116": [["e de beber?", "and drinking?"]], "117": [["também gosto", "I like that too"]], "118": [["carne ou peixe", "meat or fish"]], "119": [["gosto de carne", "I like meat"]], "120": [["pequeno, pequena", "small (m., f.)"], ["a livraria", "the bookshop"]], "121": [["grande", "big"], ["a rua", "the street"]], "122": [["os rios", "the rivers"], ["pequenos", "small (plural)"]], "123": [["larga", "wide"], ["largas", "wide (plural)"]], "124": [["os senhores", "you (gentlemen)"], ["franceses", "French (plural)"]], "125": [["eficaz", "effective"], ["eficazes", "effective (plural)"]], "126": [["sou francês", "I'm French"]], "127": [["moro em Portugal", "I live in Portugal"]], "128": [["ele", "he"]], "129": [["ela", "she"], ["está em Lisboa", "is in Lisbon"]], "130": [["estou triste", "I am sad"]], "131": [["não falo", "I don't speak"]], "132": [["não vamos", "we're not going"]], "133": [["faz favor", "excuse me (calling the waiter)"]], "134": [["fazem favor de dizer", "what can I get you? (lit. please tell me)"]], "135": [["eu tomo um café", "I'll have a coffee (tomar)"]], "136": [["para mim", "for me"], ["uma cerveja", "a beer"], ["tenho muita sede", "I'm very thirsty"]], "137": [["os meninos", "the children"], ["não bebem nada?", "aren't they having anything? (beber)"]], "138": [["talvez", "maybe"], ["um sumo", "a juice"], ["tem sumo de fruta?", "do you have fruit juice?"]], "139": [["temos", "we have"], ["laranja", "orange"], ["ananás", "pineapple"], ["maçã", "apple"], ["pêssego", "peach"]], "140": [["eu quero", "I want (querer)"], ["um sumo de laranja", "an orange juice"]], "141": [["fresco", "chilled"], ["natural", "at room temperature"]], "142": [["é melhor", "it's better"]], "143": [["um gelado", "an ice cream"]], "144": [["não temos", "we don't have"]], "145": [["um bolo", "a cake"], ["muito grande", "very big"]], "146": [["tens fome?", "are you hungry? (ter fome)"]], "147": [["não tenho fome", "I'm not hungry"], ["sou guloso", "I have a sweet tooth"]], "148": [["faz favor de entrar", "please come in"]], "149": [["um chá", "a tea"]], "150": [["um café", "a coffee"]], "151": [["não bebe nada?", "aren't you having anything?"]], "152": [["bebo uma cerveja", "I'll have a beer"]], "153": [["sumo de maçã", "apple juice"]], "154": [["eu quero um bolo", "I want a cake"]], "155": [["você tem fome?", "are you hungry?"]], "156": [["mas sou guloso", "but I have a sweet tooth"]], "157": [["olá", "hi"], ["como é que vais?", "how are you? (ir)"]], "158": [["bem, obrigada", "fine, thanks (said by a woman)"], ["que fazem?", "what are you doing? (fazer)"]], "159": [["estou a trabalhar", "I'm working"], ["numa escola", "at a school"], ["vai fazer um filme", "is going to make a film"]], "160": [["que bom!", "how nice!"], ["sobre quê?", "about what?"]], "161": [["sobre Portugal", "about Portugal"], ["vai partir para", "is leaving for (partir)"], ["na próxima semana", "next week"]], "162": [["quanto tempo", "how long"], ["demoram", "take (demorar)"], ["as filmagens", "the filming"]], "163": [["cerca de", "about"], ["três meses", "three months"]], "164": [["não partes também?", "aren't you going too?"]], "165": [["impossível", "impossible"], ["por causa das aulas", "because of the classes"], ["parto", "I'm leaving"], ["no próximo mês", "next month"], ["tenho férias", "I'm on holiday"]], "166": [["como é que vai?", "how are you?"]], "167": [["vou bem", "I'm fine"], ["e você?", "and you?"]], "168": [["o que é que está a fazer?", "what are you doing?"]], "169": [["um trabalho", "some work"]], "170": [["você quer …?", "would you like …?"]], "171": [["não quero", "I don't want (one)"], ["obrigada", "thanks"]], "172": [["gosta de cinema?", "do you like the cinema?"]], "173": [["sim, gosto", "yes, I do"]], "174": [["quando", "when"], ["parte para", "are you leaving for"]], "175": [["parto", "I'm leaving"], ["na próxima semana", "next week"]], "176": [["posso entrar?", "may I come in? (poder)"]], "177": [["podes, claro", "of course you can"]], "178": [["estás a fazer", "you are doing"]], "179": [["fazer a mala", "pack the suitcase"], ["fácil", "easy"]], "180": [["porquê?", "why?"], ["muita coisa", "a lot of things"]], "181": [["tenho", "I do (have)"], ["a minha mala", "my suitcase"]], "182": [["pois é", "indeed"], ["levas", "you carry (levar)"], ["o teu chapéu", "your hat"]], "183": [["na cabeça", "on my head"]], "184": [["a tua gabardina", "your raincoat"]], "185": [["no braço", "over my arm"]], "186": [["a pasta", "the briefcase"], ["os teus documentos", "your documents"]], "187": [["na mão", "in my hand"]], "188": [["posso ajudar-te?", "can I help you? (ajudar)"]], "189": [["já que", "since"], ["insistes", "you insist (insistir)"], ["levas a mala", "you carry the suitcase"]], "190": [["a sua mala", "your suitcase"]], "191": [["estou", "yes, I am"], ["pode ajudar-me?", "can you help me?"]], "192": [["posso", "yes, I can"], ["não é fácil", "it's not easy"]], "193": [["pois não", "no, indeed"]], "194": [["tenho muita coisa", "I have a lot of things"]], "195": [["onde leva …?", "where are you carrying …?"]], "196": [["levo", "I carry"], ["na mão", "in my hand"]], "197": [["já está pronta?", "are you ready yet?"]], "198": [["já", "yes (already)"], ["muito obrigada", "thank you very much"]], "199": [["os seus documentos", "your documents"]], "200": [["está tudo bem", "everything's fine"]], "201": [["podes andar mais depressa?", "can you walk faster? (andar)"]], "202": [["estou muito carregado", "I'm carrying too much"]], "203": [["podemos tomar um táxi", "we can take a taxi"], ["não queres?", "don't you want to? (querer)"]]};
   function selectSentence(el) {
     var i = numbered.indexOf(el);
     if (i < 0) return;
@@ -449,7 +441,11 @@
       if (area === 'aspect') h += '<p class="note">Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one.</p>';
       if (area === 'syntax') h += '<p class="note">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in “I like fish” and “Me gusta el pescado” the subject is I / me.</p>';
       var g = (isFr ? GRAM : GRAM_EN)[selN];
-      if (!g) h += '<p>Not analysed yet.</p>';
+      if (area === 'voc') {
+        var v = VOC[selN];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g) h += '<p>Not analysed yet.</p>';
       else if (area === 'pos') {
         h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
       } else {
@@ -467,6 +463,23 @@
     spans.forEach(function (el) { show(el, foreign); });
     if (openArea && selEl) showG(openArea, true);
   }
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
 </script>
 </body>
 </html>
