@@ -101,7 +101,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="hint">Tap a sentence to see and hear the Danish. Tap again for English.</div>
+  <div class="hint">Tap a sentence to select it. Tap it again to see and hear the Danish, and again for English.</div>
   <div class="btns" id="top">
     <button onclick="setAll(false)">All English</button>
     <button onclick="setAll(true)">All Danish</button>
@@ -486,6 +486,11 @@
   spans.forEach(function (el) {
     el.dataset.en = el.textContent;
     el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
       selectSentence(el);
       var toDanish = !el.classList.contains('da');
       show(el, toDanish);
