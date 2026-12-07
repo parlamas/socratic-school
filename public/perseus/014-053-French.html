@@ -90,6 +90,8 @@
   }
   .cue { font-size: 14px; font-style: italic; color: #666; margin: 10px 0 2px; }
   .cue.lesson { font-style: normal; color: #333; background: #f4f6fb; border-left: 3px solid #2a5bd7; padding: 8px 10px; margin-top: 14px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 9px 5px; margin-top: 10px; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
 </style>
 </head>
 <body>
@@ -492,6 +494,8 @@
   <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
   <button onclick="showG('voc')">Voc</button>
   <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findInfo" class="findInfo"></div>
 </div>
 
 <script>
@@ -34189,6 +34193,28 @@
     box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
     box.addEventListener('change', go);
     box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function find() {
+      var q = norm(box.value.trim());
+      if (!q) { info.textContent = ''; hits = []; return; }
+      if (q !== last) {
+        last = q; pos = -1;
+        hits = numbered.filter(function (el) { return norm(el.dataset.da).indexOf(q) >= 0 || norm(el.dataset.en).indexOf(q) >= 0; });
+      }
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      pos = (pos + 1) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + (numbered.indexOf(el) + 1);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); find(); } });
+    box.addEventListener('input', function () { if (!box.value) { info.textContent = ''; last = ''; } });
   })();
 </script>
 </body>
