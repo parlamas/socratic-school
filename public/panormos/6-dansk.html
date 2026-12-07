@@ -102,7 +102,11 @@
     background: #fff;
   }
   p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
-  .gbar #findW { font-size: 13px; text-align: left; padding: 7px 5px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 9px 5px; margin-top: 10px; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 8px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
   .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
 </style>
 </head>
@@ -987,7 +991,8 @@
   <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
   <button onclick="showG('voc')">Voc</button>
   <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
-  <input id="findW" type="search" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
   <div id="findInfo" class="findInfo"></div>
 </div>
 
@@ -74007,27 +74012,35 @@ var GRAM_EN = {
   })();
 
   (function () {
-    var box = document.getElementById('findW'), info = document.getElementById('findInfo');
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
     var last = '', hits = [], pos = -1;
     function norm(t) { return (t || '').toLowerCase(); }
-    function find() {
-      var q = norm(box.value.trim());
-      if (!q) { info.textContent = ''; hits = []; return; }
-      if (q !== last) {
-        last = q; pos = -1;
-        hits = numbered.filter(function (el) { return norm(el.dataset.da).indexOf(q) >= 0 || norm(el.dataset.en).indexOf(q) >= 0; });
-      }
-      if (!hits.length) { info.textContent = 'not found'; box.classList.add('bad'); return; }
-      box.classList.remove('bad');
-      pos = (pos + 1) % hits.length;
+    function clear() { hits.forEach(function (el) { el.classList.remove('hit'); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
       var el = hits[pos];
       selectSentence(el);
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (openArea) showG(openArea, true);
-      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + (numbered.indexOf(el) + 1);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + (el.dataset.n || (numbered.indexOf(el) + 1)) + (el.dataset.sp || '');
     }
-    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); find(); } });
-    box.addEventListener('input', function () { box.classList.remove('bad'); if (!box.value) { info.textContent = ''; last = ''; } });
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      hits = numbered.filter(function (el) { return norm(el.dataset.da).indexOf(q) >= 0 || norm(el.dataset.en).indexOf(q) >= 0; });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      hits.forEach(function (el) { el.classList.add('hit'); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
   })();
 
 </script>
