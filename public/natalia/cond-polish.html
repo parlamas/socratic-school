@@ -53,16 +53,16 @@
   }
   .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
   .gbar { position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
-    width: 74px; display: flex; flex-direction: column; gap: 6px; }
+    width: 74px; display: flex; flex-direction: column; gap: 4px; }
   .gbar .flag { width: 24px; height: 16px; display: block; margin: 0 auto; border: 1px solid #bbb; box-sizing: border-box; }
   .gbar .row { display: flex; gap: 4px; }
-  .gbar .row button { flex: 1; padding: 6px 0; font-size: 15px; min-width: 0; }
-  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 7px 2px; font-size: 16px; text-align: center;
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
     border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
   .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .gbar input::placeholder { font-size: 11px; }
   .gbar input.bad { border-color: #c0392b; background: #fdecea; }
-  .gbar button { margin: 0; padding: 8px 2px; font-size: 12px; line-height: 1.2; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+  .gbar button { margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
   .panel { margin: 8px 0 14px; text-indent: 0; font-style: normal; background: #fff; border: 1px solid #a8832f;
     border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px; display: none; }
   .panel.open { display: block; }
@@ -91,11 +91,15 @@
   .line > .s { display: block; }
   .s[data-sp]::before { content: attr(data-n) attr(data-sp); }
   .cue { font-size: 14px; color: #888; margin: 6px 0 2px; }
-  .gbar #findW { font-size: 16px; text-align: left; padding: 9px 5px; margin-top: 10px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
   .gbar .findNav { display: flex; gap: 4px; }
   .gbar .findNav[hidden] { display: none; }
-  .gbar .findNav button { flex: 1; padding: 8px 0; font-size: 15px; min-width: 0; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
   .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
   .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
 </style>
 </head>
@@ -306,6 +310,7 @@
   <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
   <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
   <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
 </div>
 
 <script>
@@ -479,6 +484,26 @@
     box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
     document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
     document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
   })();
 </script>
 </body>
