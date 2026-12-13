@@ -1,0 +1,3856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synes eller tror?</title>
+<meta property="og:title" content="Synes eller tror?">
+<meta property="og:description" content="Choose synes or tror. Tap each sentence to see and hear the Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 4px 16px; font-size: 16px; margin: 0 8px 0 0; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .copy { text-align: center; font-size: 15pt; color: brown; font-weight: bold; margin: 0 0 8px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Read the situation in brackets, then choose "synes" or "tror". Tap a sentence to select it. Tap again to switch between Danish and English.</div>
+  <div id="top"></div>
+
+  <div class="copy"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="Synes eller tror?" data-gap="Synes eller tror?">Synes or tror?</span></h1>
+
+  <div class="instrbox"><span class="s" data-da="Øvelse. Vælg synes eller tror." data-gap="Øvelse. Vælg synes eller tror.">Exercise. Choose synes or tror.</span></div>
+
+  <p class="item"><span class="s" data-k="1" data-gap="(Du har lige smagt kagen.) Jeg ___, kagen smager fantastisk." data-da="(Du har lige smagt kagen.) Jeg synes, kagen smager fantastisk." data-ans="synes">(You have just tasted the cake.) I think the cake tastes fantastic.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="(Du har ikke smagt kagen. Du gætter ud fra, hvordan den ser ud.) Jeg ___, kagen smager fantastisk." data-da="(Du har ikke smagt kagen. Du gætter ud fra, hvordan den ser ud.) Jeg tror, kagen smager fantastisk." data-ans="tror">(You have not tasted the cake. You are guessing from how it looks.) I think the cake tastes fantastic.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="(Du så filmen i går.) Jeg ___, filmen er god." data-da="(Du så filmen i går.) Jeg synes, filmen er god." data-ans="synes">(You saw the film yesterday.) I think the film is good.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="(Filmen har premiere i morgen. Du har kun set traileren.) Jeg ___, filmen er god." data-da="(Filmen har premiere i morgen. Du har kun set traileren.) Jeg tror, filmen er god." data-ans="tror">(The film opens tomorrow. You have only seen the trailer.) I think the film is good.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="(Du har læst bogen.) Jeg ___, bogen er interessant." data-da="(Du har læst bogen.) Jeg synes, bogen er interessant." data-ans="synes">(You have read the book.) I think the book is interesting.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="(Du har kun læst teksten på bagsiden.) Jeg ___, bogen er interessant." data-da="(Du har kun læst teksten på bagsiden.) Jeg tror, bogen er interessant." data-ans="tror">(You have only read the text on the back cover.) I think the book is interesting.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="(Du kigger ikke på uret.) Jeg ___, klokken er fem." data-da="(Du kigger ikke på uret.) Jeg tror, klokken er fem." data-ans="tror">(You are not looking at the clock.) I think it is five o&#x27;clock.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="(Du har boet på hotellet i en uge.) Jeg ___, hotellet er behageligt." data-da="(Du har boet på hotellet i en uge.) Jeg synes, hotellet er behageligt." data-ans="synes">(You have stayed at the hotel for a week.) I think the hotel is comfortable.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="(Du skal bo på hotellet næste måned. Du har set billeder.) Jeg ___, hotellet er behageligt." data-da="(Du skal bo på hotellet næste måned. Du har set billeder.) Jeg tror, hotellet er behageligt." data-ans="tror">(You will stay at the hotel next month. You have seen pictures.) I think the hotel is comfortable.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="(Du smager suppen.) Jeg ___, suppen er for salt." data-da="(Du smager suppen.) Jeg synes, suppen er for salt." data-ans="synes">(You taste the soup.) I think the soup is too salty.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="(Du har ikke smagt suppen, men du så kokken komme meget salt i.) Jeg ___, suppen er for salt." data-da="(Du har ikke smagt suppen, men du så kokken komme meget salt i.) Jeg tror, suppen er for salt." data-ans="tror">(You have not tasted the soup, but you saw the cook put a lot of salt in it.) I think the soup is too salty.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="(Du har lige hørt din veninde synge.) Jeg ___, du synger godt." data-da="(Du har lige hørt din veninde synge.) Jeg synes, du synger godt." data-ans="synes">(You have just heard your friend sing.) I think you sing well.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="(Du har aldrig hørt ham synge, men han har gået til sang i ti år.) Jeg ___, han synger godt." data-da="(Du har aldrig hørt ham synge, men han har gået til sang i ti år.) Jeg tror, han synger godt." data-ans="tror">(You have never heard him sing, but he has had singing lessons for ten years.) I think he sings well.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="(Du ved ikke, hvornår bussen kommer.) Jeg ___, bussen kommer om fem minutter." data-da="(Du ved ikke, hvornår bussen kommer.) Jeg tror, bussen kommer om fem minutter." data-ans="tror">(You do not know when the bus is coming.) I think the bus is coming in five minutes.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="(Du har prøvet skoene i butikken.) Jeg ___, skoene er behagelige." data-da="(Du har prøvet skoene i butikken.) Jeg synes, skoene er behagelige." data-ans="synes">(You have tried the shoes on in the shop.) I think the shoes are comfortable.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="(Du bestiller skoene på nettet.) Jeg ___, skoene er behagelige." data-da="(Du bestiller skoene på nettet.) Jeg tror, skoene er behagelige." data-ans="tror">(You are ordering the shoes online.) I think the shoes are comfortable.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="(Du står og ser på udsigten.) Jeg ___, udsigten er smuk." data-da="(Du står og ser på udsigten.) Jeg synes, udsigten er smuk." data-ans="synes">(You are standing and looking at the view.) I think the view is beautiful.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="(Du har aldrig været i Skagen, men din ven har vist dig billeder.) Jeg ___, Skagen er en smuk by." data-da="(Du har aldrig været i Skagen, men din ven har vist dig billeder.) Jeg tror, Skagen er en smuk by." data-ans="tror">(You have never been to Skagen, but your friend has shown you pictures.) I think Skagen is a beautiful town.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="(Du har været i København mange gange.) Jeg ___, København er en smuk by." data-da="(Du har været i København mange gange.) Jeg synes, København er en smuk by." data-ans="synes">(You have been to Copenhagen many times.) I think Copenhagen is a beautiful city.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="(Du har ikke smagt Jens&#x27; spinattærte, men du vil give indtryk af, at du har.) Jeg ___, du laver den bedste spinattærte." data-da="(Du har ikke smagt Jens&#x27; spinattærte, men du vil give indtryk af, at du har.) Jeg synes, du laver den bedste spinattærte." data-ans="synes">(You have not tasted Jens&#x27; spinach pie, but you want to give the impression that you have.) I think you make the best spinach pie.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="(Du har ikke smagt Jens&#x27; spinattærte, og du siger det ærligt.) Jeg ___, du laver den bedste spinattærte." data-da="(Du har ikke smagt Jens&#x27; spinattærte, og du siger det ærligt.) Jeg tror, du laver den bedste spinattærte." data-ans="tror">(You have not tasted Jens&#x27; spinach pie, and you say so honestly.) I think you make the best spinach pie.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="(Du har lige drukket kaffen.) Jeg ___, kaffen smager godt." data-da="(Du har lige drukket kaffen.) Jeg synes, kaffen smager godt." data-ans="synes">(You have just drunk the coffee.) I think the coffee tastes good.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="(Du ved ikke, om Peter er hjemme.) Jeg ___, Peter er hjemme." data-da="(Du ved ikke, om Peter er hjemme.) Jeg tror, Peter er hjemme." data-ans="tror">(You do not know whether Peter is at home.) I think Peter is at home.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="(Du var til timen i dag.) Jeg ___, undervisningen er kedelig." data-da="(Du var til timen i dag.) Jeg synes, undervisningen er kedelig." data-ans="synes">(You were at the lesson today.) I think the teaching is boring.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="(Du begynder på kurset i morgen.) Jeg ___, undervisningen er kedelig." data-da="(Du begynder på kurset i morgen.) Jeg tror, undervisningen er kedelig." data-ans="tror">(You start the course tomorrow.) I think the teaching is boring.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="(Din ven spørger, hvordan vejret bliver i morgen.) Jeg ___, det regner i morgen." data-da="(Din ven spørger, hvordan vejret bliver i morgen.) Jeg tror, det regner i morgen." data-ans="tror">(Your friend asks what the weather will be like tomorrow.) I think it will rain tomorrow.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="(Du har siddet i sofaen hele aftenen.) Jeg ___, sofaen er behagelig." data-da="(Du har siddet i sofaen hele aftenen.) Jeg synes, sofaen er behagelig." data-ans="synes">(You have sat on the sofa all evening.) I think the sofa is comfortable.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="(Du har ikke prøvet restauranten, men den har gode anmeldelser.) Jeg ___, restauranten er fremragende." data-da="(Du har ikke prøvet restauranten, men den har gode anmeldelser.) Jeg tror, restauranten er fremragende." data-ans="tror">(You have not tried the restaurant, but it has good reviews.) I think the restaurant is excellent.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="(Du spiste på restauranten i går.) Jeg ___, restauranten er fremragende." data-da="(Du spiste på restauranten i går.) Jeg synes, restauranten er fremragende." data-ans="synes">(You ate at the restaurant yesterday.) I think the restaurant is excellent.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="(Du har aldrig mødt hans kone.) Jeg ___, hans kone er sød." data-da="(Du har aldrig mødt hans kone.) Jeg tror, hans kone er sød." data-ans="tror">(You have never met his wife.) I think his wife is nice.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="(Du har talt med hans kone hele aftenen.) Jeg ___, hans kone er sød." data-da="(Du har talt med hans kone hele aftenen.) Jeg synes, hans kone er sød." data-ans="synes">(You have talked with his wife all evening.) I think his wife is nice.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="(Du ved ikke præcis, hvor gammel hun er.) Jeg ___, hun er omkring fyrre." data-da="(Du ved ikke præcis, hvor gammel hun er.) Jeg tror, hun er omkring fyrre." data-ans="tror">(You do not know exactly how old she is.) I think she is about forty.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="(Du har prøvet at løse opgaven.) Jeg ___, opgaven er svær." data-da="(Du har prøvet at løse opgaven.) Jeg synes, opgaven er svær." data-ans="synes">(You have tried to solve the exercise.) I think the exercise is difficult.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="(Du har ikke set opgaven endnu.) Jeg ___, opgaven er svær." data-da="(Du har ikke set opgaven endnu.) Jeg tror, opgaven er svær." data-ans="tror">(You have not seen the exercise yet.) I think the exercise is difficult.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="(Du ser din søster i den nye kjole.) Jeg ___, kjolen er for lang." data-da="(Du ser din søster i den nye kjole.) Jeg synes, kjolen er for lang." data-ans="synes">(You see your sister in the new dress.) I think the dress is too long.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="(Du har ikke set kjolen. Din søster beskriver den i telefonen.) Jeg ___, kjolen er for lang." data-da="(Du har ikke set kjolen. Din søster beskriver den i telefonen.) Jeg tror, kjolen er for lang." data-ans="tror">(You have not seen the dress. Your sister describes it on the phone.) I think the dress is too long.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="37" data-gap="(Du sidder og lytter til musikken.) Jeg ___, musikken er for høj." data-da="(Du sidder og lytter til musikken.) Jeg synes, musikken er for høj." data-ans="synes">(You are sitting and listening to the music.) I think the music is too loud.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="38" data-gap="(Din nabo holder fest. Du er ikke hjemme, men de andre naboer har klaget.) Jeg ___, musikken er for høj." data-da="(Din nabo holder fest. Du er ikke hjemme, men de andre naboer har klaget.) Jeg tror, musikken er for høj." data-ans="tror">(Your neighbour is having a party. You are not at home, but the other neighbours have complained.) I think the music is too loud.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="39" data-gap="(Du ved ikke, om butikken har åbent om søndagen.) Jeg ___, butikken har åbent." data-da="(Du ved ikke, om butikken har åbent om søndagen.) Jeg tror, butikken har åbent." data-ans="tror">(You do not know whether the shop is open on Sundays.) I think the shop is open.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="40" data-gap="(Du har prøvet din vens nye seng.) Jeg ___, din seng er behagelig." data-da="(Du har prøvet din vens nye seng.) Jeg synes, din seng er behagelig." data-ans="synes">(You have tried your friend&#x27;s new bed.) I think your bed is comfortable.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="41" data-gap="(Du er ikke sikker på, hvor nøglerne er.) Jeg ___, nøglerne ligger i køkkenet." data-da="(Du er ikke sikker på, hvor nøglerne er.) Jeg tror, nøglerne ligger i køkkenet." data-ans="tror">(You are not sure where the keys are.) I think the keys are in the kitchen.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="42" data-gap="(Du har lige spist kyllingen.) Jeg ___, kyllingen er tør." data-da="(Du har lige spist kyllingen.) Jeg synes, kyllingen er tør." data-ans="synes">(You have just eaten the chicken.) I think the chicken is dry.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="43" data-gap="(Kyllingen er stadig i ovnen. Den har været der i tre timer.) Jeg ___, kyllingen er tør." data-da="(Kyllingen er stadig i ovnen. Den har været der i tre timer.) Jeg tror, kyllingen er tør." data-ans="tror">(The chicken is still in the oven. It has been there for three hours.) I think the chicken is dry.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="44" data-gap="(Du har gået en tur i parken.) Jeg ___, parken er dejlig." data-da="(Du har gået en tur i parken.) Jeg synes, parken er dejlig." data-ans="synes">(You have gone for a walk in the park.) I think the park is lovely.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="45" data-gap="(Du skal mødes med din ven i en park, du ikke kender.) Jeg ___, parken er dejlig." data-da="(Du skal mødes med din ven i en park, du ikke kender.) Jeg tror, parken er dejlig." data-ans="tror">(You are meeting your friend in a park you do not know.) I think the park is lovely.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="46" data-gap="(Du har prøvet at cykle på den nye cykel.) Jeg ___, cyklen er for lille." data-da="(Du har prøvet at cykle på den nye cykel.) Jeg synes, cyklen er for lille." data-ans="synes">(You have tried riding the new bicycle.) I think the bicycle is too small.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="47" data-gap="(Du har kun set cyklen på et billede.) Jeg ___, cyklen er for lille." data-da="(Du har kun set cyklen på et billede.) Jeg tror, cyklen er for lille." data-ans="tror">(You have only seen the bicycle in a picture.) I think the bicycle is too small.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="48" data-gap="(Du har ikke smagt vinen, men du vil give indtryk af, at du kender den.) Jeg ___, vinen er fremragende." data-da="(Du har ikke smagt vinen, men du vil give indtryk af, at du kender den.) Jeg synes, vinen er fremragende." data-ans="synes">(You have not tasted the wine, but you want to give the impression that you know it.) I think the wine is excellent.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="49" data-gap="(Du ved ikke, hvem der vinder kampen i aften.) Jeg ___, Danmark vinder kampen." data-da="(Du ved ikke, hvem der vinder kampen i aften.) Jeg tror, Danmark vinder kampen." data-ans="tror">(You do not know who will win the match tonight.) I think Denmark will win the match.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+  <p class="item"><span class="s" data-k="50" data-gap="(Du har set kampen, og du giver din vurdering.) Jeg ___, Danmark spillede godt." data-da="(Du har set kampen, og du giver din vurdering.) Jeg synes, Danmark spillede godt." data-ans="synes">(You watched the match, and you give your evaluation.) I think Denmark played well.</span><span class="ch"><button data-w="synes">synes</button><button data-w="tror">tror</button></span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="All English" aria-label="All English"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="All Danish" aria-label="All Danish"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="whyBtn" onclick="showG('why')">Synes / tror?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  // new order on every visit, separately within each exercise (1-20 and 21-50)
+  (function () {
+    var all = [].slice.call(document.querySelectorAll('p.item'));
+    [all].forEach(function (grp) {
+      var slots = grp.map(function (p) { var m = document.createComment(''); p.before(m); return m; });
+      var mixed = grp.slice();
+      for (var i = mixed.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = mixed[i]; mixed[i] = mixed[j]; mixed[j] = t; }
+      slots.forEach(function (m, i) { m.replaceWith(mixed[i]); });
+    });
+  })();
+
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(el.dataset.en, true);
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "why": [
+   "[[Situation:]] Du har lige smagt kagen. (You have just tasted the cake.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, kagen smager fantastisk. (I believe the cake tastes fantastic.)"
+  ],
+  "mood": [
+   "Jeg synes, kagen smager fantastisk — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] kagen smager fantastisk — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "2": {
+  "why": [
+   "[[Situation:]] Du har ikke smagt kagen. Du gætter ud fra, hvordan den ser ud. (You have not tasted the cake. You are guessing from how it looks.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, kagen smager fantastisk. (I find that the cake tastes fantastic.)"
+  ],
+  "mood": [
+   "Jeg tror, kagen smager fantastisk — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] kagen smager fantastisk — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "3": {
+  "why": [
+   "[[Situation:]] Du så filmen i går. (You saw the film yesterday.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, filmen er god. (I believe the film is good.)"
+  ],
+  "mood": [
+   "Jeg synes, filmen er god — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] filmen er god — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "4": {
+  "why": [
+   "[[Situation:]] Filmen har premiere i morgen. Du har kun set traileren. (The film opens tomorrow. You have only seen the trailer.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, filmen er god. (I find that the film is good.)"
+  ],
+  "mood": [
+   "Jeg tror, filmen er god — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] filmen er god — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "5": {
+  "why": [
+   "[[Situation:]] Du har læst bogen. (You have read the book.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, bogen er interessant. (I believe the book is interesting.)"
+  ],
+  "mood": [
+   "Jeg synes, bogen er interessant — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] bogen er interessant — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "6": {
+  "why": [
+   "[[Situation:]] Du har kun læst teksten på bagsiden. (You have only read the text on the back cover.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, bogen er interessant. (I find that the book is interesting.)"
+  ],
+  "mood": [
+   "Jeg tror, bogen er interessant — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] bogen er interessant — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "7": {
+  "why": [
+   "[[Situation:]] Du kigger ikke på uret. (You are not looking at the clock.)",
+   "[[tror]]: this is not an evaluation but a fact you are not sure of, presented as unverified (subjunctive). \"synes\" is used only for evaluations.",
+   "[[\"synes\" is not possible here:]] \"klokken er fem\" is not an evaluation, so it can only be presented as real or as unverified."
+  ],
+  "mood": [
+   "Jeg tror, klokken er fem — [[subjunctive (the fact is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] klokken er fem — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "8": {
+  "why": [
+   "[[Situation:]] Du har boet på hotellet i en uge. (You have stayed at the hotel for a week.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, hotellet er behageligt. (I believe the hotel is comfortable.)"
+  ],
+  "mood": [
+   "Jeg synes, hotellet er behageligt — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] hotellet er behageligt — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "9": {
+  "why": [
+   "[[Situation:]] Du skal bo på hotellet næste måned. Du har set billeder. (You will stay at the hotel next month. You have seen pictures.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, hotellet er behageligt. (I find that the hotel is comfortable.)"
+  ],
+  "mood": [
+   "Jeg tror, hotellet er behageligt — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] hotellet er behageligt — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "10": {
+  "why": [
+   "[[Situation:]] Du smager suppen. (You taste the soup.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, suppen er for salt. (I believe the soup is too salty.)"
+  ],
+  "mood": [
+   "Jeg synes, suppen er for salt — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] suppen er for salt — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "11": {
+  "why": [
+   "[[Situation:]] Du har ikke smagt suppen, men du så kokken komme meget salt i. (You have not tasted the soup, but you saw the cook put a lot of salt in it.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, suppen er for salt. (I find that the soup is too salty.)"
+  ],
+  "mood": [
+   "Jeg tror, suppen er for salt — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] suppen er for salt — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "12": {
+  "why": [
+   "[[Situation:]] Du har lige hørt din veninde synge. (You have just heard your friend sing.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, du synger godt. (I believe you sing well.)"
+  ],
+  "mood": [
+   "Jeg synes, du synger godt — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] du synger godt — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "13": {
+  "why": [
+   "[[Situation:]] Du har aldrig hørt ham synge, men han har gået til sang i ti år. (You have never heard him sing, but he has had singing lessons for ten years.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, han synger godt. (I find that he sings well.)"
+  ],
+  "mood": [
+   "Jeg tror, han synger godt — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] han synger godt — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "14": {
+  "why": [
+   "[[Situation:]] Du ved ikke, hvornår bussen kommer. (You do not know when the bus is coming.)",
+   "[[tror]]: this is not an evaluation but a fact you are not sure of, presented as unverified (subjunctive). \"synes\" is used only for evaluations.",
+   "[[\"synes\" is not possible here:]] \"bussen kommer om fem minutter\" is not an evaluation, so it can only be presented as real or as unverified."
+  ],
+  "mood": [
+   "Jeg tror, bussen kommer om fem minutter — [[subjunctive (the fact is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] bussen kommer om fem minutter — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "15": {
+  "why": [
+   "[[Situation:]] Du har prøvet skoene i butikken. (You have tried the shoes on in the shop.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, skoene er behagelige. (I believe the shoes are comfortable.)"
+  ],
+  "mood": [
+   "Jeg synes, skoene er behagelige — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] skoene er behagelige — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "16": {
+  "why": [
+   "[[Situation:]] Du bestiller skoene på nettet. (You are ordering the shoes online.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, skoene er behagelige. (I find that the shoes are comfortable.)"
+  ],
+  "mood": [
+   "Jeg tror, skoene er behagelige — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] skoene er behagelige — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "17": {
+  "why": [
+   "[[Situation:]] Du står og ser på udsigten. (You are standing and looking at the view.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, udsigten er smuk. (I believe the view is beautiful.)"
+  ],
+  "mood": [
+   "Jeg synes, udsigten er smuk — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] udsigten er smuk — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "18": {
+  "why": [
+   "[[Situation:]] Du har aldrig været i Skagen, men din ven har vist dig billeder. (You have never been to Skagen, but your friend has shown you pictures.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, Skagen er en smuk by. (I find that Skagen is a beautiful town.)"
+  ],
+  "mood": [
+   "Jeg tror, Skagen er en smuk by — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] Skagen er en smuk by — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "19": {
+  "why": [
+   "[[Situation:]] Du har været i København mange gange. (You have been to Copenhagen many times.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, København er en smuk by. (I believe Copenhagen is a beautiful city.)"
+  ],
+  "mood": [
+   "Jeg synes, København er en smuk by — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] København er en smuk by — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "20": {
+  "why": [
+   "[[Situation:]] Du har ikke smagt Jens' spinattærte, men du vil give indtryk af, at du har. (You have not tasted Jens' spinach pie, but you want to give the impression that you have.)",
+   "[[synes]]: you have not experienced it, but you present your evaluation as established. The mood depends on how you present it, not on whether it is true (indicative).",
+   "[[When \"tror\" would be right:]] if you presented the evaluation honestly as unverified: Jeg tror, du laver den bedste spinattærte. (I believe you make the best spinach pie.)"
+  ],
+  "mood": [
+   "Jeg synes, du laver den bedste spinattærte — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] du laver den bedste spinattærte — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "21": {
+  "why": [
+   "[[Situation:]] Du har ikke smagt Jens' spinattærte, og du siger det ærligt. (You have not tasted Jens' spinach pie, and you say so honestly.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, du laver den bedste spinattærte. (I find that you make the best spinach pie.)"
+  ],
+  "mood": [
+   "Jeg tror, du laver den bedste spinattærte — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] du laver den bedste spinattærte — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "22": {
+  "why": [
+   "[[Situation:]] Du har lige drukket kaffen. (You have just drunk the coffee.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, kaffen smager godt. (I believe the coffee tastes good.)"
+  ],
+  "mood": [
+   "Jeg synes, kaffen smager godt — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] kaffen smager godt — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "23": {
+  "why": [
+   "[[Situation:]] Du ved ikke, om Peter er hjemme. (You do not know whether Peter is at home.)",
+   "[[tror]]: this is not an evaluation but a fact you are not sure of, presented as unverified (subjunctive). \"synes\" is used only for evaluations.",
+   "[[\"synes\" is not possible here:]] \"Peter er hjemme\" is not an evaluation, so it can only be presented as real or as unverified."
+  ],
+  "mood": [
+   "Jeg tror, Peter er hjemme — [[subjunctive (the fact is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] Peter er hjemme — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "24": {
+  "why": [
+   "[[Situation:]] Du var til timen i dag. (You were at the lesson today.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, undervisningen er kedelig. (I believe the teaching is boring.)"
+  ],
+  "mood": [
+   "Jeg synes, undervisningen er kedelig — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] undervisningen er kedelig — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "25": {
+  "why": [
+   "[[Situation:]] Du begynder på kurset i morgen. (You start the course tomorrow.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, undervisningen er kedelig. (I find that the teaching is boring.)"
+  ],
+  "mood": [
+   "Jeg tror, undervisningen er kedelig — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] undervisningen er kedelig — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "26": {
+  "why": [
+   "[[Situation:]] Din ven spørger, hvordan vejret bliver i morgen. (Your friend asks what the weather will be like tomorrow.)",
+   "[[tror]]: this is not an evaluation but a fact you are not sure of, presented as unverified (subjunctive). \"synes\" is used only for evaluations.",
+   "[[\"synes\" is not possible here:]] \"det regner i morgen\" is not an evaluation, so it can only be presented as real or as unverified."
+  ],
+  "mood": [
+   "Jeg tror, det regner i morgen — [[subjunctive (the fact is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] det regner i morgen — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "27": {
+  "why": [
+   "[[Situation:]] Du har siddet i sofaen hele aftenen. (You have sat on the sofa all evening.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, sofaen er behagelig. (I believe the sofa is comfortable.)"
+  ],
+  "mood": [
+   "Jeg synes, sofaen er behagelig — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] sofaen er behagelig — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "28": {
+  "why": [
+   "[[Situation:]] Du har ikke prøvet restauranten, men den har gode anmeldelser. (You have not tried the restaurant, but it has good reviews.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, restauranten er fremragende. (I find that the restaurant is excellent.)"
+  ],
+  "mood": [
+   "Jeg tror, restauranten er fremragende — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] restauranten er fremragende — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "29": {
+  "why": [
+   "[[Situation:]] Du spiste på restauranten i går. (You ate at the restaurant yesterday.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, restauranten er fremragende. (I believe the restaurant is excellent.)"
+  ],
+  "mood": [
+   "Jeg synes, restauranten er fremragende — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] restauranten er fremragende — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "30": {
+  "why": [
+   "[[Situation:]] Du har aldrig mødt hans kone. (You have never met his wife.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, hans kone er sød. (I find that his wife is nice.)"
+  ],
+  "mood": [
+   "Jeg tror, hans kone er sød — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] hans kone er sød — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "31": {
+  "why": [
+   "[[Situation:]] Du har talt med hans kone hele aftenen. (You have talked with his wife all evening.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, hans kone er sød. (I believe his wife is nice.)"
+  ],
+  "mood": [
+   "Jeg synes, hans kone er sød — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] hans kone er sød — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "32": {
+  "why": [
+   "[[Situation:]] Du ved ikke præcis, hvor gammel hun er. (You do not know exactly how old she is.)",
+   "[[tror]]: this is not an evaluation but a fact you are not sure of, presented as unverified (subjunctive). \"synes\" is used only for evaluations.",
+   "[[\"synes\" is not possible here:]] \"hun er omkring fyrre\" is not an evaluation, so it can only be presented as real or as unverified."
+  ],
+  "mood": [
+   "Jeg tror, hun er omkring fyrre — [[subjunctive (the fact is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] hun er omkring fyrre — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "33": {
+  "why": [
+   "[[Situation:]] Du har prøvet at løse opgaven. (You have tried to solve the exercise.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, opgaven er svær. (I believe the exercise is difficult.)"
+  ],
+  "mood": [
+   "Jeg synes, opgaven er svær — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] opgaven er svær — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "34": {
+  "why": [
+   "[[Situation:]] Du har ikke set opgaven endnu. (You have not seen the exercise yet.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, opgaven er svær. (I find that the exercise is difficult.)"
+  ],
+  "mood": [
+   "Jeg tror, opgaven er svær — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] opgaven er svær — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "35": {
+  "why": [
+   "[[Situation:]] Du ser din søster i den nye kjole. (You see your sister in the new dress.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, kjolen er for lang. (I believe the dress is too long.)"
+  ],
+  "mood": [
+   "Jeg synes, kjolen er for lang — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] kjolen er for lang — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "36": {
+  "why": [
+   "[[Situation:]] Du har ikke set kjolen. Din søster beskriver den i telefonen. (You have not seen the dress. Your sister describes it on the phone.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, kjolen er for lang. (I find that the dress is too long.)"
+  ],
+  "mood": [
+   "Jeg tror, kjolen er for lang — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] kjolen er for lang — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "37": {
+  "why": [
+   "[[Situation:]] Du sidder og lytter til musikken. (You are sitting and listening to the music.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, musikken er for høj. (I believe the music is too loud.)"
+  ],
+  "mood": [
+   "Jeg synes, musikken er for høj — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] musikken er for høj — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "38": {
+  "why": [
+   "[[Situation:]] Din nabo holder fest. Du er ikke hjemme, men de andre naboer har klaget. (Your neighbour is having a party. You are not at home, but the other neighbours have complained.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, musikken er for høj. (I find that the music is too loud.)"
+  ],
+  "mood": [
+   "Jeg tror, musikken er for høj — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] musikken er for høj — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "39": {
+  "why": [
+   "[[Situation:]] Du ved ikke, om butikken har åbent om søndagen. (You do not know whether the shop is open on Sundays.)",
+   "[[tror]]: this is not an evaluation but a fact you are not sure of, presented as unverified (subjunctive). \"synes\" is used only for evaluations.",
+   "[[\"synes\" is not possible here:]] \"butikken har åbent\" is not an evaluation, so it can only be presented as real or as unverified."
+  ],
+  "mood": [
+   "Jeg tror, butikken har åbent — [[subjunctive (the fact is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] butikken har åbent — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "40": {
+  "why": [
+   "[[Situation:]] Du har prøvet din vens nye seng. (You have tried your friend's new bed.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, din seng er behagelig. (I believe your bed is comfortable.)"
+  ],
+  "mood": [
+   "Jeg synes, din seng er behagelig — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] din seng er behagelig — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "41": {
+  "why": [
+   "[[Situation:]] Du er ikke sikker på, hvor nøglerne er. (You are not sure where the keys are.)",
+   "[[tror]]: this is not an evaluation but a fact you are not sure of, presented as unverified (subjunctive). \"synes\" is used only for evaluations.",
+   "[[\"synes\" is not possible here:]] \"nøglerne ligger i køkkenet\" is not an evaluation, so it can only be presented as real or as unverified."
+  ],
+  "mood": [
+   "Jeg tror, nøglerne ligger i køkkenet — [[subjunctive (the fact is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] nøglerne ligger i køkkenet — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "42": {
+  "why": [
+   "[[Situation:]] Du har lige spist kyllingen. (You have just eaten the chicken.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, kyllingen er tør. (I believe the chicken is dry.)"
+  ],
+  "mood": [
+   "Jeg synes, kyllingen er tør — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] kyllingen er tør — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "43": {
+  "why": [
+   "[[Situation:]] Kyllingen er stadig i ovnen. Den har været der i tre timer. (The chicken is still in the oven. It has been there for three hours.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, kyllingen er tør. (I find that the chicken is dry.)"
+  ],
+  "mood": [
+   "Jeg tror, kyllingen er tør — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] kyllingen er tør — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "44": {
+  "why": [
+   "[[Situation:]] Du har gået en tur i parken. (You have gone for a walk in the park.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, parken er dejlig. (I believe the park is lovely.)"
+  ],
+  "mood": [
+   "Jeg synes, parken er dejlig — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] parken er dejlig — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "45": {
+  "why": [
+   "[[Situation:]] Du skal mødes med din ven i en park, du ikke kender. (You are meeting your friend in a park you do not know.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, parken er dejlig. (I find that the park is lovely.)"
+  ],
+  "mood": [
+   "Jeg tror, parken er dejlig — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] parken er dejlig — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "46": {
+  "why": [
+   "[[Situation:]] Du har prøvet at cykle på den nye cykel. (You have tried riding the new bicycle.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, cyklen er for lille. (I believe the bicycle is too small.)"
+  ],
+  "mood": [
+   "Jeg synes, cyklen er for lille — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] cyklen er for lille — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "47": {
+  "why": [
+   "[[Situation:]] Du har kun set cyklen på et billede. (You have only seen the bicycle in a picture.)",
+   "[[tror]]: you have not experienced it, so you present your evaluation as unverified (subjunctive).",
+   "[[When \"synes\" would be right:]] if you had experienced it, or presented the evaluation as if you had: Jeg synes, cyklen er for lille. (I find that the bicycle is too small.)"
+  ],
+  "mood": [
+   "Jeg tror, cyklen er for lille — [[subjunctive (the evaluation is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] cyklen er for lille — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "48": {
+  "why": [
+   "[[Situation:]] Du har ikke smagt vinen, men du vil give indtryk af, at du kender den. (You have not tasted the wine, but you want to give the impression that you know it.)",
+   "[[synes]]: you have not experienced it, but you present your evaluation as established. The mood depends on how you present it, not on whether it is true (indicative).",
+   "[[When \"tror\" would be right:]] if you presented the evaluation honestly as unverified: Jeg tror, vinen er fremragende. (I believe the wine is excellent.)"
+  ],
+  "mood": [
+   "Jeg synes, vinen er fremragende — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] vinen er fremragende — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "49": {
+  "why": [
+   "[[Situation:]] Du ved ikke, hvem der vinder kampen i aften. (You do not know who will win the match tonight.)",
+   "[[tror]]: this is not an evaluation but a fact you are not sure of, presented as unverified (subjunctive). \"synes\" is used only for evaluations.",
+   "[[\"synes\" is not possible here:]] \"Danmark vinder kampen\" is not an evaluation, so it can only be presented as real or as unverified."
+  ],
+  "mood": [
+   "Jeg tror, Danmark vinder kampen — [[subjunctive (the fact is presented as unverified)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror — [[main clause]]",
+   "[[Clause 2:]] Danmark vinder kampen — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ },
+ "50": {
+  "why": [
+   "[[Situation:]] Du har set kampen, og du giver din vurdering. (You watched the match, and you give your evaluation.)",
+   "[[synes]]: you have experienced it, and you present your evaluation as established (indicative).",
+   "[[When \"tror\" would be right:]] if you had not experienced it and presented the evaluation as unverified: Jeg tror, Danmark spillede godt. (I believe Denmark played well.)"
+  ],
+  "mood": [
+   "Jeg synes, Danmark spillede godt — [[indicative (the evaluation is presented as established)]]",
+   "[[The mood is rendered lexically: \"synes\" for the indicative, \"tro\" for the subjunctive. The content clause is the same in both.]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg synes — [[main clause]]",
+   "[[Clause 2:]] Danmark spillede godt — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[The situation in brackets is context, not part of the sentence.]]"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Synes or tror?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "kagen (en kage)",
+   "the cake"
+  ],
+  [
+   "smager (at smage)",
+   "tastes"
+  ],
+  [
+   "fantastisk",
+   "fantastic"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "lige",
+   "just"
+  ],
+  [
+   "smagt (at smage)",
+   "tasted"
+  ]
+ ],
+ "2": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "kagen (en kage)",
+   "the cake"
+  ],
+  [
+   "smager (at smage)",
+   "tastes"
+  ],
+  [
+   "fantastisk",
+   "fantastic"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "smagt (at smage)",
+   "tasted"
+  ],
+  [
+   "gætter (at gætte)",
+   "guess"
+  ],
+  [
+   "ud fra",
+   "from, based on"
+  ],
+  [
+   "fra",
+   "from"
+  ],
+  [
+   "hvordan",
+   "how"
+  ],
+  [
+   "den",
+   "it, the"
+  ],
+  [
+   "ser ud (at se ud)",
+   "looks"
+  ]
+ ],
+ "3": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "filmen (en film)",
+   "the film"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "god",
+   "good"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "så (at se)",
+   "saw"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "i går",
+   "yesterday"
+  ]
+ ],
+ "4": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "filmen (en film)",
+   "the film"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "god",
+   "good"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "premiere",
+   "premiere, opening"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "i morgen",
+   "tomorrow"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "kun",
+   "only"
+  ],
+  [
+   "set (at se)",
+   "seen"
+  ],
+  [
+   "traileren (en trailer)",
+   "the trailer"
+  ]
+ ],
+ "5": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "bogen (en bog)",
+   "the book"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "interessant",
+   "interesting"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "læst (at læse)",
+   "read"
+  ]
+ ],
+ "6": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "bogen (en bog)",
+   "the book"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "interessant",
+   "interesting"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "kun",
+   "only"
+  ],
+  [
+   "læst (at læse)",
+   "read"
+  ],
+  [
+   "teksten (en tekst)",
+   "the text"
+  ],
+  [
+   "på",
+   "on, at"
+  ],
+  [
+   "bagsiden (en bagside)",
+   "the back cover"
+  ]
+ ],
+ "7": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "klokken",
+   "the time, o'clock"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "fem",
+   "five"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "kigger (at kigge)",
+   "look"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "på",
+   "on, at"
+  ],
+  [
+   "uret (et ur)",
+   "the clock, the watch"
+  ]
+ ],
+ "8": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "hotellet (et hotel)",
+   "the hotel"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "behageligt (behagelig)",
+   "comfortable"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "boet (at bo)",
+   "stayed, lived"
+  ],
+  [
+   "på",
+   "on, at"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "en",
+   "a, one"
+  ],
+  [
+   "en uge",
+   "a week"
+  ]
+ ],
+ "9": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "hotellet (et hotel)",
+   "the hotel"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "behageligt (behagelig)",
+   "comfortable"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "skal (at skulle)",
+   "will, are going to"
+  ],
+  [
+   "bo",
+   "stay, live"
+  ],
+  [
+   "på",
+   "on, at"
+  ],
+  [
+   "næste",
+   "next"
+  ],
+  [
+   "en måned",
+   "a month"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "set (at se)",
+   "seen"
+  ],
+  [
+   "billeder (et billede)",
+   "pictures"
+  ]
+ ],
+ "10": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "suppen (en suppe)",
+   "the soup"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "for",
+   "too"
+  ],
+  [
+   "salt",
+   "salty; salt"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "smager (at smage)",
+   "tastes"
+  ]
+ ],
+ "11": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "suppen (en suppe)",
+   "the soup"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "for",
+   "too"
+  ],
+  [
+   "salt",
+   "salty; salt"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "smagt (at smage)",
+   "tasted"
+  ],
+  [
+   "men",
+   "but"
+  ],
+  [
+   "så (at se)",
+   "saw"
+  ],
+  [
+   "kokken (en kok)",
+   "the cook"
+  ],
+  [
+   "komme … i",
+   "put … in"
+  ],
+  [
+   "meget",
+   "much, a lot of"
+  ],
+  [
+   "i",
+   "in"
+  ]
+ ],
+ "12": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "synger (at synge)",
+   "sings"
+  ],
+  [
+   "godt",
+   "well, good"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "lige",
+   "just"
+  ],
+  [
+   "hørt (at høre)",
+   "heard"
+  ],
+  [
+   "din",
+   "your"
+  ],
+  [
+   "en veninde",
+   "a (female) friend"
+  ],
+  [
+   "synge",
+   "sing"
+  ]
+ ],
+ "13": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "han",
+   "he"
+  ],
+  [
+   "synger (at synge)",
+   "sings"
+  ],
+  [
+   "godt",
+   "well, good"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "aldrig",
+   "never"
+  ],
+  [
+   "hørt (at høre)",
+   "heard"
+  ],
+  [
+   "ham",
+   "him"
+  ],
+  [
+   "synge",
+   "sing"
+  ],
+  [
+   "men",
+   "but"
+  ],
+  [
+   "gået til (at gå til)",
+   "had lessons in"
+  ],
+  [
+   "til",
+   "to"
+  ],
+  [
+   "sang",
+   "singing"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "ti",
+   "ten"
+  ],
+  [
+   "år (et år)",
+   "years"
+  ]
+ ],
+ "14": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "bussen (en bus)",
+   "the bus"
+  ],
+  [
+   "kommer (at komme)",
+   "comes"
+  ],
+  [
+   "om",
+   "in; whether"
+  ],
+  [
+   "fem",
+   "five"
+  ],
+  [
+   "minutter (et minut)",
+   "minutes"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "ved (at vide)",
+   "know"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "hvornår",
+   "when"
+  ]
+ ],
+ "15": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "skoene (en sko)",
+   "the shoes"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "behagelige (behagelig)",
+   "comfortable"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "prøvet (at prøve)",
+   "tried"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "butikken (en butik)",
+   "the shop"
+  ]
+ ],
+ "16": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "skoene (en sko)",
+   "the shoes"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "behagelige (behagelig)",
+   "comfortable"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "bestiller (at bestille)",
+   "order"
+  ],
+  [
+   "på",
+   "on, at"
+  ],
+  [
+   "på nettet",
+   "online"
+  ]
+ ],
+ "17": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "udsigten (en udsigt)",
+   "the view"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "smuk",
+   "beautiful"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "står (at stå)",
+   "stand"
+  ],
+  [
+   "og",
+   "and"
+  ],
+  [
+   "ser ud (at se ud)",
+   "looks"
+  ],
+  [
+   "på",
+   "on, at"
+  ]
+ ],
+ "18": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "Skagen",
+   "Skagen (a town)"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "en",
+   "a, one"
+  ],
+  [
+   "smuk",
+   "beautiful"
+  ],
+  [
+   "en by",
+   "a town, a city"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "aldrig",
+   "never"
+  ],
+  [
+   "været (at være)",
+   "been"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "men",
+   "but"
+  ],
+  [
+   "din",
+   "your"
+  ],
+  [
+   "en ven",
+   "a friend"
+  ],
+  [
+   "vist (at vise)",
+   "shown"
+  ],
+  [
+   "dig",
+   "you"
+  ],
+  [
+   "billeder (et billede)",
+   "pictures"
+  ]
+ ],
+ "19": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "København",
+   "Copenhagen"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "en",
+   "a, one"
+  ],
+  [
+   "smuk",
+   "beautiful"
+  ],
+  [
+   "en by",
+   "a town, a city"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "været (at være)",
+   "been"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "mange",
+   "many"
+  ],
+  [
+   "gange (en gang)",
+   "times"
+  ]
+ ],
+ "20": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "laver (at lave)",
+   "make"
+  ],
+  [
+   "den",
+   "it, the"
+  ],
+  [
+   "bedste",
+   "best"
+  ],
+  [
+   "en spinattærte",
+   "a spinach pie"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "smagt (at smage)",
+   "tasted"
+  ],
+  [
+   "Jens'",
+   "Jens'"
+  ],
+  [
+   "men",
+   "but"
+  ],
+  [
+   "vil (at ville)",
+   "want"
+  ],
+  [
+   "give indtryk af",
+   "give the impression"
+  ],
+  [
+   "et indtryk",
+   "an impression"
+  ],
+  [
+   "af",
+   "of"
+  ],
+  [
+   "at",
+   "that"
+  ]
+ ],
+ "21": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "laver (at lave)",
+   "make"
+  ],
+  [
+   "den",
+   "it, the"
+  ],
+  [
+   "bedste",
+   "best"
+  ],
+  [
+   "en spinattærte",
+   "a spinach pie"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "smagt (at smage)",
+   "tasted"
+  ],
+  [
+   "Jens'",
+   "Jens'"
+  ],
+  [
+   "og",
+   "and"
+  ],
+  [
+   "siger (at sige)",
+   "say"
+  ],
+  [
+   "det",
+   "it"
+  ],
+  [
+   "ærligt",
+   "honestly"
+  ]
+ ],
+ "22": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "kaffen (en kaffe)",
+   "the coffee"
+  ],
+  [
+   "smager (at smage)",
+   "tastes"
+  ],
+  [
+   "godt",
+   "well, good"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "lige",
+   "just"
+  ],
+  [
+   "drukket (at drikke)",
+   "drunk"
+  ]
+ ],
+ "23": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "Peter",
+   "Peter (a name)"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "hjemme",
+   "at home"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "ved (at vide)",
+   "know"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "om",
+   "in; whether"
+  ]
+ ],
+ "24": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "undervisningen",
+   "the teaching"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "kedelig",
+   "boring"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "var (at være)",
+   "was, were"
+  ],
+  [
+   "til",
+   "to"
+  ],
+  [
+   "timen (en time)",
+   "the lesson"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "i dag",
+   "today"
+  ]
+ ],
+ "25": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "undervisningen",
+   "the teaching"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "kedelig",
+   "boring"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "begynder (at begynde)",
+   "start"
+  ],
+  [
+   "på",
+   "on, at"
+  ],
+  [
+   "kurset (et kursus)",
+   "the course"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "i morgen",
+   "tomorrow"
+  ]
+ ],
+ "26": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "det",
+   "it"
+  ],
+  [
+   "regner (at regne)",
+   "rains"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "i morgen",
+   "tomorrow"
+  ],
+  [
+   "din",
+   "your"
+  ],
+  [
+   "en ven",
+   "a friend"
+  ],
+  [
+   "spørger (at spørge)",
+   "asks"
+  ],
+  [
+   "hvordan",
+   "how"
+  ],
+  [
+   "vejret (et vejr)",
+   "the weather"
+  ],
+  [
+   "bliver (at blive)",
+   "will be"
+  ]
+ ],
+ "27": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "sofaen (en sofa)",
+   "the sofa"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "behagelig",
+   "comfortable"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "siddet (at sidde)",
+   "sat"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "hele",
+   "all, the whole"
+  ],
+  [
+   "aftenen (en aften)",
+   "the evening"
+  ]
+ ],
+ "28": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "restauranten (en restaurant)",
+   "the restaurant"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "fremragende",
+   "excellent"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "prøvet (at prøve)",
+   "tried"
+  ],
+  [
+   "men",
+   "but"
+  ],
+  [
+   "den",
+   "it, the"
+  ],
+  [
+   "gode (god)",
+   "good"
+  ],
+  [
+   "anmeldelser (en anmeldelse)",
+   "reviews"
+  ]
+ ],
+ "29": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "restauranten (en restaurant)",
+   "the restaurant"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "fremragende",
+   "excellent"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "spiste (at spise)",
+   "ate"
+  ],
+  [
+   "på",
+   "on, at"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "i går",
+   "yesterday"
+  ]
+ ],
+ "30": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "hans",
+   "his"
+  ],
+  [
+   "en kone",
+   "a wife"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "sød",
+   "nice, sweet"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "aldrig",
+   "never"
+  ],
+  [
+   "mødt (at møde)",
+   "met"
+  ]
+ ],
+ "31": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "hans",
+   "his"
+  ],
+  [
+   "en kone",
+   "a wife"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "sød",
+   "nice, sweet"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "talt (at tale)",
+   "talked"
+  ],
+  [
+   "med",
+   "with"
+  ],
+  [
+   "hele",
+   "all, the whole"
+  ],
+  [
+   "aftenen (en aften)",
+   "the evening"
+  ]
+ ],
+ "32": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "hun",
+   "she"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "omkring",
+   "about, around"
+  ],
+  [
+   "fyrre",
+   "forty"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "ved (at vide)",
+   "know"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "præcis",
+   "exactly"
+  ],
+  [
+   "hvor",
+   "how; where"
+  ],
+  [
+   "gammel",
+   "old"
+  ]
+ ],
+ "33": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "opgaven (en opgave)",
+   "the exercise, the task"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "svær",
+   "difficult"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "prøvet (at prøve)",
+   "tried"
+  ],
+  [
+   "at",
+   "that"
+  ],
+  [
+   "løse",
+   "solve"
+  ]
+ ],
+ "34": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "opgaven (en opgave)",
+   "the exercise, the task"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "svær",
+   "difficult"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "set (at se)",
+   "seen"
+  ],
+  [
+   "endnu",
+   "yet"
+  ]
+ ],
+ "35": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "kjolen (en kjole)",
+   "the dress"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "for",
+   "too"
+  ],
+  [
+   "lang",
+   "long"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "ser ud (at se ud)",
+   "looks"
+  ],
+  [
+   "din",
+   "your"
+  ],
+  [
+   "en søster",
+   "a sister"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "den",
+   "it, the"
+  ],
+  [
+   "nye (ny)",
+   "new"
+  ],
+  [
+   "en kjole",
+   "a dress"
+  ]
+ ],
+ "36": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "kjolen (en kjole)",
+   "the dress"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "for",
+   "too"
+  ],
+  [
+   "lang",
+   "long"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "set (at se)",
+   "seen"
+  ],
+  [
+   "din",
+   "your"
+  ],
+  [
+   "en søster",
+   "a sister"
+  ],
+  [
+   "beskriver (at beskrive)",
+   "describes"
+  ],
+  [
+   "den",
+   "it, the"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "i telefonen",
+   "on the phone"
+  ]
+ ],
+ "37": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "musikken (en musik)",
+   "the music"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "for",
+   "too"
+  ],
+  [
+   "høj",
+   "loud; high"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "sidder (at sidde)",
+   "sit"
+  ],
+  [
+   "og",
+   "and"
+  ],
+  [
+   "lytter (at lytte)",
+   "listen"
+  ],
+  [
+   "til",
+   "to"
+  ]
+ ],
+ "38": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "musikken (en musik)",
+   "the music"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "for",
+   "too"
+  ],
+  [
+   "høj",
+   "loud; high"
+  ],
+  [
+   "din",
+   "your"
+  ],
+  [
+   "en nabo",
+   "a neighbour"
+  ],
+  [
+   "holder fest (at holde fest)",
+   "is having a party"
+  ],
+  [
+   "en fest",
+   "a party"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "hjemme",
+   "at home"
+  ],
+  [
+   "men",
+   "but"
+  ],
+  [
+   "de",
+   "the; they"
+  ],
+  [
+   "andre",
+   "other"
+  ],
+  [
+   "naboer (en nabo)",
+   "neighbours"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "klaget (at klage)",
+   "complained"
+  ]
+ ],
+ "39": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "butikken (en butik)",
+   "the shop"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "har åbent",
+   "is open"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "ved (at vide)",
+   "know"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "om",
+   "in; whether"
+  ],
+  [
+   "om søndagen",
+   "on Sundays"
+  ]
+ ],
+ "40": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "din",
+   "your"
+  ],
+  [
+   "en seng",
+   "a bed"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "behagelig",
+   "comfortable"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "prøvet (at prøve)",
+   "tried"
+  ],
+  [
+   "din vens",
+   "your friend's"
+  ],
+  [
+   "nye (ny)",
+   "new"
+  ]
+ ],
+ "41": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "nøglerne (en nøgle)",
+   "the keys"
+  ],
+  [
+   "ligger (at ligge)",
+   "lie, are"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "køkkenet (et køkken)",
+   "the kitchen"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "sikker",
+   "sure"
+  ],
+  [
+   "på",
+   "on, at"
+  ],
+  [
+   "hvor",
+   "how; where"
+  ]
+ ],
+ "42": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "kyllingen (en kylling)",
+   "the chicken"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "tør",
+   "dry"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "lige",
+   "just"
+  ],
+  [
+   "spist (at spise)",
+   "eaten"
+  ]
+ ],
+ "43": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "kyllingen (en kylling)",
+   "the chicken"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "tør",
+   "dry"
+  ],
+  [
+   "stadig",
+   "still"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "ovnen (en ovn)",
+   "the oven"
+  ],
+  [
+   "den",
+   "it, the"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "været (at være)",
+   "been"
+  ],
+  [
+   "der",
+   "there; who"
+  ],
+  [
+   "tre",
+   "three"
+  ],
+  [
+   "timer (en time)",
+   "hours"
+  ]
+ ],
+ "44": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "parken (en park)",
+   "the park"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "dejlig",
+   "lovely"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "gået til (at gå til)",
+   "had lessons in"
+  ],
+  [
+   "en",
+   "a, one"
+  ],
+  [
+   "gået en tur",
+   "gone for a walk"
+  ],
+  [
+   "i",
+   "in"
+  ]
+ ],
+ "45": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "parken (en park)",
+   "the park"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "dejlig",
+   "lovely"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "skal (at skulle)",
+   "will, are going to"
+  ],
+  [
+   "mødes (at mødes)",
+   "meet"
+  ],
+  [
+   "med",
+   "with"
+  ],
+  [
+   "din",
+   "your"
+  ],
+  [
+   "en ven",
+   "a friend"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "en",
+   "a, one"
+  ],
+  [
+   "en park",
+   "a park"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "kender (at kende)",
+   "know"
+  ]
+ ],
+ "46": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "cyklen (en cykel)",
+   "the bicycle"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "for",
+   "too"
+  ],
+  [
+   "lille",
+   "small"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "prøvet (at prøve)",
+   "tried"
+  ],
+  [
+   "at",
+   "that"
+  ],
+  [
+   "cykle",
+   "ride a bicycle"
+  ],
+  [
+   "på",
+   "on, at"
+  ],
+  [
+   "den",
+   "it, the"
+  ],
+  [
+   "nye (ny)",
+   "new"
+  ],
+  [
+   "en cykel",
+   "a bicycle"
+  ]
+ ],
+ "47": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "cyklen (en cykel)",
+   "the bicycle"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "for",
+   "too"
+  ],
+  [
+   "lille",
+   "small"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "kun",
+   "only"
+  ],
+  [
+   "set (at se)",
+   "seen"
+  ],
+  [
+   "på",
+   "on, at"
+  ],
+  [
+   "et",
+   "a, one"
+  ],
+  [
+   "et billede",
+   "a picture"
+  ]
+ ],
+ "48": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "vinen (en vin)",
+   "the wine"
+  ],
+  [
+   "er (at være)",
+   "is, are"
+  ],
+  [
+   "fremragende",
+   "excellent"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "smagt (at smage)",
+   "tasted"
+  ],
+  [
+   "men",
+   "but"
+  ],
+  [
+   "vil (at ville)",
+   "want"
+  ],
+  [
+   "give indtryk af",
+   "give the impression"
+  ],
+  [
+   "et indtryk",
+   "an impression"
+  ],
+  [
+   "af",
+   "of"
+  ],
+  [
+   "at",
+   "that"
+  ],
+  [
+   "kender (at kende)",
+   "know"
+  ],
+  [
+   "den",
+   "it, the"
+  ]
+ ],
+ "49": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "tror (at tro)",
+   "think, believe (presented as unverified)"
+  ],
+  [
+   "Danmark",
+   "Denmark"
+  ],
+  [
+   "vinder (at vinde)",
+   "wins"
+  ],
+  [
+   "kampen (en kamp)",
+   "the match"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "ved (at vide)",
+   "know"
+  ],
+  [
+   "ikke",
+   "not"
+  ],
+  [
+   "hvem",
+   "who"
+  ],
+  [
+   "der",
+   "there; who"
+  ],
+  [
+   "i",
+   "in"
+  ],
+  [
+   "i aften",
+   "tonight"
+  ]
+ ],
+ "50": [
+  [
+   "jeg",
+   "I"
+  ],
+  [
+   "synes (at synes)",
+   "think, find (an evaluation presented as established)"
+  ],
+  [
+   "Danmark",
+   "Denmark"
+  ],
+  [
+   "spillede (at spille)",
+   "played"
+  ],
+  [
+   "godt",
+   "well, good"
+  ],
+  [
+   "du",
+   "you"
+  ],
+  [
+   "har (at have)",
+   "have, has"
+  ],
+  [
+   "set (at se)",
+   "seen"
+  ],
+  [
+   "kampen (en kamp)",
+   "the match"
+  ],
+  [
+   "og",
+   "and"
+  ],
+  [
+   "giver (at give)",
+   "give"
+  ],
+  [
+   "din",
+   "your"
+  ],
+  [
+   "en vurdering",
+   "an evaluation"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!answers[selN] && area !== 'voc') {
+      h += '<p>Choose "synes" or "tror" first.</p>';
+    } else {
+      h += '<p class="da">' + esc(selEl.dataset.da) + '</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + [
+        "\"synes\": the speaker presents an evaluation as established (indicative).",
+        "\"tror\": the speaker presents an evaluation, or a fact, as unverified (subjunctive).",
+        "Mood concerns how the speaker presents the discourse, not whether it is true or has been verified. The speaker may even pretend.",
+        "\"synes\" is used only for evaluations. A fact the speaker is not sure of takes \"tror\".",
+        "The mood is grammar; the verbs synes and tro that render it here are paragrammar."
+      ].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g) h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + g[area].map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { hits.forEach(function (el) { el.classList.remove('hit'); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      hits = numbered.filter(function (el) { return norm(el.dataset.gap).indexOf(q) >= 0 || norm(el.dataset.en).indexOf(q) >= 0; });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      hits.forEach(function (el) { el.classList.add('hit'); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+</body>
+</html>
