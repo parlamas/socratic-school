@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εγκλίσεις: Moods in Greek</title>
+<meta property="og:title" content="Εγκλίσεις: Moods in Greek">
+<meta property="og:description" content="Choose the mood of each clause. Tap a sentence to see and hear the Greek or the English.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 24px; }
+  p.item > .s { margin-bottom: 8px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .ctx { display: block; padding-left: 30px; font: italic 14px/1.3 system-ui, sans-serif; color: #777; margin-bottom: 2px; }
+  .cl { display: block; padding-left: 30px; margin: 0 0 8px; }
+  .cn { display: inline-block; min-width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 4px; background: #e9e4d8; color: #555; font: bold 12px/20px system-ui, sans-serif; margin-right: 8px; }
+  .ct { font-size: 17px; }
+  .mb { display: block; margin: 5px 0 0 28px; }
+  .mb button { padding: 3px 10px; font-size: 14px; margin: 0 6px 4px 0; line-height: 1.15; text-align: center; }
+  .mb button b { display: block; font-weight: 600; }
+  .mb button small { display: block; font-size: 11px; color: #777; }
+  .intro .en, .panel .en { color: #666; }
+  .hint .en { color: inherit; }
+  .panel .en { font-style: italic; }
+  .mb button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .mb button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .mb button:disabled { cursor: default; }
+  .cl.done-right .ct { color: #1b5e20; }
+  .cl.done-wrong .ct { color: #a3241b; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .en { color: #666; font-size: 15px; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .intro { font: 15px/1.5 system-ui, sans-serif; color: #444; background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px 16px; margin: 0 0 20px; }
+  .intro p { margin: 0 0 6px; font-size: 15px; }
+  .intro p:last-child { margin: 0; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s, h1 .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .panel .why { margin: 0 0 12px; }
+  .panel .why b { color: #1b2a49; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Αγοράστε το βιβλίο για την προσωποκρατία, <b>The Story Of Prosopocracy at 6 Homer St.</b>, και πάρτε δωρεάν το pdf γραμματικής 200 σελίδων, με θεωρία και ασκήσεις. Στείλτε μου με email την απόδειξη αγοράς από το Amazon, και θα σας στείλω με email το pdf γραμματικής: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a><br>
+    <span class="en">Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf.</span></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Χαρτόδετο · Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Διαβάστε δωρεάν τον πρόλογο και το πρώτο κεφάλαιο στο <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.<br>
+    <span class="en">Read the preface and the first chapter for free at prosopocracy.com.</span></p>
+  </div>
+  <div class="hint">Επιλέξτε την έγκλιση κάθε πρότασης. Πατήστε μια περίοδο για να την επιλέξετε. Πατήστε ξανά για εναλλαγή ελληνικών και αγγλικών.<br><span class="en">Choose the mood of each clause. Tap a sentence to select it. Tap again to switch between Greek and English.</span></div>
+  <div id="top"></div>
+  <div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+
+  <h1><span class="s hd" data-el="Εγκλίσεις • Moods" data-en="Εγκλίσεις • Moods">Εγκλίσεις • Moods</span></h1>
+
+  <div class="intro">
+    <p>Οι εγκλίσεις είναι ίδιες σε όλες τις γλώσσες, γιατί αφορούν το νόημα: πώς παρουσιάζει ο ομιλητής αυτό που λέει.<br><span class="en">Moods are the same in all languages, because they are about meaning: how the speaker presents what he says.</span></p>
+    <p><b>Οριστική:</b> παρουσιάζεται ως πραγματικό. <b>Ευκτική:</b> παρουσιάζεται ως ελπίδα (πάντα για το μέλλον): ευχές, αιτήματα, προσκλήσεις, προσφορές. <b>Υποτακτική:</b> μη πραγματοποιήσιμο ή μη επαληθευμένο: εικασίες, συμπεράσματα, εισηγήσεις, ευχές για το παρελθόν ή το παρόν. <b>Προστακτική:</b> διαταγή.<br><span class="en"><b>Indicative:</b> presented as real. <b>Optative:</b> presented as hope (always about the future): wishes, requests, invitations, offers. <b>Subjunctive:</b> unrealizable or unverified: guesses, conclusions, suggestions, wishes about the past or present. <b>Imperative:</b> a command.</span></p>
+    <p>Η σχολική γραμματική χρησιμοποιεί τα ονόματα οριστική, υποτακτική και προστακτική για τύπους του ρήματος. Αυτοί είναι τύποι (παραγραμματική). Ο τύπος δεν καθορίζει την έγκλιση.<br><span class="en">Greek school grammar uses the names οριστική, υποτακτική and προστακτική for verb forms. Those are forms (paragrammar). The form does not decide the mood.</span></p>
+  </div>
+
+  <div class="instrbox"><span class="s hd" data-el="Άσκηση. Επιλέξτε την έγκλιση κάθε πρότασης." data-en="Exercise. Choose the mood of each clause.">Άσκηση. Επιλέξτε την έγκλιση κάθε πρότασης.</span></div>
+
+  <p class="item" data-k="1"><span class="s" data-el="Αύριο θα πάω στη Θεσσαλονίκη." data-en="Tomorrow I will go to Thessaloniki.">Αύριο θα πάω στη Θεσσαλονίκη.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Αύριο θα πάω στη Θεσσαλονίκη" data-en="Tomorrow I will go to Thessaloniki">Αύριο θα πάω στη Θεσσαλονίκη</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="2"><span class="s" data-el="Θα είναι κουρασμένος, γιατί δούλεψε όλη τη νύχτα." data-en="He must be tired, because he worked all night.">Θα είναι κουρασμένος, γιατί δούλεψε όλη τη νύχτα.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Θα είναι κουρασμένος" data-en="He must be tired">Θα είναι κουρασμένος</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span><span class="cl" data-i="1"><span class="cn">2</span><span class="ct" data-el="γιατί δούλεψε όλη τη νύχτα" data-en="because he worked all night">γιατί δούλεψε όλη τη νύχτα</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="3"><span class="s" data-el="Κλείσε την πόρτα!" data-en="Close the door!">Κλείσε την πόρτα!</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Κλείσε την πόρτα" data-en="Close the door">Κλείσε την πόρτα</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="4"><span class="s" data-el="Μπορείς να μου δώσεις το αλάτι;" data-en="Can you pass me the salt?">Μπορείς να μου δώσεις το αλάτι;</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Μπορείς να μου δώσεις το αλάτι" data-en="Can you pass me the salt">Μπορείς να μου δώσεις το αλάτι</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="5"><span class="s" data-el="Να περάσεις καλά!" data-en="Have a good time!">Να περάσεις καλά!</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Να περάσεις καλά" data-en="Have a good time">Να περάσεις καλά</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="6"><span class="s" data-el="Μακάρι να είχε έρθει χθες." data-en="If only he had come yesterday.">Μακάρι να είχε έρθει χθες.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Μακάρι να είχε έρθει χθες" data-en="If only he had come yesterday">Μακάρι να είχε έρθει χθες</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="7"><span class="s" data-el="Μακάρι να έρθει αύριο." data-en="If only he comes tomorrow.">Μακάρι να έρθει αύριο.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Μακάρι να έρθει αύριο" data-en="If only he comes tomorrow">Μακάρι να έρθει αύριο</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="8"><span class="s" data-el="Ελπίζω ότι δεν είναι τίποτα σοβαρό." data-en="I hope it is nothing serious.">Ελπίζω ότι δεν είναι τίποτα σοβαρό.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Ελπίζω" data-en="I hope">Ελπίζω</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span><span class="cl" data-i="1"><span class="cn">2</span><span class="ct" data-el="ότι δεν είναι τίποτα σοβαρό" data-en="that it is nothing serious">ότι δεν είναι τίποτα σοβαρό</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="9"><span class="s" data-el="Ας πάμε σινεμά απόψε." data-en="Let&#x27;s go to the cinema tonight.">Ας πάμε σινεμά απόψε.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Ας πάμε σινεμά απόψε" data-en="Let&#x27;s go to the cinema tonight">Ας πάμε σινεμά απόψε</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="10"><span class="ctx" data-el="(στον σερβιτόρο)" data-en="(to the waiter)">(στον σερβιτόρο)</span><span class="s" data-el="Θα ήθελα έναν καφέ, παρακαλώ." data-en="I would like a coffee, please.">Θα ήθελα έναν καφέ, παρακαλώ.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Θα ήθελα έναν καφέ, παρακαλώ" data-en="I would like a coffee, please">Θα ήθελα έναν καφέ, παρακαλώ</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="11"><span class="s" data-el="Ο Νίκος θέλει να αγοράσει δικό του σπίτι." data-en="Nikos wants to buy a house of his own.">Ο Νίκος θέλει να αγοράσει δικό του σπίτι.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Ο Νίκος θέλει να αγοράσει δικό του σπίτι" data-en="Nikos wants to buy a house of his own">Ο Νίκος θέλει να αγοράσει δικό του σπίτι</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="12"><span class="s" data-el="Αν είχα χρόνο, θα ερχόμουν μαζί σας." data-en="If I had time, I would come with you.">Αν είχα χρόνο, θα ερχόμουν μαζί σας.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Αν είχα χρόνο" data-en="If I had time">Αν είχα χρόνο</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span><span class="cl" data-i="1"><span class="cn">2</span><span class="ct" data-el="θα ερχόμουν μαζί σας" data-en="I would come with you">θα ερχόμουν μαζί σας</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="13"><span class="ctx" data-el="(αυστηρή εντολή)" data-en="(a strict order)">(αυστηρή εντολή)</span><span class="s" data-el="Να μην αγγίξεις τίποτα!" data-en="Don&#x27;t touch anything!">Να μην αγγίξεις τίποτα!</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Να μην αγγίξεις τίποτα" data-en="Don&#x27;t touch anything">Να μην αγγίξεις τίποτα</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="14"><span class="s" data-el="Ίσως έχει φύγει ήδη." data-en="Maybe he has already left.">Ίσως έχει φύγει ήδη.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Ίσως έχει φύγει ήδη" data-en="Maybe he has already left">Ίσως έχει φύγει ήδη</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="15"><span class="s" data-el="Πρέπει να έχει φύγει, γιατί τα φώτα είναι σβηστά." data-en="He must have left, because the lights are off.">Πρέπει να έχει φύγει, γιατί τα φώτα είναι σβηστά.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Πρέπει να έχει φύγει" data-en="He must have left">Πρέπει να έχει φύγει</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span><span class="cl" data-i="1"><span class="cn">2</span><span class="ct" data-el="γιατί τα φώτα είναι σβηστά" data-en="because the lights are off">γιατί τα φώτα είναι σβηστά</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="16"><span class="ctx" data-el="(ο οικοδεσπότης στους καλεσμένους)" data-en="(the host to the guests)">(ο οικοδεσπότης στους καλεσμένους)</span><span class="s" data-el="Περάστε μέσα, παρακαλώ." data-en="Please come in.">Περάστε μέσα, παρακαλώ.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Περάστε μέσα, παρακαλώ" data-en="Please come in">Περάστε μέσα, παρακαλώ</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="17"><span class="s" data-el="Ήξερα ότι θα αργούσες." data-en="I knew you would be late.">Ήξερα ότι θα αργούσες.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Ήξερα" data-en="I knew">Ήξερα</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span><span class="cl" data-i="1"><span class="cn">2</span><span class="ct" data-el="ότι θα αργούσες" data-en="that you would be late">ότι θα αργούσες</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="18"><span class="s" data-el="Κάθε πρωί πίνω καφέ πριν πάω στη δουλειά." data-en="Every morning I drink coffee before I go to work.">Κάθε πρωί πίνω καφέ πριν πάω στη δουλειά.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Κάθε πρωί πίνω καφέ" data-en="Every morning I drink coffee">Κάθε πρωί πίνω καφέ</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span><span class="cl" data-i="1"><span class="cn">2</span><span class="ct" data-el="πριν πάω στη δουλειά" data-en="before I go to work">πριν πάω στη δουλειά</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="19"><span class="s" data-el="Φοβάμαι ότι θα χάσουμε το τρένο." data-en="I am afraid we will miss the train.">Φοβάμαι ότι θα χάσουμε το τρένο.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Φοβάμαι" data-en="I am afraid">Φοβάμαι</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span><span class="cl" data-i="1"><span class="cn">2</span><span class="ct" data-el="ότι θα χάσουμε το τρένο" data-en="that we will miss the train">ότι θα χάσουμε το τρένο</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+  <p class="item" data-k="20"><span class="s" data-el="Σου εύχομαι να γίνεις γρήγορα καλά." data-en="I wish you a quick recovery.">Σου εύχομαι να γίνεις γρήγορα καλά.</span><span class="cl" data-i="0"><span class="cn">1</span><span class="ct" data-el="Σου εύχομαι" data-en="I wish you">Σου εύχομαι</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span><span class="cl" data-i="1"><span class="cn">2</span><span class="ct" data-el="να γίνεις γρήγορα καλά" data-en="that you get well quickly">να γίνεις γρήγορα καλά</span><span class="mb"><button data-m="indicative"><b>Οριστική</b><small>Indicative</small></button><button data-m="optative"><b>Ευκτική</b><small>Optative</small></button><button data-m="subjunctive"><b>Υποτακτική</b><small>Subjunctive</small></button><button data-m="imperative"><b>Προστακτική</b><small>Imperative</small></button></span></span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="All English" aria-label="All English"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="All Greek" aria-label="All Greek"><svg width="21" height="14" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><rect y="2" width="27" height="2" fill="#fff"/><rect y="6" width="27" height="2" fill="#fff"/><rect y="10" width="27" height="2" fill="#fff"/><rect y="14" width="27" height="2" fill="#fff"/><rect width="10" height="10" fill="#0D5EAF"/><rect x="4" width="2" height="10" fill="#fff"/><rect y="4" width="10" height="2" fill="#fff"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="whyBtn" onclick="showG('why')">Έγκλιση;<br>Mood?</button>
+  <button onclick="showG('clause')">Προτάσεις<br>Clauses</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Λεξιλόγιο<br>Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered clauses">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+<script>
+  var DATA = {
+ "1": {
+  "cl": [
+   {
+    "el": "Αύριο θα πάω στη Θεσσαλονίκη",
+    "en": "Tomorrow I will go to Thessaloniki",
+    "m": "indicative",
+    "why": "A plan, presented as real. Form: future (θα + verb). Here the future form presents a fact.",
+    "why_el": "Σχέδιο, παρουσιάζεται ως πραγματικό. Τύπος: μέλλοντας (θα + ρήμα). Εδώ ο τύπος του μέλλοντα παρουσιάζει γεγονός."
+   }
+  ],
+  "rel": [],
+  "rel_el": [],
+  "voc": [
+   [
+    "αύριο",
+    "tomorrow"
+   ],
+   [
+    "θα πάω",
+    "I will go"
+   ]
+  ]
+ },
+ "2": {
+  "cl": [
+   {
+    "el": "Θα είναι κουρασμένος",
+    "en": "He must be tired",
+    "m": "subjunctive",
+    "why": "A guess: unverified. Form: future (θα + verb), the same form as in sentence 1. Same form, different mood.",
+    "why_el": "Εικασία: μη επαληθευμένη. Τύπος: μέλλοντας (θα + ρήμα), ο ίδιος τύπος όπως στην περίοδο 1. Ίδιος τύπος, διαφορετική έγκλιση."
+   },
+   {
+    "el": "γιατί δούλεψε όλη τη νύχτα",
+    "en": "because he worked all night",
+    "m": "indicative",
+    "why": "Presented as real: it is the evidence for the guess.",
+    "why_el": "Παρουσιάζεται ως πραγματικό: είναι η ένδειξη για την εικασία."
+   }
+  ],
+  "rel": [
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the guess]] (γιατί)"
+  ],
+  "rel_el": [
+   "[[Σχέση 1–2:]] [[δικαιολογητική: η πρόταση 2 δίνει τους λόγους για την εικασία]] (γιατί)"
+  ],
+  "voc": [
+   [
+    "κουρασμένος",
+    "tired"
+   ],
+   [
+    "δούλεψε (δουλεύω)",
+    "worked (to work)"
+   ],
+   [
+    "όλη τη νύχτα",
+    "all night"
+   ]
+  ]
+ },
+ "3": {
+  "cl": [
+   {
+    "el": "Κλείσε την πόρτα",
+    "en": "Close the door",
+    "m": "imperative",
+    "why": "A command. Form: προστακτική. Here form and mood agree, but compare sentence 16.",
+    "why_el": "Διαταγή. Τύπος: προστακτική. Εδώ τύπος και έγκλιση συμπίπτουν, αλλά συγκρίνετε την περίοδο 16."
+   }
+  ],
+  "rel": [],
+  "rel_el": [],
+  "voc": [
+   [
+    "κλείσε (κλείνω)",
+    "close (to close)"
+   ],
+   [
+    "η πόρτα",
+    "the door"
+   ]
+  ]
+ },
+ "4": {
+  "cl": [
+   {
+    "el": "Μπορείς να μου δώσεις το αλάτι",
+    "en": "Can you pass me the salt",
+    "m": "optative",
+    "why": "A polite request: the speaker hopes the listener will pass the salt. Form: a question with οριστική (μπορείς).",
+    "why_el": "Ευγενικό αίτημα: ο ομιλητής ελπίζει ότι ο άλλος θα του δώσει το αλάτι. Τύπος: ερώτηση με οριστική (μπορείς)."
+   }
+  ],
+  "rel": [],
+  "rel_el": [],
+  "voc": [
+   [
+    "μπορείς",
+    "can you"
+   ],
+   [
+    "να μου δώσεις",
+    "to give me"
+   ],
+   [
+    "το αλάτι",
+    "the salt"
+   ]
+  ]
+ },
+ "5": {
+  "cl": [
+   {
+    "el": "Να περάσεις καλά",
+    "en": "Have a good time",
+    "m": "optative",
+    "why": "A wish for the listener's future: hope. Form: να + υποτακτική.",
+    "why_el": "Ευχή για το μέλλον του ακροατή: ελπίδα. Τύπος: να + υποτακτική."
+   }
+  ],
+  "rel": [],
+  "rel_el": [],
+  "voc": [
+   [
+    "περνάω καλά",
+    "have a good time"
+   ]
+  ]
+ },
+ "6": {
+  "cl": [
+   {
+    "el": "Μακάρι να είχε έρθει χθες",
+    "en": "If only he had come yesterday",
+    "m": "subjunctive",
+    "why": "A wish about the past cannot be realized, so it is not hope. Form: μακάρι να + υπερσυντέλικος.",
+    "why_el": "Μια ευχή για το παρελθόν δεν μπορεί να πραγματοποιηθεί, άρα δεν είναι ελπίδα. Τύπος: μακάρι να + υπερσυντέλικος."
+   }
+  ],
+  "rel": [],
+  "rel_el": [],
+  "voc": [
+   [
+    "μακάρι",
+    "if only"
+   ],
+   [
+    "είχε έρθει",
+    "had come"
+   ],
+   [
+    "χθες",
+    "yesterday"
+   ]
+  ]
+ },
+ "7": {
+  "cl": [
+   {
+    "el": "Μακάρι να έρθει αύριο",
+    "en": "If only he comes tomorrow",
+    "m": "optative",
+    "why": "A wish about the future: hope. The words \"μακάρι να\" are the same as in sentence 6. The temporal horizon decides the mood, not the words.",
+    "why_el": "Ευχή για το μέλλον: ελπίδα. Οι λέξεις \"μακάρι να\" είναι ίδιες με την περίοδο 6. Την έγκλιση την καθορίζει ο χρονικός ορίζοντας, όχι οι λέξεις."
+   }
+  ],
+  "rel": [],
+  "rel_el": [],
+  "voc": [
+   [
+    "μακάρι",
+    "if only"
+   ],
+   [
+    "να έρθει",
+    "that he comes"
+   ]
+  ]
+ },
+ "8": {
+  "cl": [
+   {
+    "el": "Ελπίζω",
+    "en": "I hope",
+    "m": "indicative",
+    "why": "The hoping itself is presented as real. Do not confuse vocabulary with mood: the word \"hope\" does not make it optative.",
+    "why_el": "Η ίδια η ελπίδα παρουσιάζεται ως πραγματική. Μη συγχέετε το λεξιλόγιο με την έγκλιση: η λέξη \"ελπίζω\" δεν την κάνει ευκτική."
+   },
+   {
+    "el": "ότι δεν είναι τίποτα σοβαρό",
+    "en": "that it is nothing serious",
+    "m": "subjunctive",
+    "why": "What is hoped is unverified. Form: οριστική (είναι).",
+    "why_el": "Αυτό που ελπίζουμε δεν είναι επαληθευμένο. Τύπος: οριστική (είναι)."
+   }
+  ],
+  "rel": [
+   "[[Clause 2:]] [[content clause (object of \"ελπίζω\")]]"
+  ],
+  "rel_el": [
+   "[[Πρόταση 2:]] [[δευτερεύουσα πρόταση, αντικείμενο του \"ελπίζω\"]]"
+  ],
+  "voc": [
+   [
+    "ελπίζω",
+    "I hope"
+   ],
+   [
+    "τίποτα σοβαρό",
+    "nothing serious"
+   ]
+  ]
+ },
+ "9": {
+  "cl": [
+   {
+    "el": "Ας πάμε σινεμά απόψε",
+    "en": "Let's go to the cinema tonight",
+    "m": "subjunctive",
+    "why": "A suggestion is unverified. Form: ας + υποτακτική.",
+    "why_el": "Μια εισήγηση δεν είναι επαληθευμένη. Τύπος: ας + υποτακτική."
+   }
+  ],
+  "rel": [],
+  "rel_el": [],
+  "voc": [
+   [
+    "ας πάμε",
+    "let's go"
+   ],
+   [
+    "απόψε",
+    "tonight"
+   ]
+  ]
+ },
+ "10": {
+  "cl": [
+   {
+    "el": "Θα ήθελα έναν καφέ, παρακαλώ",
+    "en": "I would like a coffee, please",
+    "m": "optative",
+    "why": "Said to the waiter, it is a request: the speaker hopes he will bring it. Said to a friend, the same words would be indicative (a stated want). Who is addressed decides.",
+    "why_el": "Στον σερβιτόρο είναι αίτημα: ο ομιλητής ελπίζει ότι θα του φέρει τον καφέ. Σε έναν φίλο οι ίδιες λέξεις θα ήταν οριστική (δηλώνουν μια επιθυμία). Την έγκλιση την καθορίζει το σε ποιον μιλάμε."
+   }
+  ],
+  "rel": [],
+  "rel_el": [],
+  "voc": [
+   [
+    "θα ήθελα",
+    "I would like"
+   ],
+   [
+    "παρακαλώ",
+    "please"
+   ]
+  ]
+ },
+ "11": {
+  "cl": [
+   {
+    "el": "Ο Νίκος θέλει να αγοράσει δικό του σπίτι",
+    "en": "Nikos wants to buy a house of his own",
+    "m": "indicative",
+    "why": "A want narrated by a third party is presented as true. \"να αγοράσει\" is the Greek form for \"to buy\", not a clause of its own.",
+    "why_el": "Μια επιθυμία που την αφηγείται τρίτος παρουσιάζεται ως αληθινή. Το \"να αγοράσει\" είναι ο ελληνικός τύπος για το \"to buy\", όχι χωριστή πρόταση."
+   }
+  ],
+  "rel": [],
+  "rel_el": [],
+  "voc": [
+   [
+    "θέλει",
+    "wants"
+   ],
+   [
+    "να αγοράσει",
+    "to buy"
+   ],
+   [
+    "δικό του σπίτι",
+    "a house of his own"
+   ]
+  ]
+ },
+ "12": {
+  "cl": [
+   {
+    "el": "Αν είχα χρόνο",
+    "en": "If I had time",
+    "m": "subjunctive",
+    "why": "Unrealizable: the speaker has no time. Protasis of a hypothetical (υποθετικός λόγος), present.",
+    "why_el": "Μη πραγματοποιήσιμο: ο ομιλητής δεν έχει χρόνο. Υπόθεση υποθετικού λόγου, παρόν."
+   },
+   {
+    "el": "θα ερχόμουν μαζί σας",
+    "en": "I would come with you",
+    "m": "subjunctive",
+    "why": "Unrealizable: it depends on the time he does not have. Apodosis of the hypothetical.",
+    "why_el": "Μη πραγματοποιήσιμο: εξαρτάται από τον χρόνο που δεν έχει. Απόδοση του υποθετικού λόγου."
+   }
+  ],
+  "rel": [
+   "[[Relationship 1–2:]] [[hypothetical (μη πραγματοποιήσιμος): protasis and apodosis; neither clause can stand on its own]]"
+  ],
+  "rel_el": [
+   "[[Σχέση 1–2:]] [[υποθετικός λόγος (μη πραγματοποιήσιμος): υπόθεση και απόδοση· καμία από τις δύο προτάσεις δεν στέκεται μόνη της]]"
+  ],
+  "voc": [
+   [
+    "αν",
+    "if"
+   ],
+   [
+    "χρόνο (ο χρόνος)",
+    "time"
+   ],
+   [
+    "μαζί σας",
+    "with you"
+   ]
+  ]
+ },
+ "13": {
+  "cl": [
+   {
+    "el": "Να μην αγγίξεις τίποτα",
+    "en": "Don't touch anything",
+    "m": "imperative",
+    "why": "A strict command. Form: να + υποτακτική, not προστακτική. The form does not decide the mood.",
+    "why_el": "Αυστηρή διαταγή. Τύπος: να + υποτακτική, όχι προστακτική. Ο τύπος δεν καθορίζει την έγκλιση."
+   }
+  ],
+  "rel": [],
+  "rel_el": [],
+  "voc": [
+   [
+    "αγγίζω",
+    "touch"
+   ],
+   [
+    "τίποτα",
+    "anything, nothing"
+   ]
+  ]
+ },
+ "14": {
+  "cl": [
+   {
+    "el": "Ίσως έχει φύγει ήδη",
+    "en": "Maybe he has already left",
+    "m": "subjunctive",
+    "why": "A guess (ίσως): unverified. Form: οριστική (έχει φύγει).",
+    "why_el": "Εικασία (ίσως): μη επαληθευμένη. Τύπος: οριστική (έχει φύγει)."
+   }
+  ],
+  "rel": [],
+  "rel_el": [],
+  "voc": [
+   [
+    "ίσως",
+    "maybe"
+   ],
+   [
+    "έχει φύγει",
+    "has left"
+   ],
+   [
+    "ήδη",
+    "already"
+   ]
+  ]
+ },
+ "15": {
+  "cl": [
+   {
+    "el": "Πρέπει να έχει φύγει",
+    "en": "He must have left",
+    "m": "subjunctive",
+    "why": "A conclusion: unverified. The speaker did not see him leave.",
+    "why_el": "Συμπέρασμα: μη επαληθευμένο. Ο ομιλητής δεν τον είδε να φεύγει."
+   },
+   {
+    "el": "γιατί τα φώτα είναι σβηστά",
+    "en": "because the lights are off",
+    "m": "indicative",
+    "why": "Presented as real: it is the evidence for the conclusion.",
+    "why_el": "Παρουσιάζεται ως πραγματικό: είναι η ένδειξη για το συμπέρασμα."
+   }
+  ],
+  "rel": [
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the conclusion]] (γιατί)"
+  ],
+  "rel_el": [
+   "[[Σχέση 1–2:]] [[δικαιολογητική: η πρόταση 2 δίνει τους λόγους για το συμπέρασμα]] (γιατί)"
+  ],
+  "voc": [
+   [
+    "πρέπει να έχει φύγει",
+    "he must have left"
+   ],
+   [
+    "τα φώτα",
+    "the lights"
+   ],
+   [
+    "σβηστά",
+    "off, switched off"
+   ]
+  ]
+ },
+ "16": {
+  "cl": [
+   {
+    "el": "Περάστε μέσα, παρακαλώ",
+    "en": "Please come in",
+    "m": "optative",
+    "why": "An invitation: the host hopes the guests will come in. Form: προστακτική, as in sentence 3, but this is no command.",
+    "why_el": "Πρόσκληση: ο οικοδεσπότης ελπίζει ότι οι καλεσμένοι θα περάσουν μέσα. Τύπος: προστακτική, όπως στην περίοδο 3, αλλά δεν είναι διαταγή."
+   }
+  ],
+  "rel": [],
+  "rel_el": [],
+  "voc": [
+   [
+    "περάστε μέσα",
+    "come in"
+   ],
+   [
+    "παρακαλώ",
+    "please"
+   ]
+  ]
+ },
+ "17": {
+  "cl": [
+   {
+    "el": "Ήξερα",
+    "en": "I knew",
+    "m": "indicative",
+    "why": "Presented as real.",
+    "why_el": "Παρουσιάζεται ως πραγματικό."
+   },
+   {
+    "el": "ότι θα αργούσες",
+    "en": "that you would be late",
+    "m": "indicative",
+    "why": "Presented as real: you were late, and I knew it would happen. Form: θα + past, the same form as in sentence 12, where it was subjunctive.",
+    "why_el": "Παρουσιάζεται ως πραγματικό: άργησες, και ήξερα ότι θα γίνει. Τύπος: θα + παρελθοντικός τύπος, ο ίδιος τύπος όπως στην περίοδο 12, όπου ήταν υποτακτική."
+   }
+  ],
+  "rel": [
+   "[[Clause 2:]] [[content clause (object of \"ήξερα\")]]"
+  ],
+  "rel_el": [
+   "[[Πρόταση 2:]] [[δευτερεύουσα πρόταση, αντικείμενο του \"ήξερα\"]]"
+  ],
+  "voc": [
+   [
+    "ήξερα (ξέρω)",
+    "I knew (to know)"
+   ],
+   [
+    "θα αργούσες",
+    "you would be late"
+   ]
+  ]
+ },
+ "18": {
+  "cl": [
+   {
+    "el": "Κάθε πρωί πίνω καφέ",
+    "en": "Every morning I drink coffee",
+    "m": "indicative",
+    "why": "A habit, presented as real.",
+    "why_el": "Συνήθεια, παρουσιάζεται ως πραγματική."
+   },
+   {
+    "el": "πριν πάω στη δουλειά",
+    "en": "before I go to work",
+    "m": "indicative",
+    "why": "Presented as real: it happens every morning. Form: υποτακτική (πάω after πριν). The form does not make it subjunctive.",
+    "why_el": "Παρουσιάζεται ως πραγματικό: γίνεται κάθε πρωί. Τύπος: υποτακτική (πάω μετά το πριν). Ο τύπος δεν την κάνει υποτακτική."
+   }
+  ],
+  "rel": [
+   "[[Clause 2:]] [[temporal clause]] (πριν)"
+  ],
+  "rel_el": [
+   "[[Πρόταση 2:]] [[χρονική πρόταση]] (πριν)"
+  ],
+  "voc": [
+   [
+    "κάθε πρωί",
+    "every morning"
+   ],
+   [
+    "πίνω",
+    "I drink"
+   ],
+   [
+    "πριν",
+    "before"
+   ],
+   [
+    "η δουλειά",
+    "work"
+   ]
+  ]
+ },
+ "19": {
+  "cl": [
+   {
+    "el": "Φοβάμαι",
+    "en": "I am afraid",
+    "m": "indicative",
+    "why": "The fear itself is presented as real.",
+    "why_el": "Ο ίδιος ο φόβος παρουσιάζεται ως πραγματικός."
+   },
+   {
+    "el": "ότι θα χάσουμε το τρένο",
+    "en": "that we will miss the train",
+    "m": "subjunctive",
+    "why": "The feared outcome is unverified. Form: future (θα + verb).",
+    "why_el": "Αυτό που φοβόμαστε δεν είναι επαληθευμένο. Τύπος: μέλλοντας (θα + ρήμα)."
+   }
+  ],
+  "rel": [
+   "[[Clause 2:]] [[content clause (object of \"φοβάμαι\")]]"
+  ],
+  "rel_el": [
+   "[[Πρόταση 2:]] [[δευτερεύουσα πρόταση, αντικείμενο του \"φοβάμαι\"]]"
+  ],
+  "voc": [
+   [
+    "φοβάμαι",
+    "I am afraid"
+   ],
+   [
+    "θα χάσουμε",
+    "we will miss"
+   ],
+   [
+    "το τρένο",
+    "the train"
+   ]
+  ]
+ },
+ "20": {
+  "cl": [
+   {
+    "el": "Σου εύχομαι",
+    "en": "I wish you",
+    "m": "indicative",
+    "why": "The wishing itself is presented as real, as with \"ελπίζω\" in sentence 8.",
+    "why_el": "Η ίδια η ευχή παρουσιάζεται ως πραγματική, όπως το \"ελπίζω\" στην περίοδο 8."
+   },
+   {
+    "el": "να γίνεις γρήγορα καλά",
+    "en": "that you get well quickly",
+    "m": "subjunctive",
+    "why": "What is wished is unverified, like the content of \"ελπίζω\" in sentence 8. Compare sentence 5: there the wish stands alone and is optative.",
+    "why_el": "Αυτό που ευχόμαστε δεν είναι επαληθευμένο, όπως το περιεχόμενο του \"ελπίζω\" στην περίοδο 8. Συγκρίνετε την περίοδο 5: εκεί η ευχή στέκεται μόνη της και είναι ευκτική."
+   }
+  ],
+  "rel": [
+   "[[Clause 2:]] [[content clause (object of \"εύχομαι\")]]"
+  ],
+  "rel_el": [
+   "[[Πρόταση 2:]] [[δευτερεύουσα πρόταση, αντικείμενο του \"εύχομαι\"]]"
+  ],
+  "voc": [
+   [
+    "εύχομαι",
+    "I wish"
+   ],
+   [
+    "γίνομαι καλά",
+    "get well"
+   ],
+   [
+    "γρήγορα",
+    "quickly"
+   ]
+  ]
+ }
+};
+  var items = [].slice.call(document.querySelectorAll('p.item'));
+  var numbered = items.map(function (p) { return p.querySelector('.s'); });
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+  function itemOf(el) { return el.closest('p.item'); }
+
+  function showItem(p, greek) {
+    if (!p) return;
+    p.querySelectorAll('.s, .ct, .ctx').forEach(function (e) { e.textContent = greek ? e.dataset.el : e.dataset.en; });
+    p.querySelector('.s').classList.toggle('da', greek);
+  }
+  function showHead(el, greek) { el.textContent = greek ? el.dataset.el : el.dataset.en; el.classList.toggle('da', greek); }
+
+  document.querySelectorAll('.s.hd').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var g = !el.classList.contains('da'); showHead(el, g); speak(g ? el.dataset.el : el.dataset.en, !g);
+    });
+  });
+
+  numbered.forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (el !== selEl) { selectSentence(el); if (openArea) showG(openArea, true); return; }
+      var g = !el.classList.contains('da');
+      showItem(itemOf(el), g);
+      speak(g ? el.dataset.el : el.dataset.en, !g);
+      if (openArea) showG(openArea, true);
+    });
+  });
+
+  items.forEach(function (p) {
+    var k = p.dataset.k, el = p.querySelector('.s');
+    p.querySelectorAll('.cl').forEach(function (row) {
+      var i = +row.dataset.i, btns = row.querySelectorAll('.mb button');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          answers[k] = answers[k] || {};
+          if (answers[k][i]) return;
+          var right = DATA[k].cl[i].m;
+          answers[k][i] = b.dataset.m;
+          btns.forEach(function (x) {
+            x.disabled = true;
+            if (x.dataset.m === right) x.classList.add('right');
+            else if (x === b) x.classList.add('wrong');
+          });
+          row.classList.add(b.dataset.m === right ? 'done-right' : 'done-wrong');
+          selectSentence(el);
+          speak(DATA[k].cl[i].el);
+          updateScore();
+          if (openArea) showG(openArea, true);
+        });
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0, total = 0;
+    Object.keys(DATA).forEach(function (k) {
+      DATA[k].cl.forEach(function (c, i) {
+        total++;
+        var a = answers[k] && answers[k][i];
+        if (a) { done++; if (a === c.m) right++; }
+      });
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.mb button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    document.querySelectorAll('.cl').forEach(function (r) { r.classList.remove('done-right', 'done-wrong'); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var elVoice = null, enVoice = null;
+  function pickVoices() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    elVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('el') === 0; })[0] || null;
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  if (window.speechSynthesis) { pickVoices(); speechSynthesis.addEventListener('voiceschanged', pickVoices); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) { b.textContent = voiceOn ? '🔊' : '🔇'; });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text.replace(/["]/g, ''));
+    u.lang = en ? 'en-GB' : 'el-GR';
+    var v = en ? enVoice : elVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+  function toMiddle() { var h = document.documentElement.scrollHeight; window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' }); }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+
+  var GNAME = { why: 'Έγκλιση · Mood', clause: 'Προτάσεις · Clauses', voc: 'Λεξιλόγιο · Vocabulary' };
+  var MNAME = { indicative: 'Οριστική · Indicative', optative: 'Ευκτική · Optative', subjunctive: 'Υποτακτική · Subjunctive', imperative: 'Προστακτική · Imperative' };
+  function bi(el, en) { return esc(el) + '<br><span class="en">' + esc(en) + '</span>'; }
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — περίοδος ' + selN + ' · sentence ' + selN : '') + '</h4>';
+    if (!selN) h += '<p>' + bi('Πατήστε πρώτα μια περίοδο.', 'Tap a sentence first.') + '</p>';
+    else {
+      var item = itemOf(selEl), k = item.dataset.k, d = DATA[k];
+      h += '<p class="da">' + esc(selEl.dataset.el) + '</p><p class="aspectNote">' + esc(selEl.dataset.en) + '</p>';
+      if (area === 'why') {
+        h += '<p class="aspectNote">' + bi('Η έγκλιση αφορά το πώς παρουσιάζει ο ομιλητής αυτό που λέει, όχι τον τύπο του ρήματος.', 'Mood is about how the speaker presents what he says, not about the verb form.') + '</p>';
+        d.cl.forEach(function (c, i) {
+          var a = answers[k] && answers[k][i];
+          h += '<div class="why"><b>Πρόταση ' + (i + 1) + ' · Clause ' + (i + 1) + ':</b> ' + esc(c.el) + ' <span class="aspectNote">(' + esc(c.en) + ')</span><br>';
+          h += a ? '<span class="term">' + MNAME[c.m] + '</span><br>' + bi(c.why_el, c.why) : '<i>' + bi('Επιλέξτε πρώτα έγκλιση για αυτή την πρόταση.', 'Choose a mood for this clause first.') + '</i>';
+          h += '</div>';
+        });
+      } else if (area === 'clause') {
+        h += '<ul>' + d.cl.map(function (c, i) { return '<li>' + mark('[[Πρόταση ' + (i + 1) + ' · Clause ' + (i + 1) + ':]] ') + esc(c.el) + ' <span class="aspectNote">(' + esc(c.en) + ')</span></li>'; }).join('');
+        h += d.rel.map(function (t, i) { return '<li>' + mark(d.rel_el[i]) + '<br><span class="en">' + mark(t) + '</span></li>'; }).join('');
+        if (d.cl.length === 1) h += '<li>' + bi('Μία πρόταση: κύρια πρόταση.', 'One clause: a main clause.') + '</li>';
+        h += '</ul>';
+      } else if (area === 'voc') {
+        h += '<table class="voc">' + d.voc.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) itemOf(selEl).after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(greek) {
+    items.forEach(function (p) { showItem(p, greek); });
+    document.querySelectorAll('.s.hd').forEach(function (el) { showHead(el, greek); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+    function clear() { hits.forEach(function (el) { el.classList.remove('hit'); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      hits = numbered.filter(function (el) { return norm(el.dataset.el).indexOf(q) >= 0 || norm(el.dataset.en).indexOf(q) >= 0; });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      hits.forEach(function (el) { el.classList.add('hit'); });
+      nav.hidden = hits.length < 2; box.blur(); goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  setAll(true);
+  updateScore();
+</script>
+</body>
+</html>
