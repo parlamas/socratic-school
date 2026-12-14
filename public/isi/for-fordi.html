@@ -1,0 +1,6020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For eller fordi?</title>
+<meta property="og:title" content="For eller fordi?">
+<meta property="og:description" content="Choose for or fordi. Tap each sentence to see and hear the Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 4px 16px; font-size: 16px; margin: 0 8px 0 0; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose "for" or "fordi" under each sentence. Tap a sentence to select it. Tap again to switch between Danish and English.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="For eller fordi?" data-gap="For eller fordi?">For or fordi?</span></h1>
+
+  <div class="instrbox"><span class="s" data-da="Øvelse 1. Vælg for eller fordi." data-gap="Øvelse. Vælg for eller fordi.">Exercise. Choose for or fordi.</span></div>
+
+  <p class="item"><span class="s" data-k="1" data-gap="Det må have regnet i nat, ___ gaden er våd." data-da="Det må have regnet i nat, for gaden er våd." data-ans="for">It must have rained last night, because the street is wet.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="Isen smeltede, ___ solen skinnede hele dagen." data-da="Isen smeltede, fordi solen skinnede hele dagen." data-ans="fordi">The ice melted because the sun shone all day.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="Tag en jakke med, ___ det bliver koldt i aften." data-da="Tag en jakke med, for det bliver koldt i aften." data-ans="for">Take a jacket with you, because it will be cold this evening.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="Hvorfor kommer du så sent? – ___ bussen holdt stille i en halv time." data-da="Hvorfor kommer du så sent? – Fordi bussen holdt stille i en halv time." data-ans="Fordi">Why are you so late? – Because the bus stood still for half an hour.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="Hvad laver du i aften, ___ jeg har to billetter til teatret?" data-da="Hvad laver du i aften, for jeg har to billetter til teatret?" data-ans="for">What are you doing this evening, because I have two tickets for the theatre?</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="Vi blev hjemme, ___ vi ikke havde lyst til at gå ud." data-da="Vi blev hjemme, fordi vi ikke havde lyst til at gå ud." data-ans="fordi">We stayed at home because we did not feel like going out.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="Han er nok ikke hjemme, ___ der er ikke lys i vinduerne." data-da="Han er nok ikke hjemme, for der er ikke lys i vinduerne." data-ans="for">He is probably not at home, because there are no lights in the windows.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="___ toget var aflyst, tog vi en taxa." data-da="Fordi toget var aflyst, tog vi en taxa." data-ans="Fordi">Because the train was cancelled, we took a taxi.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="Skynd dig, ___ toget kører om fem minutter." data-da="Skynd dig, for toget kører om fem minutter." data-ans="for">Hurry up, because the train leaves in five minutes.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="Han blev fyret, ___ han altid kom for sent." data-da="Han blev fyret, fordi han altid kom for sent." data-ans="fordi">He was fired because he always came late.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="Kan du låne mig 50 kroner? ___ jeg har glemt min pung derhjemme." data-da="Kan du låne mig 50 kroner? For jeg har glemt min pung derhjemme." data-ans="For">Can you lend me 50 kroner? Because I have left my wallet at home.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="Mødet blev aflyst, ___ chefen ikke kunne komme." data-da="Mødet blev aflyst, fordi chefen ikke kunne komme." data-ans="fordi">The meeting was cancelled because the boss could not come.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="Hun er sikkert på ferie, ___ hun har ikke svaret på mine beskeder i en uge." data-da="Hun er sikkert på ferie, for hun har ikke svaret på mine beskeder i en uge." data-ans="for">She is probably on holiday, because she has not answered my messages for a week.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="Vi kunne ikke se vejen, ___ det stadig var mørkt." data-da="Vi kunne ikke se vejen, fordi det stadig var mørkt." data-ans="fordi">We could not see the road because it was still dark.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="Du skal ikke vente på mig, ___ jeg kommer sent hjem." data-da="Du skal ikke vente på mig, for jeg kommer sent hjem." data-ans="for">You need not wait for me, because I will be home late.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="Hun fik ikke jobbet, ___ hun ikke talte godt nok dansk." data-da="Hun fik ikke jobbet, fordi hun ikke talte godt nok dansk." data-ans="fordi">She did not get the job because she did not speak Danish well enough.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="Vi må hellere gå nu, ___ ellers kommer vi for sent." data-da="Vi må hellere gå nu, for ellers kommer vi for sent." data-ans="for">We had better go now, because otherwise we will be late.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="Børnene var trætte, ___ de ikke havde sovet om natten." data-da="Børnene var trætte, fordi de ikke havde sovet om natten." data-ans="fordi">The children were tired because they had not slept during the night.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="Han må tjene godt, ___ han køber en ny bil hvert år." data-da="Han må tjene godt, for han køber en ny bil hvert år." data-ans="for">He must earn well, because he buys a new car every year.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="Telefonen gik død, ___ batteriet var fladt." data-da="Telefonen gik død, fordi batteriet var fladt." data-ans="fordi">The phone died because the battery was flat.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
+  <hr>
+  <h1><span class="s" data-da="Fra Folketinget" data-gap="Fra Folketinget">From the Danish Parliament</span></h1>
+  <div class="instrbox"><span class="s" data-da="Øvelse 2. Autentiske sætninger fra Folketinget. Vælg for eller fordi." data-gap="Øvelse 2. Autentiske sætninger fra Folketinget. Vælg for eller fordi.">Exercise 2. Authentic sentences from the Danish Parliament. Choose for or fordi.</span></div>
+  <p class="item"><span class="s" data-k="21" data-gap="Mere retvisende ville det nok være at sige frarivning, ___ det er det, der foregår." data-da="Mere retvisende ville det nok være at sige frarivning, for det er det, der foregår." data-ans="for">It would probably be more accurate to say &quot;frarivning&quot; (tearing away), because that is what is going on.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 4.2.2025, kl. 13:28 · Carl Valentin (SF)</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="Lige nu vil vi opleve forsinkelser, ___ vi simpelt hen ikke producerer hurtigt nok." data-da="Lige nu vil vi opleve forsinkelser, fordi vi simpelt hen ikke producerer hurtigt nok." data-ans="fordi">Right now we will experience delays because we simply do not produce fast enough.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 18.2.2025, kl. 13:48 · Mette Frederiksen (statsminister)</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="Det synes jeg at vi skal holde fast i, ___ det er et helt grundlæggende princip i dansk strafferet." data-da="Det synes jeg at vi skal holde fast i, for det er et helt grundlæggende princip i dansk strafferet." data-ans="for">I think we should hold on to that, because it is a completely fundamental principle in Danish criminal law.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 8.1.2025, kl. 13:16 · Peter Hummelgaard (justitsminister)</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="Mennesker spiser kød, ___ de har lyst til at spise kød." data-da="Mennesker spiser kød, fordi de har lyst til at spise kød." data-ans="fordi">People eat meat because they want to eat meat.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 4.2.2025, kl. 14:22 · Kristian Bøgsted (DD)</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="Nej, ___ jeg kan jo ikke garantere, at jeg er transportminister i 2030." data-da="Nej, for jeg kan jo ikke garantere, at jeg er transportminister i 2030." data-ans="for">No, because I cannot guarantee, of course, that I will be transport minister in 2030.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 8.1.2025, kl. 13:39 · Thomas Danielsen (transportminister)</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="Det er, ___ man skal kunne krydse landet hurtigst muligt." data-da="Det er, fordi man skal kunne krydse landet hurtigst muligt." data-ans="fordi">It is because one must be able to cross the country as fast as possible.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 8.1.2025, kl. 13:45 · Thomas Danielsen (transportminister)</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="Altså, det sidste er jo indlysende noget pjat og noget hykleri. ___ når vi laver et forslag til en finanslov, er der selvfølgelig mange punkter med." data-da="Altså, det sidste er jo indlysende noget pjat og noget hykleri. For når vi laver et forslag til en finanslov, er der selvfølgelig mange punkter med." data-ans="For">Well, the last point is obviously nonsense and hypocrisy. Because when we make a proposal for a budget, it naturally includes many items.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 11.12.2024, kl. 08:51 · Rasmus Jarlov (KF)</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="Jeg tror så i øvrigt, det ville give billigere energipriser, ___ gaspriserne og kvotepriserne stiger." data-da="Jeg tror så i øvrigt, det ville give billigere energipriser, fordi gaspriserne og kvotepriserne stiger." data-ans="fordi">Incidentally, I believe it would give cheaper energy prices, because gas prices and quota prices are rising.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 18.2.2025, kl. 14:25 · Martin Lidegaard (RV)</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="Det ville være forfejlet, mener jeg, kun at se på asbest, ___ der er også en lang række andre alvorlige forureninger." data-da="Det ville være forfejlet, mener jeg, kun at se på asbest, for der er også en lang række andre alvorlige forureninger." data-ans="for">It would be misguided, in my view, to look only at asbestos, because there are also many other serious pollutants.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 18.2.2025, kl. 17:33 · Magnus Heunicke (miljøminister)</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="Og når jeg slår ned på det med lønnen, er det, ___ jeg selv mener, at pædagoger har været lønnet for lavt." data-da="Og når jeg slår ned på det med lønnen, er det, fordi jeg selv mener, at pædagoger har været lønnet for lavt." data-ans="fordi">And when I focus on the pay, it is because I myself believe that childcare workers have been paid too little.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 8.1.2025, kl. 13:58 · Mattias Tesfaye (børne- og undervisningsminister)</span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="Det er et sundt princip, ___ ellers afholder man omkostninger til en kunde, der ikke er forpligtet til at bruge det." data-da="Det er et sundt princip, for ellers afholder man omkostninger til en kunde, der ikke er forpligtet til at bruge det." data-ans="for">It is a sound principle, because otherwise one incurs costs for a customer who is not obliged to use it.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 22.1.2025, kl. 14:10 · Lars Aagaard (klima-, energi- og forsyningsminister)</span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="Det gjorde de, ___ der var noget, der var vigtigere end os selv [...]" data-da="Det gjorde de, fordi der var noget, der var vigtigere end os selv [...]" data-ans="fordi">They did it because there was something that was more important than ourselves [...]</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 1.10.2024, kl. 12:40 · Mette Frederiksen (statsminister), opening speech</span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="I øvrigt vil jeg lige skrive mig det, spørgeren siger, bag øret, ___ vi har også en bilateral dialog med KL." data-da="I øvrigt vil jeg lige skrive mig det, spørgeren siger, bag øret, for vi har også en bilateral dialog med KL." data-ans="for">Incidentally, I will make a note of what the questioner says, because we also have a bilateral dialogue with KL (Local Government Denmark).</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 22.1.2025, kl. 14:17 · Lars Aagaard (klima-, energi- og forsyningsminister)</span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="Vi kan jo ikke bare begrænse menneskers mulighed for at finde sig en ny karrierevej, alene ___ de har været embedsfolk." data-da="Vi kan jo ikke bare begrænse menneskers mulighed for at finde sig en ny karrierevej, alene fordi de har været embedsfolk." data-ans="fordi">We cannot simply limit people&#x27;s opportunity to find a new career path solely because they have been civil servants.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 25.2.2025, kl. 13:52 · Steffen Larsen (LA)</span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="Nej, ikke nødvendigvis, ___ jeg mener faktisk, at der var mange gode områder." data-da="Nej, ikke nødvendigvis, for jeg mener faktisk, at der var mange gode områder." data-ans="for">No, not necessarily, because I actually think there were many good areas.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 8.1.2025, kl. 16:04 · Katrine Daugaard (LA)</span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="Ja, det er det, og når PFAS er et så stort problem, så er det jo, ___ det er det, der hedder evighedskemikalier." data-da="Ja, det er det, og når PFAS er et så stort problem, så er det jo, fordi det er det, der hedder evighedskemikalier." data-ans="fordi">Yes, it is, and when PFAS is such a big problem, it is, of course, because it is what are called forever chemicals.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 8.1.2025, kl. 13:34 · Magnus Heunicke (miljøminister)</span></p>
+  <p class="item"><span class="s" data-k="37" data-gap="Det var dilemmafyldt, ___ aftalen indeholder uden tvivl gode elementer, altså f.eks. den her arealfond." data-da="Det var dilemmafyldt, for aftalen indeholder uden tvivl gode elementer, altså f.eks. den her arealfond." data-ans="for">It was full of dilemmas, because the agreement undoubtedly contains good elements, for example this land fund.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 11.12.2024, kl. 13:15 · Pelle Dragsted (EL)</span></p>
+  <p class="item"><span class="s" data-k="38" data-gap="Det gør de ikke på det sociale område, ___ kvaliteten er så specifik." data-da="Det gør de ikke på det sociale område, fordi kvaliteten er så specifik." data-ans="fordi">They don&#x27;t do that in the social field, because the quality is so specific.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 22.1.2025, kl. 15:03 · Camilla Fabricius (S)</span></p>
+  <p class="item"><span class="s" data-k="39" data-gap="Det ser vi i Danmarksdemokraterne frem til, ___ vi kommer til at være imod dem, i alle kommuner alle steder." data-da="Det ser vi i Danmarksdemokraterne frem til, for vi kommer til at være imod dem, i alle kommuner alle steder." data-ans="for">We in the Denmark Democrats look forward to that, because we will be against them, in all municipalities, everywhere.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 11.12.2024, kl. 11:41 · Kim Edberg Andersen (DD)</span></p>
+  <p class="item"><span class="s" data-k="40" data-gap="Når jeg har fremsat det her beslutningsforslag, er det, ___ jeg faktisk mener, at det er ekstremt vigtigt." data-da="Når jeg har fremsat det her beslutningsforslag, er det, fordi jeg faktisk mener, at det er ekstremt vigtigt." data-ans="fordi">When I have put forward this motion, it is because I actually think that it is extremely important.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 4.2.2025, kl. 14:34 · Kristian Bøgsted (DD)</span></p>
+  <p class="item"><span class="s" data-k="41" data-gap="Det kunne jeg godt tænke mig at få en forklaring på, ___ det hænger simpelt hen ikke sammen." data-da="Det kunne jeg godt tænke mig at få en forklaring på, for det hænger simpelt hen ikke sammen." data-ans="for">I would like to get an explanation of that, because it simply does not add up.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 8.1.2025, kl. 17:43 · Gunvor Wibroe (S)</span></p>
+  <p class="item"><span class="s" data-k="42" data-gap="Så altså, vi kan ikke støtte forslaget, også ___ vi sådan set er overbevist om, at det ikke vil virke." data-da="Så altså, vi kan ikke støtte forslaget, også fordi vi sådan set er overbevist om, at det ikke vil virke." data-ans="fordi">So, well, we cannot support the proposal, also because we are actually convinced that it will not work.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 4.2.2025, kl. 15:33 · Morten Dahlin (minister for byer og landdistrikter)</span></p>
+  <p class="item"><span class="s" data-k="43" data-gap="Derfor synes vi, det er fantastisk, at de er personbundne, ___ man ved ikke, hvad livet kan bringe." data-da="Derfor synes vi, det er fantastisk, at de er personbundne, for man ved ikke, hvad livet kan bringe." data-ans="for">That is why we think it is fantastic that they are tied to the person, because you never know what life may bring.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 8.1.2025, kl. 17:51 · Rosa Eriksen (M)</span></p>
+  <p class="item"><span class="s" data-k="44" data-gap="Jeg vil bare understrege, at når jeg siger hastværk, er det jo ikke, ___ det på den måde skal jappes igennem." data-da="Jeg vil bare understrege, at når jeg siger hastværk, er det jo ikke, fordi det på den måde skal jappes igennem." data-ans="fordi">I just want to stress that when I say haste, it is of course not because it should be rushed through in that way.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 4.2.2025, kl. 15:17 · Kristian Bøgsted (DD)</span></p>
+  <p class="item"><span class="s" data-k="45" data-gap="Det er sådan set ligegyldigt, ___ det er jo en særlig situation." data-da="Det er sådan set ligegyldigt, for det er jo en særlig situation." data-ans="for">It is actually irrelevant, because it is, after all, a special situation.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 8.1.2025, kl. 18:13 · Carl Valentin (SF)</span></p>
+  <p class="item"><span class="s" data-k="46" data-gap="Altså, jeg tror ikke på, at tallet er blevet halveret, bare ___ Enhedslisten har taget sagen op." data-da="Altså, jeg tror ikke på, at tallet er blevet halveret, bare fordi Enhedslisten har taget sagen op." data-ans="fordi">Well, I don&#x27;t believe that the number has been halved just because the Red-Green Alliance has taken up the issue.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 5.2.2025, kl. 14:46 · Rosa Lund (EL)</span></p>
+  <p class="item"><span class="s" data-k="47" data-gap="Så der er lidt ubalance i dialogen her, ___ hr. Martin Lidegaard ved ganske enkelt mere om det her, end jeg gør." data-da="Så der er lidt ubalance i dialogen her, for hr. Martin Lidegaard ved ganske enkelt mere om det her, end jeg gør." data-ans="for">So there is a little imbalance in the dialogue here, because Mr Martin Lidegaard simply knows more about this than I do.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 18.2.2025, kl. 14:23 · Mette Frederiksen (statsminister)</span></p>
+  <p class="item"><span class="s" data-k="48" data-gap="Nu bliver mine udsagn ikke forkerte, ___ De Radikales ordfører mener, at de er forkerte." data-da="Nu bliver mine udsagn ikke forkerte, fordi De Radikales ordfører mener, at de er forkerte." data-ans="fordi">My statements do not become wrong because the Social Liberals&#x27; spokesperson thinks they are wrong.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 29.1.2025, kl. 15:38 · Kris Jensen Skriver (S)</span></p>
+  <p class="item"><span class="s" data-k="49" data-gap="Det, vi rigtig gerne vil have, er, at vi sætter massivt ind der, hvor vi har problemerne. ___ selvfølgelig har vi problemer, både med arbejdsmiljø og også med forhold, der ikke er okay." data-da="Det, vi rigtig gerne vil have, er, at vi sætter massivt ind der, hvor vi har problemerne. For selvfølgelig har vi problemer, både med arbejdsmiljø og også med forhold, der ikke er okay." data-ans="For">What we would really like is for us to make a massive effort where we have the problems. Because of course we have problems, both with the working environment and with conditions that are not okay.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 11.12.2024, kl. 11:36 · Charlotte Bagge Hansen (M)</span></p>
+  <p class="item"><span class="s" data-k="50" data-gap="Og det er, ___ det betyder noget, at man har en pædagoguddannelse." data-da="Og det er, fordi det betyder noget, at man har en pædagoguddannelse." data-ans="fordi">And that is because it matters that one has a degree in pedagogy (childcare).</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 8.1.2025, kl. 15:16 · Lotte Rod (RV)</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="All English" aria-label="All English"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="All Danish" aria-label="All Danish"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="whyBtn" onclick="showG('why')">For / fordi?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  // new order on every visit, separately within each exercise (1-20 and 21-50)
+  (function () {
+    var all = [].slice.call(document.querySelectorAll('p.item'));
+    [all.filter(function (p) { return +p.querySelector('.s').dataset.k <= 20; }),
+     all.filter(function (p) { return +p.querySelector('.s').dataset.k > 20; })].forEach(function (grp) {
+      var slots = grp.map(function (p) { var m = document.createComment(''); p.before(m); return m; });
+      var mixed = grp.slice();
+      for (var i = mixed.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = mixed[i]; mixed[i] = mixed[j]; mixed[j] = t; }
+      slots.forEach(function (m, i) { m.replaceWith(mixed[i]); });
+    });
+  })();
+
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(el.dataset.en, true);
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "why": [
+   "Clause 1 expresses: [[a conclusion]]. The speaker did not see the rain; he concludes it.",
+   "[[for]]: \"gaden er våd\" is the evidence for the conclusion, given to the listener.",
+   "Not [[fordi]]: a wet street cannot cause rain, and \"fordi\" would say exactly that.",
+   "[[When \"fordi\" would be right:]] Det må have regnet i nat, fordi der kom en kold front ind fra vest. (It must have rained last night, because a cold front came in from the west.) — Here the second clause gives the cause of the rain, not the evidence for the conclusion."
+  ],
+  "mood": [
+   "[[Clause 1:]] Det må have regnet i nat — [[subjunctive (unverified: a conclusion)]]",
+   "[[Clause 2:]] for gaden er våd — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Det må have regnet i nat — [[internal (det = the weather: the energy stays within the weather)]]",
+   "[[Clause 2:]] for gaden er våd — [[passive (the rain, from outside, has physically changed the street)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Det må have regnet i nat — [[synoptic past, inferential]]",
+   "[[Clause 2:]] for gaden er våd — [[situational, evidential]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Det må have regnet i nat",
+   "[[Clause 2:]] for gaden er våd",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for saying clause 1]] (for)"
+  ],
+  "pos": [
+   [
+    "Det",
+    "pronoun"
+   ],
+   [
+    "må",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "regnet",
+    "participle"
+   ],
+   [
+    "i",
+    "preposition"
+   ],
+   [
+    "nat",
+    "noun"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "gaden",
+    "noun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "våd",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Det · [[Verb:]] må have regnet · [[Adverb:]] i nat",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] gaden · [[Copular verb:]] er · [[Subject predicative:]] våd"
+  ]
+ },
+ "2": {
+  "why": [
+   "Clause 1 expresses: [[an occurrence (a change)]].",
+   "[[fordi]]: the sun is the cause of the melting.",
+   "Not [[for]]: nothing here is a claim, request or question that needs backing. The speaker reports cause and effect.",
+   "[[When \"for\" would be right:]] Isen smeltede, for jeg så det selv. (The ice melted, because I saw it myself.) — Here the second clause gives the speaker's grounds for saying it: he saw it himself."
+  ],
+  "mood": [
+   "[[Clause 1:]] Isen smeltede — [[indicative]]",
+   "[[Clause 2:]] fordi solen skinnede hele dagen — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Isen smeltede — [[passive (the sun's energy, from outside, physically changes the ice)]]",
+   "[[Clause 2:]] fordi solen skinnede hele dagen — [[active (the sun's energy leaves it and does not return)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Isen smeltede — [[synoptic past, transformative]]",
+   "[[Clause 2:]] fordi solen skinnede hele dagen — [[synoptic past, durative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Isen smeltede",
+   "[[Clause 2:]] fordi solen skinnede hele dagen",
+   "[[Relationship 1–2:]] [[causal: clause 2 gives the cause of clause 1]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Isen",
+    "noun"
+   ],
+   [
+    "smeltede",
+    "verb"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "solen",
+    "noun"
+   ],
+   [
+    "skinnede",
+    "verb"
+   ],
+   [
+    "hele",
+    "adjective"
+   ],
+   [
+    "dagen",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Isen · [[Verb:]] smeltede",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] solen · [[Verb:]] skinnede · [[Adverb:]] hele dagen"
+  ]
+ },
+ "3": {
+  "why": [
+   "Clause 1 expresses: [[advice]] to the listener.",
+   "[[for]]: the cold evening is the reason given to the listener for following the advice.",
+   "Not [[fordi]]: \"fordi\" gives the cause of an occurrence, but no jacket has been taken. There is only advice, and advice is backed with reasons, not caused.",
+   "[[When \"fordi\" would be right:]] Tag en jakke med, ikke fordi det er pænt, men fordi det bliver koldt i aften. (Take a jacket with you, not because it looks nice, but because it will be cold this evening.) — With \"ikke ... men\" the speaker contrasts two causes of the act he asks for. Only \"fordi\" can be focused like this."
+  ],
+  "mood": [
+   "[[Clause 1:]] Tag en jakke med — [[subjunctive (advice: a suggestion, unverified)]]",
+   "[[Clause 2:]] for det bliver koldt i aften — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Tag en jakke med — [[receptive (advice to \"you\": the subject receives it)]]",
+   "[[Clause 2:]] for det bliver koldt i aften — [[internal (det = the weather: the energy stays within the weather)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Tag en jakke med — [[prospective, advisory]]",
+   "[[Clause 2:]] for det bliver koldt i aften — [[prospective, predictive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Tag en jakke med",
+   "[[Clause 2:]] for det bliver koldt i aften",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the advice]] (for)"
+  ],
+  "pos": [
+   [
+    "Tag",
+    "verb"
+   ],
+   [
+    "en",
+    "article"
+   ],
+   [
+    "jakke",
+    "noun"
+   ],
+   [
+    "med",
+    "adverb"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "bliver",
+    "verb"
+   ],
+   [
+    "koldt",
+    "adjective"
+   ],
+   [
+    "i",
+    "preposition"
+   ],
+   [
+    "aften",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject (implied):]] du · [[Verb:]] Tag · [[Direct object:]] en jakke · [[Adverb:]] med",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] det · [[Copular verb:]] bliver · [[Subject predicative:]] koldt · [[Adverb:]] i aften"
+  ]
+ },
+ "4": {
+  "why": [
+   "Clause 1 expresses: [[a question about a cause]].",
+   "[[Fordi]]: the answer gives the cause of being late.",
+   "Not [[for]]: a \"for\" clause can never stand alone as an answer to \"hvorfor?\".",
+   "[[When \"For\" would be right:]] Hvorfor kommer du så sent? For mødet begyndte for en time siden. (Why are you so late? Because the meeting started an hour ago.) — Here the second clause is not an answer. It gives the speaker's grounds for asking (a reproach)."
+  ],
+  "mood": [
+   "[[Clause 1:]] Hvorfor kommer du så sent — [[indicative]]",
+   "[[Clause 2:]] Fordi bussen holdt stille i en halv time — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Hvorfor kommer du så sent — [[active (coming: the subject's own movement)]]",
+   "[[Clause 2:]] Fordi bussen holdt stille i en halv time — [[internal (standing still is no action: the energy stays in the bus)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Hvorfor kommer du så sent — [[situational, inquisitive]]",
+   "[[Clause 2:]] Fordi bussen holdt stille i en halv time — [[synoptic past, durative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Hvorfor kommer du så sent",
+   "[[Clause 2:]] Fordi bussen holdt stille i en halv time",
+   "[[Relationship 1–2:]] [[causal: clause 2 answers the question in clause 1]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Hvorfor",
+    "adverb (interrogative)"
+   ],
+   [
+    "kommer",
+    "verb"
+   ],
+   [
+    "du",
+    "pronoun"
+   ],
+   [
+    "så",
+    "adverb"
+   ],
+   [
+    "sent",
+    "adverb"
+   ],
+   [
+    "Fordi",
+    "conjunction"
+   ],
+   [
+    "bussen",
+    "noun"
+   ],
+   [
+    "holdt",
+    "verb"
+   ],
+   [
+    "stille",
+    "adverb"
+   ],
+   [
+    "i",
+    "preposition"
+   ],
+   [
+    "en",
+    "article"
+   ],
+   [
+    "halv",
+    "adjective"
+   ],
+   [
+    "time",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] Hvorfor · [[Verb:]] kommer · [[Subject:]] du · [[Adverb:]] så sent",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] Fordi · [[Subject:]] bussen · [[Verb:]] holdt · [[Adverb:]] stille · [[Adverb:]] i en halv time"
+  ]
+ },
+ "5": {
+  "why": [
+   "Clause 1 expresses: [[a question]] (an invitation is on its way).",
+   "[[for]]: the tickets are the speaker's grounds for asking.",
+   "Not [[fordi]]: it would say that the tickets cause what the listener is doing this evening, which makes no sense.",
+   "[[When \"fordi\" would be right:]] Jeg spørger, fordi jeg har to billetter til teatret. (I am asking because I have two tickets for the theatre.) — The first clause had to change. \"Hvad laver du i aften\" asks about the listener's evening, and the tickets cannot be the cause of what the listener does. So \"fordi\" needs a clause about an occurrence the tickets can cause: here, the asking itself."
+  ],
+  "mood": [
+   "[[Clause 1:]] Hvad laver du i aften — [[indicative]]",
+   "[[Clause 2:]] for jeg har to billetter til teatret — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Hvad laver du i aften — [[active (doing: the energy leaves the subject)]]",
+   "[[Clause 2:]] for jeg har to billetter til teatret — [[middle (possession: comes from social interaction and returns to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Hvad laver du i aften — [[prospective, inquisitive]]",
+   "[[Clause 2:]] for jeg har to billetter til teatret — [[situational, possessive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Hvad laver du i aften",
+   "[[Clause 2:]] for jeg har to billetter til teatret",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for asking]] (for)"
+  ],
+  "pos": [
+   [
+    "Hvad",
+    "pronoun"
+   ],
+   [
+    "laver",
+    "verb"
+   ],
+   [
+    "du",
+    "pronoun"
+   ],
+   [
+    "i",
+    "preposition"
+   ],
+   [
+    "aften",
+    "noun"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "har",
+    "verb"
+   ],
+   [
+    "to",
+    "adjective (numerical)"
+   ],
+   [
+    "billetter",
+    "noun"
+   ],
+   [
+    "til",
+    "preposition"
+   ],
+   [
+    "teatret",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Direct object:]] Hvad · [[Verb:]] laver · [[Subject:]] du · [[Adverb:]] i aften",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] jeg · [[Verb:]] har · [[Direct object:]] to billetter til teatret"
+  ]
+ },
+ "6": {
+  "why": [
+   "Clause 1 expresses: [[an occurrence]] (staying at home).",
+   "[[fordi]]: not wanting to go out is the cause of staying at home.",
+   "Form: \"fordi vi ikke havde\" = CSAV (conjunction, subject, adverb, verb). With \"for\" it would have to be \"for vi havde ikke\" = CSVA.",
+   "[[When \"for\" would be right:]] Vi blev hjemme, for det kan naboen bekræfte. (We stayed at home, because the neighbour can confirm it.) — Here the second clause gives the evidence for the claim, not the cause of staying at home."
+  ],
+  "mood": [
+   "[[Clause 1:]] Vi blev hjemme — [[indicative]]",
+   "[[Clause 2:]] fordi vi ikke havde lyst til at gå ud — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Vi blev hjemme — [[internal (staying is no action: the energy stays in the subject)]]",
+   "[[Clause 2:]] fordi vi ikke havde lyst til at gå ud — [[internal (a feeling: the energy never leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Vi blev hjemme — [[synoptic past]]",
+   "[[Clause 2:]] fordi vi ikke havde lyst til at gå ud — [[synoptic past, privative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Vi blev hjemme",
+   "[[Clause 2:]] fordi vi ikke havde lyst til at gå ud",
+   "[[Relationship 1–2:]] [[causal: clause 2 gives the cause of clause 1]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Vi",
+    "pronoun"
+   ],
+   [
+    "blev",
+    "verb"
+   ],
+   [
+    "hjemme",
+    "adverb"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "havde",
+    "verb"
+   ],
+   [
+    "lyst",
+    "noun"
+   ],
+   [
+    "til",
+    "preposition"
+   ],
+   [
+    "at",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "gå",
+    "noun (infinitive)"
+   ],
+   [
+    "ud",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Vi · [[Verb:]] blev · [[Adverb:]] hjemme",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] vi · [[Adverb:]] ikke · [[Verb:]] havde · [[Direct object:]] lyst til at gå ud"
+  ]
+ },
+ "7": {
+  "why": [
+   "Clause 1 expresses: [[a conclusion]] (\"nok\": a guess).",
+   "[[for]]: the dark windows are the evidence for the guess.",
+   "Not [[fordi]]: dark windows do not cause his absence.",
+   "Form: \"for der er ikke lys\" = CAVAS (conjunction, adverb, verb, adverb, subject). With \"fordi\" it would be \"fordi der ikke er lys\" = CAAVS.",
+   "[[When \"fordi\" would be right:]] Han er nok ikke hjemme, fordi han er på arbejde. (He is probably not at home, because he is at work.) — Here the second clause gives the (guessed) cause of his absence, not the evidence for the guess."
+  ],
+  "mood": [
+   "[[Clause 1:]] Han er nok ikke hjemme — [[subjunctive (unverified: a guess)]]",
+   "[[Clause 2:]] for der er ikke lys i vinduerne — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Han er nok ikke hjemme — [[internal (being somewhere: the energy stays in the subject)]]",
+   "[[Clause 2:]] for der er ikke lys i vinduerne — [[internal (existence: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Han er nok ikke hjemme — [[synoptic, inferential, privative]]",
+   "[[Clause 2:]] for der er ikke lys i vinduerne — [[situational, evidential, privative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Han er nok ikke hjemme",
+   "[[Clause 2:]] for der er ikke lys i vinduerne",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for saying clause 1]] (for)"
+  ],
+  "pos": [
+   [
+    "Han",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "nok",
+    "adverb"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "hjemme",
+    "adverb"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "der",
+    "adverb (place: presence)"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "lys",
+    "noun"
+   ],
+   [
+    "i",
+    "preposition"
+   ],
+   [
+    "vinduerne",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Han · [[Verb:]] er · [[Adverb:]] nok · [[Adverb:]] ikke · [[Adverb:]] hjemme",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Adverb:]] der · [[Verb:]] er · [[Adverb:]] ikke · [[Subject:]] lys · [[Adverb:]] i vinduerne"
+  ]
+ },
+ "8": {
+  "why": [
+   "Clause 2 expresses: [[an occurrence]] (taking a taxi).",
+   "[[Fordi]]: the cancelled train is the cause of taking a taxi.",
+   "Not [[for]]: a \"for\" clause can never come first. A clause placed first can only be \"fordi\".",
+   "[[When \"for\" would be right:]] Vi tog en taxa, for toget var aflyst. (We took a taxi, because the train was cancelled.) — The order had to change, because a \"for\" clause can never come first. The clauses stay the same. Said as a defence of the decision to the listener (for example, to someone who complains about the cost), the clause takes \"for\"."
+  ],
+  "mood": [
+   "[[Clause 1:]] Fordi toget var aflyst — [[indicative]]",
+   "[[Clause 2:]] tog vi en taxa — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Fordi toget var aflyst — [[passive (cancelled: a change of status from outside)]]",
+   "[[Clause 2:]] tog vi en taxa — [[active (taking a taxi: their own act, complete when they get in)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Fordi toget var aflyst — [[synoptic past]]",
+   "[[Clause 2:]] tog vi en taxa — [[synoptic past, consequential]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Fordi toget var aflyst",
+   "[[Clause 2:]] tog vi en taxa",
+   "[[Relationship 1–2:]] [[causal: clause 1 gives the cause of clause 2]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Fordi",
+    "conjunction"
+   ],
+   [
+    "toget",
+    "noun"
+   ],
+   [
+    "var",
+    "verb"
+   ],
+   [
+    "aflyst",
+    "participle"
+   ],
+   [
+    "tog",
+    "verb"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "en",
+    "article"
+   ],
+   [
+    "taxa",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Conjunction (joins the clauses):]] Fordi · [[Subject:]] toget · [[Verb:]] var aflyst",
+   "[[Clause 2]] — [[Verb:]] tog · [[Subject:]] vi · [[Direct object:]] en taxa"
+  ]
+ },
+ "9": {
+  "why": [
+   "Clause 1 expresses: [[a command]] to the listener.",
+   "[[for]]: the departing train is the reason given to the listener for hurrying.",
+   "Not [[fordi]]: no hurrying has happened yet, so there is no occurrence whose cause could be given. There is only a command, backed with a reason.",
+   "[[When \"fordi\" would be right:]] Skynd dig, ikke fordi jeg siger det, men fordi toget kører om fem minutter. (Hurry up, not because I say so, but because the train leaves in five minutes.) — With \"ikke ... men\" the speaker contrasts two causes of the act he asks for. Only \"fordi\" can be focused like this."
+  ],
+  "mood": [
+   "[[Clause 1:]] Skynd dig — [[imperative (a command)]]",
+   "[[Clause 2:]] for toget kører om fem minutter — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Skynd dig — [[receptive (a command: the subject \"you\" receives it)]]",
+   "[[Clause 2:]] for toget kører om fem minutter — [[active (the train's energy leaves it as it moves)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Skynd dig — [[immediate, urgent]]",
+   "[[Clause 2:]] for toget kører om fem minutter — [[prospective, scheduled]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Skynd dig",
+   "[[Clause 2:]] for toget kører om fem minutter",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the command]] (for)"
+  ],
+  "pos": [
+   [
+    "Skynd",
+    "verb"
+   ],
+   [
+    "dig",
+    "pronoun"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "toget",
+    "noun"
+   ],
+   [
+    "kører",
+    "verb"
+   ],
+   [
+    "om",
+    "preposition"
+   ],
+   [
+    "fem",
+    "adjective (numerical)"
+   ],
+   [
+    "minutter",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject (implied):]] du · [[Verb:]] Skynd · [[Direct object:]] dig",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] toget · [[Verb:]] kører · [[Adverb:]] om fem minutter"
+  ]
+ },
+ "10": {
+  "why": [
+   "Clause 1 expresses: [[an occurrence]] (being fired).",
+   "[[fordi]]: coming late every day is the cause of the firing.",
+   "Form: \"fordi han altid kom\" = CSAV. With \"for\" it would have to be \"for han kom altid\" = CSVA.",
+   "The second \"for\" (\"for sent\") is not a conjunction. It is an adverb of degree: too late.",
+   "[[When \"for\" would be right:]] Han blev fyret, for det stod i avisen. (He was fired, because it was in the newspaper.) — Here the second clause gives the evidence for the claim, not the cause of the firing."
+  ],
+  "mood": [
+   "[[Clause 1:]] Han blev fyret — [[indicative]]",
+   "[[Clause 2:]] fordi han altid kom for sent — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Han blev fyret — [[passive (fired: a change of work status from outside)]]",
+   "[[Clause 2:]] fordi han altid kom for sent — [[active (coming: the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Han blev fyret — [[synoptic past]]",
+   "[[Clause 2:]] fordi han altid kom for sent — [[synoptic past, habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Han blev fyret",
+   "[[Clause 2:]] fordi han altid kom for sent",
+   "[[Relationship 1–2:]] [[causal: clause 2 gives the cause of clause 1]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Han",
+    "pronoun"
+   ],
+   [
+    "blev",
+    "verb"
+   ],
+   [
+    "fyret",
+    "participle"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "han",
+    "pronoun"
+   ],
+   [
+    "altid",
+    "adverb"
+   ],
+   [
+    "kom",
+    "verb"
+   ],
+   [
+    "for",
+    "adverb (degree: too)"
+   ],
+   [
+    "sent",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Han · [[Verb:]] blev fyret",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] han · [[Adverb:]] altid · [[Verb:]] kom · [[Adverb:]] for sent"
+  ]
+ },
+ "11": {
+  "why": [
+   "Sentence 1 expresses: [[a request]].",
+   "[[For]]: the forgotten wallet is the grounds for the request.",
+   "Not [[Fordi]]: a sentence that opens with \"Fordi\" reads as an answer to \"hvorfor?\". Nobody asked why, so the speaker offers grounds.",
+   "[[When \"fordi\" would be right:]] Kan du låne mig 50 kroner, ikke fordi jeg er fattig, men fordi jeg har glemt min pung derhjemme? (Can you lend me 50 kroner, not because I am poor, but because I have left my wallet at home?) — With \"ikke ... men\" the speaker contrasts two causes of his need for the money. Only \"fordi\" can be focused like this."
+  ],
+  "mood": [
+   "[[Clause 1:]] Kan du låne mig 50 kroner — [[optative (hope: a request)]]",
+   "[[Clause 2:]] For jeg har glemt min pung derhjemme — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Kan du låne mig 50 kroner — [[receptive (a request: the subject \"you\" receives it)]]",
+   "[[Clause 2:]] For jeg har glemt min pung derhjemme — [[internal (forgetting: the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Kan du låne mig 50 kroner — [[prospective, requestive]]",
+   "[[Clause 2:]] For jeg har glemt min pung derhjemme — [[perfect, situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Kan du låne mig 50 kroner",
+   "[[Clause 2:]] For jeg har glemt min pung derhjemme",
+   "[[Relationship 1–2:]] [[justificatory: sentence 2 gives the grounds for the request]] (For)"
+  ],
+  "pos": [
+   [
+    "Kan",
+    "verb"
+   ],
+   [
+    "du",
+    "pronoun"
+   ],
+   [
+    "låne",
+    "noun (infinitive)"
+   ],
+   [
+    "mig",
+    "pronoun"
+   ],
+   [
+    "50",
+    "adjective (numerical)"
+   ],
+   [
+    "kroner",
+    "noun"
+   ],
+   [
+    "For",
+    "conjunction"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "har",
+    "verb"
+   ],
+   [
+    "glemt",
+    "participle"
+   ],
+   [
+    "min",
+    "pronoun"
+   ],
+   [
+    "pung",
+    "noun"
+   ],
+   [
+    "derhjemme",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Kan … låne · [[Subject:]] du · [[Indirect object:]] mig · [[Direct object:]] 50 kroner",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] For · [[Subject:]] jeg · [[Verb:]] har glemt · [[Direct object:]] min pung · [[Adverb:]] derhjemme"
+  ]
+ },
+ "12": {
+  "why": [
+   "Clause 1 expresses: [[an occurrence]] (a cancellation).",
+   "[[fordi]]: the boss's absence is the cause of the cancellation.",
+   "Form: \"fordi chefen ikke kunne\" = CSAV. With \"for\" it would have to be \"for chefen kunne ikke\" = CSVA.",
+   "[[When \"for\" would be right:]] Mødet blev aflyst, for det skrev chefen i en mail. (The meeting was cancelled, because the boss wrote so in an email.) — Here the second clause gives the evidence for the claim, not the cause of the cancellation."
+  ],
+  "mood": [
+   "[[Clause 1:]] Mødet blev aflyst — [[indicative]]",
+   "[[Clause 2:]] fordi chefen ikke kunne komme — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Mødet blev aflyst — [[passive (cancelled: a change of status from outside)]]",
+   "[[Clause 2:]] fordi chefen ikke kunne komme — [[active (coming: the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Mødet blev aflyst — [[synoptic past]]",
+   "[[Clause 2:]] fordi chefen ikke kunne komme — [[synoptic past, privative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Mødet blev aflyst",
+   "[[Clause 2:]] fordi chefen ikke kunne komme",
+   "[[Relationship 1–2:]] [[causal: clause 2 gives the cause of clause 1]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Mødet",
+    "noun"
+   ],
+   [
+    "blev",
+    "verb"
+   ],
+   [
+    "aflyst",
+    "participle"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "chefen",
+    "noun"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "kunne",
+    "verb"
+   ],
+   [
+    "komme",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Mødet · [[Verb:]] blev aflyst",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] chefen · [[Adverb:]] ikke · [[Verb:]] kunne komme"
+  ]
+ },
+ "13": {
+  "why": [
+   "Clause 1 expresses: [[a conclusion]] (\"sikkert\": a guess).",
+   "[[for]]: her silence is the evidence for the guess.",
+   "Not [[fordi]]: her silence does not cause her holiday.",
+   "Form: \"for hun har ikke svaret\" = CSVAV. With \"fordi\" it would be \"fordi hun ikke har svaret\" = CSAVV.",
+   "[[When \"fordi\" would be right:]] Hun er sikkert på ferie, fordi hun er træt af sit arbejde. (She is probably on holiday, because she is tired of her job.) — Here the second clause gives the (guessed) cause of the holiday, not the evidence for the guess."
+  ],
+  "mood": [
+   "[[Clause 1:]] Hun er sikkert på ferie — [[subjunctive (unverified: a guess)]]",
+   "[[Clause 2:]] for hun har ikke svaret på mine beskeder i en uge — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Hun er sikkert på ferie — [[internal (being somewhere: the energy stays in the subject)]]",
+   "[[Clause 2:]] for hun har ikke svaret på mine beskeder i en uge — [[active (answering: the energy leaves the subject), here negated]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Hun er sikkert på ferie — [[synoptic, inferential]]",
+   "[[Clause 2:]] for hun har ikke svaret på mine beskeder i en uge — [[perfect, durative, privative, evidential]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Hun er sikkert på ferie",
+   "[[Clause 2:]] for hun har ikke svaret på mine beskeder i en uge",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for saying clause 1]] (for)"
+  ],
+  "pos": [
+   [
+    "Hun",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "sikkert",
+    "adverb"
+   ],
+   [
+    "på",
+    "preposition"
+   ],
+   [
+    "ferie",
+    "noun"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "hun",
+    "pronoun"
+   ],
+   [
+    "har",
+    "verb"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "svaret",
+    "participle"
+   ],
+   [
+    "på",
+    "preposition"
+   ],
+   [
+    "mine",
+    "pronoun"
+   ],
+   [
+    "beskeder",
+    "noun"
+   ],
+   [
+    "i",
+    "preposition"
+   ],
+   [
+    "en",
+    "article"
+   ],
+   [
+    "uge",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Hun · [[Verb:]] er · [[Adverb:]] sikkert · [[Adverb:]] på ferie",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] hun · [[Verb:]] har … svaret · [[Adverb:]] ikke · [[Direct object:]] på mine beskeder · [[Adverb:]] i en uge"
+  ]
+ },
+ "14": {
+  "why": [
+   "Clause 1 expresses: [[an occurrence]] (not seeing the road).",
+   "[[fordi]]: the darkness is the cause of not seeing.",
+   "Form: \"fordi det stadig var\" = CSAV. With \"for\" it would have to be \"for det var stadig\" = CSVA.",
+   "[[When \"for\" would be right:]] Vi kunne ikke se vejen, for jeg sad selv ved rattet. (We could not see the road, because I was driving myself.) — Here the second clause gives the speaker's grounds for being believed: he was driving, so he knows."
+  ],
+  "mood": [
+   "[[Clause 1:]] Vi kunne ikke se vejen — [[indicative]]",
+   "[[Clause 2:]] fordi det stadig var mørkt — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Vi kunne ikke se vejen — [[receptive (seeing: the light reaches the subject)]]",
+   "[[Clause 2:]] fordi det stadig var mørkt — [[internal (a state: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Vi kunne ikke se vejen — [[synoptic past, privative]]",
+   "[[Clause 2:]] fordi det stadig var mørkt — [[synoptic past, continuative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Vi kunne ikke se vejen",
+   "[[Clause 2:]] fordi det stadig var mørkt",
+   "[[Relationship 1–2:]] [[causal: clause 2 gives the cause of clause 1]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Vi",
+    "pronoun"
+   ],
+   [
+    "kunne",
+    "verb"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "se",
+    "noun (infinitive)"
+   ],
+   [
+    "vejen",
+    "noun"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "stadig",
+    "adverb"
+   ],
+   [
+    "var",
+    "verb"
+   ],
+   [
+    "mørkt",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Vi · [[Verb:]] kunne … se · [[Adverb:]] ikke · [[Direct object:]] vejen",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] det · [[Adverb:]] stadig · [[Copular verb:]] var · [[Subject predicative:]] mørkt"
+  ]
+ },
+ "15": {
+  "why": [
+   "Clause 1 expresses: [[a request]] to the listener.",
+   "[[for]]: coming home late is the reason given to the listener for accepting the request.",
+   "Not [[fordi]]: nobody has waited or not waited yet, so there is no occurrence whose cause could be given. There is only a request, backed with a reason.",
+   "[[When \"Fordi\" would be right:]] Hvorfor skal jeg ikke vente på dig? – Fordi jeg kommer sent hjem. (Why shouldn't I wait for you? Because I will be home late.) — The listener's \"hvorfor?\" turns the request into a question about a cause, so the same clause now gives the cause and takes \"Fordi\". The request itself could also stay: \"Du skal ikke vente på mig, ikke fordi jeg er sur, men fordi jeg kommer sent hjem.\""
+  ],
+  "mood": [
+   "[[Clause 1:]] Du skal ikke vente på mig — [[optative (hope: a request)]]",
+   "[[Clause 2:]] for jeg kommer sent hjem — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Du skal ikke vente på mig — [[receptive (a request: the subject \"you\" receives it)]]",
+   "[[Clause 2:]] for jeg kommer sent hjem — [[active (coming: the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Du skal ikke vente på mig — [[prospective, requestive, privative]]",
+   "[[Clause 2:]] for jeg kommer sent hjem — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Du skal ikke vente på mig",
+   "[[Clause 2:]] for jeg kommer sent hjem",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the request]] (for)"
+  ],
+  "pos": [
+   [
+    "Du",
+    "pronoun"
+   ],
+   [
+    "skal",
+    "verb"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "vente",
+    "noun (infinitive)"
+   ],
+   [
+    "på",
+    "preposition"
+   ],
+   [
+    "mig",
+    "pronoun"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "kommer",
+    "verb"
+   ],
+   [
+    "sent",
+    "adverb"
+   ],
+   [
+    "hjem",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Du · [[Verb:]] skal … vente · [[Adverb:]] ikke · [[Direct object:]] på mig",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] jeg · [[Verb:]] kommer · [[Adverb:]] sent · [[Adverb:]] hjem"
+  ]
+ },
+ "16": {
+  "why": [
+   "Clause 1 expresses: [[an occurrence]] (not getting the job).",
+   "[[fordi]]: her Danish is the cause of not getting the job.",
+   "Form: \"fordi hun ikke talte\" = CSAV. With \"for\" it would have to be \"for hun talte ikke\" = CSVA.",
+   "[[When \"for\" would be right:]] Hun fik ikke jobbet, for hun har selv fortalt mig det. (She did not get the job, because she told me so herself.) — Here the second clause gives the evidence for the claim, not the cause of not getting the job."
+  ],
+  "mood": [
+   "[[Clause 1:]] Hun fik ikke jobbet — [[indicative]]",
+   "[[Clause 2:]] fordi hun ikke talte godt nok dansk — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Hun fik ikke jobbet — [[passive (getting a job: a change of status from outside), here negated]]",
+   "[[Clause 2:]] fordi hun ikke talte godt nok dansk — [[internal (an ability: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Hun fik ikke jobbet — [[synoptic past, privative]]",
+   "[[Clause 2:]] fordi hun ikke talte godt nok dansk — [[synoptic past, privative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Hun fik ikke jobbet",
+   "[[Clause 2:]] fordi hun ikke talte godt nok dansk",
+   "[[Relationship 1–2:]] [[causal: clause 2 gives the cause of clause 1]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Hun",
+    "pronoun"
+   ],
+   [
+    "fik",
+    "verb"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "jobbet",
+    "noun"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "hun",
+    "pronoun"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "talte",
+    "verb"
+   ],
+   [
+    "godt",
+    "adverb"
+   ],
+   [
+    "nok",
+    "adverb"
+   ],
+   [
+    "dansk",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Hun · [[Verb:]] fik · [[Adverb:]] ikke · [[Direct object:]] jobbet",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] hun · [[Adverb:]] ikke · [[Verb:]] talte · [[Adverb:]] godt nok · [[Direct object:]] dansk"
+  ]
+ },
+ "17": {
+  "why": [
+   "Clause 1 expresses: [[a suggestion]].",
+   "[[for]]: being late is the reason given for the suggestion.",
+   "Not [[fordi]]: nobody has gone yet, so there is no occurrence whose cause could be given.",
+   "Form: \"for ellers kommer vi\" = CCVS (conjunction, conjunction, verb, subject).",
+   "\"ellers\" is a conjunction: it joins clause 2 to an implied condition (hvis vi ikke går nu). The \"for\" in \"for sent\" is an adverb of degree: too late.",
+   "[[When \"fordi\" would be right:]] Vi må hellere gå nu, ikke fordi festen er kedelig, men fordi vi ellers kommer for sent. (We had better go now, not because the party is boring, but because otherwise we will be late.) — With \"ikke ... men\" the speaker contrasts two causes. Note the form: \"fordi vi ellers kommer\" = CSCV, against \"for ellers kommer vi\" = CCVS."
+  ],
+  "mood": [
+   "[[Clause 1:]] Vi må hellere gå nu — [[subjunctive (a suggestion: unverified)]]",
+   "[[Clause 2:]] for ellers kommer vi for sent — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Vi må hellere gå nu — [[active (going: the subject's own movement)]]",
+   "[[Clause 2:]] for ellers kommer vi for sent — [[active (coming: the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Vi må hellere gå nu — [[immediate, advisory]]",
+   "[[Clause 2:]] for ellers kommer vi for sent — [[prospective, consequential]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Vi må hellere gå nu",
+   "[[Clause 2:]] for ellers kommer vi for sent",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the suggestion]] (for)",
+   "ellers — [[conjunction: joins clause 2 to the implied condition \"hvis vi ikke går nu\"]]"
+  ],
+  "pos": [
+   [
+    "Vi",
+    "pronoun"
+   ],
+   [
+    "må",
+    "verb"
+   ],
+   [
+    "hellere",
+    "adverb"
+   ],
+   [
+    "gå",
+    "noun (infinitive)"
+   ],
+   [
+    "nu",
+    "adverb"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "ellers",
+    "conjunction"
+   ],
+   [
+    "kommer",
+    "verb"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "for",
+    "adverb (degree: too)"
+   ],
+   [
+    "sent",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Vi · [[Verb:]] må … gå · [[Adverb:]] hellere · [[Adverb:]] nu",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Conjunction (joins an implied condition):]] ellers · [[Verb:]] kommer · [[Subject:]] vi · [[Adverb:]] for sent"
+  ]
+ },
+ "18": {
+  "why": [
+   "Clause 1 expresses: [[a state]] (being tired).",
+   "[[fordi]]: not sleeping is the cause of the tiredness.",
+   "Form: \"fordi de ikke havde sovet\" = CSAVV. With \"for\" it would have to be \"for de havde ikke sovet\" = CSVAV.",
+   "[[When \"for\" would be right:]] Børnene var trætte, for de faldt i søvn i bilen. (The children were tired, because they fell asleep in the car.) — Here the second clause gives the evidence for the claim, not the cause of the tiredness."
+  ],
+  "mood": [
+   "[[Clause 1:]] Børnene var trætte — [[indicative]]",
+   "[[Clause 2:]] fordi de ikke havde sovet om natten — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Børnene var trætte — [[internal (a state: the energy stays in the subject)]]",
+   "[[Clause 2:]] fordi de ikke havde sovet om natten — [[internal (sleeping: the energy stays in the subject), here negated]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Børnene var trætte — [[synoptic past]]",
+   "[[Clause 2:]] fordi de ikke havde sovet om natten — [[retrospective, privative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Børnene var trætte",
+   "[[Clause 2:]] fordi de ikke havde sovet om natten",
+   "[[Relationship 1–2:]] [[causal: clause 2 gives the cause of clause 1]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Børnene",
+    "noun"
+   ],
+   [
+    "var",
+    "verb"
+   ],
+   [
+    "trætte",
+    "adjective"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "de",
+    "pronoun"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "havde",
+    "verb"
+   ],
+   [
+    "sovet",
+    "participle"
+   ],
+   [
+    "om",
+    "preposition"
+   ],
+   [
+    "natten",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Børnene · [[Copular verb:]] var · [[Subject predicative:]] trætte",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] de · [[Adverb:]] ikke · [[Verb:]] havde sovet · [[Adverb:]] om natten"
+  ]
+ },
+ "19": {
+  "why": [
+   "Clause 1 expresses: [[a conclusion]].",
+   "[[for]]: the new cars are the evidence for the conclusion.",
+   "Not [[fordi]]: buying cars does not cause his income. \"fordi\" would say exactly that.",
+   "[[When \"fordi\" would be right:]] Han må tjene godt, fordi han har en lang uddannelse. (He must earn well, because he has a long education.) — Here the second clause gives the (guessed) cause of his income, not the evidence for the conclusion."
+  ],
+  "mood": [
+   "[[Clause 1:]] Han må tjene godt — [[subjunctive (unverified: a conclusion)]]",
+   "[[Clause 2:]] for han køber en ny bil hvert år — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Han må tjene godt — [[middle (earning: his work goes out and returns to him as money)]]",
+   "[[Clause 2:]] for han køber en ny bil hvert år — [[middle (buying: possession that comes from social interaction)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Han må tjene godt — [[synoptic, inferential]]",
+   "[[Clause 2:]] for han køber en ny bil hvert år — [[habitual, evidential]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Han må tjene godt",
+   "[[Clause 2:]] for han køber en ny bil hvert år",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for saying clause 1]] (for)"
+  ],
+  "pos": [
+   [
+    "Han",
+    "pronoun"
+   ],
+   [
+    "må",
+    "verb"
+   ],
+   [
+    "tjene",
+    "noun (infinitive)"
+   ],
+   [
+    "godt",
+    "adverb"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "han",
+    "pronoun"
+   ],
+   [
+    "køber",
+    "verb"
+   ],
+   [
+    "en",
+    "article"
+   ],
+   [
+    "ny",
+    "adjective"
+   ],
+   [
+    "bil",
+    "noun"
+   ],
+   [
+    "hvert",
+    "adjective"
+   ],
+   [
+    "år",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Han · [[Verb:]] må tjene · [[Adverb:]] godt",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] han · [[Verb:]] køber · [[Direct object:]] en ny bil · [[Adverb:]] hvert år"
+  ]
+ },
+ "20": {
+  "why": [
+   "Clause 1 expresses: [[an occurrence]] (the phone dying). It is not something the speaker does to the listener.",
+   "[[fordi]]: the flat battery is the cause of the phone dying.",
+   "Not [[for]]: there is no claim, request or question here that needs backing.",
+   "Form gives no help: \"fordi batteriet var fladt\" = CSVA, the same order a \"for\" clause would have. Only the meaning decides.",
+   "[[When \"for\" would be right:]] Telefonen gik død, for skærmen blev pludselig sort. (The phone died, because the screen suddenly went black.) — Here the second clause gives the evidence for the claim (how the speaker knows), not the cause of the phone dying."
+  ],
+  "mood": [
+   "[[Clause 1:]] Telefonen gik død — [[indicative]]",
+   "[[Clause 2:]] fordi batteriet var fladt — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Telefonen gik død — [[internal (the change comes from within the phone: its own battery)]]",
+   "[[Clause 2:]] fordi batteriet var fladt — [[internal (a state: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Telefonen gik død — [[synoptic past, transformative]]",
+   "[[Clause 2:]] fordi batteriet var fladt — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Telefonen gik død",
+   "[[Clause 2:]] fordi batteriet var fladt",
+   "[[Relationship 1–2:]] [[causal: clause 2 gives the cause of clause 1]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Telefonen",
+    "noun"
+   ],
+   [
+    "gik",
+    "verb"
+   ],
+   [
+    "død",
+    "adjective"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "batteriet",
+    "noun"
+   ],
+   [
+    "var",
+    "verb"
+   ],
+   [
+    "fladt",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Telefonen · [[Copular verb:]] gik · [[Subject predicative:]] død",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] batteriet · [[Copular verb:]] var · [[Subject predicative:]] fladt"
+  ]
+ },
+ "21": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 4.2.2025, kl. 13:28 · Carl Valentin (SF)",
+   "Clause 1 expresses: [[a claim]] (a proposal for a more accurate word).",
+   "[[for]]: \"det er det, der foregår\" is the speaker's grounds for proposing the word.",
+   "Not [[fordi]]: clause 1 reports no occurrence that could have a cause. It proposes a word.",
+   "Form gives no help: \"for det er\" and \"fordi det er\" have the same order (CSV). Only the meaning decides.",
+   "[[When \"Fordi\" would be right:]] Hvorfor ville det være mere retvisende at sige frarivning? – Fordi det er det, der foregår. (Why would it be more accurate to say \"frarivning\"? – Because that is what is going on.) — The first sentence had to change: as an answer to \"hvorfor?\" the same clause takes \"Fordi\"."
+  ],
+  "mood": [
+   "[[Clause 1:]] Mere retvisende ville det nok være at sige frarivning — [[subjunctive (a proposal: unverified)]]",
+   "[[Clause 2:]] for det er det — [[indicative]]",
+   "[[Clause 3:]] der foregår — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Mere retvisende ville det nok være at sige frarivning — [[internal (a quality: no energy leaves the subject)]]",
+   "[[Clause 2:]] for det er det — [[internal (identifying)]]",
+   "[[Clause 3:]] der foregår — [[internal (happening: the energy stays within the occurrence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Mere retvisende ville det nok være at sige frarivning — [[evaluative, propositional]]",
+   "[[Clause 2:]] for det er det — [[situational, identifying]]",
+   "[[Clause 3:]] der foregår — [[situational, progressive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Mere retvisende ville det nok være at sige frarivning",
+   "at sige frarivning — [[expandable infinitive clause: the subject that \"det\" points to]]",
+   "[[Clause 2:]] for det er det",
+   "[[Clause 3:]] der foregår — [[relative clause (qualifies \"det\")]]",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for saying clause 1]] (for)"
+  ],
+  "pos": [
+   [
+    "Mere",
+    "adverb"
+   ],
+   [
+    "retvisende",
+    "adjective"
+   ],
+   [
+    "ville",
+    "verb"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "nok",
+    "adverb"
+   ],
+   [
+    "være",
+    "noun (infinitive)"
+   ],
+   [
+    "at",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "sige",
+    "noun (infinitive)"
+   ],
+   [
+    "frarivning",
+    "noun"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "der",
+    "pronoun (relative)"
+   ],
+   [
+    "foregår",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject predicative:]] Mere retvisende · [[Verb:]] ville … være · [[Subject:]] det (= at sige frarivning) · [[Adverb:]] nok",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] det · [[Copular verb:]] er · [[Subject predicative:]] det, der foregår",
+   "[[Clause 3]] — [[Subject:]] der · [[Verb:]] foregår"
+  ]
+ },
+ "22": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 18.2.2025, kl. 13:48 · Mette Frederiksen (statsminister)",
+   "Clause 1 expresses: [[an occurrence]] (delays to come).",
+   "[[fordi]]: producing too slowly is the cause of the delays.",
+   "Form: \"fordi vi simpelt hen ikke producerer\" = CSAAV. With \"for\" it would be \"for vi producerer simpelt hen ikke\" = CSVAA.",
+   "[[When \"for\" would be right:]] Lige nu vil vi opleve forsinkelser, for det har producenterne selv sagt. (Right now we will experience delays, because the producers have said so themselves.) — Here the second clause gives the evidence for the prediction, not the cause of the delays."
+  ],
+  "mood": [
+   "[[Clause 1:]] Lige nu vil vi opleve forsinkelser — [[indicative]]",
+   "[[Clause 2:]] fordi vi simpelt hen ikke producerer hurtigt nok — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Lige nu vil vi opleve forsinkelser — [[receptive (experiencing: the delays reach the subject)]]",
+   "[[Clause 2:]] fordi vi simpelt hen ikke producerer hurtigt nok — [[active (producing: the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Lige nu vil vi opleve forsinkelser — [[prospective, immediate]]",
+   "[[Clause 2:]] fordi vi simpelt hen ikke producerer hurtigt nok — [[present, privative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Lige nu vil vi opleve forsinkelser",
+   "[[Clause 2:]] fordi vi simpelt hen ikke producerer hurtigt nok",
+   "[[Relationship 1–2:]] [[causal: clause 2 gives the cause of clause 1]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Lige",
+    "adverb"
+   ],
+   [
+    "nu",
+    "adverb"
+   ],
+   [
+    "vil",
+    "verb"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "opleve",
+    "noun (infinitive)"
+   ],
+   [
+    "forsinkelser",
+    "noun"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "simpelt",
+    "adverb"
+   ],
+   [
+    "hen",
+    "adverb"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "producerer",
+    "verb"
+   ],
+   [
+    "hurtigt",
+    "adverb"
+   ],
+   [
+    "nok",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] Lige nu · [[Verb:]] vil … opleve · [[Subject:]] vi · [[Direct object:]] forsinkelser",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] vi · [[Adverb:]] simpelt hen · [[Adverb:]] ikke · [[Verb:]] producerer · [[Adverb:]] hurtigt nok"
+  ]
+ },
+ "23": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 8.1.2025, kl. 13:16 · Peter Hummelgaard (justitsminister)",
+   "Clause 1 expresses: [[an opinion]] (that we should hold on to something).",
+   "[[for]]: the principle is the grounds the speaker gives the chamber for his opinion.",
+   "Not [[fordi]]: \"fordi\" would give the cause of his thinking so, as a fact about him. He gives the listeners a reason to agree.",
+   "Form gives no help: \"for det er\" and \"fordi det er\" have the same order. Only the meaning decides.",
+   "[[When \"fordi\" would be right:]] Det synes jeg at vi skal holde fast i, også fordi borgerne forventer det. (I think we should hold on to that, also because the citizens expect it.) — With \"også\" the clause is focused as one more cause of the decision. Only \"fordi\" can be focused."
+  ],
+  "mood": [
+   "[[Clause 1:]] Det synes jeg — [[indicative]]",
+   "[[Clause 1b:]] at vi skal holde fast i [det] — [[subjunctive (a suggestion: unverified)]]",
+   "[[Clause 2:]] for det er et helt grundlæggende princip i dansk strafferet — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Det synes jeg — [[internal (an opinion: the energy stays in the subject)]]",
+   "[[Clause 1b:]] at vi skal holde fast i [det] — [[active (holding on: the energy leaves the subject)]]",
+   "[[Clause 2:]] for det er et helt grundlæggende princip i dansk strafferet — [[internal (identifying)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Det synes jeg — [[evaluative]]",
+   "[[Clause 1b:]] at vi skal holde fast i [det] — [[prospective, advisory]]",
+   "[[Clause 2:]] for det er et helt grundlæggende princip i dansk strafferet — [[general, attributive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Det synes jeg",
+   "[[Clause 1b:]] at vi skal holde fast i — [[content clause (object of \"synes\")]]",
+   "[[Clause 2:]] for det er et helt grundlæggende princip i dansk strafferet",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the opinion]] (for)"
+  ],
+  "pos": [
+   [
+    "Det",
+    "pronoun"
+   ],
+   [
+    "synes",
+    "verb"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "at",
+    "conjunction"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "skal",
+    "verb"
+   ],
+   [
+    "holde",
+    "noun (infinitive)"
+   ],
+   [
+    "fast",
+    "adverb"
+   ],
+   [
+    "i",
+    "preposition"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "et",
+    "article"
+   ],
+   [
+    "helt",
+    "adverb"
+   ],
+   [
+    "grundlæggende",
+    "adjective"
+   ],
+   [
+    "princip",
+    "noun"
+   ],
+   [
+    "i",
+    "preposition"
+   ],
+   [
+    "dansk",
+    "adjective"
+   ],
+   [
+    "strafferet",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] synes · [[Subject:]] jeg · [[Direct object:]] at vi skal holde fast i Det",
+   "[[Clause 1b]] — [[Conjunction:]] at · [[Subject:]] vi · [[Verb:]] skal holde · [[Adverb:]] fast · [[Prepositional object (fronted):]] i … Det",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] det · [[Copular verb:]] er · [[Subject predicative:]] et helt grundlæggende princip i dansk strafferet"
+  ]
+ },
+ "24": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 4.2.2025, kl. 14:22 · Kristian Bøgsted (DD)",
+   "Clause 1 expresses: [[an occurrence]] (a habit).",
+   "[[fordi]]: wanting meat is the cause of eating it.",
+   "Not [[for]]: nothing here is a claim or request that needs backing. The speaker gives cause and effect.",
+   "Form gives no help: \"fordi de har\" and \"for de har\" have the same order. Only the meaning decides.",
+   "[[When \"for\" would be right:]] Mennesker spiser kød, for det viser salgstallene. (People eat meat, because the sales figures show it.) — Here the second clause gives the evidence for the claim, not the cause of eating meat."
+  ],
+  "mood": [
+   "[[Clause 1:]] Mennesker spiser kød — [[indicative]]",
+   "[[Clause 2:]] fordi de har lyst til at spise kød — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Mennesker spiser kød — [[middle (eating: the energy goes out to the food and returns to the subject as nourishment)]]",
+   "[[Clause 2:]] fordi de har lyst til at spise kød — [[internal (a wish: the energy never leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Mennesker spiser kød — [[general, habitual]]",
+   "[[Clause 2:]] fordi de har lyst til at spise kød — [[general, volitional]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Mennesker spiser kød",
+   "[[Clause 2:]] fordi de har lyst til at spise kød",
+   "[[Relationship 1–2:]] [[causal: clause 2 gives the cause of clause 1]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Mennesker",
+    "noun"
+   ],
+   [
+    "spiser",
+    "verb"
+   ],
+   [
+    "kød",
+    "noun"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "de",
+    "pronoun"
+   ],
+   [
+    "har",
+    "verb"
+   ],
+   [
+    "lyst",
+    "noun"
+   ],
+   [
+    "til",
+    "preposition"
+   ],
+   [
+    "at",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "spise",
+    "noun (infinitive)"
+   ],
+   [
+    "kød",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Mennesker · [[Verb:]] spiser · [[Direct object:]] kød",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] de · [[Verb:]] har · [[Direct object:]] lyst til at spise kød"
+  ]
+ },
+ "25": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 8.1.2025, kl. 13:39 · Thomas Danielsen (transportminister)",
+   "\"Nej\" expresses: [[an answer]] (he will not promise).",
+   "[[for]]: the clause gives the grounds for answering \"nej\".",
+   "Not [[fordi]]: an answer is something said to the listener, not an occurrence with a cause.",
+   "Form: \"for jeg kan jo ikke\" = CSVAA. With \"fordi\" it would be \"fordi jeg jo ikke kan\" = CSAAV.",
+   "[[When \"Fordi\" would be right:]] Hvorfor svarer du nej? – Fordi jeg jo ikke kan garantere, at jeg er transportminister i 2030. (Why do you answer no? – Because I cannot guarantee, of course, that I will be transport minister in 2030.) — The question had to be added: now the answering is an occurrence the listener asks the cause of."
+  ],
+  "mood": [
+   "Nej — [[adverb (absolute negative degree, that is, zero positive extent): it qualifies the verb, said or implied]]",
+   "[[Clause 1:]] for jeg kan jo ikke garantere — [[indicative]]",
+   "[[Clause 1b:]] at jeg er transportminister i 2030 — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] for jeg kan jo ikke garantere — [[active (guaranteeing: the energy goes to the listener)]]",
+   "[[Clause 1b:]] at jeg er transportminister i 2030 — [[passive (a post: a status given from outside)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] for jeg kan jo ikke garantere — [[general, privative]]",
+   "[[Clause 1b:]] at jeg er transportminister i 2030 — [[prospective]]"
+  ],
+  "clause": [
+   "Nej — [[no clause: an adverb]]",
+   "[[Clause 1:]] for jeg kan jo ikke garantere",
+   "[[Clause 1b:]] at jeg er transportminister i 2030 — [[content clause (object of \"garantere\")]]",
+   "[[Relationship Nej–1:]] [[justificatory: clause 1 gives the grounds for answering \"nej\"]] (for)"
+  ],
+  "pos": [
+   [
+    "Nej",
+    "adverb (absolute negative degree, that is, zero positive extent)"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "kan",
+    "verb"
+   ],
+   [
+    "jo",
+    "adverb"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "garantere",
+    "noun (infinitive)"
+   ],
+   [
+    "at",
+    "conjunction"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "transportminister",
+    "noun"
+   ],
+   [
+    "i",
+    "preposition"
+   ],
+   [
+    "2030",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] jeg · [[Verb:]] kan … garantere · [[Adverb:]] jo · [[Adverb:]] ikke · [[Direct object:]] at jeg er transportminister i 2030",
+   "[[Clause 1b]] — [[Conjunction:]] at · [[Subject:]] jeg · [[Copular verb:]] er · [[Subject predicative:]] transportminister · [[Adverb:]] i 2030"
+  ]
+ },
+ "26": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 8.1.2025, kl. 13:45 · Thomas Danielsen (transportminister)",
+   "\"Det er\" expresses: [[an answer about a cause]] (det = the reason for what was asked).",
+   "[[fordi]]: the clause gives the cause.",
+   "Not [[for]]: \"for\" can never follow \"Det er\". Only \"fordi\" can be the subject predicative of \"det er\".",
+   "[[When \"for\" would be right:]] Motorvejen skal bygges, for man skal kunne krydse landet hurtigst muligt. (The motorway must be built, because one must be able to cross the country as fast as possible.) — The first clause had to change, because \"Det er\" can never take \"for\". Now the clause gives the grounds for a demand."
+  ],
+  "mood": [
+   "[[Clause 1:]] Det er — [[indicative]]",
+   "[[Clause 2:]] fordi man skal kunne krydse landet hurtigst muligt — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Det er — [[internal (identifying: det = the reason)]]",
+   "[[Clause 2:]] fordi man skal kunne krydse landet hurtigst muligt — [[passive (crossing the country by road or rail: the vehicle moves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Det er — [[explanatory]]",
+   "[[Clause 2:]] fordi man skal kunne krydse landet hurtigst muligt — [[general, prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Det er",
+   "[[Clause 2:]] fordi man skal kunne krydse landet hurtigst muligt",
+   "[[Relationship 1–2:]] [[causal: clause 2 says what the reason (det) is]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Det",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "man",
+    "pronoun"
+   ],
+   [
+    "skal",
+    "verb"
+   ],
+   [
+    "kunne",
+    "noun (infinitive)"
+   ],
+   [
+    "krydse",
+    "noun (infinitive)"
+   ],
+   [
+    "landet",
+    "noun"
+   ],
+   [
+    "hurtigst",
+    "adverb"
+   ],
+   [
+    "muligt",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Det · [[Copular verb:]] er · [[Subject predicative:]] fordi man skal kunne krydse landet hurtigst muligt",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] man · [[Verb:]] skal kunne krydse · [[Direct object:]] landet · [[Adverb:]] hurtigst muligt"
+  ]
+ },
+ "27": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 11.12.2024, kl. 08:51 · Rasmus Jarlov (KF)",
+   "Sentence 1 expresses: [[a claim]] (a strong judgement).",
+   "[[For]]: sentence 2 gives the grounds for the judgement.",
+   "Not [[Fordi]]: a sentence that opens with \"Fordi\" reads as an answer to \"hvorfor?\". Nobody asked why.",
+   "[[When \"Fordi\" would be right:]] Hvorfor er det pjat? – Fordi der selvfølgelig er mange punkter med, når vi laver et forslag til en finanslov. (Why is it nonsense? – Because there are naturally many items included when we make a proposal for a budget.) — The question had to be added: as an answer to \"hvorfor?\" the clause takes \"Fordi\". Note the form: \"der selvfølgelig er\" = AAV."
+  ],
+  "mood": [
+   "[[Clause 1:]] Altså, det sidste er jo indlysende noget pjat og noget hykleri — [[indicative]]",
+   "[[Clause 2:]] For … er der selvfølgelig mange punkter med — [[indicative]]",
+   "[[Clause 2b:]] når vi laver et forslag til en finanslov — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] det sidste er jo indlysende noget pjat og noget hykleri — [[internal (attributive: no energy leaves the subject)]]",
+   "[[Clause 2:]] For … er der selvfølgelig mange punkter med — [[internal (existence)]]",
+   "[[Clause 2b:]] når vi laver et forslag til en finanslov — [[active (making: the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] det sidste er jo indlysende noget pjat og noget hykleri — [[evaluative]]",
+   "[[Clause 2:]] For … er der selvfølgelig mange punkter med — [[general]]",
+   "[[Clause 2b:]] når vi laver et forslag til en finanslov — [[habitual, temporal]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Altså, det sidste er jo indlysende noget pjat og noget hykleri",
+   "[[Clause 2:]] For … er der selvfølgelig mange punkter med",
+   "[[Clause 2b:]] når vi laver et forslag til en finanslov — [[temporal clause]]",
+   "[[Relationship 1–2:]] [[justificatory: sentence 2 gives the grounds for the judgement]] (For)"
+  ],
+  "pos": [
+   [
+    "Altså",
+    "conjunction"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "sidste",
+    "adjective"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "jo",
+    "adverb"
+   ],
+   [
+    "indlysende",
+    "adverb"
+   ],
+   [
+    "noget",
+    "pronoun"
+   ],
+   [
+    "pjat",
+    "noun"
+   ],
+   [
+    "og",
+    "conjunction"
+   ],
+   [
+    "noget",
+    "pronoun"
+   ],
+   [
+    "hykleri",
+    "noun"
+   ],
+   [
+    "For",
+    "conjunction"
+   ],
+   [
+    "når",
+    "conjunction"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "laver",
+    "verb"
+   ],
+   [
+    "et",
+    "article"
+   ],
+   [
+    "forslag",
+    "noun"
+   ],
+   [
+    "til",
+    "preposition"
+   ],
+   [
+    "en",
+    "article"
+   ],
+   [
+    "finanslov",
+    "noun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "der",
+    "adverb (place: presence)"
+   ],
+   [
+    "selvfølgelig",
+    "adverb"
+   ],
+   [
+    "mange",
+    "adjective"
+   ],
+   [
+    "punkter",
+    "noun"
+   ],
+   [
+    "med",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Conjunction (joins to what was said before):]] Altså · [[Subject:]] det sidste · [[Copular verb:]] er · [[Adverb:]] jo · [[Adverb:]] indlysende · [[Subject predicative:]] noget pjat og noget hykleri",
+   "[[Clause 2]] — [[Conjunction (joins the sentences):]] For · [[Adverbial clause (temporal):]] når vi laver et forslag til en finanslov · [[Verb:]] er · [[Adverb:]] der · [[Adverb:]] selvfølgelig · [[Subject:]] mange punkter · [[Adverb:]] med",
+   "[[Clause 2b]] — [[Conjunction:]] når · [[Subject:]] vi · [[Verb:]] laver · [[Direct object:]] et forslag til en finanslov"
+  ]
+ },
+ "28": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 18.2.2025, kl. 14:25 · Martin Lidegaard (RV)",
+   "Clause 1b expresses: [[an occurrence]] (cheaper energy prices, as a possible outcome).",
+   "[[fordi]]: rising gas and quota prices are the cause of that outcome.",
+   "Not [[for]]: the speaker explains how the effect comes about. He does not offer evidence for \"jeg tror\".",
+   "Form gives no help: \"fordi gaspriserne … stiger\" has the same order with \"for\". Only the meaning decides.",
+   "[[When \"for\" would be right:]] Jeg tror så i øvrigt, det ville give billigere energipriser, for det viser de nyeste beregninger. (Incidentally, I believe it would give cheaper energy prices, because the latest calculations show it.) — Here the second clause gives the evidence for the belief, not the cause of the cheaper prices."
+  ],
+  "mood": [
+   "[[Clause 1:]] Jeg tror så i øvrigt — [[indicative]]",
+   "[[Clause 1b:]] det ville give billigere energipriser — [[subjunctive (unverified: a possible outcome)]]",
+   "[[Clause 2:]] fordi gaspriserne og kvotepriserne stiger — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Jeg tror så i øvrigt — [[internal (a belief: the energy stays in the subject)]]",
+   "[[Clause 1b:]] det ville give billigere energipriser — [[active (giving: the energy leaves the subject)]]",
+   "[[Clause 2:]] fordi gaspriserne og kvotepriserne stiger — [[passive (the market, from outside, changes the prices)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Jeg tror så i øvrigt — [[evaluative]]",
+   "[[Clause 1b:]] det ville give billigere energipriser — [[prospective, hypothetical]]",
+   "[[Clause 2:]] fordi gaspriserne og kvotepriserne stiger — [[present, progressive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg tror så i øvrigt",
+   "[[Clause 1b:]] det ville give billigere energipriser — [[content clause (\"at\" left out), object of \"tror\"]]",
+   "[[Clause 2:]] fordi gaspriserne og kvotepriserne stiger",
+   "[[Relationship 1b–2:]] [[causal: clause 2 gives the cause of clause 1b]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Jeg",
+    "pronoun"
+   ],
+   [
+    "tror",
+    "verb"
+   ],
+   [
+    "så",
+    "conjunction"
+   ],
+   [
+    "i",
+    "preposition"
+   ],
+   [
+    "øvrigt",
+    "adjective"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "ville",
+    "verb"
+   ],
+   [
+    "give",
+    "noun (infinitive)"
+   ],
+   [
+    "billigere",
+    "adjective"
+   ],
+   [
+    "energipriser",
+    "noun"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "gaspriserne",
+    "noun"
+   ],
+   [
+    "og",
+    "conjunction"
+   ],
+   [
+    "kvotepriserne",
+    "noun"
+   ],
+   [
+    "stiger",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Jeg · [[Verb:]] tror · [[Conjunction (joins to what was said before):]] så i øvrigt · [[Direct object:]] det ville give billigere energipriser",
+   "[[Clause 1b]] — [[Subject:]] det · [[Verb:]] ville give · [[Direct object:]] billigere energipriser",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] gaspriserne og kvotepriserne · [[Verb:]] stiger"
+  ]
+ },
+ "29": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 18.2.2025, kl. 17:33 · Magnus Heunicke (miljøminister)",
+   "Clause 1 expresses: [[an opinion]] (a way of working would be misguided).",
+   "[[for]]: the other pollutants are the grounds for the opinion.",
+   "Not [[fordi]]: the other pollutants do not cause anything to be misguided. They are the speaker's reason for saying so.",
+   "Form: \"for der er også\" = CAVC (\"også\" after the verb). With \"fordi\" it would be \"fordi der også er\" = CACV.",
+   "[[When \"fordi\" would be right:]] Det ville være forfejlet, mener jeg, kun at se på asbest, bare fordi asbest fylder mest i medierne. (It would be misguided, in my view, to look only at asbestos just because asbestos takes up the most space in the media.) — With \"bare\" the clause is focused as the (rejected) cause of such a choice. Only \"fordi\" can be focused."
+  ],
+  "mood": [
+   "[[Clause 1:]] Det ville være forfejlet … kun at se på asbest — [[subjunctive (an opinion about a hypothetical approach: unverified)]]",
+   "mener jeg — [[indicative (inserted clause)]]",
+   "[[Clause 2:]] for der er også en lang række andre alvorlige forureninger — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Det ville være forfejlet — [[internal (a quality: no energy leaves the subject)]]",
+   "mener jeg — [[internal (an opinion)]]",
+   "kun at se på asbest — [[active (looking at: the energy leaves the subject)]]",
+   "[[Clause 2:]] for der er også en lang række andre alvorlige forureninger — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Det ville være forfejlet — [[evaluative, hypothetical]]",
+   "[[Clause 2:]] for der er også en lang række andre alvorlige forureninger — [[general, cumulative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Det ville være forfejlet … kun at se på asbest",
+   "mener jeg — [[inserted clause]]",
+   "kun at se på asbest — [[expandable infinitive clause: the subject that \"det\" points to]]",
+   "[[Clause 2:]] for der er også en lang række andre alvorlige forureninger",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the opinion]] (for)"
+  ],
+  "pos": [
+   [
+    "Det",
+    "pronoun"
+   ],
+   [
+    "ville",
+    "verb"
+   ],
+   [
+    "være",
+    "noun (infinitive)"
+   ],
+   [
+    "forfejlet",
+    "adjective"
+   ],
+   [
+    "mener",
+    "verb"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "kun",
+    "adverb"
+   ],
+   [
+    "at",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "se",
+    "noun (infinitive)"
+   ],
+   [
+    "på",
+    "preposition"
+   ],
+   [
+    "asbest",
+    "noun"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "der",
+    "adverb (place: presence)"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "også",
+    "conjunction"
+   ],
+   [
+    "en",
+    "article"
+   ],
+   [
+    "lang",
+    "adjective"
+   ],
+   [
+    "række",
+    "noun"
+   ],
+   [
+    "andre",
+    "pronoun"
+   ],
+   [
+    "alvorlige",
+    "adjective"
+   ],
+   [
+    "forureninger",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Det (= kun at se på asbest) · [[Verb:]] ville … være · [[Subject predicative:]] forfejlet",
+   "[[Inserted clause]] — [[Verb:]] mener · [[Subject:]] jeg",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Adverb:]] der · [[Verb:]] er · [[Conjunction:]] også · [[Subject:]] en lang række andre alvorlige forureninger"
+  ]
+ },
+ "30": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 8.1.2025, kl. 13:58 · Mattias Tesfaye (børne- og undervisningsminister)",
+   "\"er det\" expresses: [[an explanation]] (det = the reason for his focus on pay).",
+   "[[fordi]]: the clause gives the cause of his focus.",
+   "Not [[for]]: \"for\" can never follow \"er det\".",
+   "Form: \"fordi jeg selv mener\" = CSPV (\"selv\" before the verb).",
+   "[[When \"for\" would be right:]] Jeg slår ned på det med lønnen, for pædagoger har været lønnet for lavt. (I focus on the pay, because childcare workers have been paid too little.) — The first clause had to change, because \"er det\" can never take \"for\". Now the clause gives the chamber grounds for his focus."
+  ],
+  "mood": [
+   "[[Clause 1:]] Og når jeg slår ned på det med lønnen — [[indicative]]",
+   "[[Clause 2:]] er det — [[indicative]]",
+   "[[Clause 3:]] fordi jeg selv mener — [[indicative]]",
+   "[[Clause 4:]] at pædagoger har været lønnet for lavt — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] når jeg slår ned på det med lønnen — [[active (focusing on: the energy leaves the subject)]]",
+   "[[Clause 2:]] er det — [[internal (identifying)]]",
+   "[[Clause 3:]] fordi jeg selv mener — [[internal (an opinion)]]",
+   "[[Clause 4:]] at pædagoger har været lønnet for lavt — [[passive (pay: a status given from outside)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] når jeg slår ned på det med lønnen — [[situational, temporal]]",
+   "[[Clause 2:]] er det — [[explanatory]]",
+   "[[Clause 3:]] fordi jeg selv mener — [[evaluative]]",
+   "[[Clause 4:]] at pædagoger har været lønnet for lavt — [[perfect, durative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Og når jeg slår ned på det med lønnen — [[temporal clause]]",
+   "[[Clause 2:]] er det",
+   "[[Clause 3:]] fordi jeg selv mener",
+   "[[Clause 4:]] at pædagoger har været lønnet for lavt — [[content clause (object of \"mener\")]]",
+   "[[Relationship 2–3:]] [[causal: clause 3 says what the reason (det) is]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Og",
+    "conjunction"
+   ],
+   [
+    "når",
+    "conjunction"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "slår",
+    "verb"
+   ],
+   [
+    "ned",
+    "adverb"
+   ],
+   [
+    "på",
+    "preposition"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "med",
+    "preposition"
+   ],
+   [
+    "lønnen",
+    "noun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "selv",
+    "pronoun"
+   ],
+   [
+    "mener",
+    "verb"
+   ],
+   [
+    "at",
+    "conjunction"
+   ],
+   [
+    "pædagoger",
+    "noun"
+   ],
+   [
+    "har",
+    "verb"
+   ],
+   [
+    "været",
+    "participle"
+   ],
+   [
+    "lønnet",
+    "participle"
+   ],
+   [
+    "for",
+    "adverb (degree: too)"
+   ],
+   [
+    "lavt",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Conjunction:]] Og når · [[Subject:]] jeg · [[Verb:]] slår ned på · [[Direct object:]] det med lønnen",
+   "[[Clause 2]] — [[Adverbial clause (temporal):]] Og når … lønnen · [[Copular verb:]] er · [[Subject:]] det · [[Subject predicative:]] fordi jeg selv mener …",
+   "[[Clause 3]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] jeg selv · [[Verb:]] mener · [[Direct object:]] at pædagoger har været lønnet for lavt",
+   "[[Clause 4]] — [[Conjunction:]] at · [[Subject:]] pædagoger · [[Verb:]] har været lønnet · [[Adverb:]] for lavt"
+  ]
+ },
+ "31": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 22.1.2025, kl. 14:10 · Lars Aagaard (klima-, energi- og forsyningsminister)",
+   "Clause 1 expresses: [[an evaluation]] (a sound principle).",
+   "[[for]]: the costs that would follow are the grounds for the evaluation.",
+   "Not [[fordi]]: the costs do not cause the principle to be sound. They are the reason for saying so.",
+   "Form: \"for ellers afholder man\" = CCVS. With \"fordi\" it would be \"fordi man ellers afholder\" = CSCV.",
+   "[[When \"Fordi\" would be right:]] Hvorfor er det et sundt princip? – Fordi man ellers afholder omkostninger til en kunde, der ikke er forpligtet til at bruge det. (Why is it a sound principle? – Because otherwise one incurs costs for a customer who is not obliged to use it.) — The question had to be added: as an answer to \"hvorfor?\" the clause takes \"Fordi\". Note the form: CSCV."
+  ],
+  "mood": [
+   "[[Clause 1:]] Det er et sundt princip — [[indicative]]",
+   "[[Clause 2:]] for ellers afholder man omkostninger til en kunde — [[indicative (apodosis of an implied condition: hvis man ikke følger princippet)]]",
+   "[[Clause 3:]] der ikke er forpligtet til at bruge det — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Det er et sundt princip — [[internal (a quality)]]",
+   "[[Clause 2:]] for ellers afholder man omkostninger til en kunde — [[active (paying costs: the energy, as money, leaves the subject)]]",
+   "[[Clause 3:]] der ikke er forpligtet til at bruge det — [[passive (an obligation: a status from outside), here negated]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Det er et sundt princip — [[general, evaluative]]",
+   "[[Clause 2:]] for ellers afholder man omkostninger til en kunde — [[general, consequential]]",
+   "[[Clause 3:]] der ikke er forpligtet til at bruge det — [[general, privative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Det er et sundt princip",
+   "[[Clause 2:]] for ellers afholder man omkostninger til en kunde",
+   "[[Clause 3:]] der ikke er forpligtet til at bruge det — [[relative clause (qualifies \"kunde\")]]",
+   "ellers — [[conjunction: joins clause 2 to an implied condition (hvis man ikke følger princippet)]]",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the evaluation]] (for)"
+  ],
+  "pos": [
+   [
+    "Det",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "et",
+    "article"
+   ],
+   [
+    "sundt",
+    "adjective"
+   ],
+   [
+    "princip",
+    "noun"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "ellers",
+    "conjunction"
+   ],
+   [
+    "afholder",
+    "verb"
+   ],
+   [
+    "man",
+    "pronoun"
+   ],
+   [
+    "omkostninger",
+    "noun"
+   ],
+   [
+    "til",
+    "preposition"
+   ],
+   [
+    "en",
+    "article"
+   ],
+   [
+    "kunde",
+    "noun"
+   ],
+   [
+    "der",
+    "pronoun (relative)"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "forpligtet",
+    "participle"
+   ],
+   [
+    "til",
+    "preposition"
+   ],
+   [
+    "at",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "bruge",
+    "noun (infinitive)"
+   ],
+   [
+    "det",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Det · [[Copular verb:]] er · [[Subject predicative:]] et sundt princip",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Conjunction (joins an implied condition):]] ellers · [[Verb:]] afholder · [[Subject:]] man · [[Direct object:]] omkostninger til en kunde",
+   "[[Clause 3]] — [[Subject:]] der · [[Adverb:]] ikke · [[Verb:]] er forpligtet · [[Prepositional object:]] til at bruge det"
+  ]
+ },
+ "32": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 1.10.2024, kl. 12:40 · Mette Frederiksen (statsminister), opening speech",
+   "Clause 1 expresses: [[an occurrence]] (an act in the past).",
+   "[[fordi]]: something more important than themselves is the cause, the motive, of the act.",
+   "Not [[for]]: the speaker does not back up the claim that they did it. She gives their motive.",
+   "Form gives no help: \"fordi der var noget\" and \"for der var noget\" have the same order. Only the meaning decides.",
+   "[[When \"for\" would be right:]] Det gjorde de, for det står i historiebøgerne. (They did it, because it is in the history books.) — Here the second clause gives the evidence that they did it, not their motive."
+  ],
+  "mood": [
+   "[[Clause 1:]] Det gjorde de — [[indicative]]",
+   "[[Clause 2:]] fordi der var noget — [[indicative]]",
+   "[[Clause 3:]] der var vigtigere end os selv — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Det gjorde de — [[active (doing: the energy leaves the subject)]]",
+   "[[Clause 2:]] fordi der var noget — [[internal (existence)]]",
+   "[[Clause 3:]] der var vigtigere end os selv — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Det gjorde de — [[synoptic past, recollective]]",
+   "[[Clause 2:]] fordi der var noget — [[synoptic past, motivational]]",
+   "[[Clause 3:]] der var vigtigere end os selv — [[comparative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Det gjorde de",
+   "[[Clause 2:]] fordi der var noget",
+   "[[Clause 3:]] der var vigtigere end os selv — [[relative clause (qualifies \"noget\")]]",
+   "[[Relationship 1–2:]] [[causal: clause 2 gives the cause (the motive) of clause 1]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Det",
+    "pronoun"
+   ],
+   [
+    "gjorde",
+    "verb"
+   ],
+   [
+    "de",
+    "pronoun"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "der",
+    "adverb (place: presence)"
+   ],
+   [
+    "var",
+    "verb"
+   ],
+   [
+    "noget",
+    "pronoun"
+   ],
+   [
+    "der",
+    "pronoun (relative)"
+   ],
+   [
+    "var",
+    "verb"
+   ],
+   [
+    "vigtigere",
+    "adjective"
+   ],
+   [
+    "end",
+    "conjunction"
+   ],
+   [
+    "os",
+    "pronoun"
+   ],
+   [
+    "selv",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Direct object:]] Det · [[Verb:]] gjorde · [[Subject:]] de",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Adverb:]] der · [[Verb:]] var · [[Subject:]] noget",
+   "[[Clause 3]] — [[Subject:]] der · [[Copular verb:]] var · [[Subject predicative:]] vigtigere end os selv"
+  ]
+ },
+ "33": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 22.1.2025, kl. 14:17 · Lars Aagaard (klima-, energi- og forsyningsminister)",
+   "Clause 1 expresses: [[a promise]] to the questioner.",
+   "[[for]]: the dialogue with KL is the grounds the minister offers for the promise.",
+   "Form: \"for vi har også\" = CSVC (\"også\" after the verb). With \"fordi\" it would be \"fordi vi også har\" = CSCV.",
+   "[[When \"fordi\" would be right:]] I øvrigt vil jeg lige skrive mig det, spørgeren siger, bag øret, fordi vi også har en bilateral dialog med KL. (Incidentally, I will make a note of what the questioner says, because we also have a bilateral dialogue with KL.) — The same clause with \"fordi\" gives the cause of his making the note, as a fact, instead of grounds offered to the questioner. Note the form: CSCV."
+  ],
+  "mood": [
+   "[[Clause 1:]] I øvrigt vil jeg lige skrive mig det … bag øret — [[indicative]]",
+   "[[Clause 1b:]] spørgeren siger — [[indicative]]",
+   "[[Clause 2:]] for vi har også en bilateral dialog med KL — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I øvrigt vil jeg lige skrive mig det … bag øret — [[internal (remembering: the energy stays in the subject)]]",
+   "[[Clause 1b:]] spørgeren siger — [[active (saying: the energy leaves the subject)]]",
+   "[[Clause 2:]] for vi har også en bilateral dialog med KL — [[middle (a dialogue: the energy goes out and returns)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I øvrigt vil jeg lige skrive mig det … bag øret — [[prospective, immediate]]",
+   "[[Clause 1b:]] spørgeren siger — [[situational]]",
+   "[[Clause 2:]] for vi har også en bilateral dialog med KL — [[durative, cumulative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I øvrigt vil jeg lige skrive mig det … bag øret",
+   "[[Clause 1b:]] spørgeren siger — [[relative clause (\"som\" left out), qualifies \"det\"]]",
+   "[[Clause 2:]] for vi har også en bilateral dialog med KL",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the promise]] (for)"
+  ],
+  "pos": [
+   [
+    "I",
+    "preposition"
+   ],
+   [
+    "øvrigt",
+    "adjective"
+   ],
+   [
+    "vil",
+    "verb"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "lige",
+    "adverb"
+   ],
+   [
+    "skrive",
+    "noun (infinitive)"
+   ],
+   [
+    "mig",
+    "pronoun"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "spørgeren",
+    "noun"
+   ],
+   [
+    "siger",
+    "verb"
+   ],
+   [
+    "bag",
+    "preposition"
+   ],
+   [
+    "øret",
+    "noun"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "har",
+    "verb"
+   ],
+   [
+    "også",
+    "conjunction"
+   ],
+   [
+    "en",
+    "article"
+   ],
+   [
+    "bilateral",
+    "adjective"
+   ],
+   [
+    "dialog",
+    "noun"
+   ],
+   [
+    "med",
+    "preposition"
+   ],
+   [
+    "KL",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Conjunction (joins to what was said before):]] I øvrigt · [[Verb:]] vil … skrive · [[Subject:]] jeg · [[Adverb:]] lige · [[Indirect object:]] mig · [[Direct object:]] det, spørgeren siger · [[Adverb:]] bag øret",
+   "[[Clause 1b]] — [[Subject:]] spørgeren · [[Verb:]] siger",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] vi · [[Verb:]] har · [[Conjunction:]] også · [[Direct object:]] en bilateral dialog med KL"
+  ]
+ },
+ "34": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 25.2.2025, kl. 13:52 · Steffen Larsen (LA)",
+   "Clause 1 expresses: [[an occurrence]] (a possible restriction, rejected).",
+   "[[fordi]]: having been civil servants is named as the (rejected) cause of such a restriction.",
+   "Not [[for]]: \"alene\" focuses the cause, and only \"fordi\" can be focused.",
+   "[[When \"for\" would be right:]] Vi kan jo ikke bare begrænse menneskers mulighed for at finde sig en ny karrierevej, for det ville være urimeligt. (We cannot simply limit people's opportunity to find a new career path, because it would be unreasonable.) — Here the second clause gives the grounds for saying \"we cannot\", not the cause of a restriction."
+  ],
+  "mood": [
+   "[[Clause 1:]] Vi kan jo ikke bare begrænse menneskers mulighed for at finde sig en ny karrierevej — [[indicative]]",
+   "[[Clause 2:]] alene fordi de har været embedsfolk — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Vi kan jo ikke bare begrænse … — [[active (limiting: the energy goes to others), here negated]]",
+   "[[Clause 2:]] alene fordi de har været embedsfolk — [[passive (a post: a work status given from outside)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Vi kan jo ikke bare begrænse … — [[general, privative]]",
+   "[[Clause 2:]] alene fordi de har været embedsfolk — [[perfect, exclusive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Vi kan jo ikke bare begrænse menneskers mulighed for at finde sig en ny karrierevej",
+   "at finde sig en ny karrierevej — [[expandable infinitive clause (= at de finder sig en ny karrierevej)]]",
+   "[[Clause 2:]] alene fordi de har været embedsfolk",
+   "[[Relationship 1–2:]] [[causal: clause 2 gives the (rejected) cause of clause 1]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Vi",
+    "pronoun"
+   ],
+   [
+    "kan",
+    "verb"
+   ],
+   [
+    "jo",
+    "adverb"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "bare",
+    "adverb"
+   ],
+   [
+    "begrænse",
+    "noun (infinitive)"
+   ],
+   [
+    "menneskers",
+    "noun"
+   ],
+   [
+    "mulighed",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "at",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "finde",
+    "noun (infinitive)"
+   ],
+   [
+    "sig",
+    "pronoun"
+   ],
+   [
+    "en",
+    "article"
+   ],
+   [
+    "ny",
+    "adjective"
+   ],
+   [
+    "karrierevej",
+    "noun"
+   ],
+   [
+    "alene",
+    "adverb"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "de",
+    "pronoun"
+   ],
+   [
+    "har",
+    "verb"
+   ],
+   [
+    "været",
+    "participle"
+   ],
+   [
+    "embedsfolk",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Vi · [[Verb:]] kan … begrænse · [[Adverb:]] jo · [[Adverb:]] ikke · [[Adverb:]] bare · [[Direct object:]] menneskers mulighed for at finde sig en ny karrierevej",
+   "[[Clause 2]] — [[Adverb:]] alene · [[Conjunction (joins the clauses):]] fordi · [[Subject:]] de · [[Copular verb:]] har været · [[Subject predicative:]] embedsfolk"
+  ]
+ },
+ "35": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 8.1.2025, kl. 16:04 · Katrine Daugaard (LA)",
+   "\"Nej, ikke nødvendigvis\" expresses: [[an answer]].",
+   "[[for]]: the clause gives the grounds for the answer.",
+   "Not [[fordi]]: an answer is something said to the listener, not an occurrence with a cause.",
+   "Form: \"for jeg mener faktisk\" = CSVC. With \"fordi\" it would be \"fordi jeg faktisk mener\" = CSCV.",
+   "[[When \"Fordi\" would be right:]] Hvorfor ikke nødvendigvis? – Fordi jeg faktisk mener, at der var mange gode områder. (Why not necessarily? – Because I actually think there were many good areas.) — The question had to be added: as an answer to \"hvorfor?\" the clause takes \"Fordi\". Note the form: CSCV."
+  ],
+  "mood": [
+   "Nej, ikke nødvendigvis — [[adverbs: they qualify the verb, said or implied]]",
+   "[[Clause 1:]] for jeg mener faktisk — [[indicative]]",
+   "[[Clause 1b:]] at der var mange gode områder — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] for jeg mener faktisk — [[internal (an opinion)]]",
+   "[[Clause 1b:]] at der var mange gode områder — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] for jeg mener faktisk — [[evaluative]]",
+   "[[Clause 1b:]] at der var mange gode områder — [[synoptic past]]"
+  ],
+  "clause": [
+   "Nej, ikke nødvendigvis — [[no clause: adverbs]]",
+   "[[Clause 1:]] for jeg mener faktisk",
+   "[[Clause 1b:]] at der var mange gode områder — [[content clause (object of \"mener\")]]",
+   "[[Relationship answer–1:]] [[justificatory: clause 1 gives the grounds for the answer]] (for)"
+  ],
+  "pos": [
+   [
+    "Nej",
+    "adverb (absolute negative degree, that is, zero positive extent)"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "nødvendigvis",
+    "adverb"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "mener",
+    "verb"
+   ],
+   [
+    "faktisk",
+    "conjunction"
+   ],
+   [
+    "at",
+    "conjunction"
+   ],
+   [
+    "der",
+    "adverb (place: presence)"
+   ],
+   [
+    "var",
+    "verb"
+   ],
+   [
+    "mange",
+    "adjective"
+   ],
+   [
+    "gode",
+    "adjective"
+   ],
+   [
+    "områder",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] jeg · [[Verb:]] mener · [[Conjunction:]] faktisk · [[Direct object:]] at der var mange gode områder",
+   "[[Clause 1b]] — [[Conjunction:]] at · [[Adverb:]] der · [[Verb:]] var · [[Subject:]] mange gode områder"
+  ]
+ },
+ "36": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 8.1.2025, kl. 13:34 · Magnus Heunicke (miljøminister)",
+   "\"så er det jo\" expresses: [[an explanation]] (det = the reason PFAS is such a big problem).",
+   "[[fordi]]: the clause gives the cause.",
+   "Not [[for]]: \"for\" can never follow \"er det\".",
+   "[[When \"for\" would be right:]] PFAS er et stort problem, for det er det, der hedder evighedskemikalier. (PFAS is a big problem, because it is what are called forever chemicals.) — The first clause had to change, because \"er det\" can never take \"for\". Now the clause gives the grounds for the claim."
+  ],
+  "mood": [
+   "[[Clause 1:]] Ja, det er det — [[indicative]]",
+   "[[Clause 2:]] når PFAS er et så stort problem — [[indicative]]",
+   "[[Clause 3:]] så er det jo — [[indicative]]",
+   "[[Clause 4:]] fordi det er det — [[indicative]]",
+   "[[Clause 5:]] der hedder evighedskemikalier — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] det er det — [[internal (identifying)]]",
+   "[[Clause 2:]] når PFAS er et så stort problem — [[internal (a quality)]]",
+   "[[Clause 3:]] så er det jo — [[internal (identifying)]]",
+   "[[Clause 4:]] fordi det er det — [[internal (identifying)]]",
+   "[[Clause 5:]] der hedder evighedskemikalier — [[passive (a name comes from outside the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] det er det — [[affirmative]]",
+   "[[Clause 2:]] når PFAS er et så stort problem — [[general]]",
+   "[[Clause 3:]] så er det jo — [[explanatory]]",
+   "[[Clause 4:]] fordi det er det — [[identifying]]",
+   "[[Clause 5:]] der hedder evighedskemikalier — [[naming]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Ja, det er det",
+   "[[Clause 2:]] og når PFAS er et så stort problem — [[temporal clause]]",
+   "[[Clause 3:]] så er det jo",
+   "[[Clause 4:]] fordi det er det",
+   "[[Clause 5:]] der hedder evighedskemikalier — [[relative clause (qualifies \"det\")]]",
+   "[[Relationship 1–3:]] [[cumulative]] (og)",
+   "[[Relationship 3–4:]] [[causal: clause 4 says what the reason (det) is]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Ja",
+    "adverb (affirmative degree)"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "og",
+    "conjunction"
+   ],
+   [
+    "når",
+    "conjunction"
+   ],
+   [
+    "PFAS",
+    "noun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "et",
+    "article"
+   ],
+   [
+    "så",
+    "adverb"
+   ],
+   [
+    "stort",
+    "adjective"
+   ],
+   [
+    "problem",
+    "noun"
+   ],
+   [
+    "så",
+    "conjunction"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "jo",
+    "adverb"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "der",
+    "pronoun (relative)"
+   ],
+   [
+    "hedder",
+    "verb"
+   ],
+   [
+    "evighedskemikalier",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] det · [[Copular verb:]] er · [[Subject predicative:]] det",
+   "[[Clause 2]] — [[Conjunction:]] og når · [[Subject:]] PFAS · [[Copular verb:]] er · [[Subject predicative:]] et så stort problem",
+   "[[Clause 3]] — [[Conjunction:]] så · [[Copular verb:]] er · [[Subject:]] det · [[Adverb:]] jo · [[Subject predicative:]] fordi det er det …",
+   "[[Clause 4]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] det · [[Copular verb:]] er · [[Subject predicative:]] det, der hedder evighedskemikalier",
+   "[[Clause 5]] — [[Subject:]] der · [[Verb:]] hedder · [[Subject predicative:]] evighedskemikalier"
+  ]
+ },
+ "37": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 11.12.2024, kl. 13:15 · Pelle Dragsted (EL)",
+   "Clause 1 expresses: [[an evaluation]] (the choice was hard).",
+   "[[for]]: the good elements are the grounds the speaker offers for calling it hard.",
+   "The good elements could also be seen as the cause of the dilemma. The speaker presents them as grounds, and the word order shows it.",
+   "Form: \"for aftalen indeholder uden tvivl\" = CSVA. With \"fordi\" it would be \"fordi aftalen uden tvivl indeholder\" = CSAV.",
+   "[[When \"fordi\" would be right:]] Det var dilemmafyldt, fordi aftalen uden tvivl indeholder gode elementer [...] (It was full of dilemmas because the agreement undoubtedly contains good elements [...]) — The same clause with \"fordi\" gives the cause of the dilemma, as a fact. Note the form: \"uden tvivl\" moves before the verb (CSAV)."
+  ],
+  "mood": [
+   "[[Clause 1:]] Det var dilemmafyldt — [[indicative]]",
+   "[[Clause 2:]] for aftalen indeholder uden tvivl gode elementer … — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Det var dilemmafyldt — [[internal (a quality)]]",
+   "[[Clause 2:]] for aftalen indeholder uden tvivl gode elementer … — [[internal (containing: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Det var dilemmafyldt — [[synoptic past, evaluative]]",
+   "[[Clause 2:]] for aftalen indeholder uden tvivl gode elementer … — [[general, exemplifying]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Det var dilemmafyldt",
+   "[[Clause 2:]] for aftalen indeholder uden tvivl gode elementer, altså f.eks. den her arealfond",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the evaluation]] (for)"
+  ],
+  "pos": [
+   [
+    "Det",
+    "pronoun"
+   ],
+   [
+    "var",
+    "verb"
+   ],
+   [
+    "dilemmafyldt",
+    "adjective"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "aftalen",
+    "noun"
+   ],
+   [
+    "indeholder",
+    "verb"
+   ],
+   [
+    "uden",
+    "preposition"
+   ],
+   [
+    "tvivl",
+    "noun"
+   ],
+   [
+    "gode",
+    "adjective"
+   ],
+   [
+    "elementer",
+    "noun"
+   ],
+   [
+    "altså",
+    "conjunction"
+   ],
+   [
+    "f.eks.",
+    "adverb"
+   ],
+   [
+    "den",
+    "pronoun"
+   ],
+   [
+    "her",
+    "adverb"
+   ],
+   [
+    "arealfond",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Det · [[Copular verb:]] var · [[Subject predicative:]] dilemmafyldt",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] aftalen · [[Verb:]] indeholder · [[Adverb:]] uden tvivl · [[Direct object:]] gode elementer · [[Conjunction:]] altså · [[Adverb:]] f.eks. · [[Direct object (example):]] den her arealfond"
+  ]
+ },
+ "38": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 22.1.2025, kl. 15:03 · Camilla Fabricius (S)",
+   "Clause 1 expresses: [[an occurrence]] (something not done in one field).",
+   "[[fordi]]: the specific quality is the cause of not doing it there.",
+   "Form gives no help: \"fordi kvaliteten er\" and \"for kvaliteten er\" have the same order. Only the meaning decides.",
+   "[[When \"for\" would be right:]] Det gør de ikke på det sociale område, for det har de selv fortalt os. (They don't do that in the social field, because they have told us so themselves.) — Here the second clause gives the evidence for the claim, not the cause of not doing it."
+  ],
+  "mood": [
+   "[[Clause 1:]] Det gør de ikke på det sociale område — [[indicative]]",
+   "[[Clause 2:]] fordi kvaliteten er så specifik — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Det gør de ikke på det sociale område — [[active (doing), here negated]]",
+   "[[Clause 2:]] fordi kvaliteten er så specifik — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Det gør de ikke på det sociale område — [[general, privative]]",
+   "[[Clause 2:]] fordi kvaliteten er så specifik — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Det gør de ikke på det sociale område",
+   "[[Clause 2:]] fordi kvaliteten er så specifik",
+   "[[Relationship 1–2:]] [[causal: clause 2 gives the cause of clause 1]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Det",
+    "pronoun"
+   ],
+   [
+    "gør",
+    "verb"
+   ],
+   [
+    "de",
+    "pronoun"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "på",
+    "preposition"
+   ],
+   [
+    "det",
+    "article"
+   ],
+   [
+    "sociale",
+    "adjective"
+   ],
+   [
+    "område",
+    "noun"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "kvaliteten",
+    "noun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "så",
+    "adverb"
+   ],
+   [
+    "specifik",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Direct object:]] Det · [[Verb:]] gør · [[Subject:]] de · [[Adverb:]] ikke · [[Adverb:]] på det sociale område",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] kvaliteten · [[Copular verb:]] er · [[Subject predicative:]] så specifik"
+  ]
+ },
+ "39": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 11.12.2024, kl. 11:41 · Kim Edberg Andersen (DD)",
+   "Clause 1 expresses: [[a statement of attitude]] (a challenge, addressed to the chamber).",
+   "[[for]]: the clause gives the grounds for looking forward to it.",
+   "Form gives no help: \"for vi kommer\" and \"fordi vi kommer\" have the same order. Only the meaning decides.",
+   "[[When \"fordi\" would be right:]] Det ser vi i Danmarksdemokraterne frem til, fordi vi gerne vil have en ærlig debat. (We in the Denmark Democrats look forward to that because we would like an honest debate.) — Here the second clause gives the cause of looking forward, as a fact about the party. Note the form: \"vi gerne vil\" = SAV."
+  ],
+  "mood": [
+   "[[Clause 1:]] Det ser vi i Danmarksdemokraterne frem til — [[indicative]]",
+   "[[Clause 2:]] for vi kommer til at være imod dem, i alle kommuner alle steder — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Det ser vi … frem til — [[internal (anticipation: the energy stays in the subject)]]",
+   "[[Clause 2:]] for vi kommer til at være imod dem — [[active (opposing: the energy goes to others)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Det ser vi … frem til — [[prospective]]",
+   "[[Clause 2:]] for vi kommer til at være imod dem — [[prospective, universal]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Det ser vi i Danmarksdemokraterne frem til",
+   "[[Clause 2:]] for vi kommer til at være imod dem, i alle kommuner alle steder",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for clause 1]] (for)"
+  ],
+  "pos": [
+   [
+    "Det",
+    "pronoun"
+   ],
+   [
+    "ser",
+    "verb"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "i",
+    "preposition"
+   ],
+   [
+    "Danmarksdemokraterne",
+    "noun"
+   ],
+   [
+    "frem",
+    "adverb"
+   ],
+   [
+    "til",
+    "preposition"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "kommer",
+    "verb"
+   ],
+   [
+    "til",
+    "preposition"
+   ],
+   [
+    "at",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "være",
+    "noun (infinitive)"
+   ],
+   [
+    "imod",
+    "preposition"
+   ],
+   [
+    "dem",
+    "pronoun"
+   ],
+   [
+    "i",
+    "preposition"
+   ],
+   [
+    "alle",
+    "pronoun"
+   ],
+   [
+    "kommuner",
+    "noun"
+   ],
+   [
+    "alle",
+    "pronoun"
+   ],
+   [
+    "steder",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Prepositional object (fronted, belongs to \"frem til\"):]] Det · [[Verb:]] ser … frem til · [[Subject:]] vi i Danmarksdemokraterne",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] vi · [[Verb:]] kommer til at være · [[Adverb:]] imod dem · [[Adverb:]] i alle kommuner · [[Adverb:]] alle steder"
+  ]
+ },
+ "40": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 4.2.2025, kl. 14:34 · Kristian Bøgsted (DD)",
+   "\"er det\" expresses: [[an explanation]] (det = the reason for the motion).",
+   "[[fordi]]: the clause gives the cause.",
+   "Not [[for]]: \"for\" can never follow \"er det\".",
+   "Form: \"fordi jeg faktisk mener\" = CSCV (\"faktisk\" before the verb).",
+   "[[When \"for\" would be right:]] Jeg har fremsat det her beslutningsforslag, for det er ekstremt vigtigt. (I have put forward this motion, because it is extremely important.) — The first clause had to change, because \"er det\" can never take \"for\". Now the clause gives the grounds for the motion."
+  ],
+  "mood": [
+   "[[Clause 1:]] Når jeg har fremsat det her beslutningsforslag — [[indicative]]",
+   "[[Clause 2:]] er det — [[indicative]]",
+   "[[Clause 3:]] fordi jeg faktisk mener — [[indicative]]",
+   "[[Clause 4:]] at det er ekstremt vigtigt — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Når jeg har fremsat det her beslutningsforslag — [[active (putting forward: the energy leaves the subject)]]",
+   "[[Clause 2:]] er det — [[internal (identifying)]]",
+   "[[Clause 3:]] fordi jeg faktisk mener — [[internal (an opinion)]]",
+   "[[Clause 4:]] at det er ekstremt vigtigt — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Når jeg har fremsat det her beslutningsforslag — [[perfect, temporal]]",
+   "[[Clause 2:]] er det — [[explanatory]]",
+   "[[Clause 3:]] fordi jeg faktisk mener — [[evaluative]]",
+   "[[Clause 4:]] at det er ekstremt vigtigt — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Når jeg har fremsat det her beslutningsforslag — [[temporal clause]]",
+   "[[Clause 2:]] er det",
+   "[[Clause 3:]] fordi jeg faktisk mener",
+   "[[Clause 4:]] at det er ekstremt vigtigt — [[content clause (object of \"mener\")]]",
+   "[[Relationship 2–3:]] [[causal: clause 3 says what the reason (det) is]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Når",
+    "conjunction"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "har",
+    "verb"
+   ],
+   [
+    "fremsat",
+    "participle"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "her",
+    "adverb"
+   ],
+   [
+    "beslutningsforslag",
+    "noun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "faktisk",
+    "conjunction"
+   ],
+   [
+    "mener",
+    "verb"
+   ],
+   [
+    "at",
+    "conjunction"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "ekstremt",
+    "adverb"
+   ],
+   [
+    "vigtigt",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Conjunction:]] Når · [[Subject:]] jeg · [[Verb:]] har fremsat · [[Direct object:]] det her beslutningsforslag",
+   "[[Clause 2]] — [[Adverbial clause (temporal):]] Når … beslutningsforslag · [[Copular verb:]] er · [[Subject:]] det · [[Subject predicative:]] fordi jeg faktisk mener …",
+   "[[Clause 3]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] jeg · [[Conjunction:]] faktisk · [[Verb:]] mener · [[Direct object:]] at det er ekstremt vigtigt",
+   "[[Clause 4]] — [[Conjunction:]] at · [[Subject:]] det · [[Copular verb:]] er · [[Subject predicative:]] ekstremt vigtigt"
+  ]
+ },
+ "41": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 8.1.2025, kl. 17:43 · Gunvor Wibroe (S)",
+   "Clause 1 expresses: [[a request]] (for an explanation).",
+   "[[for]]: the clause gives the grounds for the request.",
+   "Not [[fordi]]: a request is something said to the listener, not an occurrence with a cause.",
+   "Form: \"for det hænger simpelt hen ikke sammen\" = CSVAA. With \"fordi\" it would be \"fordi det simpelt hen ikke hænger sammen\" = CSAAV.",
+   "[[When \"Fordi\" would be right:]] Hvorfor vil du have en forklaring? – Fordi det simpelt hen ikke hænger sammen. (Why do you want an explanation? – Because it simply does not add up.) — The question had to be added: as an answer to \"hvorfor?\" the clause takes \"Fordi\". Note the form: CSAAV."
+  ],
+  "mood": [
+   "[[Clause 1:]] Det kunne jeg godt tænke mig at få en forklaring på — [[optative (hope: a request)]]",
+   "[[Clause 2:]] for det hænger simpelt hen ikke sammen — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Det kunne jeg godt tænke mig at få en forklaring på — [[receptive (an explanation comes to the subject)]]",
+   "[[Clause 2:]] for det hænger simpelt hen ikke sammen — [[internal (coherence: a quality), here negated]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Det kunne jeg godt tænke mig at få en forklaring på — [[prospective, requestive]]",
+   "[[Clause 2:]] for det hænger simpelt hen ikke sammen — [[general, privative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Det kunne jeg godt tænke mig at få en forklaring på",
+   "[[Clause 2:]] for det hænger simpelt hen ikke sammen",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the request]] (for)"
+  ],
+  "pos": [
+   [
+    "Det",
+    "pronoun"
+   ],
+   [
+    "kunne",
+    "verb"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "godt",
+    "adverb"
+   ],
+   [
+    "tænke",
+    "noun (infinitive)"
+   ],
+   [
+    "mig",
+    "pronoun"
+   ],
+   [
+    "at",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "få",
+    "noun (infinitive)"
+   ],
+   [
+    "en",
+    "article"
+   ],
+   [
+    "forklaring",
+    "noun"
+   ],
+   [
+    "på",
+    "preposition"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "hænger",
+    "verb"
+   ],
+   [
+    "simpelt",
+    "adverb"
+   ],
+   [
+    "hen",
+    "adverb"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "sammen",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] kunne … godt tænke mig (= would like) · [[Subject:]] jeg · [[Direct object:]] at få en forklaring på … Det",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] det · [[Verb:]] hænger … sammen · [[Adverb:]] simpelt hen · [[Adverb:]] ikke"
+  ]
+ },
+ "42": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 4.2.2025, kl. 15:33 · Morten Dahlin (minister for byer og landdistrikter)",
+   "Clause 1 expresses: [[a decision]] (not supporting the proposal).",
+   "[[fordi]]: the conviction is one more cause of the decision.",
+   "Not [[for]]: \"også\" focuses the cause, and only \"fordi\" can be focused.",
+   "Form: \"fordi vi sådan set er\" = CSAV.",
+   "[[When \"for\" would be right:]] Så altså, vi kan ikke støtte forslaget, for vi er sådan set overbevist om, at det ikke vil virke. (So, well, we cannot support the proposal, because we are actually convinced that it will not work.) — Without \"også\", the same clause can be offered to the chamber as grounds for the decision. Note the form: \"vi er sådan set\" = SVA."
+  ],
+  "mood": [
+   "[[Clause 1:]] Så altså, vi kan ikke støtte forslaget — [[indicative]]",
+   "[[Clause 2:]] også fordi vi sådan set er overbevist om — [[indicative]]",
+   "[[Clause 3:]] at det ikke vil virke — [[subjunctive (unverified: a prediction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] vi kan ikke støtte forslaget — [[active (supporting), here negated]]",
+   "[[Clause 2:]] også fordi vi sådan set er overbevist om — [[internal (a conviction: the energy stays in the subject)]]",
+   "[[Clause 3:]] at det ikke vil virke — [[active (working: the energy leaves the subject), here negated]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] vi kan ikke støtte forslaget — [[situational, privative]]",
+   "[[Clause 2:]] også fordi vi sådan set er overbevist om — [[evaluative, cumulative]]",
+   "[[Clause 3:]] at det ikke vil virke — [[prospective, privative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Så altså, vi kan ikke støtte forslaget",
+   "[[Clause 2:]] også fordi vi sådan set er overbevist om",
+   "[[Clause 3:]] at det ikke vil virke — [[content clause (object of \"overbevist om\")]]",
+   "[[Relationship 1–2:]] [[causal: clause 2 gives one more cause of clause 1]] (også fordi)"
+  ],
+  "pos": [
+   [
+    "Så",
+    "conjunction"
+   ],
+   [
+    "altså",
+    "conjunction"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "kan",
+    "verb"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "støtte",
+    "noun (infinitive)"
+   ],
+   [
+    "forslaget",
+    "noun"
+   ],
+   [
+    "også",
+    "conjunction"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "sådan",
+    "adverb"
+   ],
+   [
+    "set",
+    "adverb"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "overbevist",
+    "participle"
+   ],
+   [
+    "om",
+    "preposition"
+   ],
+   [
+    "at",
+    "conjunction"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "vil",
+    "verb"
+   ],
+   [
+    "virke",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Conjunction:]] Så altså · [[Subject:]] vi · [[Verb:]] kan … støtte · [[Adverb:]] ikke · [[Direct object:]] forslaget",
+   "[[Clause 2]] — [[Conjunction:]] også · [[Conjunction (joins the clauses):]] fordi · [[Subject:]] vi · [[Adverb:]] sådan set · [[Copular verb:]] er · [[Subject predicative:]] overbevist om, at det ikke vil virke",
+   "[[Clause 3]] — [[Conjunction:]] at · [[Subject:]] det · [[Adverb:]] ikke · [[Verb:]] vil virke"
+  ]
+ },
+ "43": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 8.1.2025, kl. 17:51 · Rosa Eriksen (M)",
+   "Clause 1 expresses: [[an opinion]].",
+   "[[for]]: not knowing what life may bring is the grounds for the opinion.",
+   "Form: \"for man ved ikke\" = CSVA. With \"fordi\" it would be \"fordi man ikke ved\" = CSAV.",
+   "[[When \"Fordi\" would be right:]] Hvorfor er det fantastisk? – Fordi man ikke ved, hvad livet kan bringe. (Why is it fantastic? – Because you never know what life may bring.) — The question had to be added: as an answer to \"hvorfor?\" the clause takes \"Fordi\". Note the form: CSAV."
+  ],
+  "mood": [
+   "[[Clause 1:]] Derfor synes vi — [[indicative]]",
+   "[[Clause 1b:]] det er fantastisk — [[indicative]]",
+   "[[Clause 1c:]] at de er personbundne — [[indicative]]",
+   "[[Clause 2:]] for man ved ikke — [[indicative]]",
+   "[[Clause 2b:]] hvad livet kan bringe — [[subjunctive (unverified: what may come)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Derfor synes vi — [[internal (an opinion)]]",
+   "[[Clause 1b:]] det er fantastisk — [[internal (a quality)]]",
+   "[[Clause 1c:]] at de er personbundne — [[passive (tied to a person: a status given from outside)]]",
+   "[[Clause 2:]] for man ved ikke — [[internal (knowledge), here negated]]",
+   "[[Clause 2b:]] hvad livet kan bringe — [[active (bringing: the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Derfor synes vi — [[evaluative, consequential]]",
+   "[[Clause 1b:]] det er fantastisk — [[evaluative]]",
+   "[[Clause 1c:]] at de er personbundne — [[general]]",
+   "[[Clause 2:]] for man ved ikke — [[general, privative]]",
+   "[[Clause 2b:]] hvad livet kan bringe — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Derfor synes vi",
+   "[[Clause 1b:]] det er fantastisk — [[content clause (\"at\" left out), object of \"synes\"]]",
+   "[[Clause 1c:]] at de er personbundne — [[content clause: the subject that \"det\" points to]]",
+   "[[Clause 2:]] for man ved ikke",
+   "[[Clause 2b:]] hvad livet kan bringe — [[content clause (object of \"ved\")]]",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the opinion]] (for)"
+  ],
+  "pos": [
+   [
+    "Derfor",
+    "conjunction"
+   ],
+   [
+    "synes",
+    "verb"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "fantastisk",
+    "adjective"
+   ],
+   [
+    "at",
+    "conjunction"
+   ],
+   [
+    "de",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "personbundne",
+    "adjective"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "man",
+    "pronoun"
+   ],
+   [
+    "ved",
+    "verb"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "hvad",
+    "pronoun"
+   ],
+   [
+    "livet",
+    "noun"
+   ],
+   [
+    "kan",
+    "verb"
+   ],
+   [
+    "bringe",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Conjunction:]] Derfor · [[Verb:]] synes · [[Subject:]] vi · [[Direct object:]] det er fantastisk, at de er personbundne",
+   "[[Clause 1b]] — [[Subject:]] det (= at de er personbundne) · [[Copular verb:]] er · [[Subject predicative:]] fantastisk",
+   "[[Clause 1c]] — [[Conjunction:]] at · [[Subject:]] de · [[Copular verb:]] er · [[Subject predicative:]] personbundne",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] man · [[Verb:]] ved · [[Adverb:]] ikke · [[Direct object:]] hvad livet kan bringe",
+   "[[Clause 2b]] — [[Direct object:]] hvad · [[Subject:]] livet · [[Verb:]] kan bringe"
+  ]
+ },
+ "44": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 4.2.2025, kl. 15:17 · Kristian Bøgsted (DD)",
+   "\"er det jo ikke\" expresses: [[a denied explanation]] (det = the reason he says \"hastværk\").",
+   "[[fordi]]: the clause names a cause, and the speaker denies it.",
+   "Not [[for]]: \"for\" can never follow \"er det\", and a negation can only cover \"fordi\".",
+   "Form: \"fordi det på den måde skal\" = CSAV.",
+   "[[When \"for\" would be right:]] Jeg vil bare understrege det, for nogen har misforstået mig. (I just want to stress it, because someone has misunderstood me.) — The sentence had to change, because \"er det\" can never take \"for\". Now the clause gives the grounds for stressing it."
+  ],
+  "mood": [
+   "[[Clause 1:]] Jeg vil bare understrege — [[indicative]]",
+   "[[Clause 1b:]] at … er det jo ikke — [[indicative]]",
+   "[[Clause 1c:]] når jeg siger hastværk — [[indicative]]",
+   "[[Clause 2:]] fordi det på den måde skal jappes igennem — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Jeg vil bare understrege — [[active (stressing: the energy goes to the listeners)]]",
+   "[[Clause 1b:]] at … er det jo ikke — [[internal (identifying), here negated]]",
+   "[[Clause 1c:]] når jeg siger hastværk — [[active (saying)]]",
+   "[[Clause 2:]] fordi det på den måde skal jappes igennem — [[passive (rushed through by others: a change of status)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Jeg vil bare understrege — [[immediate, emphatic]]",
+   "[[Clause 1b:]] at … er det jo ikke — [[explanatory, privative]]",
+   "[[Clause 1c:]] når jeg siger hastværk — [[situational]]",
+   "[[Clause 2:]] fordi det på den måde skal jappes igennem — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Jeg vil bare understrege",
+   "[[Clause 1b:]] at … er det jo ikke — [[content clause (object of \"understrege\")]]",
+   "[[Clause 1c:]] når jeg siger hastværk — [[temporal clause]]",
+   "[[Clause 2:]] fordi det på den måde skal jappes igennem",
+   "[[Relationship 1b–2:]] [[causal: clause 2 names the (denied) reason]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Jeg",
+    "pronoun"
+   ],
+   [
+    "vil",
+    "verb"
+   ],
+   [
+    "bare",
+    "adverb"
+   ],
+   [
+    "understrege",
+    "noun (infinitive)"
+   ],
+   [
+    "at",
+    "conjunction"
+   ],
+   [
+    "når",
+    "conjunction"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "siger",
+    "verb"
+   ],
+   [
+    "hastværk",
+    "noun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "jo",
+    "adverb"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "på",
+    "preposition"
+   ],
+   [
+    "den",
+    "article"
+   ],
+   [
+    "måde",
+    "noun"
+   ],
+   [
+    "skal",
+    "verb"
+   ],
+   [
+    "jappes",
+    "noun (infinitive)"
+   ],
+   [
+    "igennem",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Jeg · [[Verb:]] vil … understrege · [[Adverb:]] bare · [[Direct object:]] at … er det jo ikke, fordi …",
+   "[[Clause 1b]] — [[Conjunction:]] at · [[Adverbial clause (temporal):]] når jeg siger hastværk · [[Copular verb:]] er · [[Subject:]] det · [[Adverb:]] jo · [[Adverb:]] ikke · [[Subject predicative:]] fordi …",
+   "[[Clause 1c]] — [[Conjunction:]] når · [[Subject:]] jeg · [[Verb:]] siger · [[Direct object:]] hastværk",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] det · [[Adverb:]] på den måde · [[Verb:]] skal jappes igennem"
+  ]
+ },
+ "45": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 8.1.2025, kl. 18:13 · Carl Valentin (SF)",
+   "Clause 1 expresses: [[a claim]] (something is irrelevant).",
+   "[[for]]: the special situation is the grounds for the claim.",
+   "Form: \"for det er jo\" = CSVA. With \"fordi\" it would be \"fordi det jo er\" = CSAV.",
+   "[[When \"fordi\" would be right:]] Det er sådan set ligegyldigt, ikke fordi reglerne er dårlige, men fordi det jo er en særlig situation. (It is actually irrelevant, not because the rules are bad, but because it is, after all, a special situation.) — With \"ikke ... men\" the speaker contrasts two causes. Only \"fordi\" can be focused. Note the form: \"det jo er\" = SAV."
+  ],
+  "mood": [
+   "[[Clause 1:]] Det er sådan set ligegyldigt — [[indicative]]",
+   "[[Clause 2:]] for det er jo en særlig situation — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Det er sådan set ligegyldigt — [[internal (a quality)]]",
+   "[[Clause 2:]] for det er jo en særlig situation — [[internal (identifying)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Det er sådan set ligegyldigt — [[evaluative]]",
+   "[[Clause 2:]] for det er jo en særlig situation — [[situational, attributive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Det er sådan set ligegyldigt",
+   "[[Clause 2:]] for det er jo en særlig situation",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the claim]] (for)"
+  ],
+  "pos": [
+   [
+    "Det",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "sådan",
+    "adverb"
+   ],
+   [
+    "set",
+    "adverb"
+   ],
+   [
+    "ligegyldigt",
+    "adjective"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "jo",
+    "adverb"
+   ],
+   [
+    "en",
+    "article"
+   ],
+   [
+    "særlig",
+    "adjective"
+   ],
+   [
+    "situation",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Det · [[Copular verb:]] er · [[Adverb:]] sådan set · [[Subject predicative:]] ligegyldigt",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] det · [[Copular verb:]] er · [[Adverb:]] jo · [[Subject predicative:]] en særlig situation"
+  ]
+ },
+ "46": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 5.2.2025, kl. 14:46 · Rosa Lund (EL)",
+   "Clause 1b expresses: [[an occurrence]] (the number being halved).",
+   "[[fordi]]: the clause names a cause of the halving, and the speaker rejects it.",
+   "Not [[for]]: \"bare\" focuses the cause, and only \"fordi\" can be focused.",
+   "[[When \"for\" would be right:]] Altså, jeg tror ikke på, at tallet er blevet halveret, for de nye tal viser noget andet. (Well, I don't believe that the number has been halved, because the new figures show something else.) — Here the second clause gives the grounds for not believing it, not the cause of a halving."
+  ],
+  "mood": [
+   "[[Clause 1:]] Altså, jeg tror ikke på — [[indicative]]",
+   "[[Clause 1b:]] at tallet er blevet halveret — [[subjunctive (unverified)]]",
+   "[[Clause 2:]] bare fordi Enhedslisten har taget sagen op — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] jeg tror ikke på — [[internal (a belief), here negated]]",
+   "[[Clause 1b:]] at tallet er blevet halveret — [[passive (changed from outside)]]",
+   "[[Clause 2:]] bare fordi Enhedslisten har taget sagen op — [[active (taking up: the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] jeg tror ikke på — [[evaluative, privative]]",
+   "[[Clause 1b:]] at tallet er blevet halveret — [[perfect, transformative]]",
+   "[[Clause 2:]] bare fordi Enhedslisten har taget sagen op — [[perfect, exclusive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Altså, jeg tror ikke på",
+   "[[Clause 1b:]] at tallet er blevet halveret — [[content clause (object of \"tror på\")]]",
+   "[[Clause 2:]] bare fordi Enhedslisten har taget sagen op",
+   "[[Relationship 1b–2:]] [[causal: clause 2 names a (rejected) cause of clause 1b]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Altså",
+    "conjunction"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "tror",
+    "verb"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "på",
+    "preposition"
+   ],
+   [
+    "at",
+    "conjunction"
+   ],
+   [
+    "tallet",
+    "noun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "blevet",
+    "participle"
+   ],
+   [
+    "halveret",
+    "participle"
+   ],
+   [
+    "bare",
+    "adverb"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "Enhedslisten",
+    "noun"
+   ],
+   [
+    "har",
+    "verb"
+   ],
+   [
+    "taget",
+    "participle"
+   ],
+   [
+    "sagen",
+    "noun"
+   ],
+   [
+    "op",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Conjunction:]] Altså · [[Subject:]] jeg · [[Verb:]] tror … på · [[Adverb:]] ikke · [[Prepositional object:]] at tallet er blevet halveret",
+   "[[Clause 1b]] — [[Conjunction:]] at · [[Subject:]] tallet · [[Verb:]] er blevet halveret",
+   "[[Clause 2]] — [[Adverb:]] bare · [[Conjunction (joins the clauses):]] fordi · [[Subject:]] Enhedslisten · [[Verb:]] har taget … op · [[Direct object:]] sagen"
+  ]
+ },
+ "47": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 18.2.2025, kl. 14:23 · Mette Frederiksen (statsminister)",
+   "Clause 1 expresses: [[a claim]] (a light remark about the debate, addressed to the chamber).",
+   "[[for]]: his greater knowledge is the grounds she offers for the remark.",
+   "His knowing more could also be seen as the cause of the imbalance. The speaker presents it as grounds, and the word order shows it.",
+   "Form: \"for hr. Martin Lidegaard ved ganske enkelt\" = CSVA. With \"fordi\" it would be \"fordi hr. Martin Lidegaard ganske enkelt ved\" = CSAV.",
+   "[[When \"fordi\" would be right:]] Så der er lidt ubalance i dialogen her, fordi hr. Martin Lidegaard ganske enkelt ved mere om det her, end jeg gør. (So there is a little imbalance in the dialogue here because Mr Martin Lidegaard simply knows more about this than I do.) — The same clause with \"fordi\" gives the cause of the imbalance, as a fact. Note the form: \"ganske enkelt\" moves before the verb."
+  ],
+  "mood": [
+   "[[Clause 1:]] Så der er lidt ubalance i dialogen her — [[indicative]]",
+   "[[Clause 2:]] for hr. Martin Lidegaard ved ganske enkelt mere om det her — [[indicative]]",
+   "[[Clause 3:]] end jeg gør — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Så der er lidt ubalance i dialogen her — [[internal (existence)]]",
+   "[[Clause 2:]] for hr. Martin Lidegaard ved ganske enkelt mere om det her — [[internal (knowledge)]]",
+   "[[Clause 3:]] end jeg gør — [[internal (knowledge)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Så der er lidt ubalance i dialogen her — [[situational]]",
+   "[[Clause 2:]] for hr. Martin Lidegaard ved ganske enkelt mere om det her — [[general, comparative]]",
+   "[[Clause 3:]] end jeg gør — [[comparative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Så der er lidt ubalance i dialogen her",
+   "[[Clause 2:]] for hr. Martin Lidegaard ved ganske enkelt mere om det her",
+   "[[Clause 3:]] end jeg gør — [[comparative clause]]",
+   "[[Relationship 1–2:]] [[justificatory: clause 2 gives the grounds for the remark]] (for)"
+  ],
+  "pos": [
+   [
+    "Så",
+    "conjunction"
+   ],
+   [
+    "der",
+    "adverb (place: presence)"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "lidt",
+    "adjective"
+   ],
+   [
+    "ubalance",
+    "noun"
+   ],
+   [
+    "i",
+    "preposition"
+   ],
+   [
+    "dialogen",
+    "noun"
+   ],
+   [
+    "her",
+    "adverb"
+   ],
+   [
+    "for",
+    "conjunction"
+   ],
+   [
+    "hr.",
+    "noun"
+   ],
+   [
+    "Martin",
+    "noun"
+   ],
+   [
+    "Lidegaard",
+    "noun"
+   ],
+   [
+    "ved",
+    "verb"
+   ],
+   [
+    "ganske",
+    "adverb"
+   ],
+   [
+    "enkelt",
+    "adverb"
+   ],
+   [
+    "mere",
+    "pronoun"
+   ],
+   [
+    "om",
+    "preposition"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "her",
+    "adverb"
+   ],
+   [
+    "end",
+    "conjunction"
+   ],
+   [
+    "jeg",
+    "pronoun"
+   ],
+   [
+    "gør",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Conjunction:]] Så · [[Adverb:]] der · [[Verb:]] er · [[Subject:]] lidt ubalance · [[Adverb:]] i dialogen her",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] for · [[Subject:]] hr. Martin Lidegaard · [[Verb:]] ved · [[Adverb:]] ganske enkelt · [[Direct object:]] mere om det her",
+   "[[Clause 3]] — [[Conjunction:]] end · [[Subject:]] jeg · [[Verb:]] gør"
+  ]
+ },
+ "48": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 29.1.2025, kl. 15:38 · Kris Jensen Skriver (S)",
+   "Clause 1 expresses: [[an occurrence, denied]] (statements becoming wrong).",
+   "[[fordi]]: the clause names a cause, and \"ikke\" denies that it is a cause.",
+   "Not [[for]]: only \"fordi\" can fall under a negation. With \"for\" the sentence would say that her opinion is the grounds for his statements not being wrong, which makes no sense.",
+   "[[When \"for\" would be right:]] Nu bliver mine udsagn ikke forkerte, for de bygger på ministeriets egne tal. (My statements do not become wrong, because they are based on the ministry's own figures.) — Here the second clause gives the grounds for the claim that his statements are right."
+  ],
+  "mood": [
+   "[[Clause 1:]] Nu bliver mine udsagn ikke forkerte — [[indicative]]",
+   "[[Clause 2:]] fordi De Radikales ordfører mener — [[indicative]]",
+   "[[Clause 3:]] at de er forkerte — [[indicative (reported as her view)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Nu bliver mine udsagn ikke forkerte — [[passive (a change of status from outside), here negated]]",
+   "[[Clause 2:]] fordi De Radikales ordfører mener — [[internal (an opinion)]]",
+   "[[Clause 3:]] at de er forkerte — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Nu bliver mine udsagn ikke forkerte — [[general, privative]]",
+   "[[Clause 2:]] fordi De Radikales ordfører mener — [[evaluative]]",
+   "[[Clause 3:]] at de er forkerte — [[attributive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Nu bliver mine udsagn ikke forkerte",
+   "[[Clause 2:]] fordi De Radikales ordfører mener",
+   "[[Clause 3:]] at de er forkerte — [[content clause (object of \"mener\")]]",
+   "[[Relationship 1–2:]] [[causal: clause 2 names a cause that clause 1 denies]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Nu",
+    "adverb"
+   ],
+   [
+    "bliver",
+    "verb"
+   ],
+   [
+    "mine",
+    "pronoun"
+   ],
+   [
+    "udsagn",
+    "noun"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "forkerte",
+    "adjective"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "De",
+    "article"
+   ],
+   [
+    "Radikales",
+    "noun"
+   ],
+   [
+    "ordfører",
+    "noun"
+   ],
+   [
+    "mener",
+    "verb"
+   ],
+   [
+    "at",
+    "conjunction"
+   ],
+   [
+    "de",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "forkerte",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] Nu · [[Copular verb:]] bliver · [[Subject:]] mine udsagn · [[Adverb:]] ikke · [[Subject predicative:]] forkerte",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] De Radikales ordfører · [[Verb:]] mener · [[Direct object:]] at de er forkerte",
+   "[[Clause 3]] — [[Conjunction:]] at · [[Subject:]] de · [[Copular verb:]] er · [[Subject predicative:]] forkerte"
+  ]
+ },
+ "49": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 11.12.2024, kl. 11:36 · Charlotte Bagge Hansen (M)",
+   "Sentence 1 expresses: [[a wish]] (what the party wants done).",
+   "[[For]]: sentence 2 gives the grounds for the wish.",
+   "Not [[Fordi]]: a sentence that opens with \"Fordi\" reads as an answer to \"hvorfor?\". Nobody asked why.",
+   "Form: \"For selvfølgelig har vi\" = CAVS (the verb before the subject).",
+   "[[When \"Fordi\" would be right:]] Hvorfor vil I sætte massivt ind? – Fordi vi selvfølgelig har problemer, både med arbejdsmiljø og også med forhold, der ikke er okay. (Why do you want to make a massive effort? – Because of course we have problems, both with the working environment and with conditions that are not okay.) — The question had to be added: as an answer to \"hvorfor?\" the clause takes \"Fordi\". Note the form: \"vi selvfølgelig har\" = SAV."
+  ],
+  "mood": [
+   "[[Clause 1:]] Det … er — [[indicative]]",
+   "[[Clause 1b:]] vi rigtig gerne vil have — [[indicative]]",
+   "[[Clause 1c:]] at vi sætter massivt ind der — [[subjunctive (a wish: unrealized)]]",
+   "[[Clause 1d:]] hvor vi har problemerne — [[indicative]]",
+   "[[Clause 2:]] For selvfølgelig har vi problemer … — [[indicative]]",
+   "[[Clause 2b:]] der ikke er okay — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Det … er — [[internal (identifying)]]",
+   "[[Clause 1b:]] vi rigtig gerne vil have — [[internal (a wish)]]",
+   "[[Clause 1c:]] at vi sætter massivt ind der — [[active (an effort: the energy leaves the subject)]]",
+   "[[Clause 1d:]] hvor vi har problemerne — [[middle (having)]]",
+   "[[Clause 2:]] For selvfølgelig har vi problemer … — [[middle (having)]]",
+   "[[Clause 2b:]] der ikke er okay — [[internal (a quality), here negated]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Det … er — [[identifying]]",
+   "[[Clause 1b:]] vi rigtig gerne vil have — [[volitional]]",
+   "[[Clause 1c:]] at vi sætter massivt ind der — [[prospective]]",
+   "[[Clause 1d:]] hvor vi har problemerne — [[situational]]",
+   "[[Clause 2:]] For selvfølgelig har vi problemer … — [[general]]",
+   "[[Clause 2b:]] der ikke er okay — [[evaluative, privative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Det … er",
+   "[[Clause 1b:]] vi rigtig gerne vil have — [[relative clause (\"som\" left out), qualifies \"Det\"]]",
+   "[[Clause 1c:]] at vi sætter massivt ind der — [[content clause (subject predicative)]]",
+   "[[Clause 1d:]] hvor vi har problemerne — [[relative clause (qualifies \"der\")]]",
+   "[[Clause 2:]] For selvfølgelig har vi problemer, både med arbejdsmiljø og også med forhold",
+   "[[Clause 2b:]] der ikke er okay — [[relative clause (qualifies \"forhold\")]]",
+   "[[Relationship 1–2:]] [[justificatory: sentence 2 gives the grounds for the wish]] (For)"
+  ],
+  "pos": [
+   [
+    "Det",
+    "pronoun"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "rigtig",
+    "adverb"
+   ],
+   [
+    "gerne",
+    "adverb"
+   ],
+   [
+    "vil",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "at",
+    "conjunction"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "sætter",
+    "verb"
+   ],
+   [
+    "massivt",
+    "adverb"
+   ],
+   [
+    "ind",
+    "adverb"
+   ],
+   [
+    "der",
+    "adverb"
+   ],
+   [
+    "hvor",
+    "adverb"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "har",
+    "verb"
+   ],
+   [
+    "problemerne",
+    "noun"
+   ],
+   [
+    "For",
+    "conjunction"
+   ],
+   [
+    "selvfølgelig",
+    "adverb"
+   ],
+   [
+    "har",
+    "verb"
+   ],
+   [
+    "vi",
+    "pronoun"
+   ],
+   [
+    "problemer",
+    "noun"
+   ],
+   [
+    "både",
+    "conjunction"
+   ],
+   [
+    "med",
+    "preposition"
+   ],
+   [
+    "arbejdsmiljø",
+    "noun"
+   ],
+   [
+    "og",
+    "conjunction"
+   ],
+   [
+    "også",
+    "conjunction"
+   ],
+   [
+    "med",
+    "preposition"
+   ],
+   [
+    "forhold",
+    "noun"
+   ],
+   [
+    "der",
+    "pronoun (relative)"
+   ],
+   [
+    "ikke",
+    "adverb"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "okay",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Det, vi rigtig gerne vil have · [[Copular verb:]] er · [[Subject predicative:]] at vi sætter massivt ind der, hvor vi har problemerne",
+   "[[Clause 1b]] — [[Subject:]] vi · [[Adverb:]] rigtig gerne · [[Verb:]] vil have",
+   "[[Clause 1c]] — [[Conjunction:]] at · [[Subject:]] vi · [[Verb:]] sætter … ind · [[Adverb:]] massivt · [[Adverb:]] der",
+   "[[Clause 1d]] — [[Adverb:]] hvor · [[Subject:]] vi · [[Verb:]] har · [[Direct object:]] problemerne",
+   "[[Clause 2]] — [[Conjunction (joins the sentences):]] For · [[Adverb:]] selvfølgelig · [[Verb:]] har · [[Subject:]] vi · [[Direct object:]] problemer, både med arbejdsmiljø og også med forhold",
+   "[[Clause 2b]] — [[Subject:]] der · [[Adverb:]] ikke · [[Copular verb:]] er · [[Subject predicative:]] okay"
+  ]
+ },
+ "50": {
+  "why": [
+   "[[Source:]] Folketinget (Folketingstidende), 8.1.2025, kl. 15:16 · Lotte Rod (RV)",
+   "\"det er\" expresses: [[an explanation]] (det = the reason for what was said before).",
+   "[[fordi]]: the clause gives the cause.",
+   "Not [[for]]: \"for\" can never follow \"det er\".",
+   "[[When \"for\" would be right:]] Vi skal stille krav om uddannelse, for det betyder noget, at man har en pædagoguddannelse. (We must require training, because it matters that one has a degree in pedagogy.) — The first clause had to change, because \"det er\" can never take \"for\". Now the clause gives the grounds for a demand."
+  ],
+  "mood": [
+   "[[Clause 1:]] Og det er — [[indicative]]",
+   "[[Clause 2:]] fordi det betyder noget — [[indicative]]",
+   "[[Clause 3:]] at man har en pædagoguddannelse — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Og det er — [[internal (identifying)]]",
+   "[[Clause 2:]] fordi det betyder noget — [[internal (significance: a quality)]]",
+   "[[Clause 3:]] at man har en pædagoguddannelse — [[middle (an education: acquired through study, returns to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Og det er — [[explanatory]]",
+   "[[Clause 2:]] fordi det betyder noget — [[general, evaluative]]",
+   "[[Clause 3:]] at man har en pædagoguddannelse — [[general, possessive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Og det er",
+   "[[Clause 2:]] fordi det betyder noget",
+   "[[Clause 3:]] at man har en pædagoguddannelse — [[content clause: the subject that \"det\" points to]]",
+   "[[Relationship 1–2:]] [[causal: clause 2 says what the reason (det) is]] (fordi)"
+  ],
+  "pos": [
+   [
+    "Og",
+    "conjunction"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "er",
+    "verb"
+   ],
+   [
+    "fordi",
+    "conjunction"
+   ],
+   [
+    "det",
+    "pronoun"
+   ],
+   [
+    "betyder",
+    "verb"
+   ],
+   [
+    "noget",
+    "pronoun"
+   ],
+   [
+    "at",
+    "conjunction"
+   ],
+   [
+    "man",
+    "pronoun"
+   ],
+   [
+    "har",
+    "verb"
+   ],
+   [
+    "en",
+    "article"
+   ],
+   [
+    "pædagoguddannelse",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Conjunction:]] Og · [[Subject:]] det · [[Copular verb:]] er · [[Subject predicative:]] fordi det betyder noget …",
+   "[[Clause 2]] — [[Conjunction (joins the clauses):]] fordi · [[Subject:]] det (= at man har en pædagoguddannelse) · [[Verb:]] betyder · [[Direct object:]] noget",
+   "[[Clause 3]] — [[Conjunction:]] at · [[Subject:]] man · [[Verb:]] har · [[Direct object:]] en pædagoguddannelse"
+  ]
+ }
+};
+
+  var GNAME = { why: 'For or fordi?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "det må have regnet",
+   "it must have rained"
+  ],
+  [
+   "i nat",
+   "last night"
+  ],
+  [
+   "gaden",
+   "the street"
+  ],
+  [
+   "våd",
+   "wet"
+  ]
+ ],
+ "2": [
+  [
+   "isen",
+   "the ice"
+  ],
+  [
+   "smeltede (at smelte)",
+   "melted (to melt)"
+  ],
+  [
+   "solen skinnede",
+   "the sun shone"
+  ],
+  [
+   "hele dagen",
+   "all day"
+  ]
+ ],
+ "3": [
+  [
+   "tag ... med (at tage med)",
+   "take along (to take along)"
+  ],
+  [
+   "en jakke",
+   "a jacket"
+  ],
+  [
+   "det bliver koldt",
+   "it will be cold"
+  ],
+  [
+   "i aften",
+   "this evening"
+  ]
+ ],
+ "4": [
+  [
+   "hvorfor",
+   "why"
+  ],
+  [
+   "så sent",
+   "so late"
+  ],
+  [
+   "bussen holdt stille",
+   "the bus stood still"
+  ],
+  [
+   "en halv time",
+   "half an hour"
+  ]
+ ],
+ "5": [
+  [
+   "hvad laver du?",
+   "what are you doing?"
+  ],
+  [
+   "i aften",
+   "this evening"
+  ],
+  [
+   "to billetter",
+   "two tickets"
+  ],
+  [
+   "teatret",
+   "the theatre"
+  ]
+ ],
+ "6": [
+  [
+   "blive hjemme",
+   "stay at home"
+  ],
+  [
+   "have lyst til",
+   "feel like"
+  ],
+  [
+   "gå ud",
+   "go out"
+  ]
+ ],
+ "7": [
+  [
+   "nok",
+   "probably"
+  ],
+  [
+   "hjemme",
+   "at home"
+  ],
+  [
+   "lys",
+   "light"
+  ],
+  [
+   "vinduerne",
+   "the windows"
+  ]
+ ],
+ "8": [
+  [
+   "toget",
+   "the train"
+  ],
+  [
+   "aflyst",
+   "cancelled"
+  ],
+  [
+   "tage en taxa",
+   "take a taxi"
+  ]
+ ],
+ "9": [
+  [
+   "skynd dig (at skynde sig)",
+   "hurry up (to hurry)"
+  ],
+  [
+   "toget kører",
+   "the train leaves"
+  ],
+  [
+   "om fem minutter",
+   "in five minutes"
+  ]
+ ],
+ "10": [
+  [
+   "blive fyret",
+   "be fired"
+  ],
+  [
+   "altid",
+   "always"
+  ],
+  [
+   "for sent",
+   "too late, late"
+  ]
+ ],
+ "11": [
+  [
+   "låne mig",
+   "lend me"
+  ],
+  [
+   "glemt (at glemme)",
+   "forgotten (to forget)"
+  ],
+  [
+   "en pung",
+   "a wallet"
+  ],
+  [
+   "derhjemme",
+   "at home"
+  ]
+ ],
+ "12": [
+  [
+   "mødet",
+   "the meeting"
+  ],
+  [
+   "aflyst",
+   "cancelled"
+  ],
+  [
+   "chefen",
+   "the boss"
+  ]
+ ],
+ "13": [
+  [
+   "sikkert",
+   "probably, surely"
+  ],
+  [
+   "på ferie",
+   "on holiday"
+  ],
+  [
+   "svaret på (at svare på)",
+   "answered (to answer)"
+  ],
+  [
+   "beskeder",
+   "messages"
+  ],
+  [
+   "i en uge",
+   "for a week"
+  ]
+ ],
+ "14": [
+  [
+   "vejen",
+   "the road"
+  ],
+  [
+   "stadig",
+   "still"
+  ],
+  [
+   "mørkt",
+   "dark"
+  ]
+ ],
+ "15": [
+  [
+   "vente på",
+   "wait for"
+  ],
+  [
+   "komme sent hjem",
+   "come home late"
+  ]
+ ],
+ "16": [
+  [
+   "fik (at få)",
+   "got (to get)"
+  ],
+  [
+   "jobbet",
+   "the job"
+  ],
+  [
+   "godt nok",
+   "well enough"
+  ]
+ ],
+ "17": [
+  [
+   "vi må hellere",
+   "we had better"
+  ],
+  [
+   "ellers",
+   "otherwise"
+  ],
+  [
+   "komme for sent",
+   "be late"
+  ]
+ ],
+ "18": [
+  [
+   "børnene",
+   "the children"
+  ],
+  [
+   "trætte",
+   "tired"
+  ],
+  [
+   "sovet (at sove)",
+   "slept (to sleep)"
+  ],
+  [
+   "om natten",
+   "during the night"
+  ]
+ ],
+ "19": [
+  [
+   "tjene godt",
+   "earn well"
+  ],
+  [
+   "en ny bil",
+   "a new car"
+  ],
+  [
+   "hvert år",
+   "every year"
+  ]
+ ],
+ "20": [
+  [
+   "telefonen",
+   "the phone"
+  ],
+  [
+   "gå død",
+   "die (of a device)"
+  ],
+  [
+   "batteriet",
+   "the battery"
+  ],
+  [
+   "fladt",
+   "flat"
+  ]
+ ],
+ "21": [
+  [
+   "retvisende",
+   "accurate"
+  ],
+  [
+   "frarivning",
+   "tearing away"
+  ],
+  [
+   "foregår (at foregå)",
+   "is going on (to go on)"
+  ]
+ ],
+ "22": [
+  [
+   "forsinkelser",
+   "delays"
+  ],
+  [
+   "simpelt hen",
+   "simply"
+  ],
+  [
+   "hurtigt nok",
+   "fast enough"
+  ]
+ ],
+ "23": [
+  [
+   "holde fast i",
+   "hold on to"
+  ],
+  [
+   "grundlæggende",
+   "fundamental"
+  ],
+  [
+   "strafferet",
+   "criminal law"
+  ]
+ ],
+ "24": [
+  [
+   "mennesker",
+   "people"
+  ],
+  [
+   "kød",
+   "meat"
+  ],
+  [
+   "have lyst til",
+   "want, feel like"
+  ]
+ ],
+ "25": [
+  [
+   "garantere",
+   "guarantee"
+  ],
+  [
+   "transportminister",
+   "minister of transport"
+  ]
+ ],
+ "26": [
+  [
+   "krydse",
+   "cross"
+  ],
+  [
+   "landet",
+   "the country"
+  ],
+  [
+   "hurtigst muligt",
+   "as fast as possible"
+  ]
+ ],
+ "27": [
+  [
+   "pjat",
+   "nonsense"
+  ],
+  [
+   "hykleri",
+   "hypocrisy"
+  ],
+  [
+   "finanslov",
+   "budget (finance act)"
+  ],
+  [
+   "punkter",
+   "items"
+  ]
+ ],
+ "28": [
+  [
+   "i øvrigt",
+   "incidentally"
+  ],
+  [
+   "energipriser",
+   "energy prices"
+  ],
+  [
+   "kvotepriserne",
+   "the (CO2) quota prices"
+  ],
+  [
+   "stiger (at stige)",
+   "rise (to rise)"
+  ]
+ ],
+ "29": [
+  [
+   "forfejlet",
+   "misguided"
+  ],
+  [
+   "asbest",
+   "asbestos"
+  ],
+  [
+   "en lang række",
+   "a long series, many"
+  ],
+  [
+   "forureninger",
+   "pollutants"
+  ]
+ ],
+ "30": [
+  [
+   "slå ned på",
+   "focus on, pick on"
+  ],
+  [
+   "lønnen",
+   "the pay"
+  ],
+  [
+   "pædagoger",
+   "childcare workers"
+  ],
+  [
+   "lønnet for lavt",
+   "paid too little"
+  ]
+ ],
+ "31": [
+  [
+   "sundt",
+   "sound, healthy"
+  ],
+  [
+   "afholde omkostninger",
+   "incur costs"
+  ],
+  [
+   "forpligtet til",
+   "obliged to"
+  ]
+ ],
+ "32": [
+  [
+   "vigtigere end",
+   "more important than"
+  ],
+  [
+   "os selv",
+   "ourselves"
+  ]
+ ],
+ "33": [
+  [
+   "skrive sig noget bag øret",
+   "make a note of something (literally: write it behind one's ear)"
+  ],
+  [
+   "spørgeren",
+   "the questioner"
+  ],
+  [
+   "KL",
+   "Local Government Denmark"
+  ]
+ ],
+ "34": [
+  [
+   "begrænse",
+   "limit"
+  ],
+  [
+   "karrierevej",
+   "career path"
+  ],
+  [
+   "alene fordi",
+   "solely because"
+  ],
+  [
+   "embedsfolk",
+   "civil servants"
+  ]
+ ],
+ "35": [
+  [
+   "ikke nødvendigvis",
+   "not necessarily"
+  ],
+  [
+   "faktisk",
+   "actually, in fact"
+  ],
+  [
+   "områder",
+   "areas"
+  ]
+ ],
+ "36": [
+  [
+   "et så stort problem",
+   "such a big problem"
+  ],
+  [
+   "evighedskemikalier",
+   "forever chemicals"
+  ]
+ ],
+ "37": [
+  [
+   "dilemmafyldt",
+   "full of dilemmas"
+  ],
+  [
+   "aftalen",
+   "the agreement"
+  ],
+  [
+   "uden tvivl",
+   "undoubtedly"
+  ],
+  [
+   "arealfond",
+   "land fund"
+  ]
+ ],
+ "38": [
+  [
+   "det sociale område",
+   "the social field"
+  ],
+  [
+   "kvaliteten",
+   "the quality"
+  ],
+  [
+   "specifik",
+   "specific"
+  ]
+ ],
+ "39": [
+  [
+   "se frem til",
+   "look forward to"
+  ],
+  [
+   "Danmarksdemokraterne",
+   "the Denmark Democrats (a party)"
+  ],
+  [
+   "være imod",
+   "be against"
+  ],
+  [
+   "kommuner",
+   "municipalities"
+  ]
+ ],
+ "40": [
+  [
+   "fremsætte",
+   "put forward"
+  ],
+  [
+   "beslutningsforslag",
+   "motion (in parliament)"
+  ],
+  [
+   "ekstremt vigtigt",
+   "extremely important"
+  ]
+ ],
+ "41": [
+  [
+   "kunne godt tænke sig",
+   "would like"
+  ],
+  [
+   "en forklaring på",
+   "an explanation of"
+  ],
+  [
+   "hænge sammen",
+   "add up, make sense"
+  ]
+ ],
+ "42": [
+  [
+   "støtte",
+   "support"
+  ],
+  [
+   "forslaget",
+   "the proposal"
+  ],
+  [
+   "sådan set",
+   "actually"
+  ],
+  [
+   "overbevist om",
+   "convinced of"
+  ],
+  [
+   "virke",
+   "work"
+  ]
+ ],
+ "43": [
+  [
+   "derfor",
+   "that is why"
+  ],
+  [
+   "personbundne",
+   "tied to the person"
+  ],
+  [
+   "livet",
+   "life"
+  ],
+  [
+   "bringe",
+   "bring"
+  ]
+ ],
+ "44": [
+  [
+   "understrege",
+   "stress, emphasise"
+  ],
+  [
+   "hastværk",
+   "haste"
+  ],
+  [
+   "jappe igennem",
+   "rush through"
+  ]
+ ],
+ "45": [
+  [
+   "sådan set",
+   "actually"
+  ],
+  [
+   "ligegyldigt",
+   "irrelevant"
+  ],
+  [
+   "særlig",
+   "special"
+  ]
+ ],
+ "46": [
+  [
+   "tallet",
+   "the number"
+  ],
+  [
+   "halveret",
+   "halved"
+  ],
+  [
+   "Enhedslisten",
+   "the Red-Green Alliance (a party)"
+  ],
+  [
+   "tage sagen op",
+   "take up the issue"
+  ]
+ ],
+ "47": [
+  [
+   "ubalance",
+   "imbalance"
+  ],
+  [
+   "dialogen",
+   "the dialogue"
+  ],
+  [
+   "ganske enkelt",
+   "simply"
+  ]
+ ],
+ "48": [
+  [
+   "udsagn",
+   "statements"
+  ],
+  [
+   "forkerte",
+   "wrong"
+  ],
+  [
+   "De Radikale",
+   "the Social Liberal Party"
+  ],
+  [
+   "ordfører",
+   "spokesperson"
+  ]
+ ],
+ "49": [
+  [
+   "rigtig gerne",
+   "very much (would like)"
+  ],
+  [
+   "sætte massivt ind",
+   "make a massive effort"
+  ],
+  [
+   "arbejdsmiljø",
+   "working environment"
+  ],
+  [
+   "forhold",
+   "conditions"
+  ]
+ ],
+ "50": [
+  [
+   "betyde noget",
+   "matter"
+  ],
+  [
+   "en pædagoguddannelse",
+   "a degree in pedagogy (childcare)"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!answers[selN] && area !== 'voc') {
+      h += '<p>Choose "for" or "fordi" first.</p>';
+    } else {
+      h += '<p class="da">' + esc(selEl.dataset.da) + '</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + [
+        "\"for\" gives the speaker's grounds for saying the clause it is joined to (a claim, a conclusion, advice, a request, a command, a question).",
+        "\"fordi\" gives the cause of the occurrence described in the clause it is joined to.",
+        "Ask what the joined clause gives: the grounds for saying the clause it is joined to (for), or the cause of what that clause describes (fordi).",
+        "Tests such as \"ikke ... men\" or an answer to \"hvorfor?\" show the meaning.",
+        "Do not learn them as tricks (\"ikke ... men means fordi\"): a trick skips the meaning, and the meaning is what decides."
+      ].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g) h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + g[area].map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { hits.forEach(function (el) { el.classList.remove('hit'); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      hits = numbered.filter(function (el) { return norm(el.dataset.gap).indexOf(q) >= 0 || norm(el.dataset.en).indexOf(q) >= 0; });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      hits.forEach(function (el) { el.classList.add('hit'); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+</body>
+</html>
