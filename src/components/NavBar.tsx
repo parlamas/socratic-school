@@ -245,6 +245,8 @@ export default function Navbar() {
                       <Link
                         key={ex.href}
                         href={ex.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="text-sm text-gray-700 font-medium py-2 px-3 no-underline hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition-colors"
                         onClick={() => setMobileMenuOpen(false)}
                       >

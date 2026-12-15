@@ -19,6 +19,8 @@ export default function ExercisesPage() {
             <Link
               key={ex.href}
               href={ex.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex flex-col border border-gray-200 rounded-xl px-5 py-4 hover:border-gray-400 hover:bg-gray-50 transition-colors no-underline"
             >
               <span className="font-garamond text-base font-medium text-gray-900">
