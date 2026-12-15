@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { useState } from "react";
+import { exercises, exerciseGroups } from "../lib/exercises";
 
 export default function Navbar() {
   const { data: session, status } = useSession();
@@ -185,7 +186,7 @@ export default function Navbar() {
       {/* Mobile math menu - vertical layout */}
       {mobileMenuOpen && (
         <div className="border-t border-gray-200 bg-white/95 backdrop-blur-sm">
-          <div className="px-4 py-3">
+                    <div className="px-4 py-3 max-h-[80vh] overflow-y-auto">
 
 {/* Exercises shop */}
 <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2 px-2">
@@ -231,171 +232,28 @@ export default function Navbar() {
 
 <div className="border-t border-gray-200 my-2"></div>
 
-            <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2 px-2">
-              Math Exercises
-            </div>
-            <div className="flex flex-col space-y-1">
-              <Link
-                href="/math/ld"
-                className="flex items-center justify-between text-sm text-gray-700 font-medium py-2.5 px-3 no-underline hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <span>Division</span>
-                <span className="text-xs text-gray-500">Διαίρεση</span>
-              </Link>
-              <Link
-                href="/math/ekp"
-                className="flex items-center justify-between text-sm text-gray-700 font-medium py-2.5 px-3 no-underline hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <span>LCM</span>
-                <span className="text-xs text-gray-500">ΕΚΠ</span>
-              </Link>
-              <Link
-                href="/math/mkd"
-                className="flex items-center justify-between text-sm text-gray-700 font-medium py-2.5 px-3 no-underline hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <span>GCD</span>
-                <span className="text-xs text-gray-500">ΜΚΔ</span>
-              </Link>
-              <Link
-                href="/math/mc"
-                className="flex items-center justify-between text-sm text-blue-600 font-semibold py-2.5 px-3 no-underline hover:bg-blue-50 rounded-lg transition-colors bg-blue-50/50"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <span>Multiple Choice</span>
-                <span className="text-xs text-gray-500">Πολλαπλής Επιλογής</span>
-              </Link>
-            </div>
-
-            {/* Languages Section - New */}
-            <div className="border-t border-gray-200 my-2"></div>
-            
-            <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1 px-2">
-              Languages
-            </div>
-            
-            <Link
-              href="/danish"
-              className="flex items-center justify-between text-sm text-gray-700 font-medium py-2.5 px-3 no-underline hover:bg-orange-50 hover:text-orange-600 rounded-lg transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <span className="flex items-center gap-2">
-                <span>🇩🇰</span>
-                <span>danish</span>
-              </span>
-              <span className="text-xs text-gray-500">Dansk</span>
-            </Link>
-
-
-
-{/* Danish Sub-lessons */}
-<div className="ml-6 mt-1 mb-2 flex flex-col space-y-1 border-l-2 border-orange-200 pl-2">
-  <Link
-    href="/danish/lesson-001"
-    className="flex items-center justify-between text-sm text-gray-600 font-medium py-1.5 px-3 no-underline hover:bg-orange-50 hover:text-orange-600 rounded-lg transition-colors"
-    onClick={() => setMobileMenuOpen(false)}
-  >
-    <span className="flex items-center gap-2">
-      <span className="text-xs">📘</span>
-      <span>0001 • Præsentation</span>
-    </span>
-    <span className="text-xs text-gray-400">Introductions</span>
-  </Link>
-  <Link
-    href="/danish/lesson-002"
-    className="flex items-center justify-between text-sm text-gray-600 font-medium py-1.5 px-3 no-underline hover:bg-orange-50 hover:text-orange-600 rounded-lg transition-colors"
-    onClick={() => setMobileMenuOpen(false)}
-  >
-    <span className="flex items-center gap-2">
-      <span className="text-xs">📘</span>
-      <span>0002 • Kendeord</span>
-    </span>
-    <span className="text-xs text-gray-400">Articles</span>
-  </Link>
-  {/*<Link
-    href="/danish/ex-001"
-    className="flex items-center justify-between text-sm text-gray-600 font-medium py-1.5 px-3 no-underline hover:bg-orange-50 hover:text-orange-600 rounded-lg transition-colors"
-    onClick={() => setMobileMenuOpen(false)}
-  >
-    <span className="flex items-center gap-2">
-      <span className="text-xs">📝</span>
-      <span>ex-001 • Artikler Øvelse</span>
-    </span>
-    <span className="text-xs text-gray-400">Articles Exercise</span>
-  </Link>
-
-  <Link
-    href="/danish/ex-002"
-    className="flex items-center justify-between text-sm text-gray-600 font-medium py-1.5 px-3 no-underline hover:bg-orange-50 hover:text-orange-600 rounded-lg transition-colors"
-    onClick={() => setMobileMenuOpen(false)}
-  >
-    <span className="flex items-center gap-2">
-      <span className="text-xs">📝</span>
-      <span>ex-002 • Moods Øvelse</span>
-    </span>
-    <span className="text-xs text-gray-400">Mood Exercise</span>
-  </Link>*/}
-</div>
-
-            
-            {/* Separator for History section */}
-            <div className="border-t border-gray-200 my-2"></div>
-            
-            <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1 px-2">
-              History
-            </div>
-            
-            <Link
-              href="/6th/h"
-              className="flex items-center justify-between text-sm text-gray-700 font-medium py-2.5 px-3 no-underline hover:bg-amber-50 hover:text-amber-600 rounded-lg transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <span className="flex items-center gap-2">
-                <span>🇬🇷</span>
-                <span>6th Grade History</span>
-              </span>
-              <span className="text-xs text-gray-500">Ιστορία ΣΤ' Δημοτικού</span>
-            </Link>
-
-            {/* Separator for Philosophy section */}
-            <div className="border-t border-gray-200 my-2"></div>
-            
-            <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1 px-2">
-              Philosophy
-            </div>
-            
-            <Link
-              href="/symposium"
-              className="flex items-center justify-between text-sm text-gray-700 font-medium py-2.5 px-3 no-underline hover:bg-emerald-50 hover:text-emerald-600 rounded-lg transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <span className="flex items-center gap-2">
-                <span>🏛️</span>
-                <span>Symposium</span>
-              </span>
-              <span className="text-xs text-gray-500">Συμπόσιο</span>
-            </Link>
-
-            {/* Separator for Grammar section */}
-            <div className="border-t border-gray-200 my-2"></div>
-
-            <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1 px-2">
-              Grammar
-            </div>
-
-            <Link
-              href="/grammar"
-              className="flex items-center justify-between text-sm text-gray-700 font-medium py-2.5 px-3 no-underline hover:bg-purple-50 hover:text-purple-600 rounded-lg transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <span className="flex items-center gap-2">
-                <span>📚</span>
-                <span>Grammar</span>
-              </span>
-              <span className="text-xs text-gray-500">Γραμματική</span>
-            </Link>
+                        {exerciseGroups.map((group, i) => (
+              <div key={group}>
+                {i > 0 && <div className="border-t border-gray-200 my-2"></div>}
+                <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1 px-2">
+                  {group}
+                </div>
+                <div className="flex flex-col space-y-1">
+                  {exercises
+                    .filter((ex) => ex.group === group)
+                    .map((ex) => (
+                      <Link
+                        key={ex.href}
+                        href={ex.href}
+                        className="text-sm text-gray-700 font-medium py-2 px-3 no-underline hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition-colors"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        {ex.title}
+                      </Link>
+                    ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}
