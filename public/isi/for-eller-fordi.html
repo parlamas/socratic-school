@@ -105,6 +105,7 @@
   .gbar .findNav[hidden] { display: none; }
   .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
   .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
   .gbar .findInfo:empty { display: none; }
   .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
   .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
@@ -268,9 +269,35 @@
     var w = ok ? el.dataset.ans : el.dataset.ans;
     return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
   }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
   function show(el, danish) {
     if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
     el.classList.toggle('da', danish);
+    hilite(el);
   }
   function sayDa(el) {
     var n = numOf(el);
@@ -5970,7 +5997,7 @@ var GRAM = {
     var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
     var last = '', hits = [], pos = -1;
     function norm(t) { return (t || '').toLowerCase(); }
-    function clear() { hits.forEach(function (el) { el.classList.remove('hit'); }); hits = []; pos = -1; nav.hidden = true; }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
     function goTo(i) {
       pos = (i + hits.length) % hits.length;
       var el = hits[pos];
@@ -5983,9 +6010,11 @@ var GRAM = {
       var q = norm(box.value.trim());
       clear(); last = q;
       if (!q) { info.textContent = ''; return; }
-      hits = numbered.filter(function (el) { return norm(el.dataset.gap).indexOf(q) >= 0 || norm(el.dataset.en).indexOf(q) >= 0; });
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
       if (!hits.length) { info.textContent = 'not found'; return; }
-      hits.forEach(function (el) { el.classList.add('hit'); });
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
       nav.hidden = hits.length < 2;
       box.blur();
       goTo(0);
