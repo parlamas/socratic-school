@@ -1,0 +1,5414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>it is or there is</title>
+<meta property="og:title" content="it is or there is">
+<meta property="og:description" content="it is or there is? In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose it or there, in the right form, for each gap. Tap a sentence to select it. Tap again to see the translation. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="it is or there is?" data-dk="det er eller der er?" data-gap="it is or there is?">it is eller there is?</span></h1>
+  <div class="instrbox"><span class="s" data-da="Insert it is/there is in the spaces. In some sentences, contracted plural, negative and interrogative forms, or the past or future tense are required." data-dk="Indsæt det er / der er (eller den er, man) i den rigtige form." data-gap="Insert it is/there is in the spaces. In some sentences, contracted plural, negative and interrogative forms, or the past or future tense are required.">Indsæt it is/there is. Nogle sætninger kræver sammentrukne former, flertal, nægtelse, spørgsmål, datid eller fremtid.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="What&#x27;s the time? - ___ 3.30. - And what&#x27;s the date? - ___ the 24th." data-da="What&#x27;s the time? - It&#x27;s 3.30. - And what&#x27;s the date? - It&#x27;s the 24th.">Hvad er klokken? - Den er halv fire. - Og hvilken dato er det? - Det er den 24.</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="How far ___ to York? - ___ 50 miles." data-da="How far is it to York? - It&#x27;s 50 miles.">Hvor langt er der til York? - Der er 80 kilometer.</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="___ very stormy last night. - Yes, ___ storms all over the country." data-da="It was very stormy last night. - Yes, there were storms all over the country.">Det var meget stormfuldt i nat. - Ja, der var storme over hele landet.</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="___ freezing very hard. ___ ice on the lake tomorrow." data-da="It&#x27;s freezing very hard. There&#x27;ll be ice on the lake tomorrow.">Det fryser meget hårdt. Der kommer is på søen i morgen.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="As ___ sunny she decided to take the children to the sea." data-da="As it was sunny she decided to take the children to the sea.">Da det var solskin, besluttede hun at tage børnene med til stranden.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="Why don&#x27;t you go for a walk? ___ a pity to stay in when ___ so nice outside." data-da="Why don&#x27;t you go for a walk? It&#x27;s a pity to stay in when it&#x27;s so nice outside.">Hvorfor går du ikke en tur? Det er synd at blive inde, når det er så dejligt udenfor.</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="___ any shadows because ___ any sun." data-da="There aren&#x27;t any shadows because there isn&#x27;t any sun.">Der er ingen skygger, fordi der er ingen sol.</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="___ going to be a bus strike tomorrow. - ___ all right if ___ a fine day; but if ___ wet ___ long queues on the Underground." data-da="There&#x27;s going to be a bus strike tomorrow. - It&#x27;ll be all right if it&#x27;s a fine day; but if it&#x27;s wet there&#x27;ll be long queues on the Underground.">Der bliver busstrejke i morgen. - Det går fint, hvis det bliver fint vejr; men hvis det regner, bliver der lange køer i undergrundsbanen.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="___ any glass in the windows; that is why ___ so cold in the room." data-da="There isn&#x27;t any glass in the windows; that is why it&#x27;s so cold in the room.">Der er ikke noget glas i vinduerne; derfor er det så koldt i stuen.</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="___ very wet yesterday; ___ impossible to go out." data-da="It was very wet yesterday; it was impossible to go out.">Det var meget vådt i går; det var umuligt at gå ud.</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="___ a lot of rain last week. ___ floods everywhere." data-da="There was a lot of rain last week. There were floods everywhere.">Der faldt meget regn i sidste uge. Der var oversvømmelser overalt.</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="___ a thick fog last night. ___ several accidents on the motorway." data-da="There was a thick fog last night. There were several accidents on the motorway.">Der var tæt tåge i nat. Der skete flere ulykker på motorvejen.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="___ foolish to drive fast when ___ foggy." data-da="It&#x27;s foolish to drive fast when it&#x27;s foggy.">Det er dumt at køre stærkt, når det er tåget.</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="___ difficult to find your way round this town. ___ so many streets all looking exactly alike." data-da="It&#x27;s difficult to find your way round this town. There are so many streets all looking exactly alike.">Det er svært at finde vej i denne by. Der er så mange gader, der alle ser fuldstændig ens ud.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="Come on, children! ___ time to get up! ___ nearly breakfast time." data-da="Come on, children! It&#x27;s time to get up! It&#x27;s nearly breakfast time.">Kom så, børn! Det er tid til at stå op! Det er næsten morgenmadstid.</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="___ lunch time when we get to York, so let&#x27;s have lunch there. - No, ___ be time for lunch because our train to Edinburgh leaves York at 13.15." data-da="It&#x27;ll be lunch time when we get to York, so let&#x27;s have lunch there. - No, there won&#x27;t be time for lunch because our train to Edinburgh leaves York at 13.15.">Det er frokosttid, når vi kommer til York, så lad os spise frokost der. - Nej, der bliver ikke tid til frokost, fordi vores tog til Edinburgh kører fra York kl. 13.15.</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="___ a funny smell here. ___ turpentine?" data-da="There&#x27;s a funny smell here. Is it turpentine?">Der er en underlig lugt her. Er det terpentin?</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="___ all sorts of stories about Robin Hood, but ___ not known exactly who he was or what he did." data-da="There are all sorts of stories about Robin Hood, but it is not known exactly who he was or what he did.">Der er alle mulige historier om Robin Hood, men man ved ikke præcist, hvem han var, eller hvad han gjorde.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="___ said that if you break a mirror you&#x27;ll be unlucky for seven years." data-da="It is said that if you break a mirror you&#x27;ll be unlucky for seven years.">Man siger, at hvis man knuser et spejl, har man uheld i syv år.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="As he had very bad sight ___ difficult for him to recognize people." data-da="As he had very bad sight it was difficult for him to recognize people.">Da han så meget dårligt, var det svært for ham at genkende folk.</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="&#x27;Can I have a Telegraph, please?&#x27; said the customer. &#x27;I&#x27;m afraid ___ not any left,&#x27; said the newsagent. &#x27;But ___ a Guardian on the rack beside you. Why not take that? ___ just as good.&#x27;" data-da="&#x27;Can I have a Telegraph, please?&#x27; said the customer. &#x27;I&#x27;m afraid there are not any left,&#x27; said the newsagent. &#x27;But there&#x27;s a Guardian on the rack beside you. Why not take that? It&#x27;s just as good.&#x27;">&quot;Må jeg få en Telegraph?&quot; sagde kunden. &quot;Jeg er bange for, at der ikke er flere tilbage,&quot; sagde bladhandleren. &quot;Men der ligger en Guardian i stativet ved siden af Dem. Hvorfor ikke tage den? Den er lige så god.&quot;</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="___ not necessary to carry your passport everywhere with you but ___ advisable to carry some document of identity." data-da="It is not necessary to carry your passport everywhere with you but it is advisable to carry some document of identity.">Det er ikke nødvendigt at have sit pas med overalt, men det er tilrådeligt at have et identitetsbevis med.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="___ a guard outside the door and ___ bars on the windows. ___ impossible to escape." data-da="There was a guard outside the door and there were bars on the windows. It was impossible to escape.">Der stod en vagt uden for døren, og der var tremmer for vinduerne. Det var umuligt at flygte.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="___ a garage behind the hotel? - Yes, but ___ rather full. I don&#x27;t think ___ room for your car." data-da="Is there a garage behind the hotel? - Yes, but it&#x27;s rather full. I don&#x27;t think there&#x27;s room for your car.">Er der en garage bag hotellet? - Ja, men den er temmelig fuld. Jeg tror ikke, der er plads til din bil.</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="One night ___ a heavy fall of snow which blocked all the roads. Luckily ___ plenty of food in the house." data-da="One night there was a heavy fall of snow which blocked all the roads. Luckily there was plenty of food in the house.">En nat kom der et kraftigt snefald, som spærrede alle vejene. Heldigvis var der masser af mad i huset.</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="___ a hotel in the village, so we decided to stay there. ___ a charming village and I was very happy there, but my children were bored because ___ nothing to do in the evenings." data-da="There was a hotel in the village, so we decided to stay there. It was a charming village and I was very happy there, but my children were bored because there was nothing to do in the evenings.">Der var et hotel i landsbyen, så vi besluttede at bo der. Det var en charmerende landsby, og jeg var meget glad der, men mine børn kedede sig, fordi der ikke var noget at lave om aftenen.</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="___ five flats in the building - one on each floor. Mine&#x27;s on the top floor. ___ no lift but ___ supposed to be good for the figure to run up and down stairs, ___?" data-da="There are five flats in the building - one on each floor. Mine&#x27;s on the top floor. There&#x27;s no lift but it&#x27;s supposed to be good for the figure to run up and down stairs, isn&#x27;t it?">Der er fem lejligheder i bygningen - én på hver etage. Min er på øverste etage. Der er ingen elevator, men det skulle være godt for figuren at løbe op og ned ad trapperne, ikke?</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="___ a pity you haven&#x27;t another bedroom. - Yes, but ___ quite a big loft, which I am thinking of turning into a bedroom. ___ a skylight so ___ a ventilation problem." data-da="It&#x27;s a pity you haven&#x27;t another bedroom. - Yes, but there&#x27;s quite a big loft, which I am thinking of turning into a bedroom. It has a skylight so there won&#x27;t be a ventilation problem.">Det er synd, du ikke har et soveværelse til. - Ja, men der er et ret stort loft, som jeg overvejer at lave om til et soveværelse. Det har et ovenlysvindue, så der bliver ikke noget problem med ventilationen.</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="___ all sorts of legends about these caves. ___ said that smugglers hid their goods here and that ___ an underground passage leading to the village inn." data-da="There are all sorts of legends about these caves. It is said that smugglers hid their goods here and that there was an underground passage leading to the village inn.">Der er alle mulige sagn om disse huler. Man siger, at smuglere gemte deres varer her, og at der var en underjordisk gang til kroen i landsbyen.</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="Tell me something about King Lear. - ___ the story of a king who divided his kingdom between his daughters. ___ foolish to give away your property like that. ___ never certain that your family will behave generously to you in return." data-da="Tell me something about King Lear. - It&#x27;s the story of a king who divided his kingdom between his daughters. It&#x27;s foolish to give away your property like that. It&#x27;s never certain that your family will behave generously to you in return.">Fortæl mig noget om Kong Lear. - Det er historien om en konge, der delte sit rige mellem sine døtre. Det er dumt at give sin ejendom væk på den måde. Det er aldrig sikkert, at ens familie vil være gavmild over for en til gengæld.</span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="Has Tom any more children? - Yes. ___ a daughter, Ann. - Oh yes, ___ Ann who opened the door to us yesterday, ___?" data-da="Has Tom any more children? - Yes. There&#x27;s a daughter, Ann. - Oh yes, it was Ann who opened the door to us yesterday, wasn&#x27;t it?">Har Tom flere børn? - Ja. Der er en datter, Ann. - Nå ja, det var Ann, der åbnede døren for os i går, ikke?</span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="He thought that ___ better to say nothing about his change of plan." data-da="He thought that it was better to say nothing about his change of plan.">Han mente, at det var bedre ikke at sige noget om sin ændrede plan.</span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="___ a long time before I got an answer. Then one day a letter arrived - well, ___ really a letter, for ___ only one sentence on the paper." data-da="It was a long time before I got an answer. Then one day a letter arrived - well, it wasn&#x27;t really a letter, for there was only one sentence on the paper.">Det varede længe, før jeg fik svar. Så en dag kom der et brev - ja, det var ikke rigtig et brev, for der stod kun én sætning på papiret.</span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="___ a pond beside your house? - Yes, ___. - How deep ___?" data-da="Is there a pond beside your house? - Yes, there is. - How deep is it?">Er der en dam ved siden af dit hus? - Ja, det er der. - Hvor dyb er den?</span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="We&#x27;ve done all we can. ___ nothing to do now but wait." data-da="We&#x27;ve done all we can. There&#x27;s nothing to do now but wait.">Vi har gjort alt, hvad vi kan. Der er ikke andet at gøre nu end at vente.</span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="Just cross out that word and go on. ___ not necessary to begin again. Or: ___ no need to begin again." data-da="Just cross out that word and go on. It&#x27;s not necessary to begin again. Or: There&#x27;s no need to begin again.">Stryg bare det ord ud og fortsæt. Det er ikke nødvendigt at begynde forfra. Eller: Der er ingen grund til at begynde forfra.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1:]] What's the time? - It's 3.30. - And what's the date? - It's the 24th — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] What's the time? - It's 3.30. - And what's the date? - It's the 24th — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] What's the time? - It's 3.30. - And what's the date? - It's the 24th — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] What's the time? - It's 3.30. - And what's the date? - It's the 24th"
+  ],
+  "pos": [
+   [
+    "What",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "time",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "3",
+    "adjective (numerical)"
+   ],
+   [
+    "30",
+    "adjective (numerical)"
+   ],
+   [
+    "And",
+    "conjunction"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "date",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "24",
+    "adjective (numerical)"
+   ],
+   [
+    "th",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It's / It's"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1:]] How far is it to York? - It's 50 miles — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] How far is it to York? - It's 50 miles — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] How far is it to York? - It's 50 miles — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] How far is it to York? - It's 50 miles"
+  ],
+  "pos": [
+   [
+    "How",
+    "adverb"
+   ],
+   [
+    "far",
+    "adverb"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "York",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "50",
+    "adjective (numerical)"
+   ],
+   [
+    "miles",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] is it / It's"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1:]] It was very stormy last night. - Yes, there were storms all over the country — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It was very stormy last night. - Yes, there were storms all over the country — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It was very stormy last night. - Yes, there were storms all over the country — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It was very stormy last night. - Yes, there were storms all over the country"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "stormy",
+    "noun"
+   ],
+   [
+    "last",
+    "adjective"
+   ],
+   [
+    "night",
+    "noun"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "storms",
+    "noun"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "over",
+    "adverb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "country",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It was / there were"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1:]] It's freezing very hard. There'll be ice on the lake tomorrow — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It's freezing very hard. There'll be ice on the lake tomorrow — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It's freezing very hard. There'll be ice on the lake tomorrow — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It's freezing very hard. There'll be ice on the lake tomorrow"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "freezing",
+    "participle"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "hard",
+    "adverb"
+   ],
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "'ll",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "ice",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "lake",
+    "noun"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It's / There'll be"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1:]] As it was sunny she decided to take the children to the sea — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] As it was sunny she decided to take the children to the sea — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] As it was sunny she decided to take the children to the sea — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] As it was sunny she decided to take the children to the sea"
+  ],
+  "pos": [
+   [
+    "As",
+    "preposition"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "sunny",
+    "noun"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "decided",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "take",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "sea",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] it was"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1:]] Why don't you go for a walk? It's a pity to stay in when it's so nice outside — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Why don't you go for a walk? It's a pity to stay in when it's so nice outside — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Why don't you go for a walk? It's a pity to stay in when it's so nice outside — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Why don't you go for a walk? It's a pity to stay in when it's so nice outside"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "go",
+    "noun (infinitive)"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "walk",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "pity",
+    "noun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "stay",
+    "noun (infinitive)"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "so",
+    "conjunction"
+   ],
+   [
+    "nice",
+    "adjective"
+   ],
+   [
+    "outside",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It's / it's"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1:]] There aren't any shadows because there isn't any sun — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There aren't any shadows because there isn't any sun — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There aren't any shadows because there isn't any sun — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There aren't any shadows because there isn't any sun"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "shadows",
+    "noun"
+   ],
+   [
+    "because",
+    "conjunction"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "sun",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] There aren't / there isn't"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1:]] There's going to be a bus strike tomorrow. - It'll be all right if it's a fine day; but if it's wet there'll be long queues on the Underground — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There's going to be a bus strike tomorrow. - It'll be all right if it's a fine day; but if it's wet there'll be long queues on the Underground — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There's going to be a bus strike tomorrow. - It'll be all right if it's a fine day; but if it's wet there'll be long queues on the Underground — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There's going to be a bus strike tomorrow. - It'll be all right if it's a fine day; but if it's wet there'll be long queues on the Underground"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "bus",
+    "noun"
+   ],
+   [
+    "strike",
+    "noun"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'ll",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "right",
+    "adjective"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "fine",
+    "adjective"
+   ],
+   [
+    "day",
+    "noun"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "wet",
+    "adjective"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "'ll",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "long",
+    "adjective"
+   ],
+   [
+    "queues",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "Underground",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] There's / It'll be / it's / it's / there'll be"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1:]] There isn't any glass in the windows; that is why it's so cold in the room — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There isn't any glass in the windows; that is why it's so cold in the room — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There isn't any glass in the windows; that is why it's so cold in the room — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There isn't any glass in the windows; that is why it's so cold in the room"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "glass",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "windows",
+    "noun"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "why",
+    "adverb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "so",
+    "conjunction"
+   ],
+   [
+    "cold",
+    "adjective"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "room",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] There isn't / it's"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1:]] It was very wet yesterday; it was impossible to go out — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It was very wet yesterday; it was impossible to go out — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It was very wet yesterday; it was impossible to go out — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It was very wet yesterday; it was impossible to go out"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "wet",
+    "adjective"
+   ],
+   [
+    "yesterday",
+    "adverb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "impossible",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "go",
+    "noun (infinitive)"
+   ],
+   [
+    "out",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It was / it was"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1:]] There was a lot of rain last week. There were floods everywhere — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There was a lot of rain last week. There were floods everywhere — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There was a lot of rain last week. There were floods everywhere — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There was a lot of rain last week. There were floods everywhere"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "lot",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "rain",
+    "noun"
+   ],
+   [
+    "last",
+    "adjective"
+   ],
+   [
+    "week",
+    "noun"
+   ],
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "floods",
+    "noun"
+   ],
+   [
+    "everywhere",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] There was / There were"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1:]] There was a thick fog last night. There were several accidents on the motorway — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There was a thick fog last night. There were several accidents on the motorway — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There was a thick fog last night. There were several accidents on the motorway — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There was a thick fog last night. There were several accidents on the motorway"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "thick",
+    "adjective"
+   ],
+   [
+    "fog",
+    "noun"
+   ],
+   [
+    "last",
+    "adjective"
+   ],
+   [
+    "night",
+    "noun"
+   ],
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "several",
+    "noun"
+   ],
+   [
+    "accidents",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "motorway",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] There was / There were"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1:]] It's foolish to drive fast when it's foggy — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It's foolish to drive fast when it's foggy — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It's foolish to drive fast when it's foggy — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It's foolish to drive fast when it's foggy"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "foolish",
+    "noun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "drive",
+    "noun (infinitive)"
+   ],
+   [
+    "fast",
+    "noun"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "foggy",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It's / it's"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1:]] It's difficult to find your way round this town. There are so many streets all looking exactly alike — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It's difficult to find your way round this town. There are so many streets all looking exactly alike — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It's difficult to find your way round this town. There are so many streets all looking exactly alike — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It's difficult to find your way round this town. There are so many streets all looking exactly alike"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "difficult",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "find",
+    "noun (infinitive)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "way",
+    "noun"
+   ],
+   [
+    "round",
+    "preposition"
+   ],
+   [
+    "this",
+    "pronoun"
+   ],
+   [
+    "town",
+    "noun"
+   ],
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "so",
+    "conjunction"
+   ],
+   [
+    "many",
+    "pronoun"
+   ],
+   [
+    "streets",
+    "noun"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "looking",
+    "participle"
+   ],
+   [
+    "exactly",
+    "noun"
+   ],
+   [
+    "alike",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It's / There are"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1:]] Come on, children! It's time to get up! It's nearly breakfast time — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Come on, children! It's time to get up! It's nearly breakfast time — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Come on, children! It's time to get up! It's nearly breakfast time — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Come on, children! It's time to get up! It's nearly breakfast time"
+  ],
+  "pos": [
+   [
+    "Come",
+    "verb"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "time",
+    "noun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "nearly",
+    "noun"
+   ],
+   [
+    "breakfast",
+    "noun"
+   ],
+   [
+    "time",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It's / It's"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1:]] It'll be lunch time when we get to York, so let's have lunch there. - No, there won't be time for lunch because our train to Edinburgh leaves York at 13.15 — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It'll be lunch time when we get to York, so let's have lunch there. - No, there won't be time for lunch because our train to Edinburgh leaves York at 13.15 — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It'll be lunch time when we get to York, so let's have lunch there. - No, there won't be time for lunch because our train to Edinburgh leaves York at 13.15 — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It'll be lunch time when we get to York, so let's have lunch there. - No, there won't be time for lunch because our train to Edinburgh leaves York at 13.15"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'ll",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "lunch",
+    "noun"
+   ],
+   [
+    "time",
+    "noun"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "get",
+    "verb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "York",
+    "noun"
+   ],
+   [
+    "so",
+    "conjunction"
+   ],
+   [
+    "let",
+    "noun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "lunch",
+    "noun"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "No",
+    "adverb"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "be",
+    "verb"
+   ],
+   [
+    "time",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "lunch",
+    "noun"
+   ],
+   [
+    "because",
+    "conjunction"
+   ],
+   [
+    "our",
+    "pronoun"
+   ],
+   [
+    "train",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "Edinburgh",
+    "noun"
+   ],
+   [
+    "leaves",
+    "verb"
+   ],
+   [
+    "York",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "13",
+    "adjective (numerical)"
+   ],
+   [
+    "15",
+    "adjective (numerical)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It'll be / there won't"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1:]] There's a funny smell here. Is it turpentine — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There's a funny smell here. Is it turpentine — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There's a funny smell here. Is it turpentine — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There's a funny smell here. Is it turpentine"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "funny",
+    "noun"
+   ],
+   [
+    "smell",
+    "noun"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "Is",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "turpentine",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] There's / Is it"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1:]] There are all sorts of stories about Robin Hood, but it is not known exactly who he was or what he did — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There are all sorts of stories about Robin Hood, but it is not known exactly who he was or what he did — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There are all sorts of stories about Robin Hood, but it is not known exactly who he was or what he did — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There are all sorts of stories about Robin Hood, but it is not known exactly who he was or what he did"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "sorts",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "stories",
+    "noun"
+   ],
+   [
+    "about",
+    "preposition"
+   ],
+   [
+    "Robin",
+    "noun"
+   ],
+   [
+    "Hood",
+    "noun"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "known",
+    "noun"
+   ],
+   [
+    "exactly",
+    "noun"
+   ],
+   [
+    "who",
+    "pronoun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "or",
+    "conjunction"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] There are / it is"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1:]] It is said that if you break a mirror you'll be unlucky for seven years — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It is said that if you break a mirror you'll be unlucky for seven years — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It is said that if you break a mirror you'll be unlucky for seven years — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It is said that if you break a mirror you'll be unlucky for seven years"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "break",
+    "noun"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "mirror",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "'ll",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "unlucky",
+    "adjective"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "seven",
+    "noun"
+   ],
+   [
+    "years",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It is"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1:]] As he had very bad sight it was difficult for him to recognize people — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] As he had very bad sight it was difficult for him to recognize people — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] As he had very bad sight it was difficult for him to recognize people — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] As he had very bad sight it was difficult for him to recognize people"
+  ],
+  "pos": [
+   [
+    "As",
+    "preposition"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "bad",
+    "adjective"
+   ],
+   [
+    "sight",
+    "noun"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "difficult",
+    "adjective"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "recognize",
+    "noun"
+   ],
+   [
+    "people",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] it was"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1:]] 'Can I have a Telegraph, please?' said the customer. 'I'm afraid there are not any left,' said the newsagent. 'But there's a Guardian on the rack beside you. Why not take that? It's just as good.' — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] 'Can I have a Telegraph, please?' said the customer. 'I'm afraid there are not any left,' said the newsagent. 'But there's a Guardian on the rack beside you. Why not take that? It's just as good.' — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] 'Can I have a Telegraph, please?' said the customer. 'I'm afraid there are not any left,' said the newsagent. 'But there's a Guardian on the rack beside you. Why not take that? It's just as good.' — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] 'Can I have a Telegraph, please?' said the customer. 'I'm afraid there are not any left,' said the newsagent. 'But there's a Guardian on the rack beside you. Why not take that? It's just as good.'"
+  ],
+  "pos": [
+   [
+    "Can",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "Telegraph",
+    "noun"
+   ],
+   [
+    "please",
+    "adverb"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "customer",
+    "noun"
+   ],
+   [
+    "I'm",
+    "pronoun"
+   ],
+   [
+    "afraid",
+    "adjective"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "left",
+    "verb"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "newsagent",
+    "noun"
+   ],
+   [
+    "But",
+    "conjunction"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "Guardian",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "rack",
+    "noun"
+   ],
+   [
+    "beside",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "take",
+    "verb"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "just",
+    "adverb"
+   ],
+   [
+    "as",
+    "preposition"
+   ],
+   [
+    "good",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] there are / there's / It's"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1:]] It is not necessary to carry your passport everywhere with you but it is advisable to carry some document of identity — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It is not necessary to carry your passport everywhere with you but it is advisable to carry some document of identity — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It is not necessary to carry your passport everywhere with you but it is advisable to carry some document of identity — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It is not necessary to carry your passport everywhere with you but it is advisable to carry some document of identity"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "necessary",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "carry",
+    "noun"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "passport",
+    "noun"
+   ],
+   [
+    "everywhere",
+    "adverb"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "advisable",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "carry",
+    "noun"
+   ],
+   [
+    "some",
+    "pronoun"
+   ],
+   [
+    "document",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "identity",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It is / it is"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1:]] There was a guard outside the door and there were bars on the windows. It was impossible to escape — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There was a guard outside the door and there were bars on the windows. It was impossible to escape — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There was a guard outside the door and there were bars on the windows. It was impossible to escape — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There was a guard outside the door and there were bars on the windows. It was impossible to escape"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "guard",
+    "noun"
+   ],
+   [
+    "outside",
+    "noun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "door",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "bars",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "windows",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "impossible",
+    "adjective"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "escape",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] There was / there were / It was"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1:]] Is there a garage behind the hotel? - Yes, but it's rather full. I don't think there's room for your car — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Is there a garage behind the hotel? - Yes, but it's rather full. I don't think there's room for your car — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Is there a garage behind the hotel? - Yes, but it's rather full. I don't think there's room for your car — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Is there a garage behind the hotel? - Yes, but it's rather full. I don't think there's room for your car"
+  ],
+  "pos": [
+   [
+    "Is",
+    "verb"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "garage",
+    "noun"
+   ],
+   [
+    "behind",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "hotel",
+    "noun"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "rather",
+    "adverb"
+   ],
+   [
+    "full",
+    "adjective"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "think",
+    "verb"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "room",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "car",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] Is there / it's / there's"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1:]] One night there was a heavy fall of snow which blocked all the roads. Luckily there was plenty of food in the house — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] One night there was a heavy fall of snow which blocked all the roads. Luckily there was plenty of food in the house — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] One night there was a heavy fall of snow which blocked all the roads. Luckily there was plenty of food in the house — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] One night there was a heavy fall of snow which blocked all the roads. Luckily there was plenty of food in the house"
+  ],
+  "pos": [
+   [
+    "One",
+    "adjective (numerical)"
+   ],
+   [
+    "night",
+    "noun"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "heavy",
+    "adjective"
+   ],
+   [
+    "fall",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "snow",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "blocked",
+    "verb"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "roads",
+    "noun"
+   ],
+   [
+    "Luckily",
+    "noun"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "plenty",
+    "pronoun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "food",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "house",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] there was / there was"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1:]] There was a hotel in the village, so we decided to stay there. It was a charming village and I was very happy there, but my children were bored because there was nothing to do in the evenings — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There was a hotel in the village, so we decided to stay there. It was a charming village and I was very happy there, but my children were bored because there was nothing to do in the evenings — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There was a hotel in the village, so we decided to stay there. It was a charming village and I was very happy there, but my children were bored because there was nothing to do in the evenings — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There was a hotel in the village, so we decided to stay there. It was a charming village and I was very happy there, but my children were bored because there was nothing to do in the evenings"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "hotel",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "village",
+    "adjective"
+   ],
+   [
+    "so",
+    "conjunction"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "decided",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "stay",
+    "noun (infinitive)"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "charming",
+    "participle"
+   ],
+   [
+    "village",
+    "adjective"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "happy",
+    "noun"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "bored",
+    "participle"
+   ],
+   [
+    "because",
+    "conjunction"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "nothing",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "evenings",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] There was / It was / there was"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1:]] There are five flats in the building - one on each floor. Mine's on the top floor. There's no lift but it's supposed to be good for the figure to run up and down stairs, isn't it — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There are five flats in the building - one on each floor. Mine's on the top floor. There's no lift but it's supposed to be good for the figure to run up and down stairs, isn't it — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There are five flats in the building - one on each floor. Mine's on the top floor. There's no lift but it's supposed to be good for the figure to run up and down stairs, isn't it — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There are five flats in the building - one on each floor. Mine's on the top floor. There's no lift but it's supposed to be good for the figure to run up and down stairs, isn't it"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "five",
+    "adjective (numerical)"
+   ],
+   [
+    "flats",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "building",
+    "adjective"
+   ],
+   [
+    "one",
+    "adjective (numerical)"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "each",
+    "pronoun"
+   ],
+   [
+    "floor",
+    "noun"
+   ],
+   [
+    "Mine",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "top",
+    "adjective"
+   ],
+   [
+    "floor",
+    "noun"
+   ],
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "no",
+    "adverb"
+   ],
+   [
+    "lift",
+    "verb"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "supposed",
+    "participle"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "good",
+    "adjective"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "figure",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "run",
+    "noun"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "down",
+    "adverb"
+   ],
+   [
+    "stairs",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] There are / There's / it's / isn't it"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1:]] It's a pity you haven't another bedroom. - Yes, but there's quite a big loft, which I am thinking of turning into a bedroom. It has a skylight so there won't be a ventilation problem — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It's a pity you haven't another bedroom. - Yes, but there's quite a big loft, which I am thinking of turning into a bedroom. It has a skylight so there won't be a ventilation problem — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It's a pity you haven't another bedroom. - Yes, but there's quite a big loft, which I am thinking of turning into a bedroom. It has a skylight so there won't be a ventilation problem — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It's a pity you haven't another bedroom. - Yes, but there's quite a big loft, which I am thinking of turning into a bedroom. It has a skylight so there won't be a ventilation problem"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "pity",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "another",
+    "pronoun"
+   ],
+   [
+    "bedroom",
+    "noun"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "quite",
+    "adverb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "big",
+    "adjective"
+   ],
+   [
+    "loft",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "thinking",
+    "participle"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "turning",
+    "participle"
+   ],
+   [
+    "into",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "bedroom",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "skylight",
+    "noun"
+   ],
+   [
+    "so",
+    "conjunction"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "be",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "ventilation",
+    "noun"
+   ],
+   [
+    "problem",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It's / there's / It has / there won't be"
+  ]
+ },
+ "29": {
+  "mood": [
+   "[[Clause 1:]] There are all sorts of legends about these caves. It is said that smugglers hid their goods here and that there was an underground passage leading to the village inn — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There are all sorts of legends about these caves. It is said that smugglers hid their goods here and that there was an underground passage leading to the village inn — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There are all sorts of legends about these caves. It is said that smugglers hid their goods here and that there was an underground passage leading to the village inn — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There are all sorts of legends about these caves. It is said that smugglers hid their goods here and that there was an underground passage leading to the village inn"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "sorts",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "legends",
+    "noun"
+   ],
+   [
+    "about",
+    "preposition"
+   ],
+   [
+    "these",
+    "pronoun"
+   ],
+   [
+    "caves",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "smugglers",
+    "noun"
+   ],
+   [
+    "hid",
+    "noun"
+   ],
+   [
+    "their",
+    "pronoun"
+   ],
+   [
+    "goods",
+    "noun"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "underground",
+    "noun"
+   ],
+   [
+    "passage",
+    "noun"
+   ],
+   [
+    "leading",
+    "participle"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "village",
+    "adjective"
+   ],
+   [
+    "inn",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] There are / It is / there was"
+  ]
+ },
+ "30": {
+  "mood": [
+   "[[Clause 1:]] Tell me something about King Lear. - It's the story of a king who divided his kingdom between his daughters. It's foolish to give away your property like that. It's never certain that your family will behave generously to you in return — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Tell me something about King Lear. - It's the story of a king who divided his kingdom between his daughters. It's foolish to give away your property like that. It's never certain that your family will behave generously to you in return — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Tell me something about King Lear. - It's the story of a king who divided his kingdom between his daughters. It's foolish to give away your property like that. It's never certain that your family will behave generously to you in return — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Tell me something about King Lear. - It's the story of a king who divided his kingdom between his daughters. It's foolish to give away your property like that. It's never certain that your family will behave generously to you in return"
+  ],
+  "pos": [
+   [
+    "Tell",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "something",
+    "pronoun"
+   ],
+   [
+    "about",
+    "preposition"
+   ],
+   [
+    "King",
+    "participle"
+   ],
+   [
+    "Lear",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "story",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "king",
+    "participle"
+   ],
+   [
+    "who",
+    "pronoun"
+   ],
+   [
+    "divided",
+    "verb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "kingdom",
+    "noun"
+   ],
+   [
+    "between",
+    "preposition"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "daughters",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "foolish",
+    "noun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "give",
+    "noun (infinitive)"
+   ],
+   [
+    "away",
+    "adverb"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "property",
+    "noun"
+   ],
+   [
+    "like",
+    "preposition"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "never",
+    "adverb"
+   ],
+   [
+    "certain",
+    "adjective"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "family",
+    "adjective"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "behave",
+    "noun"
+   ],
+   [
+    "generously",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "return",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It's / It's / It's"
+  ]
+ },
+ "31": {
+  "mood": [
+   "[[Clause 1:]] Has Tom any more children? - Yes. There's a daughter, Ann. - Oh yes, it was Ann who opened the door to us yesterday, wasn't it — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Has Tom any more children? - Yes. There's a daughter, Ann. - Oh yes, it was Ann who opened the door to us yesterday, wasn't it — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Has Tom any more children? - Yes. There's a daughter, Ann. - Oh yes, it was Ann who opened the door to us yesterday, wasn't it — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Has Tom any more children? - Yes. There's a daughter, Ann. - Oh yes, it was Ann who opened the door to us yesterday, wasn't it"
+  ],
+  "pos": [
+   [
+    "Has",
+    "verb"
+   ],
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "more",
+    "adjective"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "daughter",
+    "noun"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "Oh",
+    "interjection"
+   ],
+   [
+    "yes",
+    "adverb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "who",
+    "pronoun"
+   ],
+   [
+    "opened",
+    "participle"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "door",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "yesterday",
+    "adverb"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] There's / it was / wasn't it"
+  ]
+ },
+ "32": {
+  "mood": [
+   "[[Clause 1:]] He thought that it was better to say nothing about his change of plan — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He thought that it was better to say nothing about his change of plan — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He thought that it was better to say nothing about his change of plan — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He thought that it was better to say nothing about his change of plan"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "thought",
+    "noun"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "better",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "say",
+    "noun (infinitive)"
+   ],
+   [
+    "nothing",
+    "pronoun"
+   ],
+   [
+    "about",
+    "preposition"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "change",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "plan",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] it was"
+  ]
+ },
+ "33": {
+  "mood": [
+   "[[Clause 1:]] It was a long time before I got an answer. Then one day a letter arrived - well, it wasn't really a letter, for there was only one sentence on the paper — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It was a long time before I got an answer. Then one day a letter arrived - well, it wasn't really a letter, for there was only one sentence on the paper — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It was a long time before I got an answer. Then one day a letter arrived - well, it wasn't really a letter, for there was only one sentence on the paper — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It was a long time before I got an answer. Then one day a letter arrived - well, it wasn't really a letter, for there was only one sentence on the paper"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "long",
+    "adjective"
+   ],
+   [
+    "time",
+    "noun"
+   ],
+   [
+    "before",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "got",
+    "participle"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "answer",
+    "noun"
+   ],
+   [
+    "Then",
+    "adverb"
+   ],
+   [
+    "one",
+    "adjective (numerical)"
+   ],
+   [
+    "day",
+    "noun"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "letter",
+    "noun"
+   ],
+   [
+    "arrived",
+    "verb"
+   ],
+   [
+    "well",
+    "adverb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "really",
+    "adverb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "letter",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "only",
+    "adverb"
+   ],
+   [
+    "one",
+    "adjective (numerical)"
+   ],
+   [
+    "sentence",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "paper",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It was / it wasn't / there was"
+  ]
+ },
+ "34": {
+  "mood": [
+   "[[Clause 1:]] Is there a pond beside your house? - Yes, there is. - How deep is it — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Is there a pond beside your house? - Yes, there is. - How deep is it — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Is there a pond beside your house? - Yes, there is. - How deep is it — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Is there a pond beside your house? - Yes, there is. - How deep is it"
+  ],
+  "pos": [
+   [
+    "Is",
+    "verb"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "pond",
+    "noun"
+   ],
+   [
+    "beside",
+    "noun"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "house",
+    "noun"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "How",
+    "adverb"
+   ],
+   [
+    "deep",
+    "adjective"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] Is there / there is / is it"
+  ]
+ },
+ "35": {
+  "mood": [
+   "[[Clause 1:]] We've done all we can. There's nothing to do now but wait — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We've done all we can. There's nothing to do now but wait — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We've done all we can. There's nothing to do now but wait — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We've done all we can. There's nothing to do now but wait"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "done",
+    "noun"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "can",
+    "verb"
+   ],
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "nothing",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "now",
+    "adverb"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "wait",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] There's"
+  ]
+ },
+ "36": {
+  "mood": [
+   "[[Clause 1:]] Just cross out that word and go on. It's not necessary to begin again. Or: There's no need to begin again — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Just cross out that word and go on. It's not necessary to begin again. Or: There's no need to begin again — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Just cross out that word and go on. It's not necessary to begin again. Or: There's no need to begin again — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Just cross out that word and go on. It's not necessary to begin again. Or: There's no need to begin again"
+  ],
+  "pos": [
+   [
+    "Just",
+    "adverb"
+   ],
+   [
+    "cross",
+    "noun"
+   ],
+   [
+    "out",
+    "adverb"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "word",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "go",
+    "verb"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "necessary",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "begin",
+    "noun"
+   ],
+   [
+    "again",
+    "adverb"
+   ],
+   [
+    "Or",
+    "conjunction"
+   ],
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "no",
+    "adverb"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "begin",
+    "noun"
+   ],
+   [
+    "again",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] It's / There's"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "time",
+   "klokken, tid"
+  ],
+  [
+   "date",
+   "dato"
+  ],
+  [
+   "the 24th",
+   "den 24."
+  ]
+ ],
+ "2": [
+  [
+   "how far",
+   "hvor langt"
+  ],
+  [
+   "to",
+   "til"
+  ],
+  [
+   "mile",
+   "mil (1,6 km)"
+  ]
+ ],
+ "3": [
+  [
+   "stormy",
+   "stormfuld"
+  ],
+  [
+   "last night",
+   "i nat, i går aftes"
+  ],
+  [
+   "storm",
+   "storm"
+  ],
+  [
+   "all over",
+   "over hele"
+  ],
+  [
+   "country",
+   "land"
+  ]
+ ],
+ "4": [
+  [
+   "freeze",
+   "fryse"
+  ],
+  [
+   "hard",
+   "hårdt"
+  ],
+  [
+   "ice",
+   "is"
+  ],
+  [
+   "lake",
+   "sø"
+  ],
+  [
+   "tomorrow",
+   "i morgen"
+  ]
+ ],
+ "5": [
+  [
+   "as",
+   "da"
+  ],
+  [
+   "sunny",
+   "solrig, solskin"
+  ],
+  [
+   "decide",
+   "beslutte"
+  ],
+  [
+   "take",
+   "tage med"
+  ],
+  [
+   "children",
+   "børn"
+  ],
+  [
+   "the sea",
+   "havet, stranden"
+  ]
+ ],
+ "6": [
+  [
+   "go for a walk",
+   "gå en tur"
+  ],
+  [
+   "a pity",
+   "synd"
+  ],
+  [
+   "stay in",
+   "blive inde"
+  ],
+  [
+   "when",
+   "når"
+  ],
+  [
+   "nice",
+   "dejlig"
+  ],
+  [
+   "outside",
+   "udenfor"
+  ]
+ ],
+ "7": [
+  [
+   "shadow",
+   "skygge"
+  ],
+  [
+   "because",
+   "fordi"
+  ],
+  [
+   "sun",
+   "sol"
+  ]
+ ],
+ "8": [
+  [
+   "be going to",
+   "skulle til at; der bliver"
+  ],
+  [
+   "bus strike",
+   "busstrejke"
+  ],
+  [
+   "all right",
+   "fint, i orden"
+  ],
+  [
+   "fine day",
+   "fint vejr"
+  ],
+  [
+   "wet",
+   "vådt, regnfuldt"
+  ],
+  [
+   "long",
+   "lang"
+  ],
+  [
+   "queue",
+   "kø"
+  ],
+  [
+   "the Underground",
+   "undergrundsbanen"
+  ]
+ ],
+ "9": [
+  [
+   "glass",
+   "glas"
+  ],
+  [
+   "window",
+   "vindue"
+  ],
+  [
+   "that is why",
+   "derfor"
+  ],
+  [
+   "cold",
+   "kold"
+  ],
+  [
+   "room",
+   "stue, værelse"
+  ]
+ ],
+ "10": [
+  [
+   "wet",
+   "vådt"
+  ],
+  [
+   "yesterday",
+   "i går"
+  ],
+  [
+   "impossible",
+   "umulig"
+  ],
+  [
+   "go out",
+   "gå ud"
+  ]
+ ],
+ "11": [
+  [
+   "a lot of",
+   "meget"
+  ],
+  [
+   "rain",
+   "regn"
+  ],
+  [
+   "last week",
+   "i sidste uge"
+  ],
+  [
+   "flood",
+   "oversvømmelse"
+  ],
+  [
+   "everywhere",
+   "overalt"
+  ]
+ ],
+ "12": [
+  [
+   "thick",
+   "tæt"
+  ],
+  [
+   "fog",
+   "tåge"
+  ],
+  [
+   "several",
+   "flere"
+  ],
+  [
+   "accident",
+   "ulykke"
+  ],
+  [
+   "motorway",
+   "motorvej"
+  ]
+ ],
+ "13": [
+  [
+   "foolish",
+   "dum, tåbelig"
+  ],
+  [
+   "drive fast",
+   "køre stærkt"
+  ],
+  [
+   "foggy",
+   "tåget"
+  ]
+ ],
+ "14": [
+  [
+   "difficult",
+   "svær"
+  ],
+  [
+   "find your way",
+   "finde vej"
+  ],
+  [
+   "town",
+   "by"
+  ],
+  [
+   "so many",
+   "så mange"
+  ],
+  [
+   "street",
+   "gade"
+  ],
+  [
+   "exactly",
+   "fuldstændig, nøjagtig"
+  ],
+  [
+   "alike",
+   "ens"
+  ]
+ ],
+ "15": [
+  [
+   "come on",
+   "kom så"
+  ],
+  [
+   "children",
+   "børn"
+  ],
+  [
+   "time to",
+   "tid til at"
+  ],
+  [
+   "get up",
+   "stå op"
+  ],
+  [
+   "nearly",
+   "næsten"
+  ],
+  [
+   "breakfast time",
+   "morgenmadstid"
+  ]
+ ],
+ "16": [
+  [
+   "lunch time",
+   "frokosttid"
+  ],
+  [
+   "get to",
+   "komme til"
+  ],
+  [
+   "let's",
+   "lad os"
+  ],
+  [
+   "have lunch",
+   "spise frokost"
+  ],
+  [
+   "time for",
+   "tid til"
+  ],
+  [
+   "train",
+   "tog"
+  ],
+  [
+   "leave",
+   "køre fra"
+  ]
+ ],
+ "17": [
+  [
+   "funny",
+   "underlig, sjov"
+  ],
+  [
+   "smell",
+   "lugt"
+  ],
+  [
+   "here",
+   "her"
+  ],
+  [
+   "turpentine",
+   "terpentin"
+  ]
+ ],
+ "18": [
+  [
+   "all sorts of",
+   "alle mulige"
+  ],
+  [
+   "story",
+   "historie"
+  ],
+  [
+   "about",
+   "om"
+  ],
+  [
+   "known",
+   "kendt, vidst"
+  ],
+  [
+   "exactly",
+   "præcist"
+  ],
+  [
+   "who",
+   "hvem"
+  ],
+  [
+   "what",
+   "hvad"
+  ]
+ ],
+ "19": [
+  [
+   "it is said",
+   "man siger, det siges"
+  ],
+  [
+   "break",
+   "knuse"
+  ],
+  [
+   "mirror",
+   "spejl"
+  ],
+  [
+   "unlucky",
+   "uheldig"
+  ],
+  [
+   "seven years",
+   "syv år"
+  ]
+ ],
+ "20": [
+  [
+   "as",
+   "da"
+  ],
+  [
+   "bad sight",
+   "dårligt syn"
+  ],
+  [
+   "difficult",
+   "svær"
+  ],
+  [
+   "recognize",
+   "genkende"
+  ],
+  [
+   "people",
+   "folk"
+  ]
+ ],
+ "21": [
+  [
+   "customer",
+   "kunde"
+  ],
+  [
+   "I'm afraid",
+   "jeg er bange for"
+  ],
+  [
+   "left",
+   "tilbage"
+  ],
+  [
+   "newsagent",
+   "bladhandler"
+  ],
+  [
+   "rack",
+   "stativ"
+  ],
+  [
+   "beside",
+   "ved siden af"
+  ],
+  [
+   "just as good",
+   "lige så god"
+  ]
+ ],
+ "22": [
+  [
+   "necessary",
+   "nødvendig"
+  ],
+  [
+   "carry",
+   "have med, bære"
+  ],
+  [
+   "passport",
+   "pas"
+  ],
+  [
+   "everywhere",
+   "overalt"
+  ],
+  [
+   "advisable",
+   "tilrådelig"
+  ],
+  [
+   "document of identity",
+   "identitetsbevis"
+  ]
+ ],
+ "23": [
+  [
+   "guard",
+   "vagt"
+  ],
+  [
+   "outside",
+   "uden for"
+  ],
+  [
+   "door",
+   "dør"
+  ],
+  [
+   "bars",
+   "tremmer"
+  ],
+  [
+   "impossible",
+   "umulig"
+  ],
+  [
+   "escape",
+   "flygte, slippe væk"
+  ]
+ ],
+ "24": [
+  [
+   "garage",
+   "garage"
+  ],
+  [
+   "behind",
+   "bag"
+  ],
+  [
+   "rather",
+   "temmelig"
+  ],
+  [
+   "full",
+   "fuld"
+  ],
+  [
+   "think",
+   "tro"
+  ],
+  [
+   "room",
+   "plads"
+  ],
+  [
+   "car",
+   "bil"
+  ]
+ ],
+ "25": [
+  [
+   "one night",
+   "en nat"
+  ],
+  [
+   "heavy",
+   "kraftig"
+  ],
+  [
+   "fall of snow",
+   "snefald"
+  ],
+  [
+   "block",
+   "spærre"
+  ],
+  [
+   "road",
+   "vej"
+  ],
+  [
+   "luckily",
+   "heldigvis"
+  ],
+  [
+   "plenty of",
+   "masser af"
+  ],
+  [
+   "food",
+   "mad"
+  ]
+ ],
+ "26": [
+  [
+   "village",
+   "landsby"
+  ],
+  [
+   "decide",
+   "beslutte"
+  ],
+  [
+   "stay",
+   "bo"
+  ],
+  [
+   "charming",
+   "charmerende"
+  ],
+  [
+   "happy",
+   "glad"
+  ],
+  [
+   "bored",
+   "som keder sig"
+  ],
+  [
+   "nothing to do",
+   "ikke noget at lave"
+  ],
+  [
+   "in the evenings",
+   "om aftenen"
+  ]
+ ],
+ "27": [
+  [
+   "flat",
+   "lejlighed"
+  ],
+  [
+   "building",
+   "bygning"
+  ],
+  [
+   "each",
+   "hver"
+  ],
+  [
+   "floor",
+   "etage"
+  ],
+  [
+   "top",
+   "øverst"
+  ],
+  [
+   "lift",
+   "elevator"
+  ],
+  [
+   "be supposed to",
+   "skulle (efter sigende)"
+  ],
+  [
+   "figure",
+   "figur"
+  ],
+  [
+   "run up and down stairs",
+   "løbe op og ned ad trapperne"
+  ]
+ ],
+ "28": [
+  [
+   "a pity",
+   "synd"
+  ],
+  [
+   "another",
+   "en ... til"
+  ],
+  [
+   "bedroom",
+   "soveværelse"
+  ],
+  [
+   "quite",
+   "ret, temmelig"
+  ],
+  [
+   "loft",
+   "loft"
+  ],
+  [
+   "think of",
+   "overveje"
+  ],
+  [
+   "turn into",
+   "lave om til"
+  ],
+  [
+   "skylight",
+   "ovenlysvindue"
+  ],
+  [
+   "ventilation",
+   "ventilation"
+  ],
+  [
+   "problem",
+   "problem"
+  ]
+ ],
+ "29": [
+  [
+   "legend",
+   "sagn"
+  ],
+  [
+   "cave",
+   "hule"
+  ],
+  [
+   "smuggler",
+   "smugler"
+  ],
+  [
+   "hide",
+   "gemme"
+  ],
+  [
+   "goods",
+   "varer"
+  ],
+  [
+   "underground passage",
+   "underjordisk gang"
+  ],
+  [
+   "lead to",
+   "føre til"
+  ],
+  [
+   "inn",
+   "kro"
+  ]
+ ],
+ "30": [
+  [
+   "tell",
+   "fortælle"
+  ],
+  [
+   "king",
+   "konge"
+  ],
+  [
+   "divide",
+   "dele"
+  ],
+  [
+   "kingdom",
+   "rige"
+  ],
+  [
+   "between",
+   "mellem"
+  ],
+  [
+   "daughter",
+   "datter"
+  ],
+  [
+   "give away",
+   "give væk"
+  ],
+  [
+   "property",
+   "ejendom"
+  ],
+  [
+   "certain",
+   "sikker"
+  ],
+  [
+   "behave",
+   "opføre sig"
+  ],
+  [
+   "generously",
+   "gavmildt"
+  ],
+  [
+   "in return",
+   "til gengæld"
+  ]
+ ],
+ "31": [
+  [
+   "any more",
+   "flere"
+  ],
+  [
+   "children",
+   "børn"
+  ],
+  [
+   "daughter",
+   "datter"
+  ],
+  [
+   "open the door",
+   "åbne døren"
+  ],
+  [
+   "yesterday",
+   "i går"
+  ]
+ ],
+ "32": [
+  [
+   "think",
+   "mene, tro"
+  ],
+  [
+   "better",
+   "bedre"
+  ],
+  [
+   "say nothing",
+   "ikke sige noget"
+  ],
+  [
+   "change of plan",
+   "ændret plan"
+  ]
+ ],
+ "33": [
+  [
+   "a long time",
+   "længe"
+  ],
+  [
+   "before",
+   "før"
+  ],
+  [
+   "answer",
+   "svar"
+  ],
+  [
+   "one day",
+   "en dag"
+  ],
+  [
+   "letter",
+   "brev"
+  ],
+  [
+   "arrive",
+   "komme"
+  ],
+  [
+   "really",
+   "rigtig"
+  ],
+  [
+   "for",
+   "for (fordi)"
+  ],
+  [
+   "sentence",
+   "sætning"
+  ],
+  [
+   "paper",
+   "papir"
+  ]
+ ],
+ "34": [
+  [
+   "pond",
+   "dam"
+  ],
+  [
+   "beside",
+   "ved siden af"
+  ],
+  [
+   "house",
+   "hus"
+  ],
+  [
+   "how deep",
+   "hvor dyb"
+  ]
+ ],
+ "35": [
+  [
+   "do",
+   "gøre"
+  ],
+  [
+   "all we can",
+   "alt, hvad vi kan"
+  ],
+  [
+   "nothing ... but",
+   "ikke andet ... end"
+  ],
+  [
+   "wait",
+   "vente"
+  ]
+ ],
+ "36": [
+  [
+   "cross out",
+   "stryge ud"
+  ],
+  [
+   "word",
+   "ord"
+  ],
+  [
+   "go on",
+   "fortsætte"
+  ],
+  [
+   "necessary",
+   "nødvendig"
+  ],
+  [
+   "begin again",
+   "begynde forfra"
+  ],
+  [
+   "no need",
+   "ingen grund"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "det = it: time, weather, a situation, a later infinitive or at-clause.",
+        "der = there: something exists or happens (der er, der var, der bliver, der kom).",
+        "den = it for a den word (garagen -> den); man = people in general."
+      ] : [
+        "it: time, weather, distance, a situation, something already mentioned, a later infinitive or that-clause.",
+        "there: something exists or happens; the verb agrees with the noun (there is / there are).",
+        "Tags and short answers repeat it or there: isn't it? Yes, there is."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>it is or there is</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>it is or there is?</h1>
+<p class="sub">Danish has the same pair: det er / der er.</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">it is</span> / det er</h3>
+    <p class="ex">time: It's 3.30. (Den er halv fire.)</p>
+    <p class="ex">weather: It was very stormy. (Det var meget stormfuldt.)</p>
+    <p class="ex">distance: How far is it to York?</p>
+    <p class="ex">a situation: It'll be all right. (Det går fint.)</p>
+    <p class="ex">something already mentioned: It's just as good. (Den er lige så god.)</p>
+    <p class="ex">a later infinitive or that-clause: It's foolish to drive fast. It is said that ...</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">there is</span> / der er</h3>
+    <p class="ex">something exists or happens:</p>
+    <p class="ex">There's a funny smell here. (Der er en underlig lugt her.)</p>
+    <p class="ex">There were storms all over the country. (Der var storme over hele landet.)</p>
+    <p class="ex">There'll be ice on the lake. (Der kommer is på søen.)</p>
+  </div>
+</div>
+
+<h2>Forms</h2>
+<table>
+  <tr><th>there</th><th>The verb agrees with the noun that follows</th></tr>
+  <tr><td>singular</td><td>There is a guard. There was a lot of rain.</td></tr>
+  <tr><td>plural</td><td>There are five flats. There were bars on the windows.</td></tr>
+  <tr><td>future</td><td>There'll be long queues. There won't be time.</td></tr>
+  <tr><td>question</td><td>Is there a garage? Will there be eggs?</td></tr>
+  <tr><td>short answer, tag</td><td>Yes, there is. (not "there's" at the end) ... isn't there?</td></tr>
+</table>
+
+<div class="note"><b>For Danish speakers.</b> The choice is the same as det/der. Two differences: Danish often uses another verb after der (der står, der ligger, der kom, der faldt), where English simply says there is/was. And for a "den" word Danish says den: "Den er temmelig fuld" = "It's rather full".</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    if (!b.querySelector('iframe')) {
+      var f = document.createElement('iframe');
+      f.title = 'Theory: it is or there is';
+      f.srcdoc = document.getElementById('theorySrc').textContent;
+      b.appendChild(f);
+    }
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "What's the time? - ___ 3.30. - And what's the date? - ___ the 24th.", "full": "What's the time? - It's 3.30. - And what's the date? - It's the 24th.", "opts": [["It's", "There's", "It are"], ["It's", "There's", "It was"]], "ok": [[0], [0]], "why": ["[[(a) It's:]] Time: it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) It's:]] Date: it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "2": {"gap": "How far ___ to York? - ___ 50 miles.", "full": "How far is it to York? - It's 50 miles.", "opts": [["is it", "is there", "it is"], ["It's", "There are", "It are"]], "ok": [[0], [0]], "why": ["[[(a) is it:]] Distance: it (How far is it to York?). it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) It's:]] Distance: it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "3": {"gap": "___ very stormy last night. - Yes, ___ storms all over the country.", "full": "It was very stormy last night. - Yes, there were storms all over the country.", "opts": [["It was", "There was", "It is"], ["there were", "it was", "there was"]], "ok": [[0], [0]], "why": ["[[(a) It was:]] Weather: it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) there were:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "4": {"gap": "___ freezing very hard. ___ ice on the lake tomorrow.", "full": "It's freezing very hard. There'll be ice on the lake tomorrow.", "opts": [["It's", "There's", "It was"], ["There'll be", "It'll be", "There is"]], "ok": [[0], [0]], "why": ["[[(a) It's:]] Weather: it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) There'll be:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "5": {"gap": "As ___ sunny she decided to take the children to the sea.", "full": "As it was sunny she decided to take the children to the sea.", "opts": [["it was", "there was", "it is"]], "ok": [[0]], "why": ["[[(a) it was:]] Weather: it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "6": {"gap": "Why don't you go for a walk? ___ a pity to stay in when ___ so nice outside.", "full": "Why don't you go for a walk? It's a pity to stay in when it's so nice outside.", "opts": [["It's", "There's", "It was"], ["it's", "there's", "it was"]], "ok": [[0], [0]], "why": ["[[(a) It's:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) it's:]] Weather: it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "7": {"gap": "___ any shadows because ___ any sun.", "full": "There aren't any shadows because there isn't any sun.", "opts": [["There aren't", "It isn't", "There isn't"], ["there isn't", "it isn't", "there aren't"]], "ok": [[0], [0]], "why": ["[[(a) There aren't:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) there isn't:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "8": {"gap": "___ going to be a bus strike tomorrow. - ___ all right if ___ a fine day; but if ___ wet ___ long queues on the Underground.", "full": "There's going to be a bus strike tomorrow. - It'll be all right if it's a fine day; but if it's wet there'll be long queues on the Underground.", "opts": [["There's", "It's", "There are"], ["It'll be", "There'll be", "It is"], ["it's", "there's", "it'll be"], ["it's", "there's", "it'll be"], ["there'll be", "it'll be", "there are"]], "ok": [[0], [0], [0], [0], [0]], "why": ["[[(a) There's:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) It'll be:]] The situation: it (it will be all right). it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(c) it's:]] Weather: it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(d) it's:]] Weather: it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(e) there'll be:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "9": {"gap": "___ any glass in the windows; that is why ___ so cold in the room.", "full": "There isn't any glass in the windows; that is why it's so cold in the room.", "opts": [["There isn't", "It isn't", "There aren't"], ["it's", "there's", "it are"]], "ok": [[0], [0]], "why": ["[[(a) There isn't:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) it's:]] Temperature: it (so cold). it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "10": {"gap": "___ very wet yesterday; ___ impossible to go out.", "full": "It was very wet yesterday; it was impossible to go out.", "opts": [["It was", "There was", "It is"], ["it was", "there was", "it is"]], "ok": [[0], [0]], "why": ["[[(a) It was:]] Weather: it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) it was:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "11": {"gap": "___ a lot of rain last week. ___ floods everywhere.", "full": "There was a lot of rain last week. There were floods everywhere.", "opts": [["There was", "It was", "There were"], ["There were", "It was", "There was"]], "ok": [[0], [0]], "why": ["[[(a) There was:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) There were:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "12": {"gap": "___ a thick fog last night. ___ several accidents on the motorway.", "full": "There was a thick fog last night. There were several accidents on the motorway.", "opts": [["There was", "It was", "There were"], ["There were", "It was", "There was"]], "ok": [[0], [0]], "why": ["[[(a) There was:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) There were:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "13": {"gap": "___ foolish to drive fast when ___ foggy.", "full": "It's foolish to drive fast when it's foggy.", "opts": [["It's", "There's", "It was"], ["it's", "there's", "it'll be"]], "ok": [[0], [0]], "why": ["[[(a) It's:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) it's:]] Weather: it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "14": {"gap": "___ difficult to find your way round this town. ___ so many streets all looking exactly alike.", "full": "It's difficult to find your way round this town. There are so many streets all looking exactly alike.", "opts": [["It's", "There's", "It was"], ["There are", "It is", "There is"]], "ok": [[0], [0]], "why": ["[[(a) It's:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) There are:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "15": {"gap": "Come on, children! ___ time to get up! ___ nearly breakfast time.", "full": "Come on, children! It's time to get up! It's nearly breakfast time.", "opts": [["It's", "There's", "It was"], ["It's", "There's", "It was"]], "ok": [[0], [0]], "why": ["[[(a) It's:]] Time: it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) It's:]] Time: it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "16": {"gap": "___ lunch time when we get to York, so let's have lunch there. - No, ___ be time for lunch because our train to Edinburgh leaves York at 13.15.", "full": "It'll be lunch time when we get to York, so let's have lunch there. - No, there won't be time for lunch because our train to Edinburgh leaves York at 13.15.", "opts": [["It'll be", "There'll be", "It is"], ["there won't", "it won't", "there isn't"]], "ok": [[0], [0]], "why": ["[[(a) It'll be:]] Time: it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) there won't:]] Existence: there won't be time. there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "17": {"gap": "___ a funny smell here. ___ turpentine?", "full": "There's a funny smell here. Is it turpentine?", "opts": [["There's", "It's", "There are"], ["Is it", "Is there", "It is"]], "ok": [[0], [0]], "why": ["[[(a) There's:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) Is it:]] Asking what the smell is: Is it ...? it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "18": {"gap": "___ all sorts of stories about Robin Hood, but ___ not known exactly who he was or what he did.", "full": "There are all sorts of stories about Robin Hood, but it is not known exactly who he was or what he did.", "opts": [["There are", "It is", "There is"], ["it is", "there is", "it are"]], "ok": [[0], [0]], "why": ["[[(a) There are:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) it is:]] It is not known who ...: it + passive. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "19": {"gap": "___ said that if you break a mirror you'll be unlucky for seven years.", "full": "It is said that if you break a mirror you'll be unlucky for seven years.", "opts": [["It is", "There is", "It was"]], "ok": [[0]], "why": ["[[(a) It is:]] It is said that ...: it + passive of say. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "20": {"gap": "As he had very bad sight ___ difficult for him to recognize people.", "full": "As he had very bad sight it was difficult for him to recognize people.", "opts": [["it was", "there was", "it is"]], "ok": [[0]], "why": ["[[(a) it was:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "21": {"gap": "'Can I have a Telegraph, please?' said the customer. 'I'm afraid ___ not any left,' said the newsagent. 'But ___ a Guardian on the rack beside you. Why not take that? ___ just as good.'", "full": "'Can I have a Telegraph, please?' said the customer. 'I'm afraid there are not any left,' said the newsagent. 'But there's a Guardian on the rack beside you. Why not take that? It's just as good.'", "opts": [["there are", "it is", "there is"], ["there's", "it's", "there are"], ["It's", "There's", "It was"]], "ok": [[0], [0], [0]], "why": ["[[(a) there are:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) there's:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(c) It's:]] it = the Guardian, already mentioned. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "22": {"gap": "___ not necessary to carry your passport everywhere with you but ___ advisable to carry some document of identity.", "full": "It is not necessary to carry your passport everywhere with you but it is advisable to carry some document of identity.", "opts": [["It is", "There is", "It was"], ["it is", "there is", "it was"]], "ok": [[0], [0]], "why": ["[[(a) It is:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) it is:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "23": {"gap": "___ a guard outside the door and ___ bars on the windows. ___ impossible to escape.", "full": "There was a guard outside the door and there were bars on the windows. It was impossible to escape.", "opts": [["There was", "It was", "There were"], ["there were", "it was", "there was"], ["It was", "There was", "It is"]], "ok": [[0], [0], [0]], "why": ["[[(a) There was:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) there were:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(c) It was:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "24": {"gap": "___ a garage behind the hotel? - Yes, but ___ rather full. I don't think ___ room for your car.", "full": "Is there a garage behind the hotel? - Yes, but it's rather full. I don't think there's room for your car.", "opts": [["Is there", "Is it", "There is"], ["it's", "there's", "it are"], ["there's", "it's", "there are"]], "ok": [[0], [0], [0]], "why": ["[[(a) Is there:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) it's:]] it = the garage, already mentioned. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(c) there's:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "25": {"gap": "One night ___ a heavy fall of snow which blocked all the roads. Luckily ___ plenty of food in the house.", "full": "One night there was a heavy fall of snow which blocked all the roads. Luckily there was plenty of food in the house.", "opts": [["there was", "it was", "there were"], ["there was", "it was", "there were"]], "ok": [[0], [0]], "why": ["[[(a) there was:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) there was:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "26": {"gap": "___ a hotel in the village, so we decided to stay there. ___ a charming village and I was very happy there, but my children were bored because ___ nothing to do in the evenings.", "full": "There was a hotel in the village, so we decided to stay there. It was a charming village and I was very happy there, but my children were bored because there was nothing to do in the evenings.", "opts": [["There was", "It was", "There were"], ["It was", "There was", "It is"], ["there was", "it was", "there were"]], "ok": [[0], [0], [0]], "why": ["[[(a) There was:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) It was:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(c) there was:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "27": {"gap": "___ five flats in the building - one on each floor. Mine's on the top floor. ___ no lift but ___ supposed to be good for the figure to run up and down stairs, ___?", "full": "There are five flats in the building - one on each floor. Mine's on the top floor. There's no lift but it's supposed to be good for the figure to run up and down stairs, isn't it?", "opts": [["There are", "It is", "There is"], ["There's", "It's", "There are"], ["it's", "there's", "it are"], ["isn't it", "isn't there", "is it"]], "ok": [[0], [0], [0], [0]], "why": ["[[(a) There are:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) There's:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(c) it's:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(d) isn't it:]] The tag repeats \"it\": it is supposed ..., isn't it? it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "28": {"gap": "___ a pity you haven't another bedroom. - Yes, but ___ quite a big loft, which I am thinking of turning into a bedroom. ___ a skylight so ___ a ventilation problem.", "full": "It's a pity you haven't another bedroom. - Yes, but there's quite a big loft, which I am thinking of turning into a bedroom. It has a skylight so there won't be a ventilation problem.", "opts": [["It's", "There's", "It was"], ["there's", "it's", "there are"], ["It has", "There's", "It is"], ["there won't be", "it won't be", "there isn't be"]], "ok": [[0], [0], [0, 1], [0]], "why": ["[[(a) It's:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) there's:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(c) It has / There's:]] it (the loft) has a skylight, or there is a skylight. Both are right. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(d) there won't be:]] Existence: there won't be a problem. there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "29": {"gap": "___ all sorts of legends about these caves. ___ said that smugglers hid their goods here and that ___ an underground passage leading to the village inn.", "full": "There are all sorts of legends about these caves. It is said that smugglers hid their goods here and that there was an underground passage leading to the village inn.", "opts": [["There are", "It is", "There is"], ["It is", "There is", "It was"], ["there was", "it was", "there were"]], "ok": [[0], [0], [0]], "why": ["[[(a) There are:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) It is:]] It is said that ...: it + passive of say. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(c) there was:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "30": {"gap": "Tell me something about King Lear. - ___ the story of a king who divided his kingdom between his daughters. ___ foolish to give away your property like that. ___ never certain that your family will behave generously to you in return.", "full": "Tell me something about King Lear. - It's the story of a king who divided his kingdom between his daughters. It's foolish to give away your property like that. It's never certain that your family will behave generously to you in return.", "opts": [["It's", "There's", "It was"], ["It's", "There's", "It was"], ["It's", "There's", "It was"]], "ok": [[0], [0], [0]], "why": ["[[(a) It's:]] it = King Lear (the play), already mentioned. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) It's:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(c) It's:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "31": {"gap": "Has Tom any more children? - Yes. ___ a daughter, Ann. - Oh yes, ___ Ann who opened the door to us yesterday, ___?", "full": "Has Tom any more children? - Yes. There's a daughter, Ann. - Oh yes, it was Ann who opened the door to us yesterday, wasn't it?", "opts": [["There's", "It's", "There are"], ["it was", "there was", "it is"], ["wasn't it", "wasn't she", "isn't it"]], "ok": [[0], [0], [0]], "why": ["[[(a) There's:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) it was:]] It was Ann who ...: an emphatic it. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(c) wasn't it:]] The tag repeats \"it\": it was ..., wasn't it? it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "32": {"gap": "He thought that ___ better to say nothing about his change of plan.", "full": "He thought that it was better to say nothing about his change of plan.", "opts": [["it was", "there was", "it is"]], "ok": [[0]], "why": ["[[(a) it was:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "33": {"gap": "___ a long time before I got an answer. Then one day a letter arrived - well, ___ really a letter, for ___ only one sentence on the paper.", "full": "It was a long time before I got an answer. Then one day a letter arrived - well, it wasn't really a letter, for there was only one sentence on the paper.", "opts": [["It was", "There was", "It is"], ["it wasn't", "there wasn't", "it isn't"], ["there was", "it was", "there were"]], "ok": [[0], [0], [0]], "why": ["[[(a) It was:]] Time: it was a long time before ... it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) it wasn't:]] it = the letter, already mentioned. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(c) there was:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "34": {"gap": "___ a pond beside your house? - Yes, ___. - How deep ___?", "full": "Is there a pond beside your house? - Yes, there is. - How deep is it?", "opts": [["Is there", "Is it", "There is"], ["there is", "it is", "there's"], ["is it", "is there", "it is"]], "ok": [[0], [0], [0]], "why": ["[[(a) Is there:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(b) there is:]] Short answer: Yes, there is. No contraction at the end: not \"Yes, there's\". there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural).", "[[(c) is it:]] it = the pond, already mentioned. it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast)."]}, "35": {"gap": "We've done all we can. ___ nothing to do now but wait.", "full": "We've done all we can. There's nothing to do now but wait.", "opts": [["There's", "It's", "There are"]], "ok": [[0]], "why": ["[[(a) There's:]] there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}, "36": {"gap": "Just cross out that word and go on. ___ not necessary to begin again. Or: ___ no need to begin again.", "full": "Just cross out that word and go on. It's not necessary to begin again. Or: There's no need to begin again.", "opts": [["It's", "There's", "It was"], ["There's", "It's", "There are"]], "ok": [[0], [0]], "why": ["[[(a) It's:]] it: time, weather, distance, a situation, something already mentioned, or a preparatory subject for a later infinitive or that-clause (It is foolish to drive fast).", "[[(b) There's:]] Existence: there is no need. there + be: something exists or happens (there is + a noun). The verb agrees with the noun: there is/was (singular), there are/were (plural)."]}}, "da": {"1": {"gap": "Hvad er klokken? - ___ halv fire. - Og hvilken dato er det? - ___ den 24.", "full": "Hvad er klokken? - Den er halv fire. - Og hvilken dato er det? - Det er den 24.", "opts": [["Den er", "Der er", "Det var"], ["Det er", "Der er", "Det var"]], "ok": [[0], [0]], "why": ["[[(a) Den er:]] Klokken: den er halv fire (den = klokken). den = English it, for a \"den\" word.", "[[(b) Det er:]] det = English it."]}, "2": {"gap": "Hvor langt ___ til York? - ___ 80 kilometer.", "full": "Hvor langt er der til York? - Der er 80 kilometer.", "opts": [["er der", "er det", "der er"], ["Der er", "Det er", "Der var"]], "ok": [[0], [0, 1]], "why": ["[[(a) er der:]] Afstand: Hvor langt er der til ...? der + verb = English there is: something exists or happens.", "[[(b) Der er / Det er:]] Der er / Det er 80 kilometer: both are right. der + verb = English there is: something exists or happens."]}, "3": {"gap": "___ meget stormfuldt i nat. - Ja, ___ storme over hele landet.", "full": "Det var meget stormfuldt i nat. - Ja, der var storme over hele landet.", "opts": [["Det var", "Der var", "Det er"], ["der var", "det var", "der er"]], "ok": [[0], [0]], "why": ["[[(a) Det var:]] det = English it.", "[[(b) der var:]] der + verb = English there is: something exists or happens."]}, "4": {"gap": "___ meget hårdt. ___ is på søen i morgen.", "full": "Det fryser meget hårdt. Der kommer is på søen i morgen.", "opts": [["Det fryser", "Der fryser", "Det frøs"], ["Der kommer", "Det kommer", "Der kom"]], "ok": [[0], [0]], "why": ["[[(a) Det fryser:]] Vejret: det fryser. det = English it.", "[[(b) Der kommer:]] der + verb = English there is: something exists or happens."]}, "5": {"gap": "Da ___ solskin, besluttede hun at tage børnene med til stranden.", "full": "Da det var solskin, besluttede hun at tage børnene med til stranden.", "opts": [["det var", "der var", "det er"]], "ok": [[0]], "why": ["[[(a) det var:]] det = English it."]}, "6": {"gap": "Hvorfor går du ikke en tur? ___ synd at blive inde, når ___ så dejligt udenfor.", "full": "Hvorfor går du ikke en tur? Det er synd at blive inde, når det er så dejligt udenfor.", "opts": [["Det er", "Der er", "Det var"], ["det er", "der er", "det var"]], "ok": [[0], [0]], "why": ["[[(a) Det er:]] det = English it.", "[[(b) det er:]] det = English it."]}, "7": {"gap": "___ ingen skygger, fordi ___ ingen sol.", "full": "Der er ingen skygger, fordi der er ingen sol.", "opts": [["Der er", "Det er", "Der var"], ["der er", "det er", "der var"]], "ok": [[0], [0]], "why": ["[[(a) Der er:]] der + verb = English there is: something exists or happens.", "[[(b) der er:]] der + verb = English there is: something exists or happens."]}, "8": {"gap": "Der bliver busstrejke i morgen. - ___ fint, hvis ___ fint vejr; men hvis ___, ___ lange køer i undergrundsbanen.", "full": "Der bliver busstrejke i morgen. - Det går fint, hvis det bliver fint vejr; men hvis det regner, bliver der lange køer i undergrundsbanen.", "opts": [["Det går", "Der går", "Det gik"], ["det bliver", "der bliver", "det blev"], ["det regner", "der regner", "det regnede"], ["bliver der", "der bliver", "bliver det"]], "ok": [[0], [0], [0], [0]], "why": ["[[(a) Det går:]] Det går fint: the situation. det = English it.", "[[(b) det bliver:]] det = English it.", "[[(c) det regner:]] Vejret: det regner. det = English it.", "[[(d) bliver der:]] After the \"hvis\" clause the verb comes first: bliver der. der + verb = English there is: something exists or happens."]}, "9": {"gap": "___ ikke noget glas i vinduerne; derfor ___ så koldt i stuen.", "full": "Der er ikke noget glas i vinduerne; derfor er det så koldt i stuen.", "opts": [["Der er", "Det er", "Der var"], ["er det", "er der", "det er"]], "ok": [[0], [0]], "why": ["[[(a) Der er:]] der + verb = English there is: something exists or happens.", "[[(b) er det:]] After \"derfor\" the verb comes first: er det. det = English it."]}, "10": {"gap": "___ meget vådt i går; ___ umuligt at gå ud.", "full": "Det var meget vådt i går; det var umuligt at gå ud.", "opts": [["Det var", "Der var", "Det er"], ["det var", "der var", "det er"]], "ok": [[0], [0]], "why": ["[[(a) Det var:]] det = English it.", "[[(b) det var:]] det = English it."]}, "11": {"gap": "___ meget regn i sidste uge. ___ oversvømmelser overalt.", "full": "Der faldt meget regn i sidste uge. Der var oversvømmelser overalt.", "opts": [["Der faldt", "Det faldt", "Der falder"], ["Der var", "Det var", "Der er"]], "ok": [[0], [0]], "why": ["[[(a) Der faldt:]] Der faldt meget regn: der + a noun that comes into existence. der + verb = English there is: something exists or happens.", "[[(b) Der var:]] der + verb = English there is: something exists or happens."]}, "12": {"gap": "___ tæt tåge i nat. ___ flere ulykker på motorvejen.", "full": "Der var tæt tåge i nat. Der skete flere ulykker på motorvejen.", "opts": [["Der var", "Det var", "Der er"], ["Der skete", "Det skete", "Der sker"]], "ok": [[0], [0]], "why": ["[[(a) Der var:]] der + verb = English there is: something exists or happens.", "[[(b) Der skete:]] der + verb = English there is: something exists or happens."]}, "13": {"gap": "___ dumt at køre stærkt, når ___ tåget.", "full": "Det er dumt at køre stærkt, når det er tåget.", "opts": [["Det er", "Der er", "Det var"], ["det er", "der er", "det var"]], "ok": [[0], [0]], "why": ["[[(a) Det er:]] det = English it.", "[[(b) det er:]] det = English it."]}, "14": {"gap": "___ svært at finde vej i denne by. ___ så mange gader, der alle ser fuldstændig ens ud.", "full": "Det er svært at finde vej i denne by. Der er så mange gader, der alle ser fuldstændig ens ud.", "opts": [["Det er", "Der er", "Det var"], ["Der er", "Det er", "Der var"]], "ok": [[0], [0]], "why": ["[[(a) Det er:]] det = English it.", "[[(b) Der er:]] der + verb = English there is: something exists or happens."]}, "15": {"gap": "Kom så, børn! ___ tid til at stå op! ___ næsten morgenmadstid.", "full": "Kom så, børn! Det er tid til at stå op! Det er næsten morgenmadstid.", "opts": [["Det er", "Der er", "Det var"], ["Det er", "Der er", "Det var"]], "ok": [[0], [0]], "why": ["[[(a) Det er:]] det = English it.", "[[(b) Det er:]] det = English it."]}, "16": {"gap": "___ frokosttid, når vi kommer til York, så lad os spise frokost der. - Nej, ___ ikke tid til frokost, fordi vores tog til Edinburgh kører fra York kl. 13.15.", "full": "Det er frokosttid, når vi kommer til York, så lad os spise frokost der. - Nej, der bliver ikke tid til frokost, fordi vores tog til Edinburgh kører fra York kl. 13.15.", "opts": [["Det er", "Der er", "Det var"], ["der bliver", "det bliver", "der blev"]], "ok": [[0], [0]], "why": ["[[(a) Det er:]] det = English it.", "[[(b) der bliver:]] der + verb = English there is: something exists or happens."]}, "17": {"gap": "___ en underlig lugt her. ___ terpentin?", "full": "Der er en underlig lugt her. Er det terpentin?", "opts": [["Der er", "Det er", "Der var"], ["Er det", "Er der", "Det er"]], "ok": [[0], [0]], "why": ["[[(a) Der er:]] der + verb = English there is: something exists or happens.", "[[(b) Er det:]] det = English it."]}, "18": {"gap": "___ alle mulige historier om Robin Hood, men ___ ikke præcist, hvem han var, eller hvad han gjorde.", "full": "Der er alle mulige historier om Robin Hood, men man ved ikke præcist, hvem han var, eller hvad han gjorde.", "opts": [["Der er", "Det er", "Der var"], ["man ved", "der ved", "det ved"]], "ok": [[0], [0]], "why": ["[[(a) Der er:]] der + verb = English there is: something exists or happens.", "[[(b) man ved:]] man ved ikke = it is not known. man = people in general."]}, "19": {"gap": "___, at hvis man knuser et spejl, har man uheld i syv år.", "full": "Man siger, at hvis man knuser et spejl, har man uheld i syv år.", "opts": [["Man siger", "Det siges", "Der siger"]], "ok": [[0, 1]], "why": ["[[(a) Man siger / Det siges:]] Man siger / Det siges = It is said. Both are right. man = people in general."]}, "20": {"gap": "Da han så meget dårligt, ___ svært for ham at genkende folk.", "full": "Da han så meget dårligt, var det svært for ham at genkende folk.", "opts": [["var det", "var der", "det var"]], "ok": [[0]], "why": ["[[(a) var det:]] After the \"Da\" clause the verb comes first: var det. det = English it."]}, "21": {"gap": "\"Må jeg få en Telegraph?\" sagde kunden. \"Jeg er bange for, at ___ flere tilbage,\" sagde bladhandleren. \"Men ___ en Guardian i stativet ved siden af Dem. Hvorfor ikke tage den? ___ lige så god.\"", "full": "\"Må jeg få en Telegraph?\" sagde kunden. \"Jeg er bange for, at der ikke er flere tilbage,\" sagde bladhandleren. \"Men der ligger en Guardian i stativet ved siden af Dem. Hvorfor ikke tage den? Den er lige så god.\"", "opts": [["der ikke er", "det ikke er", "der er ikke"], ["der ligger", "det ligger", "der lå"], ["Den er", "Det er", "Der er"]], "ok": [[0], [0], [0]], "why": ["[[(a) der ikke er:]] Subordinate clause: der ikke er (ikke before the verb). der + verb = English there is: something exists or happens.", "[[(b) der ligger:]] der + verb = English there is: something exists or happens.", "[[(c) Den er:]] den = the newspaper, a \"den\" word. den = English it, for a \"den\" word."]}, "22": {"gap": "___ ikke nødvendigt at have sit pas med overalt, men ___ tilrådeligt at have et identitetsbevis med.", "full": "Det er ikke nødvendigt at have sit pas med overalt, men det er tilrådeligt at have et identitetsbevis med.", "opts": [["Det er", "Der er", "Det var"], ["det er", "der er", "det var"]], "ok": [[0], [0]], "why": ["[[(a) Det er:]] det = English it.", "[[(b) det er:]] det = English it."]}, "23": {"gap": "___ en vagt uden for døren, og ___ tremmer for vinduerne. ___ umuligt at flygte.", "full": "Der stod en vagt uden for døren, og der var tremmer for vinduerne. Det var umuligt at flygte.", "opts": [["Der stod", "Det stod", "Der står"], ["der var", "det var", "der er"], ["Det var", "Der var", "Det er"]], "ok": [[0], [0], [0]], "why": ["[[(a) Der stod:]] der + verb = English there is: something exists or happens.", "[[(b) der var:]] der + verb = English there is: something exists or happens.", "[[(c) Det var:]] det = English it."]}, "24": {"gap": "___ en garage bag hotellet? - Ja, men ___ temmelig fuld. Jeg tror ikke, ___ plads til din bil.", "full": "Er der en garage bag hotellet? - Ja, men den er temmelig fuld. Jeg tror ikke, der er plads til din bil.", "opts": [["Er der", "Er det", "Der er"], ["den er", "der er", "det er"], ["der er", "det er", "der var"]], "ok": [[0], [0], [0]], "why": ["[[(a) Er der:]] der + verb = English there is: something exists or happens.", "[[(b) den er:]] den = the garage, a \"den\" word. den = English it, for a \"den\" word.", "[[(c) der er:]] der + verb = English there is: something exists or happens."]}, "25": {"gap": "En nat ___ et kraftigt snefald, som spærrede alle vejene. Heldigvis ___ masser af mad i huset.", "full": "En nat kom der et kraftigt snefald, som spærrede alle vejene. Heldigvis var der masser af mad i huset.", "opts": [["kom der", "kom det", "der kom"], ["var der", "var det", "der var"]], "ok": [[0], [0]], "why": ["[[(a) kom der:]] After \"En nat\" the verb comes before der: kom der. der + verb = English there is: something exists or happens.", "[[(b) var der:]] After \"Heldigvis\" the verb comes before der: var der. der + verb = English there is: something exists or happens."]}, "26": {"gap": "___ et hotel i landsbyen, så vi besluttede at bo der. ___ en charmerende landsby, og jeg var meget glad der, men mine børn kedede sig, fordi ___ noget at lave om aftenen.", "full": "Der var et hotel i landsbyen, så vi besluttede at bo der. Det var en charmerende landsby, og jeg var meget glad der, men mine børn kedede sig, fordi der ikke var noget at lave om aftenen.", "opts": [["Der var", "Det var", "Der er"], ["Det var", "Der var", "Det er"], ["der ikke var", "det ikke var", "der var ikke"]], "ok": [[0], [0], [0]], "why": ["[[(a) Der var:]] der + verb = English there is: something exists or happens.", "[[(b) Det var:]] det = English it.", "[[(c) der ikke var:]] Subordinate clause: der ikke var (ikke before the verb). der + verb = English there is: something exists or happens."]}, "27": {"gap": "___ fem lejligheder i bygningen - én på hver etage. Min er på øverste etage. ___ ingen elevator, men ___ være godt for figuren at løbe op og ned ad trapperne, ___?", "full": "Der er fem lejligheder i bygningen - én på hver etage. Min er på øverste etage. Der er ingen elevator, men det skulle være godt for figuren at løbe op og ned ad trapperne, ikke?", "opts": [["Der er", "Det er", "Der var"], ["Der er", "Det er", "Der var"], ["det skulle", "der skulle", "det skal"], ["ikke", "vel", "ikke vel"]], "ok": [[0], [0], [0], [0]], "why": ["[[(a) Der er:]] der + verb = English there is: something exists or happens.", "[[(b) Der er:]] der + verb = English there is: something exists or happens.", "[[(c) det skulle:]] det skulle være godt = it is supposed to be good. det = English it.", "[[(d) ikke:]] After an affirmative statement the tag is \"ikke?\". The tag after a statement."]}, "28": {"gap": "___ synd, du ikke har et soveværelse til. - Ja, men ___ et ret stort loft, som jeg overvejer at lave om til et soveværelse. ___ et ovenlysvindue, så ___ ikke noget problem med ventilationen.", "full": "Det er synd, du ikke har et soveværelse til. - Ja, men der er et ret stort loft, som jeg overvejer at lave om til et soveværelse. Det har et ovenlysvindue, så der bliver ikke noget problem med ventilationen.", "opts": [["Det er", "Der er", "Det var"], ["der er", "det er", "der var"], ["Det har", "Der er", "Det er"], ["der bliver", "det bliver", "der blev"]], "ok": [[0], [0], [0, 1], [0]], "why": ["[[(a) Det er:]] det = English it.", "[[(b) der er:]] der + verb = English there is: something exists or happens.", "[[(c) Det har / Der er:]] Det har et ovenlysvindue (det = loftet) or Der er et ovenlysvindue. Both are right. det = English it.", "[[(d) der bliver:]] der + verb = English there is: something exists or happens."]}, "29": {"gap": "___ alle mulige sagn om disse huler. ___, at smuglere gemte deres varer her, og at ___ en underjordisk gang til kroen i landsbyen.", "full": "Der er alle mulige sagn om disse huler. Man siger, at smuglere gemte deres varer her, og at der var en underjordisk gang til kroen i landsbyen.", "opts": [["Der er", "Det er", "Der var"], ["Man siger", "Det siges", "Der siger"], ["der var", "det var", "der er"]], "ok": [[0], [0, 1], [0]], "why": ["[[(a) Der er:]] der + verb = English there is: something exists or happens.", "[[(b) Man siger / Det siges:]] Man siger / Det siges = It is said. Both are right. man = people in general.", "[[(c) der var:]] der + verb = English there is: something exists or happens."]}, "30": {"gap": "Fortæl mig noget om Kong Lear. - ___ historien om en konge, der delte sit rige mellem sine døtre. ___ dumt at give sin ejendom væk på den måde. ___ aldrig sikkert, at ens familie vil være gavmild over for en til gengæld.", "full": "Fortæl mig noget om Kong Lear. - Det er historien om en konge, der delte sit rige mellem sine døtre. Det er dumt at give sin ejendom væk på den måde. Det er aldrig sikkert, at ens familie vil være gavmild over for en til gengæld.", "opts": [["Det er", "Der er", "Det var"], ["Det er", "Der er", "Det var"], ["Det er", "Der er", "Det var"]], "ok": [[0], [0], [0]], "why": ["[[(a) Det er:]] det = English it.", "[[(b) Det er:]] det = English it.", "[[(c) Det er:]] det = English it."]}, "31": {"gap": "Har Tom flere børn? - Ja. ___ en datter, Ann. - Nå ja, ___ Ann, der åbnede døren for os i går, ___?", "full": "Har Tom flere børn? - Ja. Der er en datter, Ann. - Nå ja, det var Ann, der åbnede døren for os i går, ikke?", "opts": [["Der er", "Det er", "Der var"], ["det var", "der var", "det er"], ["ikke", "vel", "ikke vel"]], "ok": [[0], [0], [0]], "why": ["[[(a) Der er:]] der + verb = English there is: something exists or happens.", "[[(b) det var:]] det = English it.", "[[(c) ikke:]] After an affirmative statement the tag is \"ikke?\". The tag after a statement."]}, "32": {"gap": "Han mente, at ___ bedre ikke at sige noget om sin ændrede plan.", "full": "Han mente, at det var bedre ikke at sige noget om sin ændrede plan.", "opts": [["det var", "der var", "det er"]], "ok": [[0]], "why": ["[[(a) det var:]] det = English it."]}, "33": {"gap": "___ længe, før jeg fik svar. Så en dag kom der et brev - ja, ___ ikke rigtig et brev, for ___ kun én sætning på papiret.", "full": "Det varede længe, før jeg fik svar. Så en dag kom der et brev - ja, det var ikke rigtig et brev, for der stod kun én sætning på papiret.", "opts": [["Det varede", "Der varede", "Det varer"], ["det var", "der var", "det er"], ["der stod", "det stod", "der står"]], "ok": [[0], [0], [0]], "why": ["[[(a) Det varede:]] Det varede længe: time. det = English it.", "[[(b) det var:]] det = English it.", "[[(c) der stod:]] der + verb = English there is: something exists or happens."]}, "34": {"gap": "___ en dam ved siden af dit hus? - Ja, ___. - Hvor dyb ___?", "full": "Er der en dam ved siden af dit hus? - Ja, det er der. - Hvor dyb er den?", "opts": [["Er der", "Er det", "Der er"], ["det er der", "der er", "det er det"], ["er den", "er der", "den er"]], "ok": [[0], [0], [0]], "why": ["[[(a) Er der:]] der + verb = English there is: something exists or happens.", "[[(b) det er der:]] Short answer: Ja, det er der. der + verb = English there is: something exists or happens.", "[[(c) er den:]] den = the pond (dammen), a \"den\" word. den = English it, for a \"den\" word."]}, "35": {"gap": "Vi har gjort alt, hvad vi kan. ___ ikke andet at gøre nu end at vente.", "full": "Vi har gjort alt, hvad vi kan. Der er ikke andet at gøre nu end at vente.", "opts": [["Der er", "Det er", "Der var"]], "ok": [[0]], "why": ["[[(a) Der er:]] der + verb = English there is: something exists or happens."]}, "36": {"gap": "Stryg bare det ord ud og fortsæt. ___ ikke nødvendigt at begynde forfra. Eller: ___ ingen grund til at begynde forfra.", "full": "Stryg bare det ord ud og fortsæt. Det er ikke nødvendigt at begynde forfra. Eller: Der er ingen grund til at begynde forfra.", "opts": [["Det er", "Der er", "Det var"], ["Der er", "Det er", "Der var"]], "ok": [[0], [0]], "why": ["[[(a) Det er:]] det = English it.", "[[(b) Der er:]] der + verb = English there is: something exists or happens."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdef'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdef'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+</body>
+</html>

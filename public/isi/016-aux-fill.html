@@ -1,0 +1,3253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auxiliaries in use</title>
+<meta property="og:title" content="Auxiliaries in use">
+<meta property="og:description" content="Fill the gaps with auxiliaries. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Fill each gap with a suitable auxiliary. Tap a sentence to select it. Tap again to see the translation. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="Auxiliaries in use" data-dk="Hjælpeverber i brug" data-gap="Auxiliaries in use">Hjælpeverber i brug</span></h1>
+  <div class="instrbox"><span class="s" data-da="Fill each of the gaps with a suitable auxiliary or auxiliary form." data-dk="Udfyld hvert hul med et passende hjælpeverbum." data-gap="Fill each of the gaps with a suitable auxiliary or auxiliary form.">Udfyld hvert hul med et passende hjælpeverbum eller en form af det.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="Schoolboy to friend: I left my book at home. ___ I share yours?" data-da="Schoolboy to friend: I left my book at home. Can I share yours?">Skoledreng til ven: Jeg har glemt min bog derhjemme. Må jeg kigge med i din?</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="I&#x27;m taking swimming lessons. I hope to ___ to swim by the end of the month." data-da="I&#x27;m taking swimming lessons. I hope to be able to swim by the end of the month.">Jeg tager svømmeundervisning. Jeg håber at kunne svømme ved udgangen af måneden.</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="You ___ better take off your wet shoes." data-da="You had better take off your wet shoes.">Du må hellere tage dine våde sko af.</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="I&#x27;m sorry I&#x27;m late. I ___ to wait ages for a bus." data-da="I&#x27;m sorry I&#x27;m late. I had to wait ages for a bus.">Undskyld, jeg kommer for sent. Jeg måtte vente en evighed på en bus.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="Teacher: You ___ (obligation) read the play, but you ___ (no obligation) read the preface." data-da="Teacher: You must read the play, but you needn&#x27;t read the preface.">Lærer: I skal læse stykket, men I behøver ikke læse forordet.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="I knew he was wrong but I ___ (hadn&#x27;t the courage) to tell him so." data-da="I knew he was wrong but I didn&#x27;t dare to tell him so.">Jeg vidste, at han tog fejl, men jeg turde ikke sige det til ham.</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="You&#x27;re getting fat. You ___ to cut down on your beer drinking." data-da="You&#x27;re getting fat. You ought to cut down on your beer drinking.">Du er ved at blive tyk. Du burde skære ned på dit ølforbrug.</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="He ___ to smoke very heavily. Now he hardly smokes at all." data-da="He used to smoke very heavily. Now he hardly smokes at all.">Han plejede at ryge meget. Nu ryger han næsten ikke.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="The new motorway ___ opened this afternoon. (plan)" data-da="The new motorway is to be opened this afternoon.">Den nye motorvej skal åbnes i eftermiddag.</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="I&#x27;ve come without any money. ___ you possibly lend me £5?" data-da="I&#x27;ve come without any money. Could you possibly lend me £5?">Jeg er kommet uden penge. Kunne du måske låne mig 5 pund?</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="Ann: ___ we meet at Piccadilly Circus?" data-da="Ann: Shall we meet at Piccadilly Circus?">Ann: Skal vi mødes ved Piccadilly Circus?</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="Tom: It ___ be better to meet at the theatre. We ___ miss one another at Piccadilly." data-da="Tom: It would be better to meet at the theatre. We might miss one another at Piccadilly.">Tom: Det ville være bedre at mødes ved teatret. Vi kunne komme til at gå forbi hinanden ved Piccadilly.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="___ you like to come canoeing with me next weekend?" data-da="Would you like to come canoeing with me next weekend?">Kunne du tænke dig at tage med på kanotur næste weekend?</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="Mary: I ___ to pay 20p for this little chap on the bus yesterday." data-da="Mary: I had to pay 20p for this little chap on the bus yesterday.">Mary: Jeg måtte betale 20 pence for den lille fyr i bussen i går.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="Ann: My little boy&#x27;s under three so I ___ (no obligation, present tense) to pay for him." data-da="Ann: My little boy&#x27;s under three so I don&#x27;t have to pay for him.">Ann: Min lille dreng er under tre, så jeg behøver ikke betale for ham.</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="The plane ___ landed (unfulfilled plan) at Heathrow, but it has been diverted to Gatwick." data-da="The plane was to have landed at Heathrow, but it has been diverted to Gatwick.">Flyet skulle have landet i Heathrow, men det er blevet omdirigeret til Gatwick.</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="You&#x27;ve spelt it wrong. There ___ be another &#x27;s&#x27;." data-da="You&#x27;ve spelt it wrong. There should be another &#x27;s&#x27;.">Du har stavet det forkert. Der skal være et s til.</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="You ___ told me! (I&#x27;m disappointed that you didn&#x27;t tell me.)" data-da="You might have told me!">Du kunne have fortalt mig det!</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="We ___ to take a taxi. Otherwise we&#x27;ll be late." data-da="We ought to take a taxi. Otherwise we&#x27;ll be late.">Vi må tage en taxa, ellers kommer vi for sent.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="At the holiday camp we ___ to get up at six and bathe in the river. Then we ___ come back and cook an enormous breakfast. (routine actions)" data-da="At the holiday camp we used to get up at six and bathe in the river. Then we would come back and cook an enormous breakfast.">På ferielejren plejede vi at stå op klokken seks og bade i floden. Så kom vi tilbage og lavede en kæmpe morgenmad.</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="Tom ___ know the address. (Tom probably knows.)" data-da="Tom should know the address.">Tom burde kende adressen.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="Tom ___ know the address. (I&#x27;m sure that Tom knows.)" data-da="Tom must know the address.">Tom må kende adressen.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="I&#x27;ve lost my umbrella! I ___ left it on the bus! (deduction)" data-da="I&#x27;ve lost my umbrella! I must have left it on the bus!">Jeg har mistet min paraply! Jeg må have glemt den i bussen!</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="Theatre regulations: At the end of the performance the public ___ (are permitted to) leave by all exit doors." data-da="Theatre regulations: At the end of the performance the public may leave by all exit doors.">Teatrets regler: Når forestillingen er slut, må publikum gå ud ad alle udgange.</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="If I ___ you I&#x27;d get a taxi." data-da="If I were you I&#x27;d get a taxi.">Hvis jeg var dig, ville jeg tage en taxa.</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="Did you paint it yourself or did you ___ it painted?" data-da="Did you paint it yourself or did you have it painted?">Malede du det selv, eller fik du det malet?</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="You ___ (negative) to be driving so fast. There&#x27;s a speed limit here." data-da="You oughtn&#x27;t to be driving so fast. There&#x27;s a speed limit here.">Du burde ikke køre så hurtigt. Der er fartbegrænsning her.</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="You ___ (request) get me some aspirin when you&#x27;re at the chemist&#x27;s." data-da="You might get me some aspirin when you&#x27;re at the chemist&#x27;s.">Du kunne måske købe noget aspirin til mig, når du er på apoteket.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1:]] Schoolboy to friend: I left my book at home. Can I share yours — [[optative (a request for permission)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Schoolboy to friend: I left my book at home. Can I share yours — [[middle (the energy goes out and returns to the subject): sharing]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Schoolboy to friend: I left my book at home. Can I share yours — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Schoolboy to friend: I left my book at home. Can I share yours"
+  ],
+  "pos": [
+   [
+    "Schoolboy",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "friend",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "left",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "book",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "home",
+    "noun"
+   ],
+   [
+    "Can",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "share",
+    "noun (infinitive)"
+   ],
+   [
+    "yours",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Can … share · [[Subject:]] I · [[Direct object:]] yours"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1:]] I'm taking swimming lessons. I hope to be able to swim by the end of the month — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I'm taking swimming lessons. I hope to be able to swim by the end of the month — [[internal (the energy stays in the subject): a hope]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I'm taking swimming lessons. I hope to be able to swim by the end of the month — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I'm taking swimming lessons. I hope to be able to swim by the end of the month"
+  ],
+  "pos": [
+   [
+    "I'm",
+    "pronoun"
+   ],
+   [
+    "taking",
+    "participle"
+   ],
+   [
+    "swimming",
+    "noun (gerund)"
+   ],
+   [
+    "lessons",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "hope",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "able",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "swim",
+    "noun (infinitive)"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "end",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "month",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] hope · [[Direct object:]] to be able to swim by the end of the month"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1:]] You had better take off your wet shoes — [[subjunctive (unverified: advice)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You had better take off your wet shoes — [[middle (the energy goes out and returns to the subject): taking off]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You had better take off your wet shoes — [[prospective, advisory]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You had better take off your wet shoes"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "better",
+    "adverb"
+   ],
+   [
+    "take",
+    "noun (infinitive)"
+   ],
+   [
+    "off",
+    "adverb"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "wet",
+    "adjective"
+   ],
+   [
+    "shoes",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] had better take off · [[Direct object:]] your wet shoes"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1:]] I'm sorry I'm late. I had to wait ages for a bus — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I'm sorry I'm late. I had to wait ages for a bus — [[internal (the energy stays in the subject): waiting]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I'm sorry I'm late. I had to wait ages for a bus — [[synoptic past, obligative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I'm sorry I'm late. I had to wait ages for a bus"
+  ],
+  "pos": [
+   [
+    "I'm",
+    "pronoun"
+   ],
+   [
+    "sorry",
+    "adjective"
+   ],
+   [
+    "I'm",
+    "pronoun"
+   ],
+   [
+    "late",
+    "adjective"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "wait",
+    "noun (infinitive)"
+   ],
+   [
+    "ages",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "bus",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] had to wait · [[Adverb:]] ages · [[Adverb:]] for a bus"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1:]] Teacher: You must read the play, but you needn't read the preface — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Teacher: You must read the play, but you needn't read the preface — [[receptive (it reaches the subject): reading]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Teacher: You must read the play, but you needn't read the preface — [[prospective, obligative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Teacher: You must read the play, but you needn't read the preface"
+  ],
+  "pos": [
+   [
+    "Teacher",
+    "noun"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "read",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "play",
+    "noun"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "read",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "preface",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] must read · [[Direct object:]] the play"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1:]] I knew he was wrong but I didn't dare to tell him so — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I knew he was wrong but I didn't dare to tell him so — [[internal (the energy stays in the subject): courage]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I knew he was wrong but I didn't dare to tell him so — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I knew he was wrong but I didn't dare to tell him so"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "knew",
+    "verb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "wrong",
+    "adjective"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "dare",
+    "noun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "tell",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "so",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] did … dare · [[Adverb:]] n't · [[Direct object:]] to tell him so"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1:]] You're getting fat. You ought to cut down on your beer drinking — [[subjunctive (unverified: advice)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You're getting fat. You ought to cut down on your beer drinking — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You're getting fat. You ought to cut down on your beer drinking — [[prospective, advisory]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You're getting fat. You ought to cut down on your beer drinking"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "'re",
+    "verb"
+   ],
+   [
+    "getting",
+    "participle"
+   ],
+   [
+    "fat",
+    "adjective"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "ought",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "cut",
+    "noun (infinitive)"
+   ],
+   [
+    "down",
+    "adverb"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "beer",
+    "noun"
+   ],
+   [
+    "drinking",
+    "noun (gerund)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] ought to cut down · [[Adverb:]] on your beer drinking"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1:]] He used to smoke very heavily. Now he hardly smokes at all — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He used to smoke very heavily. Now he hardly smokes at all — [[middle (the energy goes out and returns to the subject): smoking]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He used to smoke very heavily. Now he hardly smokes at all — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He used to smoke very heavily. Now he hardly smokes at all"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "used",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "smoke",
+    "noun (infinitive)"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "heavily",
+    "adverb"
+   ],
+   [
+    "Now",
+    "adverb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "hardly",
+    "adverb"
+   ],
+   [
+    "smokes",
+    "verb"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "all",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] used to smoke · [[Adverb:]] very heavily"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1:]] The new motorway is to be opened this afternoon — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The new motorway is to be opened this afternoon — [[passive (changed from outside)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The new motorway is to be opened this afternoon — [[prospective, planned]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The new motorway is to be opened this afternoon"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "new",
+    "adjective"
+   ],
+   [
+    "motorway",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "opened",
+    "participle"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "afternoon",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] The new motorway · [[Verb:]] is to be opened · [[Adverb:]] this afternoon"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1:]] I've come without any money. Could you possibly lend me £5 — [[optative (a request)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I've come without any money. Could you possibly lend me £5 — [[active (the energy leaves the subject): lending]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I've come without any money. Could you possibly lend me £5 — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I've come without any money. Could you possibly lend me £5"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "come",
+    "participle"
+   ],
+   [
+    "without",
+    "preposition"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "money",
+    "noun"
+   ],
+   [
+    "Could",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "possibly",
+    "adverb"
+   ],
+   [
+    "lend",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "5",
+    "adjective (numerical)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Could … lend · [[Subject:]] you · [[Adverb:]] possibly · [[Indirect object:]] me · [[Direct object:]] £5"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1:]] Ann: Shall we meet at Piccadilly Circus — [[subjunctive (unverified: a suggestion)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Ann: Shall we meet at Piccadilly Circus — [[middle (the energy goes out and returns to the subject): meeting]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Ann: Shall we meet at Piccadilly Circus — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Ann: Shall we meet at Piccadilly Circus"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "Shall",
+    "verb"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "meet",
+    "noun (infinitive)"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "Piccadilly",
+    "noun"
+   ],
+   [
+    "Circus",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Shall … meet · [[Subject:]] we · [[Adverb:]] at Piccadilly Circus"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1:]] Tom: It would be better to meet at the theatre. We might miss one another at Piccadilly — [[subjunctive (unverified: hypothetical)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Tom: It would be better to meet at the theatre. We might miss one another at Piccadilly — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Tom: It would be better to meet at the theatre. We might miss one another at Piccadilly — [[hypothetical]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Tom: It would be better to meet at the theatre. We might miss one another at Piccadilly"
+  ],
+  "pos": [
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "better",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "meet",
+    "noun (infinitive)"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "theatre",
+    "noun"
+   ],
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "might",
+    "verb"
+   ],
+   [
+    "miss",
+    "noun (infinitive)"
+   ],
+   [
+    "one",
+    "pronoun"
+   ],
+   [
+    "another",
+    "pronoun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "Piccadilly",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] It (= to meet at the theatre) · [[Copular verb:]] would be · [[Subject predicative:]] better"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1:]] Would you like to come canoeing with me next weekend — [[optative (an invitation)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Would you like to come canoeing with me next weekend — [[internal (the energy stays in the subject): a wish]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Would you like to come canoeing with me next weekend — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Would you like to come canoeing with me next weekend"
+  ],
+  "pos": [
+   [
+    "Would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ],
+   [
+    "canoeing",
+    "noun (gerund)"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "next",
+    "adjective"
+   ],
+   [
+    "weekend",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Would … like · [[Subject:]] you · [[Direct object:]] to come canoeing with me · [[Adverb:]] next weekend"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1:]] Mary: I had to pay 20p for this little chap on the bus yesterday — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Mary: I had to pay 20p for this little chap on the bus yesterday — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Mary: I had to pay 20p for this little chap on the bus yesterday — [[synoptic past, obligative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Mary: I had to pay 20p for this little chap on the bus yesterday"
+  ],
+  "pos": [
+   [
+    "Mary",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "pay",
+    "noun (infinitive)"
+   ],
+   [
+    "20",
+    "adjective (numerical)"
+   ],
+   [
+    "p",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "little",
+    "adjective"
+   ],
+   [
+    "chap",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "bus",
+    "noun"
+   ],
+   [
+    "yesterday",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] had to pay · [[Direct object:]] 20p · [[Adverb:]] for this little chap · [[Adverb:]] on the bus · [[Adverb:]] yesterday"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1:]] Ann: My little boy's under three so I don't have to pay for him — [[subjunctive (unverified: an obligation), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Ann: My little boy's under three so I don't have to pay for him — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Ann: My little boy's under three so I don't have to pay for him — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Ann: My little boy's under three so I don't have to pay for him"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "My",
+    "pronoun"
+   ],
+   [
+    "little",
+    "adjective"
+   ],
+   [
+    "boy",
+    "noun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "under",
+    "preposition"
+   ],
+   [
+    "three",
+    "adjective"
+   ],
+   [
+    "so",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "pay",
+    "noun (infinitive)"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "him",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] do … have to pay · [[Adverb:]] n't · [[Adverb:]] for him"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1:]] The plane was to have landed at Heathrow, but it has been diverted to Gatwick — [[subjunctive (unverified: an unfulfilled plan)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The plane was to have landed at Heathrow, but it has been diverted to Gatwick — [[active (the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The plane was to have landed at Heathrow, but it has been diverted to Gatwick — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The plane was to have landed at Heathrow, but it has been diverted to Gatwick"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "plane",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "landed",
+    "participle"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "Heathrow",
+    "noun"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "diverted",
+    "participle"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "Gatwick",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] The plane · [[Verb:]] was to have landed · [[Adverb:]] at Heathrow"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1:]] You've spelt it wrong. There should be another 's' — [[subjunctive (unverified: what is correct)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You've spelt it wrong. There should be another 's' — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You've spelt it wrong. There should be another 's' — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You've spelt it wrong. There should be another 's'"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "spelt",
+    "participle"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "wrong",
+    "adjective"
+   ],
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "another",
+    "pronoun"
+   ],
+   [
+    "s'",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] There · [[Verb:]] should be · [[Subject:]] another 's'"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1:]] You might have told me — [[subjunctive (unverified: a reproach)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You might have told me — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You might have told me — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You might have told me"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "might",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "told",
+    "participle"
+   ],
+   [
+    "me",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] might have told · [[Indirect object:]] me"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1:]] We ought to take a taxi. Otherwise we'll be late — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We ought to take a taxi. Otherwise we'll be late — [[active (the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We ought to take a taxi. Otherwise we'll be late — [[prospective, obligative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We ought to take a taxi. Otherwise we'll be late"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "ought",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "take",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "taxi",
+    "noun"
+   ],
+   [
+    "Otherwise",
+    "adverb"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "'ll",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "late",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] ought to take · [[Direct object:]] a taxi"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1:]] At the holiday camp we used to get up at six and bathe in the river. Then we would come back and cook an enormous breakfast — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] At the holiday camp we used to get up at six and bathe in the river. Then we would come back and cook an enormous breakfast — [[active (the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] At the holiday camp we used to get up at six and bathe in the river. Then we would come back and cook an enormous breakfast — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] At the holiday camp we used to get up at six and bathe in the river. Then we would come back and cook an enormous breakfast"
+  ],
+  "pos": [
+   [
+    "At",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "holiday",
+    "noun"
+   ],
+   [
+    "camp",
+    "noun"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "used",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "six",
+    "adjective (numerical)"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "bathe",
+    "noun (infinitive)"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "river",
+    "noun"
+   ],
+   [
+    "Then",
+    "adverb"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ],
+   [
+    "back",
+    "adverb"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "cook",
+    "noun (infinitive)"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "enormous",
+    "adjective"
+   ],
+   [
+    "breakfast",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] At the holiday camp · [[Subject:]] we · [[Verb:]] used to get up · [[Adverb:]] at six"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1:]] Tom should know the address — [[subjunctive (unverified: a probability)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Tom should know the address — [[internal (the energy stays in the subject): knowledge]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Tom should know the address — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Tom should know the address"
+  ],
+  "pos": [
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "know",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "address",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Tom · [[Verb:]] should know · [[Direct object:]] the address"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1:]] Tom must know the address — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Tom must know the address — [[internal (the energy stays in the subject): knowledge]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Tom must know the address — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Tom must know the address"
+  ],
+  "pos": [
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "know",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "address",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Tom · [[Verb:]] must know · [[Direct object:]] the address"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1:]] I've lost my umbrella! I must have left it on the bus — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I've lost my umbrella! I must have left it on the bus — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I've lost my umbrella! I must have left it on the bus — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I've lost my umbrella! I must have left it on the bus"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "lost",
+    "participle"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "umbrella",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "left",
+    "participle"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "bus",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] must have left · [[Direct object:]] it · [[Adverb:]] on the bus"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1:]] Theatre regulations: At the end of the performance the public may leave by all exit doors — [[subjunctive (unverified: a permission)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Theatre regulations: At the end of the performance the public may leave by all exit doors — [[active (the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Theatre regulations: At the end of the performance the public may leave by all exit doors — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Theatre regulations: At the end of the performance the public may leave by all exit doors"
+  ],
+  "pos": [
+   [
+    "Theatre",
+    "noun"
+   ],
+   [
+    "regulations",
+    "noun"
+   ],
+   [
+    "At",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "end",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "performance",
+    "noun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "public",
+    "noun"
+   ],
+   [
+    "may",
+    "verb"
+   ],
+   [
+    "leave",
+    "noun (infinitive)"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "all",
+    "determiner"
+   ],
+   [
+    "exit",
+    "noun"
+   ],
+   [
+    "doors",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] At the end of the performance · [[Subject:]] the public · [[Verb:]] may leave · [[Adverb:]] by all exit doors"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1:]] If I were you I'd get a taxi — [[subjunctive (unverified: an unreal condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] If I were you I'd get a taxi — [[internal (identifying)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] If I were you I'd get a taxi — [[hypothetical]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] If I were you I'd get a taxi"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'d",
+    "verb"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "taxi",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Conjunction:]] If · [[Subject:]] I · [[Copular verb:]] were · [[Subject predicative:]] you"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1:]] Did you paint it yourself or did you have it painted — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Did you paint it yourself or did you have it painted — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Did you paint it yourself or did you have it painted — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Did you paint it yourself or did you have it painted"
+  ],
+  "pos": [
+   [
+    "Did",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "paint",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "yourself",
+    "pronoun"
+   ],
+   [
+    "or",
+    "conjunction"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "painted",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Did … paint · [[Subject:]] you · [[Direct object:]] it · [[Adverb:]] yourself"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1:]] You oughtn't to be driving so fast. There's a speed limit here — [[subjunctive (unverified: advice), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You oughtn't to be driving so fast. There's a speed limit here — [[active (the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You oughtn't to be driving so fast. There's a speed limit here — [[progressive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You oughtn't to be driving so fast. There's a speed limit here"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "ought",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "driving",
+    "participle"
+   ],
+   [
+    "so",
+    "adverb"
+   ],
+   [
+    "fast",
+    "adverb"
+   ],
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "speed",
+    "noun"
+   ],
+   [
+    "limit",
+    "noun"
+   ],
+   [
+    "here",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] ought … to be driving · [[Adverb:]] n't · [[Adverb:]] so fast"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1:]] You might get me some aspirin when you're at the chemist's — [[optative (a request)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You might get me some aspirin when you're at the chemist's — [[middle (the energy goes out and returns to the subject): getting]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You might get me some aspirin when you're at the chemist's — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You might get me some aspirin when you're at the chemist's"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "might",
+    "verb"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "some",
+    "pronoun"
+   ],
+   [
+    "aspirin",
+    "noun"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "'re",
+    "verb"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "chemist",
+    "noun"
+   ],
+   [
+    "'s",
+    "particle (possessive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] might get · [[Indirect object:]] me · [[Direct object:]] some aspirin · [[Adverb:]] when you're at the chemist's"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "schoolboy",
+   "skoledreng"
+  ],
+  [
+   "friend",
+   "ven"
+  ],
+  [
+   "left",
+   "glemte (efterlod)"
+  ],
+  [
+   "leave",
+   "efterlade, glemme"
+  ],
+  [
+   "book",
+   "bog"
+  ],
+  [
+   "at home",
+   "derhjemme"
+  ],
+  [
+   "can / may",
+   "må"
+  ],
+  [
+   "share",
+   "dele, kigge med i"
+  ],
+  [
+   "yours",
+   "din"
+  ]
+ ],
+ "2": [
+  [
+   "I'm taking",
+   "jeg tager, jeg går til"
+  ],
+  [
+   "swimming lessons",
+   "svømmeundervisning"
+  ],
+  [
+   "hope",
+   "håbe"
+  ],
+  [
+   "be able to",
+   "kunne, være i stand til"
+  ],
+  [
+   "swim",
+   "svømme"
+  ],
+  [
+   "by",
+   "senest ved"
+  ],
+  [
+   "the end of",
+   "udgangen af, slutningen af"
+  ],
+  [
+   "month",
+   "måned"
+  ]
+ ],
+ "3": [
+  [
+   "had better",
+   "må hellere"
+  ],
+  [
+   "take off",
+   "tage af"
+  ],
+  [
+   "wet",
+   "våd"
+  ],
+  [
+   "shoes",
+   "sko"
+  ]
+ ],
+ "4": [
+  [
+   "I'm sorry",
+   "undskyld"
+  ],
+  [
+   "late",
+   "for sent"
+  ],
+  [
+   "had to",
+   "måtte"
+  ],
+  [
+   "wait",
+   "vente"
+  ],
+  [
+   "ages",
+   "en evighed"
+  ],
+  [
+   "for",
+   "på"
+  ],
+  [
+   "bus",
+   "bus"
+  ]
+ ],
+ "5": [
+  [
+   "teacher",
+   "lærer"
+  ],
+  [
+   "must",
+   "skal"
+  ],
+  [
+   "read",
+   "læse"
+  ],
+  [
+   "play",
+   "skuespil, stykke"
+  ],
+  [
+   "needn't",
+   "behøver ikke"
+  ],
+  [
+   "preface",
+   "forord"
+  ]
+ ],
+ "6": [
+  [
+   "knew",
+   "vidste"
+  ],
+  [
+   "know",
+   "vide"
+  ],
+  [
+   "be wrong",
+   "tage fejl"
+  ],
+  [
+   "but",
+   "men"
+  ],
+  [
+   "dare",
+   "turde"
+  ],
+  [
+   "tell",
+   "sige, fortælle"
+  ],
+  [
+   "so",
+   "det"
+  ]
+ ],
+ "7": [
+  [
+   "you're getting",
+   "du er ved at blive"
+  ],
+  [
+   "fat",
+   "tyk"
+  ],
+  [
+   "ought to",
+   "burde"
+  ],
+  [
+   "cut down on",
+   "skære ned på"
+  ],
+  [
+   "beer",
+   "øl"
+  ],
+  [
+   "drinking",
+   "drikkeri, forbrug"
+  ]
+ ],
+ "8": [
+  [
+   "used to",
+   "plejede at"
+  ],
+  [
+   "smoke",
+   "ryge"
+  ],
+  [
+   "heavily",
+   "meget, kraftigt"
+  ],
+  [
+   "now",
+   "nu"
+  ],
+  [
+   "hardly ... at all",
+   "næsten ikke"
+  ]
+ ],
+ "9": [
+  [
+   "new",
+   "ny"
+  ],
+  [
+   "motorway",
+   "motorvej"
+  ],
+  [
+   "be to",
+   "skal (planlagt)"
+  ],
+  [
+   "open",
+   "åbne"
+  ],
+  [
+   "this afternoon",
+   "i eftermiddag"
+  ]
+ ],
+ "10": [
+  [
+   "I've come",
+   "jeg er kommet"
+  ],
+  [
+   "without",
+   "uden"
+  ],
+  [
+   "any money",
+   "nogen penge"
+  ],
+  [
+   "could",
+   "kunne"
+  ],
+  [
+   "possibly",
+   "måske, muligvis"
+  ],
+  [
+   "lend",
+   "låne ud"
+  ],
+  [
+   "pound",
+   "pund"
+  ]
+ ],
+ "11": [
+  [
+   "shall we",
+   "skal vi"
+  ],
+  [
+   "meet",
+   "mødes"
+  ],
+  [
+   "at",
+   "ved"
+  ],
+  [
+   "Piccadilly Circus",
+   "Piccadilly Circus (plads i London)"
+  ]
+ ],
+ "12": [
+  [
+   "would be",
+   "ville være"
+  ],
+  [
+   "better",
+   "bedre"
+  ],
+  [
+   "meet",
+   "mødes"
+  ],
+  [
+   "theatre",
+   "teater"
+  ],
+  [
+   "might",
+   "kunne"
+  ],
+  [
+   "miss one another",
+   "gå forbi hinanden"
+  ]
+ ],
+ "13": [
+  [
+   "would you like",
+   "kunne du tænke dig"
+  ],
+  [
+   "come",
+   "komme, tage med"
+  ],
+  [
+   "go canoeing",
+   "tage på kanotur"
+  ],
+  [
+   "next weekend",
+   "næste weekend"
+  ]
+ ],
+ "14": [
+  [
+   "had to",
+   "måtte"
+  ],
+  [
+   "pay",
+   "betale"
+  ],
+  [
+   "little",
+   "lille"
+  ],
+  [
+   "chap",
+   "fyr"
+  ],
+  [
+   "on the bus",
+   "i bussen"
+  ],
+  [
+   "yesterday",
+   "i går"
+  ]
+ ],
+ "15": [
+  [
+   "boy",
+   "dreng"
+  ],
+  [
+   "under three",
+   "under tre (år)"
+  ],
+  [
+   "so",
+   "så"
+  ],
+  [
+   "don't have to",
+   "behøver ikke"
+  ],
+  [
+   "pay for",
+   "betale for"
+  ]
+ ],
+ "16": [
+  [
+   "plane",
+   "fly"
+  ],
+  [
+   "land",
+   "lande"
+  ],
+  [
+   "divert",
+   "omdirigere"
+  ]
+ ],
+ "17": [
+  [
+   "spell",
+   "stave"
+  ],
+  [
+   "wrong",
+   "forkert"
+  ],
+  [
+   "another",
+   "en ... til, endnu en"
+  ]
+ ],
+ "18": [
+  [
+   "might have told",
+   "kunne have fortalt"
+  ],
+  [
+   "tell",
+   "fortælle"
+  ]
+ ],
+ "19": [
+  [
+   "take a taxi",
+   "tage en taxa"
+  ],
+  [
+   "otherwise",
+   "ellers"
+  ],
+  [
+   "be late",
+   "komme for sent"
+  ]
+ ],
+ "20": [
+  [
+   "holiday camp",
+   "ferielejr"
+  ],
+  [
+   "get up",
+   "stå op"
+  ],
+  [
+   "at six",
+   "klokken seks"
+  ],
+  [
+   "bathe",
+   "bade"
+  ],
+  [
+   "river",
+   "flod"
+  ],
+  [
+   "then",
+   "så, bagefter"
+  ],
+  [
+   "come back",
+   "komme tilbage"
+  ],
+  [
+   "cook",
+   "lave (mad)"
+  ],
+  [
+   "enormous",
+   "kæmpe, enorm"
+  ],
+  [
+   "breakfast",
+   "morgenmad"
+  ]
+ ],
+ "21": [
+  [
+   "should",
+   "burde (sandsynligvis)"
+  ],
+  [
+   "know",
+   "kende, vide"
+  ],
+  [
+   "address",
+   "adresse"
+  ],
+  [
+   "probably",
+   "sandsynligvis"
+  ]
+ ],
+ "22": [
+  [
+   "must",
+   "må (sikkert)"
+  ],
+  [
+   "know",
+   "kende, vide"
+  ],
+  [
+   "address",
+   "adresse"
+  ],
+  [
+   "I'm sure",
+   "jeg er sikker på"
+  ]
+ ],
+ "23": [
+  [
+   "lose",
+   "miste"
+  ],
+  [
+   "umbrella",
+   "paraply"
+  ],
+  [
+   "leave",
+   "glemme, efterlade"
+  ]
+ ],
+ "24": [
+  [
+   "regulations",
+   "regler"
+  ],
+  [
+   "performance",
+   "forestilling"
+  ],
+  [
+   "the public",
+   "publikum"
+  ],
+  [
+   "leave",
+   "gå, forlade"
+  ],
+  [
+   "exit door",
+   "udgang"
+  ]
+ ],
+ "25": [
+  [
+   "if",
+   "hvis"
+  ],
+  [
+   "I were you",
+   "jeg var dig"
+  ],
+  [
+   "I'd (I would)",
+   "ville jeg"
+  ],
+  [
+   "get a taxi",
+   "tage en taxa"
+  ]
+ ],
+ "26": [
+  [
+   "paint",
+   "male"
+  ],
+  [
+   "yourself",
+   "selv"
+  ],
+  [
+   "or",
+   "eller"
+  ],
+  [
+   "have it painted",
+   "få det malet"
+  ]
+ ],
+ "27": [
+  [
+   "oughtn't",
+   "burde ikke"
+  ],
+  [
+   "drive",
+   "køre"
+  ],
+  [
+   "fast",
+   "hurtigt"
+  ],
+  [
+   "speed limit",
+   "fartbegrænsning"
+  ]
+ ],
+ "28": [
+  [
+   "get",
+   "købe, skaffe"
+  ],
+  [
+   "aspirin",
+   "aspirin"
+  ],
+  [
+   "the chemist's",
+   "apoteket"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "No at after a modal: må hellere tage, burde skære ned.",
+        "Past of må/skal: måtte/skulle; deduction: må have; reproach: kunne have.",
+        "No obligation: behøver ikke; må ikke = forbidden."
+      ] : [
+        "Look at what follows: ought, used, have, be able take to; the modals do not.",
+        "must and can have no past or infinitive: had to, be able.",
+        "No obligation: needn't / don't have to; mustn't = forbidden."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auxiliaries in use</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Auxiliaries in use</h1>
+<p class="sub">Which auxiliary for which meaning, in English and in Danish</p>
+
+<h2>1. Meaning -> auxiliary</h2>
+<table>
+  <tr><th>Meaning</th><th>English</th><th>Danish</th></tr>
+  <tr><td>Permission (asking)</td><td>Can / May / Could I share yours?</td><td>Må jeg kigge med i din?</td></tr>
+  <tr><td>Permission (rules)</td><td>The public may leave by all doors.</td><td>Publikum må gå ud ad alle udgange.</td></tr>
+  <tr><td>Obligation</td><td>You must / have to read the play.</td><td>I skal læse stykket.</td></tr>
+  <tr><td>No obligation</td><td>You needn't / don't have to read the preface.</td><td>I behøver ikke læse forordet.</td></tr>
+  <tr><td>Past obligation</td><td>I had to wait ages.</td><td>Jeg måtte vente en evighed.</td></tr>
+  <tr><td>Advice</td><td>You had better / ought to / should ...</td><td>Du må hellere / burde ...</td></tr>
+  <tr><td>Past habit</td><td>He used to smoke. We would come back ...</td><td>Han plejede at ryge. Så kom vi tilbage ...</td></tr>
+  <tr><td>Plan</td><td>The motorway is to be opened.</td><td>Motorvejen skal åbnes.</td></tr>
+  <tr><td>Unfulfilled plan</td><td>The plane was to have landed.</td><td>Flyet skulle have landet.</td></tr>
+  <tr><td>Polite request</td><td>Could you possibly ...? You might get me ...</td><td>Kunne du måske ...?</td></tr>
+  <tr><td>Suggestion</td><td>Shall we meet ...?</td><td>Skal vi mødes ...?</td></tr>
+  <tr><td>Invitation</td><td>Would you like to ...?</td><td>Kunne du tænke dig at ...?</td></tr>
+  <tr><td>Probability</td><td>Tom should know.</td><td>Tom burde vide det.</td></tr>
+  <tr><td>Sure deduction</td><td>Tom must know. I must have left it on the bus.</td><td>Tom må vide det. Jeg må have glemt den.</td></tr>
+  <tr><td>Reproach</td><td>You might / could have told me!</td><td>Du kunne have fortalt mig det!</td></tr>
+  <tr><td>Unreal condition</td><td>If I were you ...</td><td>Hvis jeg var dig ...</td></tr>
+</table>
+
+<h2>2. Look at what follows the gap</h2>
+<div class="principle">
+  <div class="box t-box">
+    <h3>Followed by <span class="t">to</span></h3>
+    <p class="ex">ought to, used to, have to, be able to, be to, don't have to</p>
+  </div>
+  <div class="box z-box">
+    <h3>Followed by <span class="z">no to</span></h3>
+    <p class="ex">can, could, may, might, must, shall, should, will, would, needn't, had better, dared not</p>
+  </div>
+</div>
+<div class="note"><b>No past, no infinitive.</b> "must" and "can" have no infinitive and "must" has no past: I hope to <b>be able</b> to swim; I <b>had to</b> wait.</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    if (!b.querySelector('iframe')) {
+      var f = document.createElement('iframe');
+      f.title = 'Theory: auxiliaries in use';
+      f.srcdoc = document.getElementById('theorySrc').textContent;
+      b.appendChild(f);
+    }
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "Schoolboy to friend: I left my book at home. ___ I share yours?", "full": "Schoolboy to friend: I left my book at home. Can I share yours?", "opts": [["Can", "May", "Could", "Do"]], "ok": [[0, 1, 2]], "why": ["[[(a) Can / May / Could:]] Asking for permission: Can/May/Could I ...? All three are right; \"Do I share\" is a question about a fact, not a request."]}, "2": {"gap": "I'm taking swimming lessons. I hope to ___ to swim by the end of the month.", "full": "I'm taking swimming lessons. I hope to be able to swim by the end of the month.", "opts": [["be able", "can", "could"]], "ok": [[0]], "why": ["[[(a) be able:]] After \"to\" you need an infinitive. \"can\" has no infinitive, so use \"be able\": to be able to swim."]}, "3": {"gap": "You ___ better take off your wet shoes.", "full": "You had better take off your wet shoes.", "opts": [["had", "would", "should"]], "ok": [[0]], "why": ["[[(a) had:]] \"had better\" (= it would be wise): You'd better = You had better. Never \"would better\" or \"should better\"."]}, "4": {"gap": "I'm sorry I'm late. I ___ to wait ages for a bus.", "full": "I'm sorry I'm late. I had to wait ages for a bus.", "opts": [["had", "must", "did"]], "ok": [[0]], "why": ["[[(a) had:]] \"must\" has no past: use \"had to\"."]}, "5": {"gap": "Teacher: You ___ (obligation) read the play, but you ___ (no obligation) read the preface.", "full": "Teacher: You must read the play, but you needn't read the preface.", "opts": [["must", "have to", "need"], ["needn't", "don't have to", "mustn't"]], "ok": [[0, 1], [0, 1]], "why": ["[[(a) must / have to:]] Obligation: must or have to. Both are right.", "[[(b) needn't / don't have to:]] No obligation: needn't or don't have to. Both are right. \"mustn't\" means it is forbidden."]}, "6": {"gap": "I knew he was wrong but I ___ (hadn't the courage) to tell him so.", "full": "I knew he was wrong but I didn't dare to tell him so.", "opts": [["didn't dare", "didn't dared", "dared not"]], "ok": [[0]], "why": ["[[(a) didn't dare:]] \"didn't dare to tell\". After \"did\" the base form \"dare\". \"dared not\" takes no \"to\" (dared not tell)."]}, "7": {"gap": "You're getting fat. You ___ to cut down on your beer drinking.", "full": "You're getting fat. You ought to cut down on your beer drinking.", "opts": [["ought", "should", "must"]], "ok": [[0]], "why": ["[[(a) ought:]] Only \"ought\" takes \"to\": ought to cut down. \"should to\" and \"must to\" are wrong."]}, "8": {"gap": "He ___ to smoke very heavily. Now he hardly smokes at all.", "full": "He used to smoke very heavily. Now he hardly smokes at all.", "opts": [["used", "was used", "use"]], "ok": [[0]], "why": ["[[(a) used:]] A past habit: used to smoke. \"was used to\" means \"was accustomed to\" and takes -ing."]}, "9": {"gap": "The new motorway ___ opened this afternoon. (plan)", "full": "The new motorway is to be opened this afternoon.", "opts": [["is to be", "will", "has"]], "ok": [[0]], "why": ["[[(a) is to be:]] A plan or arrangement: be to + infinitive: is to be opened."]}, "10": {"gap": "I've come without any money. ___ you possibly lend me £5?", "full": "I've come without any money. Could you possibly lend me £5?", "opts": [["Could", "Must", "Should"]], "ok": [[0]], "why": ["[[(a) Could:]] A polite request: Could you possibly ...?"]}, "11": {"gap": "Ann: ___ we meet at Piccadilly Circus?", "full": "Ann: Shall we meet at Piccadilly Circus?", "opts": [["Shall", "Will", "Do"]], "ok": [[0]], "why": ["[[(a) Shall:]] A suggestion: Shall we ...?"]}, "12": {"gap": "Tom: It ___ be better to meet at the theatre. We ___ miss one another at Piccadilly.", "full": "Tom: It would be better to meet at the theatre. We might miss one another at Piccadilly.", "opts": [["would", "will", "did"], ["might", "could", "must"]], "ok": [[0], [0, 1]], "why": ["[[(a) would:]] A suggestion or opinion about a plan: It would be better.", "[[(b) might / could:]] A possibility: might or could. Both are right."]}, "13": {"gap": "___ you like to come canoeing with me next weekend?", "full": "Would you like to come canoeing with me next weekend?", "opts": [["Would", "Will", "Do"]], "ok": [[0]], "why": ["[[(a) Would:]] An invitation: Would you like to ...?"]}, "14": {"gap": "Mary: I ___ to pay 20p for this little chap on the bus yesterday.", "full": "Mary: I had to pay 20p for this little chap on the bus yesterday.", "opts": [["had", "must", "did"]], "ok": [[0]], "why": ["[[(a) had:]] \"must\" has no past: use \"had to\"."]}, "15": {"gap": "Ann: My little boy's under three so I ___ (no obligation, present tense) to pay for him.", "full": "Ann: My little boy's under three so I don't have to pay for him.", "opts": [["don't have", "haven't", "needn't"]], "ok": [[0]], "why": ["[[(a) don't have:]] No obligation, present tense, followed by \"to\": don't have to. \"needn't\" takes no \"to\"."]}, "16": {"gap": "The plane ___ landed (unfulfilled plan) at Heathrow, but it has been diverted to Gatwick.", "full": "The plane was to have landed at Heathrow, but it has been diverted to Gatwick.", "opts": [["was to have", "should have", "would have"]], "ok": [[0, 1]], "why": ["[[(a) was to have / should have:]] An unfulfilled plan: was to have landed (or should have landed). Both are right."]}, "17": {"gap": "You've spelt it wrong. There ___ be another 's'.", "full": "You've spelt it wrong. There should be another 's'.", "opts": [["should", "ought to", "would"]], "ok": [[0, 1]], "why": ["[[(a) should / ought to:]] What is correct or expected: should or ought to. Both are right."]}, "18": {"gap": "You ___ told me! (I'm disappointed that you didn't tell me.)", "full": "You might have told me!", "opts": [["might have", "could have", "must have"]], "ok": [[0, 1]], "why": ["[[(a) might have / could have:]] A reproach for something not done: might have / could have told me. Both are right. \"must have\" is a deduction."]}, "19": {"gap": "We ___ to take a taxi. Otherwise we'll be late.", "full": "We ought to take a taxi. Otherwise we'll be late.", "opts": [["ought", "have", "should"]], "ok": [[0, 1]], "why": ["[[(a) ought / have:]] Before \"to\": ought to or have to. Both are right. \"should to\" is wrong."]}, "20": {"gap": "At the holiday camp we ___ to get up at six and bathe in the river. Then we ___ come back and cook an enormous breakfast. (routine actions)", "full": "At the holiday camp we used to get up at six and bathe in the river. Then we would come back and cook an enormous breakfast.", "opts": [["used", "had", "would"], ["would", "used", "should"]], "ok": [[0], [0]], "why": ["[[(a) used:]] A past habit: used to.", "[[(b) would:]] Routine actions in the past: would (no \"to\")."]}, "21": {"gap": "Tom ___ know the address. (Tom probably knows.)", "full": "Tom should know the address.", "opts": [["should", "must", "can't"]], "ok": [[0]], "why": ["[[(a) should:]] Probability: should (= probably)."]}, "22": {"gap": "Tom ___ know the address. (I'm sure that Tom knows.)", "full": "Tom must know the address.", "opts": [["must", "should", "can"]], "ok": [[0]], "why": ["[[(a) must:]] A sure deduction: must."]}, "23": {"gap": "I've lost my umbrella! I ___ left it on the bus! (deduction)", "full": "I've lost my umbrella! I must have left it on the bus!", "opts": [["must have", "should have", "must"]], "ok": [[0]], "why": ["[[(a) must have:]] A deduction about the past: must have + past participle."]}, "24": {"gap": "Theatre regulations: At the end of the performance the public ___ (are permitted to) leave by all exit doors.", "full": "Theatre regulations: At the end of the performance the public may leave by all exit doors.", "opts": [["may", "must", "need"]], "ok": [[0]], "why": ["[[(a) may:]] Permission in official rules: may."]}, "25": {"gap": "If I ___ you I'd get a taxi.", "full": "If I were you I'd get a taxi.", "opts": [["were", "was", "am"]], "ok": [[0]], "why": ["[[(a) were:]] If I were you: the subjunctive \"were\" (an unreal condition). \"If I was you\" is informal."]}, "26": {"gap": "Did you paint it yourself or did you ___ it painted?", "full": "Did you paint it yourself or did you have it painted?", "opts": [["have", "get", "make"]], "ok": [[0, 1]], "why": ["[[(a) have / get:]] have/get something done: have or get. Both are right."]}, "27": {"gap": "You ___ (negative) to be driving so fast. There's a speed limit here.", "full": "You oughtn't to be driving so fast. There's a speed limit here.", "opts": [["oughtn't", "ought not", "shouldn't"]], "ok": [[0, 1]], "why": ["[[(a) oughtn't / ought not:]] Before \"to\": oughtn't / ought not. Both are right. \"shouldn't to\" is wrong."]}, "28": {"gap": "You ___ (request) get me some aspirin when you're at the chemist's.", "full": "You might get me some aspirin when you're at the chemist's.", "opts": [["might", "could", "must"]], "ok": [[0, 1]], "why": ["[[(a) might / could:]] A request: might or could. Both are right."]}}, "da": {"1": {"gap": "Skoledreng til ven: Jeg har glemt min bog derhjemme. ___ jeg kigge med i din?", "full": "Skoledreng til ven: Jeg har glemt min bog derhjemme. Må jeg kigge med i din?", "opts": [["Må", "Skal", "Gør"]], "ok": [[0]], "why": ["[[(a) Må:]] Asking for permission: Må jeg ...?"]}, "2": {"gap": "Jeg tager svømmeundervisning. Jeg håber at ___ svømme ved udgangen af måneden.", "full": "Jeg tager svømmeundervisning. Jeg håber at kunne svømme ved udgangen af måneden.", "opts": [["kunne", "kan", "kunnet"]], "ok": [[0]], "why": ["[[(a) kunne:]] After \"at\" the infinitive: kunne. \"kan\" is the present tense, \"kunnet\" the past participle."]}, "3": {"gap": "Du må ___ tage dine våde sko af.", "full": "Du må hellere tage dine våde sko af.", "opts": [["hellere", "bedre", "hellere at"]], "ok": [[0]], "why": ["[[(a) hellere:]] \"må hellere\" = had better. After \"må hellere\" there is no \"at\"."]}, "4": {"gap": "Undskyld, jeg kommer for sent. Jeg ___ vente en evighed på en bus.", "full": "Undskyld, jeg kommer for sent. Jeg måtte vente en evighed på en bus.", "opts": [["måtte", "må", "havde"]], "ok": [[0]], "why": ["[[(a) måtte:]] Past of \"må\" (obligation): måtte."]}, "5": {"gap": "Lærer: I ___ (pligt) læse stykket, men I ___ (ingen pligt) læse forordet.", "full": "Lærer: I skal læse stykket, men I behøver ikke læse forordet.", "opts": [["skal", "behøver", "må ikke"], ["behøver ikke", "må ikke", "skal"]], "ok": [[0], [0]], "why": ["[[(a) skal:]] Obligation: skal.", "[[(b) behøver ikke:]] No obligation: behøver ikke. \"må ikke\" means it is forbidden."]}, "6": {"gap": "Jeg vidste, at han tog fejl, men jeg ___ (havde ikke modet) sige det til ham.", "full": "Jeg vidste, at han tog fejl, men jeg turde ikke sige det til ham.", "opts": [["turde ikke", "tør ikke", "turdede ikke"]], "ok": [[0]], "why": ["[[(a) turde ikke:]] Past of \"tør\": turde. \"turdede\" does not exist."]}, "7": {"gap": "Du er ved at blive tyk. Du ___ skære ned på dit ølforbrug.", "full": "Du er ved at blive tyk. Du burde skære ned på dit ølforbrug.", "opts": [["burde", "burde at", "bør at"]], "ok": [[0]], "why": ["[[(a) burde:]] After the modal \"burde\" there is no \"at\"."]}, "8": {"gap": "Han ___ at ryge meget. Nu ryger han næsten ikke.", "full": "Han plejede at ryge meget. Nu ryger han næsten ikke.", "opts": [["plejede", "plejer", "var vant"]], "ok": [[0]], "why": ["[[(a) plejede:]] A past habit: plejede at."]}, "9": {"gap": "Den nye motorvej ___ åbnes i eftermiddag. (plan)", "full": "Den nye motorvej skal åbnes i eftermiddag.", "opts": [["skal", "vil", "må"]], "ok": [[0]], "why": ["[[(a) skal:]] A plan: skal."]}, "10": {"gap": "Jeg er kommet uden penge. ___ du måske låne mig 5 pund?", "full": "Jeg er kommet uden penge. Kunne du måske låne mig 5 pund?", "opts": [["Kunne", "Skulle", "Måtte"]], "ok": [[0]], "why": ["[[(a) Kunne:]] A polite request: Kunne du ...?"]}, "11": {"gap": "Ann: ___ vi mødes ved Piccadilly Circus?", "full": "Ann: Skal vi mødes ved Piccadilly Circus?", "opts": [["Skal", "Vil", "Gør"]], "ok": [[0]], "why": ["[[(a) Skal:]] A suggestion: Skal vi ...?"]}, "12": {"gap": "Tom: Det ___ være bedre at mødes ved teatret. Vi ___ komme til at gå forbi hinanden ved Piccadilly.", "full": "Tom: Det ville være bedre at mødes ved teatret. Vi kunne komme til at gå forbi hinanden ved Piccadilly.", "opts": [["ville", "vil", "var"], ["kunne", "skulle", "måtte"]], "ok": [[0], [0]], "why": ["[[(a) ville:]] Hypothetical: ville være bedre.", "[[(b) kunne:]] A possibility: kunne."]}, "13": {"gap": "___ du tænke dig at tage med på kanotur næste weekend?", "full": "Kunne du tænke dig at tage med på kanotur næste weekend?", "opts": [["Kunne", "Vil", "Gør"]], "ok": [[0]], "why": ["[[(a) Kunne:]] An invitation: Kunne du tænke dig ...?"]}, "14": {"gap": "Mary: Jeg ___ betale 20 pence for den lille fyr i bussen i går.", "full": "Mary: Jeg måtte betale 20 pence for den lille fyr i bussen i går.", "opts": [["måtte", "må", "skal"]], "ok": [[0]], "why": ["[[(a) måtte:]] Past of \"må\" (obligation): måtte."]}, "15": {"gap": "Ann: Min lille dreng er under tre, så jeg ___ (ingen pligt, nutid) betale for ham.", "full": "Ann: Min lille dreng er under tre, så jeg behøver ikke betale for ham.", "opts": [["behøver ikke", "må ikke", "skal"]], "ok": [[0]], "why": ["[[(a) behøver ikke:]] No obligation: behøver ikke. \"må ikke\" means it is forbidden."]}, "16": {"gap": "Flyet ___ landet (en plan, der ikke blev til noget) i Heathrow, men det er blevet omdirigeret til Gatwick.", "full": "Flyet skulle have landet i Heathrow, men det er blevet omdirigeret til Gatwick.", "opts": [["skulle have", "burde have", "ville have"]], "ok": [[0]], "why": ["[[(a) skulle have:]] An unfulfilled plan: skulle have."]}, "17": {"gap": "Du har stavet det forkert. Der ___ være et s til.", "full": "Du har stavet det forkert. Der skal være et s til.", "opts": [["skal", "vil", "kan"]], "ok": [[0]], "why": ["[[(a) skal:]] What is correct: skal."]}, "18": {"gap": "Du ___ fortalt mig det! (Jeg er skuffet over, at du ikke fortalte mig det.)", "full": "Du kunne have fortalt mig det!", "opts": [["kunne have", "skulle have", "ville have"]], "ok": [[0]], "why": ["[[(a) kunne have:]] A reproach: Du kunne have ...!"]}, "19": {"gap": "Vi ___ tage en taxa, ellers kommer vi for sent.", "full": "Vi må tage en taxa, ellers kommer vi for sent.", "opts": [["må", "burde at", "kan"]], "ok": [[0]], "why": ["[[(a) må:]] Obligation: må. After a modal there is no \"at\"."]}, "20": {"gap": "På ferielejren ___ vi at stå op klokken seks og bade i floden. Så ___ vi tilbage og lavede en kæmpe morgenmad. (faste vaner)", "full": "På ferielejren plejede vi at stå op klokken seks og bade i floden. Så kom vi tilbage og lavede en kæmpe morgenmad.", "opts": [["plejede", "plejer", "skulle"], ["kom", "kommer", "komme"]], "ok": [[0], [0]], "why": ["[[(a) plejede:]] A past habit: plejede at.", "[[(b) kom:]] Danish has no \"would\" for routine: the past tense, kom."]}, "21": {"gap": "Tom ___ kende adressen. (Tom kender sandsynligvis adressen.)", "full": "Tom burde kende adressen.", "opts": [["burde", "må", "kan ikke"]], "ok": [[0]], "why": ["[[(a) burde:]] Probability: burde (= probably)."]}, "22": {"gap": "Tom ___ kende adressen. (Jeg er sikker på, at Tom kender den.)", "full": "Tom må kende adressen.", "opts": [["må", "burde", "kan"]], "ok": [[0]], "why": ["[[(a) må:]] A sure deduction: må."]}, "23": {"gap": "Jeg har mistet min paraply! Jeg ___ glemt den i bussen! (slutning)", "full": "Jeg har mistet min paraply! Jeg må have glemt den i bussen!", "opts": [["må have", "burde have", "skal have"]], "ok": [[0]], "why": ["[[(a) må have:]] A deduction about the past: må have."]}, "24": {"gap": "Teatrets regler: Når forestillingen er slut, ___ (har lov til) publikum gå ud ad alle udgange.", "full": "Teatrets regler: Når forestillingen er slut, må publikum gå ud ad alle udgange.", "opts": [["må", "skal", "kan ikke"]], "ok": [[0]], "why": ["[[(a) må:]] Permission: må."]}, "25": {"gap": "Hvis jeg ___ dig, ville jeg tage en taxa.", "full": "Hvis jeg var dig, ville jeg tage en taxa.", "opts": [["var", "er", "været"]], "ok": [[0]], "why": ["[[(a) var:]] An unreal condition: the past tense, var."]}, "26": {"gap": "Malede du det selv, eller ___ du det malet?", "full": "Malede du det selv, eller fik du det malet?", "opts": [["fik", "havde", "blev"]], "ok": [[0]], "why": ["[[(a) fik:]] få noget gjort: fik du det malet?"]}, "27": {"gap": "Du ___ (nægtende) køre så hurtigt. Der er fartbegrænsning her.", "full": "Du burde ikke køre så hurtigt. Der er fartbegrænsning her.", "opts": [["burde ikke", "burde ikke at", "bør ikke at"]], "ok": [[0]], "why": ["[[(a) burde ikke:]] After the modal \"burde\" there is no \"at\"."]}, "28": {"gap": "Du ___ (anmodning) måske købe noget aspirin til mig, når du er på apoteket.", "full": "Du kunne måske købe noget aspirin til mig, når du er på apoteket.", "opts": [["kunne", "skulle", "må"]], "ok": [[0]], "why": ["[[(a) kunne:]] A request: Du kunne måske ..."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdef'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdef'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+</body>
+</html>

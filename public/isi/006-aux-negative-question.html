@@ -1,0 +1,4229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auxiliaries: negative and question</title>
+<meta property="og:title" content="Auxiliaries: negative and question">
+<meta property="og:description" content="Make the sentences negative and interrogative. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Make each sentence (a) negative and (b) a question. Choose the right words for each gap. Tap a sentence to select it. Tap again to see the translation. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="Auxiliaries: negative and question" data-dk="Hjælpeverber: nægtelse og spørgsmål" data-gap="Auxiliaries: negative and question">Hjælpeverber: nægtelse og spørgsmål</span></h1>
+  <div class="instrbox"><span class="s" data-da="Exercise 1. Make the sentences (a) negative and (b) interrogative. Note: &quot;may&quot; for possibility rarely begins a question; use &quot;Do you think ...?&quot; or &quot;Is ... likely to ...?&quot;. Use &quot;needn&#x27;t&quot; as the negative of &quot;must&quot;." data-dk="Øvelse 1. Gør sætningerne (a) nægtende og (b) spørgende." data-gap="Exercise 1. Make the sentences (a) negative and (b) interrogative. Note: &quot;may&quot; for possibility rarely begins a question; use &quot;Do you think ...?&quot; or &quot;Is ... likely to ...?&quot;. Use &quot;needn&#x27;t&quot; as the negative of &quot;must&quot;.">Øvelse 1. Gør sætningerne (a) nægtende og (b) spørgende. Bemærk: &quot;may&quot; (mulighed) begynder sjældent et spørgsmål; brug &quot;Do you think ...?&quot; eller &quot;Is ... likely to ...?&quot;. Brug &quot;needn&#x27;t&quot; som nægtelse af &quot;must&quot;.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="It may cost £100.
+(a) It ___ cost £100.
+(b) ___ cost £100?" data-da="It may cost £100.
+(a) It may not cost £100.
+(b) Do you think it will cost £100?">Det koster måske 100 pund.
+(a) Det koster måske ikke 100 pund.
+(b) Tror du, det koster 100 pund?</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="Men should help with the housework.
+(a) Men ___ help with the housework.
+(b) ___ help with the housework?" data-da="Men should help with the housework.
+(a) Men shouldn&#x27;t help with the housework.
+(b) Should men help with the housework?">Mænd bør hjælpe med husarbejdet.
+(a) Mænd bør ikke hjælpe med husarbejdet.
+(b) Bør mænd hjælpe med husarbejdet?</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="Tom would pay her.
+(a) Tom ___ pay her.
+(b) ___ pay her?" data-da="Tom would pay her.
+(a) Tom wouldn&#x27;t pay her.
+(b) Would Tom pay her?">Tom ville betale hende.
+(a) Tom ville ikke betale hende.
+(b) Ville Tom betale hende?</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="They could play the guitar.
+(a) They ___ play the guitar.
+(b) ___ play the guitar?" data-da="They could play the guitar.
+(a) They couldn&#x27;t play the guitar.
+(b) Could they play the guitar?">De kunne spille guitar.
+(a) De kunne ikke spille guitar.
+(b) Kunne de spille guitar?</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="We&#x27;re seeing Mary tomorrow.
+(a) We ___ Mary tomorrow.
+(b) ___ Mary tomorrow?" data-da="We&#x27;re seeing Mary tomorrow.
+(a) We aren&#x27;t seeing Mary tomorrow.
+(b) Are we seeing Mary tomorrow?">Vi ser Mary i morgen.
+(a) Vi ser ikke Mary i morgen.
+(b) Ser vi Mary i morgen?</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="She ought to keep it in the fridge.
+(a) She ___ keep it in the fridge.
+(b) ___ keep it in the fridge?" data-da="She ought to keep it in the fridge.
+(a) She ought not to keep it in the fridge.
+(b) Ought she to keep it in the fridge?">Hun burde opbevare det i køleskabet.
+(a) Hun burde ikke opbevare det i køleskabet.
+(b) Burde hun opbevare det i køleskabet?</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="You can understand it.
+(a) You ___ understand it.
+(b) ___ understand it?" data-da="You can understand it.
+(a) You can&#x27;t understand it.
+(b) Can you understand it?">Du kan forstå det.
+(a) Du kan ikke forstå det.
+(b) Kan du forstå det?</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="The police were watching the house.
+(a) The police ___ the house.
+(b) ___ watching the house?" data-da="The police were watching the house.
+(a) The police weren&#x27;t watching the house.
+(b) Were the police watching the house?">Politiet holdt øje med huset.
+(a) Politiet holdt ikke øje med huset.
+(b) Holdt politiet øje med huset?</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="You can go with him.
+(a) You ___ go with him.
+(b) ___ go with him?" data-da="You can go with him.
+(a) You can&#x27;t go with him.
+(b) Can you go with him?">Du kan tage med ham.
+(a) Du kan ikke tage med ham.
+(b) Kan du tage med ham?</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="They&#x27;ve got a house.
+(a) They ___ a house.
+(b) ___ a house?" data-da="They&#x27;ve got a house.
+(a) They haven&#x27;t got a house.
+(b) Have they got a house?">De har et hus.
+(a) De har ikke et hus.
+(b) Har de et hus?</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="Your boss will be angry.
+(a) Your boss ___ angry.
+(b) ___ angry?" data-da="Your boss will be angry.
+(a) Your boss won&#x27;t be angry.
+(b) Will your boss be angry?">Din chef bliver vred.
+(a) Din chef bliver ikke vred.
+(b) Bliver din chef vred?</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="Tom should pay the fine.
+(a) Tom ___ pay the fine.
+(b) ___ pay the fine?" data-da="Tom should pay the fine.
+(a) Tom shouldn&#x27;t pay the fine.
+(b) Should Tom pay the fine?">Tom bør betale bøden.
+(a) Tom bør ikke betale bøden.
+(b) Bør Tom betale bøden?</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="They may come tonight.
+(a) They ___ come tonight.
+(b) ___ come tonight?" data-da="They may come tonight.
+(a) They may not come tonight.
+(b) Do you think they will come tonight?">De kommer måske i aften.
+(a) De kommer måske ikke i aften.
+(b) Tror du, de kommer i aften?</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="They were cleaning their shoes.
+(a) They ___ their shoes.
+(b) ___ their shoes?" data-da="They were cleaning their shoes.
+(a) They weren&#x27;t cleaning their shoes.
+(b) Were they cleaning their shoes?">De var ved at pudse deres sko.
+(a) De var ikke ved at pudse deres sko.
+(b) Var de ved at pudse deres sko?</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="He must write in French.
+(a) He ___ write in French.
+(b) ___ write in French?" data-da="He must write in French.
+(a) He needn&#x27;t write in French.
+(b) Must he write in French?">Han skal skrive på fransk.
+(a) Han behøver ikke skrive på fransk.
+(b) Skal han skrive på fransk?</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="You have read the instructions.
+(a) You ___ the instructions.
+(b) ___ the instructions?" data-da="You have read the instructions.
+(a) You haven&#x27;t read the instructions.
+(b) Have you read the instructions?">Du har læst vejledningen.
+(a) Du har ikke læst vejledningen.
+(b) Har du læst vejledningen?</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="These pearls are made by oysters.
+(a) These pearls ___ by oysters.
+(b) ___ by oysters?" data-da="These pearls are made by oysters.
+(a) These pearls aren&#x27;t made by oysters.
+(b) Are these pearls made by oysters?">Disse perler bliver lavet af østers.
+(a) Disse perler bliver ikke lavet af østers.
+(b) Bliver disse perler lavet af østers?</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="The ice was thick enough to walk on.
+(a) The ice ___ thick enough to walk on.
+(b) ___ thick enough to walk on?" data-da="The ice was thick enough to walk on.
+(a) The ice wasn&#x27;t thick enough to walk on.
+(b) Was the ice thick enough to walk on?">Isen var tyk nok til at gå på.
+(a) Isen var ikke tyk nok til at gå på.
+(b) Var isen tyk nok til at gå på?</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="This will take a long time.
+(a) This ___ a long time.
+(b) ___ a long time?" data-da="This will take a long time.
+(a) This won&#x27;t take a long time.
+(b) Will this take a long time?">Det her vil tage lang tid.
+(a) Det her vil ikke tage lang tid.
+(b) Vil det her tage lang tid?</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="They may (permission) take the car.
+(a) They ___ take the car.
+(b) ___ take the car?" data-da="They may (permission) take the car.
+(a) They may not take the car.
+(b) May they take the car?">De må tage bilen.
+(a) De må ikke tage bilen.
+(b) Må de tage bilen?</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="You&#x27;ve made a mistake.
+(a) You ___ a mistake.
+(b) ___ a mistake?" data-da="You&#x27;ve made a mistake.
+(a) You haven&#x27;t made a mistake.
+(b) Have you made a mistake?">Du har lavet en fejl.
+(a) Du har ikke lavet en fejl.
+(b) Har du lavet en fejl?</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="Ann would like a skiing holiday.
+(a) Ann ___ a skiing holiday.
+(b) ___ a skiing holiday?" data-da="Ann would like a skiing holiday.
+(a) Ann wouldn&#x27;t like a skiing holiday.
+(b) Would Ann like a skiing holiday?">Ann kunne godt tænke sig en skiferie.
+(a) Ann kunne ikke tænke sig en skiferie.
+(b) Kunne Ann tænke sig en skiferie?</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="We must do it at once.
+(a) We ___ do it at once.
+(b) ___ do it at once?" data-da="We must do it at once.
+(a) We needn&#x27;t do it at once.
+(b) Must we do it at once?">Vi skal gøre det med det samme.
+(a) Vi behøver ikke gøre det med det samme.
+(b) Skal vi gøre det med det samme?</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="Tom could come.
+(a) Tom ___ come.
+(b) ___ come?" data-da="Tom could come.
+(a) Tom couldn&#x27;t come.
+(b) Could Tom come?">Tom kunne komme.
+(a) Tom kunne ikke komme.
+(b) Kunne Tom komme?</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="They were in a hurry.
+(a) They ___ in a hurry.
+(b) ___ in a hurry?" data-da="They were in a hurry.
+(a) They weren&#x27;t in a hurry.
+(b) Were they in a hurry?">De havde travlt.
+(a) De havde ikke travlt.
+(b) Havde de travlt?</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="There is enough salt in it.
+(a) There ___ enough salt in it.
+(b) ___ enough salt in it?" data-da="There is enough salt in it.
+(a) There isn&#x27;t enough salt in it.
+(b) Is there enough salt in it?">Der er salt nok i.
+(a) Der er ikke salt nok i.
+(b) Er der salt nok i?</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="You could see the sea from the house.
+(a) You ___ see the sea from the house.
+(b) ___ see the sea from the house?" data-da="You could see the sea from the house.
+(a) You couldn&#x27;t see the sea from the house.
+(b) Could you see the sea from the house?">Man kunne se havet fra huset.
+(a) Man kunne ikke se havet fra huset.
+(b) Kunne man se havet fra huset?</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="Ann will be able to drive you.
+(a) Ann ___ to drive you.
+(b) ___ to drive you?" data-da="Ann will be able to drive you.
+(a) Ann won&#x27;t be able to drive you.
+(b) Will Ann be able to drive you?">Ann vil kunne køre dig.
+(a) Ann vil ikke kunne køre dig.
+(b) Vil Ann kunne køre dig?</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="They had written to him.
+(a) They ___ to him.
+(b) ___ to him?" data-da="They had written to him.
+(a) They hadn&#x27;t written to him.
+(b) Had they written to him?">De havde skrevet til ham.
+(a) De havde ikke skrevet til ham.
+(b) Havde de skrevet til ham?</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="We must cook it in butter.
+(a) We ___ cook it in butter.
+(b) ___ cook it in butter?" data-da="We must cook it in butter.
+(a) We needn&#x27;t cook it in butter.
+(b) Must we cook it in butter?">Vi skal stege det i smør.
+(a) Vi behøver ikke stege det i smør.
+(b) Skal vi stege det i smør?</span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="It is freezing.
+(a) It ___.
+(b) ___?" data-da="It is freezing.
+(a) It isn&#x27;t freezing.
+(b) Is it freezing?">Det fryser.
+(a) Det fryser ikke.
+(b) Fryser det?</span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="She ought to accept the offer.
+(a) She ___ accept the offer.
+(b) ___ accept the offer?" data-da="She ought to accept the offer.
+(a) She ought not to accept the offer.
+(b) Ought she to accept the offer?">Hun burde tage imod tilbuddet.
+(a) Hun burde ikke tage imod tilbuddet.
+(b) Burde hun tage imod tilbuddet?</span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="There&#x27;ll be time for tea.
+(a) There ___ time for tea.
+(b) ___ time for tea?" data-da="There&#x27;ll be time for tea.
+(a) There won&#x27;t be time for tea.
+(b) Will there be time for tea?">Der bliver tid til te.
+(a) Der bliver ikke tid til te.
+(b) Bliver der tid til te?</span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="I&#x27;m right.
+(a) I ___ right.
+(b) ___ right?" data-da="I&#x27;m right.
+(a) I &#x27;m not right.
+(b) Am I right?">Jeg har ret.
+(a) Jeg har ikke ret.
+(b) Har jeg ret?</span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="He may be at home.
+(a) He ___ at home.
+(b) ___ at home?" data-da="He may be at home.
+(a) He may not be at home.
+(b) Do you think he is at home?">Han er måske hjemme.
+(a) Han er måske ikke hjemme.
+(b) Tror du, han er hjemme?</span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="He used to live here.
+(a) He ___ live here.
+(b) ___ live here?" data-da="He used to live here.
+(a) He didn&#x27;t use to live here.
+(b) Did he use to live here?">Han plejede at bo her.
+(a) Han plejede ikke at bo her.
+(b) Plejede han at bo her?</span></p>
+  <hr>
+  <h1><span class="s" data-da="Auxiliaries with do/does/did" data-dk="Verber, der på engelsk tager &quot;do&quot;" data-gap="Auxiliaries with do/does/did">Hjælpeverber med do/does/did</span></h1>
+  <div class="instrbox"><span class="s" data-da="Exercise 2. Make the sentences (a) negative and (b) interrogative, using do/does/did." data-dk="Øvelse 2. Gør sætningerne (a) nægtende og (b) spørgende. Dansk har ingen &quot;do&quot;." data-gap="Exercise 2. Make the sentences (a) negative and (b) interrogative, using do/does/did.">Øvelse 2. Gør sætningerne (a) nægtende og (b) spørgende med do/does/did.</span></div>
+  <p class="item"><span class="s" data-k="37" data-gap="They have eggs for breakfast.
+(a) They ___ eggs for breakfast.
+(b) ___ eggs for breakfast?" data-da="They have eggs for breakfast.
+(a) They don&#x27;t have eggs for breakfast.
+(b) Do they have eggs for breakfast?">De spiser æg til morgenmad.
+(a) De spiser ikke æg til morgenmad.
+(b) Spiser de æg til morgenmad?</span></p>
+  <p class="item"><span class="s" data-k="38" data-gap="He needs a new coat.
+(a) He ___ a new coat.
+(b) ___ a new coat?" data-da="He needs a new coat.
+(a) He doesn&#x27;t need a new coat.
+(b) Does he need a new coat?">Han har brug for en ny frakke.
+(a) Han har ikke brug for en ny frakke.
+(b) Har han brug for en ny frakke?</span></p>
+  <p class="item"><span class="s" data-k="39" data-gap="He used to sell fruit.
+(a) He ___ sell fruit.
+(b) ___ sell fruit?" data-da="He used to sell fruit.
+(a) He didn&#x27;t use to sell fruit.
+(b) Did he use to sell fruit?">Han plejede at sælge frugt.
+(a) Han plejede ikke at sælge frugt.
+(b) Plejede han at sælge frugt?</span></p>
+  <p class="item"><span class="s" data-k="40" data-gap="They have to work hard.
+(a) They ___ work hard.
+(b) ___ work hard?" data-da="They have to work hard.
+(a) They don&#x27;t have to work hard.
+(b) Do they have to work hard?">De er nødt til at arbejde hårdt.
+(a) De er ikke nødt til at arbejde hårdt.
+(b) Er de nødt til at arbejde hårdt?</span></p>
+  <p class="item"><span class="s" data-k="41" data-gap="She does the housework.
+(a) She ___ the housework.
+(b) ___ the housework?" data-da="She does the housework.
+(a) She doesn&#x27;t do the housework.
+(b) Does she do the housework?">Hun laver husarbejdet.
+(a) Hun laver ikke husarbejdet.
+(b) Laver hun husarbejdet?</span></p>
+  <p class="item"><span class="s" data-k="42" data-gap="He needs more money.
+(a) He ___ more money.
+(b) ___ more money?" data-da="He needs more money.
+(a) He doesn&#x27;t need more money.
+(b) Does he need more money?">Han har brug for flere penge.
+(a) Han har ikke brug for flere penge.
+(b) Har han brug for flere penge?</span></p>
+  <p class="item"><span class="s" data-k="43" data-gap="He had a row with his boss.
+(a) He ___ a row with his boss.
+(b) ___ a row with his boss?" data-da="He had a row with his boss.
+(a) He didn&#x27;t have a row with his boss.
+(b) Did he have a row with his boss?">Han skændtes med sin chef.
+(a) Han skændtes ikke med sin chef.
+(b) Skændtes han med sin chef?</span></p>
+  <p class="item"><span class="s" data-k="44" data-gap="She had a heart attack.
+(a) She ___ a heart attack.
+(b) ___ a heart attack?" data-da="She had a heart attack.
+(a) She didn&#x27;t have a heart attack.
+(b) Did she have a heart attack?">Hun fik et hjerteanfald.
+(a) Hun fik ikke et hjerteanfald.
+(b) Fik hun et hjerteanfald?</span></p>
+  <p class="item"><span class="s" data-k="45" data-gap="Her hair needed cutting.
+(a) Her hair ___ cutting.
+(b) ___ cutting?" data-da="Her hair needed cutting.
+(a) Her hair didn&#x27;t need cutting.
+(b) Did her hair need cutting?">Hendes hår trængte til at blive klippet.
+(a) Hendes hår trængte ikke til at blive klippet.
+(b) Trængte hendes hår til at blive klippet?</span></p>
+  <p class="item"><span class="s" data-k="46" data-gap="He does his homework after supper.
+(a) He ___ his homework after supper.
+(b) ___ his homework after supper?" data-da="He does his homework after supper.
+(a) He doesn&#x27;t do his homework after supper.
+(b) Does he do his homework after supper?">Han laver sine lektier efter aftensmaden.
+(a) Han laver ikke sine lektier efter aftensmaden.
+(b) Laver han sine lektier efter aftensmaden?</span></p>
+  <p class="item"><span class="s" data-k="47" data-gap="She has a singing lesson every week.
+(a) She ___ a singing lesson every week.
+(b) ___ a singing lesson every week?" data-da="She has a singing lesson every week.
+(a) She doesn&#x27;t have a singing lesson every week.
+(b) Does she have a singing lesson every week?">Hun har sangtime hver uge.
+(a) Hun har ikke sangtime hver uge.
+(b) Har hun sangtime hver uge?</span></p>
+  <p class="item"><span class="s" data-k="48" data-gap="She had to make a speech.
+(a) She ___ make a speech.
+(b) ___ make a speech?" data-da="She had to make a speech.
+(a) She didn&#x27;t have to make a speech.
+(b) Did she have to make a speech?">Hun måtte holde en tale.
+(a) Hun behøvede ikke holde en tale.
+(b) Måtte hun holde en tale?</span></p>
+  <p class="item"><span class="s" data-k="49" data-gap="He does his best.
+(a) He ___ his best.
+(b) ___ his best?" data-da="He does his best.
+(a) He doesn&#x27;t do his best.
+(b) Does he do his best?">Han gør sit bedste.
+(a) Han gør ikke sit bedste.
+(b) Gør han sit bedste?</span></p>
+  <p class="item"><span class="s" data-k="50" data-gap="He has to get up at six every day.
+(a) He ___ get up at six every day.
+(b) ___ get up at six every day?" data-da="He has to get up at six every day.
+(a) He doesn&#x27;t have to get up at six every day.
+(b) Does he have to get up at six every day?">Han skal stå op klokken seks hver dag.
+(a) Han behøver ikke stå op klokken seks hver dag.
+(b) Skal han stå op klokken seks hver dag?</span></p>
+  <p class="item"><span class="s" data-k="51" data-gap="The children have dinner at school.
+(a) The children ___ dinner at school.
+(b) ___ dinner at school?" data-da="The children have dinner at school.
+(a) The children don&#x27;t have dinner at school.
+(b) Do the children have dinner at school?">Børnene spiser frokost i skolen.
+(a) Børnene spiser ikke frokost i skolen.
+(b) Spiser børnene frokost i skolen?</span></p>
+  <p class="item"><span class="s" data-k="52" data-gap="She dared him to climb it.
+(a) She ___ him to climb it.
+(b) ___ him to climb it?" data-da="She dared him to climb it.
+(a) She didn&#x27;t dare him to climb it.
+(b) Did she dare him to climb it?">Hun udfordrede ham til at klatre op i det.
+(a) Hun udfordrede ham ikke til at klatre op i det.
+(b) Udfordrede hun ham til at klatre op i det?</span></p>
+  <p class="item"><span class="s" data-k="53" data-gap="You did it on purpose.
+(a) You ___ it on purpose.
+(b) ___ it on purpose?" data-da="You did it on purpose.
+(a) You didn&#x27;t do it on purpose.
+(b) Did you do it on purpose?">Du gjorde det med vilje.
+(a) Du gjorde det ikke med vilje.
+(b) Gjorde du det med vilje?</span></p>
+  <p class="item"><span class="s" data-k="54" data-gap="He has his piano tuned regularly.
+(a) He ___ his piano tuned regularly.
+(b) ___ his piano tuned regularly?" data-da="He has his piano tuned regularly.
+(a) He doesn&#x27;t have his piano tuned regularly.
+(b) Does he have his piano tuned regularly?">Han får sit klaver stemt jævnligt.
+(a) Han får ikke sit klaver stemt jævnligt.
+(b) Får han sit klaver stemt jævnligt?</span></p>
+  <p class="item"><span class="s" data-k="55" data-gap="He dares to say that!
+(a) He ___ say that.
+(b) ___ say that?" data-da="He dares to say that!
+(a) He doesn&#x27;t dare to say that.
+(b) Does he dare to say that?">Han tør sige det!
+(a) Han tør ikke sige det.
+(b) Tør han sige det?</span></p>
+  <p class="item"><span class="s" data-k="56" data-gap="They had a good time.
+(a) They ___ a good time.
+(b) ___ a good time?" data-da="They had a good time.
+(a) They didn&#x27;t have a good time.
+(b) Did they have a good time?">De morede sig.
+(a) De morede sig ikke.
+(b) Morede de sig?</span></p>
+  <p class="item"><span class="s" data-k="57" data-gap="The drink did him good.
+(a) The drink ___ him good.
+(b) ___ him good?" data-da="The drink did him good.
+(a) The drink didn&#x27;t do him good.
+(b) Did the drink do him good?">Drinken gjorde ham godt.
+(a) Drinken gjorde ham ikke godt.
+(b) Gjorde drinken ham godt?</span></p>
+  <p class="item"><span class="s" data-k="58" data-gap="My watch needs cleaning.
+(a) My watch ___ cleaning.
+(b) ___ cleaning?" data-da="My watch needs cleaning.
+(a) My watch doesn&#x27;t need cleaning.
+(b) Does my watch need cleaning?">Mit ur trænger til at blive renset.
+(a) Mit ur trænger ikke til at blive renset.
+(b) Trænger mit ur til at blive renset?</span></p>
+  <p class="item"><span class="s" data-k="59" data-gap="He had an accident.
+(a) He ___ an accident.
+(b) ___ an accident?" data-da="He had an accident.
+(a) He didn&#x27;t have an accident.
+(b) Did he have an accident?">Han kom ud for en ulykke.
+(a) Han kom ikke ud for en ulykke.
+(b) Kom han ud for en ulykke?</span></p>
+  <p class="item"><span class="s" data-k="60" data-gap="You had your house painted.
+(a) You ___ your house painted.
+(b) ___ your house painted?" data-da="You had your house painted.
+(a) You didn&#x27;t have your house painted.
+(b) Did you have your house painted?">Du fik dit hus malet.
+(a) Du fik ikke dit hus malet.
+(b) Fik du dit hus malet?</span></p>
+  <p class="item"><span class="s" data-k="61" data-gap="She used to make her own clothes.
+(a) She ___ make her own clothes.
+(b) ___ make her own clothes?" data-da="She used to make her own clothes.
+(a) She didn&#x27;t use to make her own clothes.
+(b) Did she use to make her own clothes?">Hun plejede at sy sit eget tøj.
+(a) Hun plejede ikke at sy sit eget tøj.
+(b) Plejede hun at sy sit eget tøj?</span></p>
+  <p class="item"><span class="s" data-k="62" data-gap="You do the exercises.
+(a) You ___ the exercises.
+(b) ___ the exercises?" data-da="You do the exercises.
+(a) You don&#x27;t do the exercises.
+(b) Do you do the exercises?">Du laver øvelserne.
+(a) Du laver ikke øvelserne.
+(b) Laver du øvelserne?</span></p>
+  <p class="item"><span class="s" data-k="63" data-gap="He had difficulty getting a job.
+(a) He ___ difficulty getting a job.
+(b) ___ difficulty getting a job?" data-da="He had difficulty getting a job.
+(a) He didn&#x27;t have difficulty getting a job.
+(b) Did he have difficulty getting a job?">Han havde svært ved at få et job.
+(a) Han havde ikke svært ved at få et job.
+(b) Havde han svært ved at få et job?</span></p>
+  <p class="item"><span class="s" data-k="64" data-gap="He dared to interrupt the president.
+(a) He ___ interrupt the president.
+(b) ___ interrupt the president?" data-da="He dared to interrupt the president.
+(a) He didn&#x27;t dare to interrupt the president.
+(b) Did he dare to interrupt the president?">Han turde afbryde præsidenten.
+(a) Han turde ikke afbryde præsidenten.
+(b) Turde han afbryde præsidenten?</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1:]] It may cost £100 — [[subjunctive (unverified: a possibility)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It may cost £100 — [[internal (the energy stays in the subject): a cost]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It may cost £100 — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It may cost £100 — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "may",
+    "verb"
+   ],
+   [
+    "cost",
+    "noun (infinitive)"
+   ],
+   [
+    "100",
+    "adjective (numerical)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] It · [[Verb:]] may cost · [[Direct object:]] £100"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1:]] Men should help with the housework — [[subjunctive (unverified: advice)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Men should help with the housework — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Men should help with the housework — [[general, advisory]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Men should help with the housework — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "Men",
+    "noun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "help",
+    "noun (infinitive)"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "housework",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Men · [[Verb:]] should help · [[Adverb:]] with the housework"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1:]] Tom would pay her — [[subjunctive (unverified: hypothetical)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Tom would pay her — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Tom would pay her — [[hypothetical]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Tom would pay her — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "pay",
+    "noun (infinitive)"
+   ],
+   [
+    "her",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Tom · [[Verb:]] would pay · [[Indirect object:]] her"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1:]] They could play the guitar — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They could play the guitar — [[active (the energy leaves the subject): an ability]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They could play the guitar — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They could play the guitar — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "play",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "guitar",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] could play · [[Direct object:]] the guitar"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1:]] We're seeing Mary tomorrow — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We're seeing Mary tomorrow — [[receptive (it reaches the subject): meeting]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We're seeing Mary tomorrow — [[progressive, planned future]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We're seeing Mary tomorrow — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "'re",
+    "verb"
+   ],
+   [
+    "seeing",
+    "participle"
+   ],
+   [
+    "Mary",
+    "noun"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] 're seeing · [[Direct object:]] Mary · [[Adverb:]] tomorrow"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1:]] She ought to keep it in the fridge — [[subjunctive (unverified: advice)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She ought to keep it in the fridge — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She ought to keep it in the fridge — [[prospective, advisory]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She ought to keep it in the fridge — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "ought",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "keep",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "fridge",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] ought to keep · [[Direct object:]] it · [[Adverb:]] in the fridge"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1:]] You can understand it — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You can understand it — [[receptive (it reaches the subject): understanding]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You can understand it — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You can understand it — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "can",
+    "verb"
+   ],
+   [
+    "understand",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] can understand · [[Direct object:]] it"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1:]] The police were watching the house — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The police were watching the house — [[receptive (it reaches the subject): watching]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The police were watching the house — [[progressive past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The police were watching the house — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "police",
+    "noun"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "watching",
+    "participle"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "house",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] The police · [[Verb:]] were watching · [[Direct object:]] the house"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1:]] You can go with him — [[subjunctive (unverified: a permission)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You can go with him — [[active (the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You can go with him — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You can go with him — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "can",
+    "verb"
+   ],
+   [
+    "go",
+    "noun (infinitive)"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "him",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] can go · [[Adverb:]] with him"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1:]] They've got a house — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They've got a house — [[middle (the energy goes out and returns to the subject): having]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They've got a house — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They've got a house — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "got",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "house",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] 've got · [[Direct object:]] a house"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1:]] Your boss will be angry — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Your boss will be angry — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Your boss will be angry — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Your boss will be angry — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "Your",
+    "pronoun"
+   ],
+   [
+    "boss",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "angry",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Your boss · [[Copular verb:]] will be · [[Subject predicative:]] angry"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1:]] Tom should pay the fine — [[subjunctive (unverified: advice)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Tom should pay the fine — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Tom should pay the fine — [[prospective, advisory]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Tom should pay the fine — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "pay",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "fine",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Tom · [[Verb:]] should pay · [[Direct object:]] the fine"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1:]] They may come tonight — [[subjunctive (unverified: a possibility)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They may come tonight — [[active (the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They may come tonight — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They may come tonight — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "may",
+    "verb"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ],
+   [
+    "tonight",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] may come · [[Adverb:]] tonight"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1:]] They were cleaning their shoes — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They were cleaning their shoes — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They were cleaning their shoes — [[progressive past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They were cleaning their shoes — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "cleaning",
+    "participle"
+   ],
+   [
+    "their",
+    "pronoun"
+   ],
+   [
+    "shoes",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] were cleaning · [[Direct object:]] their shoes"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1:]] He must write in French — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He must write in French — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He must write in French — [[prospective, obligative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He must write in French — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "write",
+    "noun (infinitive)"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "French",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] must write · [[Adverb:]] in French"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1:]] You have read the instructions — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You have read the instructions — [[receptive (it reaches the subject): reading]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You have read the instructions — [[perfect]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You have read the instructions — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "read",
+    "participle"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "instructions",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] have read · [[Direct object:]] the instructions"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1:]] These pearls are made by oysters — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] These pearls are made by oysters — [[passive (changed from outside)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] These pearls are made by oysters — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] These pearls are made by oysters — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "These",
+    "pronoun"
+   ],
+   [
+    "pearls",
+    "noun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "made",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "oysters",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] These pearls · [[Verb:]] are made · [[Adverb:]] by oysters"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1:]] The ice was thick enough to walk on — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The ice was thick enough to walk on — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The ice was thick enough to walk on — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The ice was thick enough to walk on — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "ice",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "thick",
+    "adjective"
+   ],
+   [
+    "enough",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "walk",
+    "noun (infinitive)"
+   ],
+   [
+    "on",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] The ice · [[Copular verb:]] was · [[Subject predicative:]] thick enough to walk on"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1:]] This will take a long time — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] This will take a long time — [[internal (the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] This will take a long time — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] This will take a long time — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "This",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "take",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "long",
+    "adjective"
+   ],
+   [
+    "time",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] This · [[Verb:]] will take · [[Direct object:]] a long time"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1:]] They may take the car — [[subjunctive (unverified: a permission)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They may take the car — [[middle (the energy goes out and returns to the subject): taking for themselves]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They may take the car — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They may take the car — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "may",
+    "verb"
+   ],
+   [
+    "take",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "car",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] may take · [[Direct object:]] the car"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1:]] You've made a mistake — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You've made a mistake — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You've made a mistake — [[perfect]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You've made a mistake — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "made",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "mistake",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] 've made · [[Direct object:]] a mistake"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1:]] Ann would like a skiing holiday — [[optative (hope: a wish)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Ann would like a skiing holiday — [[internal (the energy stays in the subject): a wish]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Ann would like a skiing holiday — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Ann would like a skiing holiday — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "skiing",
+    "noun (gerund)"
+   ],
+   [
+    "holiday",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Ann · [[Verb:]] would like · [[Direct object:]] a skiing holiday"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1:]] We must do it at once — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We must do it at once — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We must do it at once — [[prospective, obligative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We must do it at once — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "once",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] must do · [[Direct object:]] it · [[Adverb:]] at once"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1:]] Tom could come — [[subjunctive (unverified: a possibility)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Tom could come — [[active (the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Tom could come — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Tom could come — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Tom · [[Verb:]] could come"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1:]] They were in a hurry — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They were in a hurry — [[internal (the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They were in a hurry — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They were in a hurry — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "hurry",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] were · [[Adverb:]] in a hurry"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1:]] There is enough salt in it — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There is enough salt in it — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There is enough salt in it — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There is enough salt in it — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "enough",
+    "adjective"
+   ],
+   [
+    "salt",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] There · [[Verb:]] is · [[Subject:]] enough salt · [[Adverb:]] in it"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1:]] You could see the sea from the house — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You could see the sea from the house — [[receptive (it reaches the subject): seeing]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You could see the sea from the house — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You could see the sea from the house — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "see",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "sea",
+    "noun"
+   ],
+   [
+    "from",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "house",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] could see · [[Direct object:]] the sea · [[Adverb:]] from the house"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1:]] Ann will be able to drive you — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Ann will be able to drive you — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Ann will be able to drive you — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Ann will be able to drive you — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "able",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "drive",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Ann · [[Verb:]] will be able · [[Direct object:]] to drive you"
+  ]
+ },
+ "29": {
+  "mood": [
+   "[[Clause 1:]] They had written to him — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They had written to him — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They had written to him — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They had written to him — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "written",
+    "participle"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "him",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] had written · [[Adverb:]] to him"
+  ]
+ },
+ "30": {
+  "mood": [
+   "[[Clause 1:]] We must cook it in butter — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We must cook it in butter — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We must cook it in butter — [[prospective, obligative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We must cook it in butter — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "cook",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "butter",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] must cook · [[Direct object:]] it · [[Adverb:]] in butter"
+  ]
+ },
+ "31": {
+  "mood": [
+   "[[Clause 1:]] It is freezing — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It is freezing — [[internal (the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It is freezing — [[progressive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It is freezing — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "freezing",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] It · [[Verb:]] is freezing"
+  ]
+ },
+ "32": {
+  "mood": [
+   "[[Clause 1:]] She ought to accept the offer — [[subjunctive (unverified: advice)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She ought to accept the offer — [[receptive (it reaches the subject): accepting]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She ought to accept the offer — [[prospective, advisory]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She ought to accept the offer — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "ought",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "accept",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "offer",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] ought to accept · [[Direct object:]] the offer"
+  ]
+ },
+ "33": {
+  "mood": [
+   "[[Clause 1:]] There'll be time for tea — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There'll be time for tea — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There'll be time for tea — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There'll be time for tea — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "'ll",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "time",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "tea",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] There · [[Verb:]] 'll be · [[Subject:]] time for tea"
+  ]
+ },
+ "34": {
+  "mood": [
+   "[[Clause 1:]] I'm right — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I'm right — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I'm right — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I'm right — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "I'm",
+    "pronoun"
+   ],
+   [
+    "right",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Copular verb:]] 'm · [[Subject predicative:]] right"
+  ]
+ },
+ "35": {
+  "mood": [
+   "[[Clause 1:]] He may be at home — [[subjunctive (unverified: a possibility)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He may be at home — [[internal (the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He may be at home — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He may be at home — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "may",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "home",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] may be · [[Adverb:]] at home"
+  ]
+ },
+ "36": {
+  "mood": [
+   "[[Clause 1:]] He used to live here — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He used to live here — [[internal (the energy stays in the subject): living somewhere]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He used to live here — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He used to live here — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "used",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "live",
+    "noun (infinitive)"
+   ],
+   [
+    "here",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] used to live · [[Adverb:]] here"
+  ]
+ },
+ "37": {
+  "mood": [
+   "[[Clause 1:]] They have eggs for breakfast — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They have eggs for breakfast — [[middle (the energy goes out and returns to the subject): eating]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They have eggs for breakfast — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They have eggs for breakfast — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "eggs",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "breakfast",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] have · [[Direct object:]] eggs · [[Adverb:]] for breakfast"
+  ]
+ },
+ "38": {
+  "mood": [
+   "[[Clause 1:]] He needs a new coat — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He needs a new coat — [[internal (the energy stays in the subject): a need]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He needs a new coat — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He needs a new coat — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "needs",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "new",
+    "adjective"
+   ],
+   [
+    "coat",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] needs · [[Direct object:]] a new coat"
+  ]
+ },
+ "39": {
+  "mood": [
+   "[[Clause 1:]] He used to sell fruit — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He used to sell fruit — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He used to sell fruit — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He used to sell fruit — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "used",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "sell",
+    "noun (infinitive)"
+   ],
+   [
+    "fruit",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] used to sell · [[Direct object:]] fruit"
+  ]
+ },
+ "40": {
+  "mood": [
+   "[[Clause 1:]] They have to work hard — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They have to work hard — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They have to work hard — [[general, obligative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They have to work hard — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "work",
+    "noun (infinitive)"
+   ],
+   [
+    "hard",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] have to work · [[Adverb:]] hard"
+  ]
+ },
+ "41": {
+  "mood": [
+   "[[Clause 1:]] She does the housework — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She does the housework — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She does the housework — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She does the housework — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "does",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "housework",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] does · [[Direct object:]] the housework"
+  ]
+ },
+ "42": {
+  "mood": [
+   "[[Clause 1:]] He needs more money — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He needs more money — [[internal (the energy stays in the subject): a need]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He needs more money — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He needs more money — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "needs",
+    "verb"
+   ],
+   [
+    "more",
+    "adjective"
+   ],
+   [
+    "money",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] needs · [[Direct object:]] more money"
+  ]
+ },
+ "43": {
+  "mood": [
+   "[[Clause 1:]] He had a row with his boss — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He had a row with his boss — [[middle (the energy goes out and returns to the subject): a quarrel given and returned]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He had a row with his boss — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He had a row with his boss — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "row",
+    "noun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "boss",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] had · [[Direct object:]] a row · [[Adverb:]] with his boss"
+  ]
+ },
+ "44": {
+  "mood": [
+   "[[Clause 1:]] She had a heart attack — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She had a heart attack — [[passive (changed from outside): it comes to the subject]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She had a heart attack — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She had a heart attack — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "heart",
+    "noun"
+   ],
+   [
+    "attack",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] had · [[Direct object:]] a heart attack"
+  ]
+ },
+ "45": {
+  "mood": [
+   "[[Clause 1:]] Her hair needed cutting — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Her hair needed cutting — [[internal (the energy stays in the subject): a need]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Her hair needed cutting — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Her hair needed cutting — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "Her",
+    "pronoun"
+   ],
+   [
+    "hair",
+    "noun"
+   ],
+   [
+    "needed",
+    "verb"
+   ],
+   [
+    "cutting",
+    "noun (gerund)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Her hair · [[Verb:]] needed · [[Direct object:]] cutting"
+  ]
+ },
+ "46": {
+  "mood": [
+   "[[Clause 1:]] He does his homework after supper — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He does his homework after supper — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He does his homework after supper — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He does his homework after supper — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "does",
+    "verb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "homework",
+    "noun"
+   ],
+   [
+    "after",
+    "preposition"
+   ],
+   [
+    "supper",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] does · [[Direct object:]] his homework · [[Adverb:]] after supper"
+  ]
+ },
+ "47": {
+  "mood": [
+   "[[Clause 1:]] She has a singing lesson every week — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She has a singing lesson every week — [[receptive (it reaches the subject): a lesson]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She has a singing lesson every week — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She has a singing lesson every week — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "singing",
+    "noun (gerund)"
+   ],
+   [
+    "lesson",
+    "noun"
+   ],
+   [
+    "every",
+    "determiner"
+   ],
+   [
+    "week",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] has · [[Direct object:]] a singing lesson · [[Adverb:]] every week"
+  ]
+ },
+ "48": {
+  "mood": [
+   "[[Clause 1:]] She had to make a speech — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She had to make a speech — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She had to make a speech — [[synoptic past, obligative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She had to make a speech — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "make",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "speech",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] had to make · [[Direct object:]] a speech"
+  ]
+ },
+ "49": {
+  "mood": [
+   "[[Clause 1:]] He does his best — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He does his best — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He does his best — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He does his best — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "does",
+    "verb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "best",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] does · [[Direct object:]] his best"
+  ]
+ },
+ "50": {
+  "mood": [
+   "[[Clause 1:]] He has to get up at six every day — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He has to get up at six every day — [[active (the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He has to get up at six every day — [[habitual, obligative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He has to get up at six every day — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "six",
+    "adjective (numerical)"
+   ],
+   [
+    "every",
+    "determiner"
+   ],
+   [
+    "day",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] has to get up · [[Adverb:]] at six · [[Adverb:]] every day"
+  ]
+ },
+ "51": {
+  "mood": [
+   "[[Clause 1:]] The children have dinner at school — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The children have dinner at school — [[middle (the energy goes out and returns to the subject): eating]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The children have dinner at school — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The children have dinner at school — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "dinner",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "school",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] The children · [[Verb:]] have · [[Direct object:]] dinner · [[Adverb:]] at school"
+  ]
+ },
+ "52": {
+  "mood": [
+   "[[Clause 1:]] She dared him to climb it — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She dared him to climb it — [[active (the energy leaves the subject): a challenge]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She dared him to climb it — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She dared him to climb it — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "dared",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "climb",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] dared · [[Direct object:]] him · [[Adverb:]] to climb it"
+  ]
+ },
+ "53": {
+  "mood": [
+   "[[Clause 1:]] You did it on purpose — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You did it on purpose — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You did it on purpose — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You did it on purpose — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "purpose",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] did · [[Direct object:]] it · [[Adverb:]] on purpose"
+  ]
+ },
+ "54": {
+  "mood": [
+   "[[Clause 1:]] He has his piano tuned regularly — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He has his piano tuned regularly — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He has his piano tuned regularly — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He has his piano tuned regularly — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "piano",
+    "noun"
+   ],
+   [
+    "tuned",
+    "participle"
+   ],
+   [
+    "regularly",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] has · [[Direct object:]] his piano · [[Object predicative:]] tuned · [[Adverb:]] regularly"
+  ]
+ },
+ "55": {
+  "mood": [
+   "[[Clause 1:]] He dares to say that — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He dares to say that — [[active (the energy leaves the subject): saying]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He dares to say that — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He dares to say that — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "dares",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "say",
+    "noun (infinitive)"
+   ],
+   [
+    "that",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] dares · [[Direct object:]] to say that"
+  ]
+ },
+ "56": {
+  "mood": [
+   "[[Clause 1:]] They had a good time — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They had a good time — [[receptive (it reaches the subject): enjoyment]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They had a good time — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They had a good time — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "good",
+    "adjective"
+   ],
+   [
+    "time",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] had · [[Direct object:]] a good time"
+  ]
+ },
+ "57": {
+  "mood": [
+   "[[Clause 1:]] The drink did him good — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The drink did him good — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The drink did him good — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The drink did him good — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "drink",
+    "noun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "good",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] The drink · [[Verb:]] did · [[Indirect object:]] him · [[Direct object:]] good"
+  ]
+ },
+ "58": {
+  "mood": [
+   "[[Clause 1:]] My watch needs cleaning — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] My watch needs cleaning — [[internal (the energy stays in the subject): a need]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] My watch needs cleaning — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] My watch needs cleaning — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "My",
+    "pronoun"
+   ],
+   [
+    "watch",
+    "noun"
+   ],
+   [
+    "needs",
+    "verb"
+   ],
+   [
+    "cleaning",
+    "noun (gerund)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] My watch · [[Verb:]] needs · [[Direct object:]] cleaning"
+  ]
+ },
+ "59": {
+  "mood": [
+   "[[Clause 1:]] He had an accident — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He had an accident — [[passive (changed from outside): it comes to the subject]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He had an accident — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He had an accident — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "accident",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] had · [[Direct object:]] an accident"
+  ]
+ },
+ "60": {
+  "mood": [
+   "[[Clause 1:]] You had your house painted — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You had your house painted — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You had your house painted — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You had your house painted — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "house",
+    "noun"
+   ],
+   [
+    "painted",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] had · [[Direct object:]] your house · [[Object predicative:]] painted"
+  ]
+ },
+ "61": {
+  "mood": [
+   "[[Clause 1:]] She used to make her own clothes — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She used to make her own clothes — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She used to make her own clothes — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She used to make her own clothes — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "used",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "make",
+    "noun (infinitive)"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "own",
+    "adjective"
+   ],
+   [
+    "clothes",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] used to make · [[Direct object:]] her own clothes"
+  ]
+ },
+ "62": {
+  "mood": [
+   "[[Clause 1:]] You do the exercises — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You do the exercises — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You do the exercises — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You do the exercises — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "exercises",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] do · [[Direct object:]] the exercises"
+  ]
+ },
+ "63": {
+  "mood": [
+   "[[Clause 1:]] He had difficulty getting a job — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He had difficulty getting a job — [[receptive (it reaches the subject): a difficulty]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He had difficulty getting a job — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He had difficulty getting a job — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "difficulty",
+    "noun"
+   ],
+   [
+    "getting",
+    "noun (gerund)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "job",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] had · [[Direct object:]] difficulty getting a job"
+  ]
+ },
+ "64": {
+  "mood": [
+   "[[Clause 1:]] He dared to interrupt the president — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He dared to interrupt the president — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He dared to interrupt the president — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He dared to interrupt the president — [[one clause]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "dared",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "interrupt",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "president",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] dared · [[Direct object:]] to interrupt the president"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "cost",
+   "koste"
+  ],
+  [
+   "may",
+   "måske (kan)"
+  ]
+ ],
+ "2": [
+  [
+   "housework",
+   "husarbejde"
+  ],
+  [
+   "should",
+   "bør"
+  ]
+ ],
+ "3": [
+  [
+   "pay",
+   "betale"
+  ]
+ ],
+ "4": [
+  [
+   "play the guitar",
+   "spille guitar"
+  ]
+ ],
+ "5": [
+  [
+   "see someone",
+   "se, mødes med"
+  ],
+  [
+   "tomorrow",
+   "i morgen"
+  ]
+ ],
+ "6": [
+  [
+   "ought to",
+   "burde"
+  ],
+  [
+   "fridge",
+   "køleskab"
+  ]
+ ],
+ "7": [
+  [
+   "understand",
+   "forstå"
+  ]
+ ],
+ "8": [
+  [
+   "watch",
+   "holde øje med"
+  ],
+  [
+   "police",
+   "politi"
+  ]
+ ],
+ "9": [
+  [
+   "go with",
+   "tage med"
+  ]
+ ],
+ "10": [
+  [
+   "have got",
+   "have"
+  ]
+ ],
+ "11": [
+  [
+   "boss",
+   "chef"
+  ],
+  [
+   "angry",
+   "vred"
+  ]
+ ],
+ "12": [
+  [
+   "fine",
+   "bøde"
+  ]
+ ],
+ "13": [
+  [
+   "tonight",
+   "i aften"
+  ]
+ ],
+ "14": [
+  [
+   "clean shoes",
+   "pudse sko"
+  ]
+ ],
+ "15": [
+  [
+   "must",
+   "skal"
+  ],
+  [
+   "needn't",
+   "behøver ikke"
+  ]
+ ],
+ "16": [
+  [
+   "instructions",
+   "vejledning"
+  ]
+ ],
+ "17": [
+  [
+   "pearl",
+   "perle"
+  ],
+  [
+   "oyster",
+   "østers"
+  ]
+ ],
+ "18": [
+  [
+   "ice",
+   "is"
+  ],
+  [
+   "thick",
+   "tyk"
+  ]
+ ],
+ "19": [
+  [
+   "take a long time",
+   "tage lang tid"
+  ]
+ ],
+ "20": [
+  [
+   "may (permission)",
+   "må"
+  ]
+ ],
+ "21": [
+  [
+   "make a mistake",
+   "lave en fejl"
+  ]
+ ],
+ "22": [
+  [
+   "skiing holiday",
+   "skiferie"
+  ],
+  [
+   "would like",
+   "kunne godt tænke sig"
+  ]
+ ],
+ "23": [
+  [
+   "at once",
+   "med det samme"
+  ]
+ ],
+ "24": [
+  [
+   "come",
+   "komme"
+  ]
+ ],
+ "25": [
+  [
+   "be in a hurry",
+   "have travlt"
+  ]
+ ],
+ "26": [
+  [
+   "salt",
+   "salt"
+  ],
+  [
+   "enough",
+   "nok"
+  ]
+ ],
+ "27": [
+  [
+   "sea",
+   "hav"
+  ]
+ ],
+ "28": [
+  [
+   "be able to",
+   "kunne"
+  ],
+  [
+   "drive someone",
+   "køre en"
+  ]
+ ],
+ "29": [
+  [
+   "write to",
+   "skrive til"
+  ]
+ ],
+ "30": [
+  [
+   "butter",
+   "smør"
+  ],
+  [
+   "cook (fry)",
+   "stege"
+  ]
+ ],
+ "31": [
+  [
+   "freeze",
+   "fryse"
+  ]
+ ],
+ "32": [
+  [
+   "accept",
+   "tage imod"
+  ],
+  [
+   "offer",
+   "tilbud"
+  ]
+ ],
+ "33": [
+  [
+   "time for",
+   "tid til"
+  ]
+ ],
+ "34": [
+  [
+   "be right",
+   "have ret"
+  ]
+ ],
+ "35": [
+  [
+   "at home",
+   "hjemme"
+  ]
+ ],
+ "36": [
+  [
+   "used to",
+   "plejede at"
+  ],
+  [
+   "live",
+   "bo"
+  ]
+ ],
+ "37": [
+  [
+   "breakfast",
+   "morgenmad"
+  ],
+  [
+   "have (eat)",
+   "spise"
+  ]
+ ],
+ "38": [
+  [
+   "need",
+   "have brug for"
+  ]
+ ],
+ "39": [
+  [
+   "sell",
+   "sælge"
+  ],
+  [
+   "fruit",
+   "frugt"
+  ]
+ ],
+ "40": [
+  [
+   "have to",
+   "være nødt til"
+  ],
+  [
+   "hard",
+   "hårdt"
+  ]
+ ],
+ "41": [
+  [
+   "do the housework",
+   "lave husarbejdet"
+  ]
+ ],
+ "42": [
+  [
+   "money",
+   "penge"
+  ]
+ ],
+ "43": [
+  [
+   "row",
+   "skænderi"
+  ],
+  [
+   "have a row",
+   "skændes"
+  ]
+ ],
+ "44": [
+  [
+   "heart attack",
+   "hjerteanfald"
+  ]
+ ],
+ "45": [
+  [
+   "need cutting",
+   "trænge til at blive klippet"
+  ]
+ ],
+ "46": [
+  [
+   "homework",
+   "lektier"
+  ],
+  [
+   "supper",
+   "aftensmad"
+  ]
+ ],
+ "47": [
+  [
+   "singing lesson",
+   "sangtime"
+  ]
+ ],
+ "48": [
+  [
+   "make a speech",
+   "holde en tale"
+  ]
+ ],
+ "49": [
+  [
+   "do one's best",
+   "gøre sit bedste"
+  ]
+ ],
+ "50": [
+  [
+   "get up",
+   "stå op"
+  ]
+ ],
+ "51": [
+  [
+   "dinner",
+   "middag (frokost)"
+  ]
+ ],
+ "52": [
+  [
+   "dare someone",
+   "udfordre en"
+  ],
+  [
+   "climb",
+   "klatre"
+  ]
+ ],
+ "53": [
+  [
+   "on purpose",
+   "med vilje"
+  ]
+ ],
+ "54": [
+  [
+   "tune a piano",
+   "stemme et klaver"
+  ],
+  [
+   "regularly",
+   "jævnligt"
+  ]
+ ],
+ "55": [
+  [
+   "dare",
+   "turde"
+  ]
+ ],
+ "56": [
+  [
+   "have a good time",
+   "more sig"
+  ]
+ ],
+ "57": [
+  [
+   "do someone good",
+   "gøre en godt"
+  ]
+ ],
+ "58": [
+  [
+   "watch",
+   "ur"
+  ],
+  [
+   "clean",
+   "rense"
+  ]
+ ],
+ "59": [
+  [
+   "accident",
+   "ulykke"
+  ]
+ ],
+ "60": [
+  [
+   "paint",
+   "male"
+  ]
+ ],
+ "61": [
+  [
+   "make clothes",
+   "sy tøj"
+  ]
+ ],
+ "62": [
+  [
+   "exercise",
+   "øvelse"
+  ]
+ ],
+ "63": [
+  [
+   "have difficulty",
+   "have svært ved"
+  ]
+ ],
+ "64": [
+  [
+   "interrupt",
+   "afbryde"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Danish has no \"do\". Negative: \"ikke\" after the finite verb. Question: the finite verb first.",
+        "A short pronoun (det, ham, sig) comes before \"ikke\" when the verb is a single word.",
+        "No obligation = behøver ikke; må ikke = forbidden."
+      ] : [
+        "Auxiliaries (be, have, can, will, must ...) make the negative and the question alone.",
+        "Ordinary verbs, and have/need/dare/do used as ordinary verbs, need do/does/did.",
+        "After do/does/did the base form: didn't have, Does he need."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auxiliaries: negative and question</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Auxiliaries: negative and question</h1>
+<p class="sub">When English needs "do", and why Danish never does</p>
+
+<h2>1. Two kinds of verb</h2>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Auxiliaries</span>: no "do"</h3>
+    <p class="ex">be, have (perfect, have got), can, could, may, might, must, shall, should, will, would, ought to</p>
+    <p class="ex">Negative: auxiliary + not. Question: auxiliary before the subject.</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Ordinary verbs</span>: "do"</h3>
+    <p class="ex">all other verbs, and have, need, dare, do when they are used as ordinary verbs</p>
+    <p class="ex">Negative: don't/doesn't/didn't + base form. Question: Do/Does/Did + subject + base form.</p>
+  </div>
+</div>
+
+<table>
+  <tr><th>Sentence</th><th>Negative</th><th>Question</th></tr>
+  <tr><td>Tom would pay her.</td><td>Tom <b>wouldn't</b> pay her.</td><td><b>Would</b> Tom pay her?</td></tr>
+  <tr><td>They were in a hurry.</td><td>They <b>weren't</b> in a hurry.</td><td><b>Were</b> they in a hurry?</td></tr>
+  <tr><td>You've made a mistake.</td><td>You <b>haven't</b> made a mistake.</td><td><b>Have</b> you made a mistake?</td></tr>
+  <tr><td>He had an accident.</td><td>He <b>didn't have</b> an accident.</td><td><b>Did</b> he <b>have</b> an accident?</td></tr>
+  <tr><td>She does the housework.</td><td>She <b>doesn't do</b> the housework.</td><td><b>Does</b> she <b>do</b> the housework?</td></tr>
+</table>
+
+<div class="note"><b>Two modals never stand together.</b> "will can" is impossible: will be able to. After do/does/did the verb is always the base form: didn't have (not "didn't had"), Does he need (not "Does he needs").</div>
+
+<h2>2. Special cases</h2>
+<table>
+  <tr><th>Verb</th><th>Negative</th><th>Question</th></tr>
+  <tr><td>may (possibility)</td><td>It may not cost £100.</td><td>Do you think it will cost £100? / Is it likely to cost £100?</td></tr>
+  <tr><td>may (permission)</td><td>They may not take the car.</td><td>May they take the car?</td></tr>
+  <tr><td>must (obligation)</td><td>He <b>needn't</b> write in French. (mustn't = forbidden)</td><td>Must he write in French?</td></tr>
+  <tr><td>ought to</td><td>She ought not to keep it.</td><td>Ought she to keep it?</td></tr>
+  <tr><td>used to</td><td>He didn't use to / used not to live here.</td><td>Did he use to / Used he to live here?</td></tr>
+  <tr><td>have got</td><td>They haven't got a house.</td><td>Have they got a house?</td></tr>
+  <tr><td>have = eat, take, experience</td><td>They don't have eggs.</td><td>Do they have eggs?</td></tr>
+  <tr><td>have to</td><td>They don't have to work hard.</td><td>Do they have to work hard?</td></tr>
+  <tr><td>have something done</td><td>He doesn't have his piano tuned.</td><td>Does he have his piano tuned?</td></tr>
+  <tr><td>need + noun / -ing</td><td>He doesn't need a coat.</td><td>Does he need a coat?</td></tr>
+  <tr><td>dare</td><td>He doesn't dare to / daren't say that.</td><td>Does he dare to / Dare he say that?</td></tr>
+  <tr><td>dare = challenge</td><td>She didn't dare him to climb it.</td><td>Did she dare him to climb it?</td></tr>
+</table>
+
+<h2>3. Danish</h2>
+<p>Danish has no "do". Every verb makes its negative and its question the same way:</p>
+<table>
+  <tr><th>Rule</th><th>Example</th></tr>
+  <tr><td>Negative: "ikke" after the finite verb</td><td>Han <b>havde ikke</b> svært ved at få et job.</td></tr>
+  <tr><td>Question: the finite verb first</td><td><b>Havde han</b> svært ved at få et job?</td></tr>
+  <tr><td>Two verbs: "ikke" after the first</td><td>Ann <b>vil ikke</b> kunne køre dig.</td></tr>
+  <tr><td>Short pronoun before "ikke" (one-word verb)</td><td>Du gjorde <b>det ikke</b> med vilje.</td></tr>
+  <tr><td>"måske ikke"</td><td>Han er <b>måske ikke</b> hjemme.</td></tr>
+  <tr><td>Question with "måske": Tror du ...?</td><td><b>Tror du</b>, han er hjemme?</td></tr>
+  <tr><td>No obligation: behøver ikke</td><td>Han <b>behøver ikke</b> skrive på fransk. (må ikke = forbidden)</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> The typical mistake in English is to leave out "do" (He needn't a new coat, Had he an accident?) or to add it to an auxiliary (He doesn't may come). Ask first: is this verb an auxiliary here, or an ordinary verb?</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    if (!b.querySelector('iframe')) {
+      var f = document.createElement('iframe');
+      f.title = 'Theory: auxiliaries, negative and question';
+      f.srcdoc = document.getElementById('theorySrc').textContent;
+      b.appendChild(f);
+    }
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "It may cost £100.\n(a) It ___ cost £100.\n(b) ___ cost £100?", "full": "It may cost £100.\n(a) It may not cost £100.\n(b) Do you think it will cost £100?", "opts": [["may not", "doesn't may", "not may"], ["Do you think it will", "Is it likely to", "May it", "Does it may"]], "ok": [[0], [0, 1]], "why": ["[[(a) may not:]] may not = it is possible that ... not. No \"do\".", "[[(b) Do you think it will / Is it likely to:]] \"may\" for possibility rarely begins a question. Use \"Do you think ...?\" or \"Is ... likely to ...?\". Both are right."]}, "2": {"gap": "Men should help with the housework.\n(a) Men ___ help with the housework.\n(b) ___ help with the housework?", "full": "Men should help with the housework.\n(a) Men shouldn't help with the housework.\n(b) Should men help with the housework?", "opts": [["shouldn't", "don't should", "should to not"], ["Should men", "Do men should", "Men should"]], "ok": [[0], [0]], "why": ["[[(a) shouldn't:]] An auxiliary makes its negative alone: auxiliary + not (n't). No \"do\".", "[[(b) Should men:]] An auxiliary makes its question alone: it comes before the subject. No \"do\"."]}, "3": {"gap": "Tom would pay her.\n(a) Tom ___ pay her.\n(b) ___ pay her?", "full": "Tom would pay her.\n(a) Tom wouldn't pay her.\n(b) Would Tom pay her?", "opts": [["wouldn't", "didn't would", "would not to"], ["Would Tom", "Did Tom would", "Tom would"]], "ok": [[0], [0]], "why": ["[[(a) wouldn't:]] An auxiliary makes its negative alone: auxiliary + not (n't). No \"do\".", "[[(b) Would Tom:]] An auxiliary makes its question alone: it comes before the subject. No \"do\"."]}, "4": {"gap": "They could play the guitar.\n(a) They ___ play the guitar.\n(b) ___ play the guitar?", "full": "They could play the guitar.\n(a) They couldn't play the guitar.\n(b) Could they play the guitar?", "opts": [["couldn't", "didn't could", "could not to"], ["Could they", "Did they could", "They could"]], "ok": [[0], [0]], "why": ["[[(a) couldn't:]] An auxiliary makes its negative alone: auxiliary + not (n't). No \"do\".", "[[(b) Could they:]] An auxiliary makes its question alone: it comes before the subject. No \"do\"."]}, "5": {"gap": "We're seeing Mary tomorrow.\n(a) We ___ Mary tomorrow.\n(b) ___ Mary tomorrow?", "full": "We're seeing Mary tomorrow.\n(a) We aren't seeing Mary tomorrow.\n(b) Are we seeing Mary tomorrow?", "opts": [["aren't seeing", "don't seeing", "not are seeing"], ["Are we seeing", "Do we seeing", "We are seeing"]], "ok": [[0], [0]], "why": ["[[(a) aren't seeing:]] \"be\" is an auxiliary: not goes after it. No \"do\".", "[[(b) Are we seeing:]] \"be\" is an auxiliary: it comes before the subject. No \"do\"."]}, "6": {"gap": "She ought to keep it in the fridge.\n(a) She ___ keep it in the fridge.\n(b) ___ keep it in the fridge?", "full": "She ought to keep it in the fridge.\n(a) She ought not to keep it in the fridge.\n(b) Ought she to keep it in the fridge?", "opts": [["ought not to", "doesn't ought to", "ought to not"], ["Ought she to", "Does she ought to", "Ought to she"]], "ok": [[0], [0]], "why": ["[[(a) ought not to:]] ought not to: \"not\" goes after \"ought\", and \"to\" stays.", "[[(b) Ought she to:]] Ought + subject + to + base form."]}, "7": {"gap": "You can understand it.\n(a) You ___ understand it.\n(b) ___ understand it?", "full": "You can understand it.\n(a) You can't understand it.\n(b) Can you understand it?", "opts": [["can't", "don't can", "can not to"], ["Can you", "Do you can", "You can"]], "ok": [[0], [0]], "why": ["[[(a) can't:]] An auxiliary makes its negative alone: auxiliary + not (n't). No \"do\".", "[[(b) Can you:]] An auxiliary makes its question alone: it comes before the subject. No \"do\"."]}, "8": {"gap": "The police were watching the house.\n(a) The police ___ the house.\n(b) ___ watching the house?", "full": "The police were watching the house.\n(a) The police weren't watching the house.\n(b) Were the police watching the house?", "opts": [["weren't watching", "didn't watching", "not were watching"], ["Were the police", "Did the police", "The police were"]], "ok": [[0], [0]], "why": ["[[(a) weren't watching:]] \"be\" is an auxiliary: not goes after it. No \"do\".", "[[(b) Were the police:]] \"be\" is an auxiliary: it comes before the subject. No \"do\"."]}, "9": {"gap": "You can go with him.\n(a) You ___ go with him.\n(b) ___ go with him?", "full": "You can go with him.\n(a) You can't go with him.\n(b) Can you go with him?", "opts": [["can't", "don't can", "can not to"], ["Can you", "Do you can", "You can"]], "ok": [[0], [0]], "why": ["[[(a) can't:]] An auxiliary makes its negative alone: auxiliary + not (n't). No \"do\".", "[[(b) Can you:]] An auxiliary makes its question alone: it comes before the subject. No \"do\"."]}, "10": {"gap": "They've got a house.\n(a) They ___ a house.\n(b) ___ a house?", "full": "They've got a house.\n(a) They haven't got a house.\n(b) Have they got a house?", "opts": [["haven't got", "don't have got", "didn't got"], ["Have they got", "Do they have got", "Have got they"]], "ok": [[0], [0]], "why": ["[[(a) haven't got:]] have got: \"have\" is the auxiliary: haven't got. No \"do\".", "[[(b) Have they got:]] have got: Have + subject + got. No \"do\"."]}, "11": {"gap": "Your boss will be angry.\n(a) Your boss ___ angry.\n(b) ___ angry?", "full": "Your boss will be angry.\n(a) Your boss won't be angry.\n(b) Will your boss be angry?", "opts": [["won't be", "doesn't will be", "will be not"], ["Will your boss be", "Does your boss will be", "Will be your boss"]], "ok": [[0], [0]], "why": ["[[(a) won't be:]] An auxiliary makes its negative alone: auxiliary + not (n't). No \"do\".", "[[(b) Will your boss be:]] An auxiliary makes its question alone: it comes before the subject. No \"do\"."]}, "12": {"gap": "Tom should pay the fine.\n(a) Tom ___ pay the fine.\n(b) ___ pay the fine?", "full": "Tom should pay the fine.\n(a) Tom shouldn't pay the fine.\n(b) Should Tom pay the fine?", "opts": [["shouldn't", "doesn't should", "should to not"], ["Should Tom", "Does Tom should", "Tom should"]], "ok": [[0], [0]], "why": ["[[(a) shouldn't:]] An auxiliary makes its negative alone: auxiliary + not (n't). No \"do\".", "[[(b) Should Tom:]] An auxiliary makes its question alone: it comes before the subject. No \"do\"."]}, "13": {"gap": "They may come tonight.\n(a) They ___ come tonight.\n(b) ___ come tonight?", "full": "They may come tonight.\n(a) They may not come tonight.\n(b) Do you think they will come tonight?", "opts": [["may not", "don't may", "not may"], ["Do you think they will", "Are they likely to", "May they", "Do they may"]], "ok": [[0], [0, 1]], "why": ["[[(a) may not:]] may not = it is possible that ... not. No \"do\".", "[[(b) Do you think they will / Are they likely to:]] \"may\" for possibility rarely begins a question. Use \"Do you think ...?\" or \"Is ... likely to ...?\". Both are right."]}, "14": {"gap": "They were cleaning their shoes.\n(a) They ___ their shoes.\n(b) ___ their shoes?", "full": "They were cleaning their shoes.\n(a) They weren't cleaning their shoes.\n(b) Were they cleaning their shoes?", "opts": [["weren't cleaning", "didn't cleaning", "not were cleaning"], ["Were they cleaning", "Did they cleaning", "They were cleaning"]], "ok": [[0], [0]], "why": ["[[(a) weren't cleaning:]] \"be\" is an auxiliary: not goes after it. No \"do\".", "[[(b) Were they cleaning:]] \"be\" is an auxiliary: it comes before the subject. No \"do\"."]}, "15": {"gap": "He must write in French.\n(a) He ___ write in French.\n(b) ___ write in French?", "full": "He must write in French.\n(a) He needn't write in French.\n(b) Must he write in French?", "opts": [["needn't", "mustn't", "doesn't must"], ["Must he", "Does he must", "He must"]], "ok": [[0], [0]], "why": ["[[(a) needn't:]] The negative of \"must\" (obligation) is \"needn't\" (no obligation). \"mustn't\" means it is forbidden.", "[[(b) Must he:]] \"must\" is an auxiliary: Must + subject + base form. No \"do\"."]}, "16": {"gap": "You have read the instructions.\n(a) You ___ the instructions.\n(b) ___ the instructions?", "full": "You have read the instructions.\n(a) You haven't read the instructions.\n(b) Have you read the instructions?", "opts": [["haven't read", "don't have read", "have read not"], ["Have you read", "Do you have read", "Have read you"]], "ok": [[0], [0]], "why": ["[[(a) haven't read:]] \"have\" here is the auxiliary of the perfect tense: haven't/hadn't + past participle. No \"do\".", "[[(b) Have you read:]] \"have\" (perfect tense) comes before the subject. No \"do\"."]}, "17": {"gap": "These pearls are made by oysters.\n(a) These pearls ___ by oysters.\n(b) ___ by oysters?", "full": "These pearls are made by oysters.\n(a) These pearls aren't made by oysters.\n(b) Are these pearls made by oysters?", "opts": [["aren't made", "don't made", "don't are made"], ["Are these pearls made", "Do these pearls made", "Are made these pearls"]], "ok": [[0], [0]], "why": ["[[(a) aren't made:]] \"be\" is an auxiliary: not goes after it. No \"do\".", "[[(b) Are these pearls made:]] \"be\" is an auxiliary: it comes before the subject. No \"do\"."]}, "18": {"gap": "The ice was thick enough to walk on.\n(a) The ice ___ thick enough to walk on.\n(b) ___ thick enough to walk on?", "full": "The ice was thick enough to walk on.\n(a) The ice wasn't thick enough to walk on.\n(b) Was the ice thick enough to walk on?", "opts": [["wasn't", "didn't be", "not was"], ["Was the ice", "Did the ice be", "The ice was"]], "ok": [[0], [0]], "why": ["[[(a) wasn't:]] \"be\" is an auxiliary: not goes after it. No \"do\".", "[[(b) Was the ice:]] \"be\" is an auxiliary: it comes before the subject. No \"do\"."]}, "19": {"gap": "This will take a long time.\n(a) This ___ a long time.\n(b) ___ a long time?", "full": "This will take a long time.\n(a) This won't take a long time.\n(b) Will this take a long time?", "opts": [["won't take", "doesn't will take", "will not to take"], ["Will this take", "Does this will take", "Will take this"]], "ok": [[0], [0]], "why": ["[[(a) won't take:]] An auxiliary makes its negative alone: auxiliary + not (n't). No \"do\".", "[[(b) Will this take:]] An auxiliary makes its question alone: it comes before the subject. No \"do\"."]}, "20": {"gap": "They may (permission) take the car.\n(a) They ___ take the car.\n(b) ___ take the car?", "full": "They may (permission) take the car.\n(a) They may not take the car.\n(b) May they take the car?", "opts": [["may not", "don't may", "not may"], ["May they", "Do they may", "Are they likely to"]], "ok": [[0], [0]], "why": ["[[(a) may not:]] may (permission): may not = not allowed. No \"do\".", "[[(b) May they:]] May they ...? asks for permission. \"Are they likely to\" is possibility, not permission."]}, "21": {"gap": "You've made a mistake.\n(a) You ___ a mistake.\n(b) ___ a mistake?", "full": "You've made a mistake.\n(a) You haven't made a mistake.\n(b) Have you made a mistake?", "opts": [["haven't made", "don't have made", "have made not"], ["Have you made", "Do you have made", "Did you made"]], "ok": [[0], [0]], "why": ["[[(a) haven't made:]] \"have\" here is the auxiliary of the perfect tense: haven't/hadn't + past participle. No \"do\".", "[[(b) Have you made:]] \"have\" (perfect tense) comes before the subject. No \"do\"."]}, "22": {"gap": "Ann would like a skiing holiday.\n(a) Ann ___ a skiing holiday.\n(b) ___ a skiing holiday?", "full": "Ann would like a skiing holiday.\n(a) Ann wouldn't like a skiing holiday.\n(b) Would Ann like a skiing holiday?", "opts": [["wouldn't like", "didn't would like", "would not to like"], ["Would Ann like", "Did Ann would like", "Would like Ann"]], "ok": [[0], [0]], "why": ["[[(a) wouldn't like:]] An auxiliary makes its negative alone: auxiliary + not (n't). No \"do\".", "[[(b) Would Ann like:]] An auxiliary makes its question alone: it comes before the subject. No \"do\"."]}, "23": {"gap": "We must do it at once.\n(a) We ___ do it at once.\n(b) ___ do it at once?", "full": "We must do it at once.\n(a) We needn't do it at once.\n(b) Must we do it at once?", "opts": [["needn't", "mustn't", "don't must"], ["Must we", "Do we must", "We must"]], "ok": [[0], [0]], "why": ["[[(a) needn't:]] The negative of \"must\" (obligation) is \"needn't\" (no obligation). \"mustn't\" means it is forbidden.", "[[(b) Must we:]] \"must\" is an auxiliary: Must + subject + base form. No \"do\"."]}, "24": {"gap": "Tom could come.\n(a) Tom ___ come.\n(b) ___ come?", "full": "Tom could come.\n(a) Tom couldn't come.\n(b) Could Tom come?", "opts": [["couldn't", "didn't could", "could not to"], ["Could Tom", "Did Tom could", "Tom could"]], "ok": [[0], [0]], "why": ["[[(a) couldn't:]] An auxiliary makes its negative alone: auxiliary + not (n't). No \"do\".", "[[(b) Could Tom:]] An auxiliary makes its question alone: it comes before the subject. No \"do\"."]}, "25": {"gap": "They were in a hurry.\n(a) They ___ in a hurry.\n(b) ___ in a hurry?", "full": "They were in a hurry.\n(a) They weren't in a hurry.\n(b) Were they in a hurry?", "opts": [["weren't", "didn't be", "not were"], ["Were they", "Did they be", "They were"]], "ok": [[0], [0]], "why": ["[[(a) weren't:]] \"be\" is an auxiliary: not goes after it. No \"do\".", "[[(b) Were they:]] \"be\" is an auxiliary: it comes before the subject. No \"do\"."]}, "26": {"gap": "There is enough salt in it.\n(a) There ___ enough salt in it.\n(b) ___ enough salt in it?", "full": "There is enough salt in it.\n(a) There isn't enough salt in it.\n(b) Is there enough salt in it?", "opts": [["isn't", "doesn't be", "not is"], ["Is there", "Does there be", "There is"]], "ok": [[0], [0]], "why": ["[[(a) isn't:]] \"be\" is an auxiliary: not goes after it. No \"do\".", "[[(b) Is there:]] \"be\" is an auxiliary: it comes before the subject. No \"do\"."]}, "27": {"gap": "You could see the sea from the house.\n(a) You ___ see the sea from the house.\n(b) ___ see the sea from the house?", "full": "You could see the sea from the house.\n(a) You couldn't see the sea from the house.\n(b) Could you see the sea from the house?", "opts": [["couldn't", "didn't could", "could not to"], ["Could you", "Did you could", "You could"]], "ok": [[0], [0]], "why": ["[[(a) couldn't:]] An auxiliary makes its negative alone: auxiliary + not (n't). No \"do\".", "[[(b) Could you:]] An auxiliary makes its question alone: it comes before the subject. No \"do\"."]}, "28": {"gap": "Ann will be able to drive you.\n(a) Ann ___ to drive you.\n(b) ___ to drive you?", "full": "Ann will be able to drive you.\n(a) Ann won't be able to drive you.\n(b) Will Ann be able to drive you?", "opts": [["won't be able", "will not can", "doesn't will be able"], ["Will Ann be able", "Will Ann can", "Does Ann will be able"]], "ok": [[0], [0]], "why": ["[[(a) won't be able:]] will be able: \"not\" goes after \"will\": won't be able. \"will can\" is impossible: two modals cannot stand together.", "[[(b) Will Ann be able:]] \"will\" comes before the subject: Will Ann be able to ...? \"will can\" is impossible."]}, "29": {"gap": "They had written to him.\n(a) They ___ to him.\n(b) ___ to him?", "full": "They had written to him.\n(a) They hadn't written to him.\n(b) Had they written to him?", "opts": [["hadn't written", "didn't have written", "had written not"], ["Had they written", "Did they have written", "Did they had written"]], "ok": [[0], [0]], "why": ["[[(a) hadn't written:]] \"have\" here is the auxiliary of the perfect tense: haven't/hadn't + past participle. No \"do\".", "[[(b) Had they written:]] \"have\" (perfect tense) comes before the subject. No \"do\"."]}, "30": {"gap": "We must cook it in butter.\n(a) We ___ cook it in butter.\n(b) ___ cook it in butter?", "full": "We must cook it in butter.\n(a) We needn't cook it in butter.\n(b) Must we cook it in butter?", "opts": [["needn't", "mustn't", "don't must"], ["Must we", "Do we must", "We must"]], "ok": [[0], [0]], "why": ["[[(a) needn't:]] The negative of \"must\" (obligation) is \"needn't\" (no obligation). \"mustn't\" means it is forbidden.", "[[(b) Must we:]] \"must\" is an auxiliary: Must + subject + base form. No \"do\"."]}, "31": {"gap": "It is freezing.\n(a) It ___.\n(b) ___?", "full": "It is freezing.\n(a) It isn't freezing.\n(b) Is it freezing?", "opts": [["isn't freezing", "doesn't freezing", "not is freezing"], ["Is it freezing", "Does it freezing", "It is freezing"]], "ok": [[0], [0]], "why": ["[[(a) isn't freezing:]] \"be\" is an auxiliary: not goes after it. No \"do\".", "[[(b) Is it freezing:]] \"be\" is an auxiliary: it comes before the subject. No \"do\"."]}, "32": {"gap": "She ought to accept the offer.\n(a) She ___ accept the offer.\n(b) ___ accept the offer?", "full": "She ought to accept the offer.\n(a) She ought not to accept the offer.\n(b) Ought she to accept the offer?", "opts": [["ought not to", "doesn't ought to", "ought to not"], ["Ought she to", "Does she ought to", "Ought to she"]], "ok": [[0], [0]], "why": ["[[(a) ought not to:]] ought not to: \"not\" goes after \"ought\", and \"to\" stays.", "[[(b) Ought she to:]] Ought + subject + to + base form."]}, "33": {"gap": "There'll be time for tea.\n(a) There ___ time for tea.\n(b) ___ time for tea?", "full": "There'll be time for tea.\n(a) There won't be time for tea.\n(b) Will there be time for tea?", "opts": [["won't be", "doesn't will be", "will be not"], ["Will there be", "Does there will be", "There will be"]], "ok": [[0], [0]], "why": ["[[(a) won't be:]] An auxiliary makes its negative alone: auxiliary + not (n't). No \"do\".", "[[(b) Will there be:]] An auxiliary makes its question alone: it comes before the subject. No \"do\"."]}, "34": {"gap": "I'm right.\n(a) I ___ right.\n(b) ___ right?", "full": "I'm right.\n(a) I 'm not right.\n(b) Am I right?", "opts": [["'m not", "don't be", "amn't"], ["Am I", "Do I be", "I am"]], "ok": [[0], [0]], "why": ["[[(a) 'm not:]] \"be\" is an auxiliary: not goes after it. No \"do\".", "[[(b) Am I:]] \"be\" is an auxiliary: it comes before the subject. No \"do\"."]}, "35": {"gap": "He may be at home.\n(a) He ___ at home.\n(b) ___ at home?", "full": "He may be at home.\n(a) He may not be at home.\n(b) Do you think he is at home?", "opts": [["may not be", "doesn't may be", "not may be"], ["Do you think he is", "Is he likely to be", "May he be", "Does he may be"]], "ok": [[0], [0, 1]], "why": ["[[(a) may not be:]] may not = it is possible that ... not. No \"do\".", "[[(b) Do you think he is / Is he likely to be:]] \"may\" for possibility rarely begins a question. Use \"Do you think ...?\" or \"Is ... likely to ...?\". Both are right."]}, "36": {"gap": "He used to live here.\n(a) He ___ live here.\n(b) ___ live here?", "full": "He used to live here.\n(a) He didn't use to live here.\n(b) Did he use to live here?", "opts": [["didn't use to", "used not to", "didn't used to"], ["Did he use to", "Used he to", "Did he used to"]], "ok": [[0, 1], [0, 1]], "why": ["[[(a) didn't use to / used not to:]] used to: didn't use to (after \"did\" the base form \"use\", not \"used\"), or used not to. Both are right.", "[[(b) Did he use to / Used he to:]] used to: Did + subject + use to ...? or Used + subject + to ...? Both are right. Not \"Did ... used to\"."]}, "37": {"gap": "They have eggs for breakfast.\n(a) They ___ eggs for breakfast.\n(b) ___ eggs for breakfast?", "full": "They have eggs for breakfast.\n(a) They don't have eggs for breakfast.\n(b) Do they have eggs for breakfast?", "opts": [["don't have", "haven't", "haven't got"], ["Do they have", "Have they", "Have they got"]], "ok": [[0], [0]], "why": ["[[(a) don't have:]] Here \"have\" is an ordinary verb (have = eat), so the negative takes \"do\": don't + base form. \"haven't\" is wrong here.", "[[(b) Do they have:]] Ordinary verb, so the question takes \"do\": Do + subject + base form \"have\"."]}, "38": {"gap": "He needs a new coat.\n(a) He ___ a new coat.\n(b) ___ a new coat?", "full": "He needs a new coat.\n(a) He doesn't need a new coat.\n(b) Does he need a new coat?", "opts": [["doesn't need", "needn't", "needs not"], ["Does he need", "Need he", "Needs he"]], "ok": [[0], [0]], "why": ["[[(a) doesn't need:]] \"need\" + noun (or + -ing) is an ordinary verb: doesn't/didn't need. \"needn't\" is only for need + infinitive without \"to\".", "[[(b) Does he need:]] \"need\" + noun (or + -ing) is an ordinary verb: Does/Did + subject + need ...?"]}, "39": {"gap": "He used to sell fruit.\n(a) He ___ sell fruit.\n(b) ___ sell fruit?", "full": "He used to sell fruit.\n(a) He didn't use to sell fruit.\n(b) Did he use to sell fruit?", "opts": [["didn't use to", "used not to", "didn't used to"], ["Did he use to", "Used he to", "Did he used to"]], "ok": [[0, 1], [0, 1]], "why": ["[[(a) didn't use to / used not to:]] used to: didn't use to (after \"did\" the base form \"use\", not \"used\"), or used not to. Both are right.", "[[(b) Did he use to / Used he to:]] used to: Did + subject + use to ...? or Used + subject + to ...? Both are right. Not \"Did ... used to\"."]}, "40": {"gap": "They have to work hard.\n(a) They ___ work hard.\n(b) ___ work hard?", "full": "They have to work hard.\n(a) They don't have to work hard.\n(b) Do they have to work hard?", "opts": [["don't have to", "haven't to", "don't have"], ["Do they have to", "Have they to", "Do they have"]], "ok": [[0], [0]], "why": ["[[(a) don't have to:]] have to: don't/doesn't/didn't have to = no obligation. \"haven't to\" is old-fashioned and rare.", "[[(b) Do they have to:]] have to: Do/Does/Did + subject + have to ...? After \"does/did\" the base form \"have\"."]}, "41": {"gap": "She does the housework.\n(a) She ___ the housework.\n(b) ___ the housework?", "full": "She does the housework.\n(a) She doesn't do the housework.\n(b) Does she do the housework?", "opts": [["doesn't do", "doesn't", "does not"], ["Does she do", "Does she", "Do she do"]], "ok": [[0], [0]], "why": ["[[(a) doesn't do:]] \"do\" as an ordinary verb (do the housework) needs auxiliary \"do\" too: doesn't do. Without the second \"do\" the sentence has no main verb.", "[[(b) Does she do:]] Does + subject + do: the first \"do\" is the auxiliary, the second is the main verb."]}, "42": {"gap": "He needs more money.\n(a) He ___ more money.\n(b) ___ more money?", "full": "He needs more money.\n(a) He doesn't need more money.\n(b) Does he need more money?", "opts": [["doesn't need", "needn't", "needs not"], ["Does he need", "Need he", "Needs he"]], "ok": [[0], [0]], "why": ["[[(a) doesn't need:]] \"need\" + noun (or + -ing) is an ordinary verb: doesn't/didn't need. \"needn't\" is only for need + infinitive without \"to\".", "[[(b) Does he need:]] \"need\" + noun (or + -ing) is an ordinary verb: Does/Did + subject + need ...?"]}, "43": {"gap": "He had a row with his boss.\n(a) He ___ a row with his boss.\n(b) ___ a row with his boss?", "full": "He had a row with his boss.\n(a) He didn't have a row with his boss.\n(b) Did he have a row with his boss?", "opts": [["didn't have", "hadn't", "hadn't got"], ["Did he have", "Had he", "Did he had"]], "ok": [[0], [0]], "why": ["[[(a) didn't have:]] Here \"had\" is an ordinary verb (have = experience), so the negative takes \"do\": didn't + base form. \"hadn't\" is wrong here.", "[[(b) Did he have:]] Ordinary verb, so the question takes \"do\": Did + subject + base form \"have\"."]}, "44": {"gap": "She had a heart attack.\n(a) She ___ a heart attack.\n(b) ___ a heart attack?", "full": "She had a heart attack.\n(a) She didn't have a heart attack.\n(b) Did she have a heart attack?", "opts": [["didn't have", "hadn't", "hadn't got"], ["Did she have", "Had she", "Did she had"]], "ok": [[0], [0]], "why": ["[[(a) didn't have:]] Here \"had\" is an ordinary verb (have = suffer), so the negative takes \"do\": didn't + base form. \"hadn't\" is wrong here.", "[[(b) Did she have:]] Ordinary verb, so the question takes \"do\": Did + subject + base form \"have\"."]}, "45": {"gap": "Her hair needed cutting.\n(a) Her hair ___ cutting.\n(b) ___ cutting?", "full": "Her hair needed cutting.\n(a) Her hair didn't need cutting.\n(b) Did her hair need cutting?", "opts": [["didn't need", "needn't", "needed not"], ["Did her hair need", "Needed her hair", "Did her hair needed"]], "ok": [[0], [0]], "why": ["[[(a) didn't need:]] \"need\" + noun (or + -ing) is an ordinary verb: doesn't/didn't need. \"needn't\" is only for need + infinitive without \"to\".", "[[(b) Did her hair need:]] \"need\" + noun (or + -ing) is an ordinary verb: Does/Did + subject + need ...?"]}, "46": {"gap": "He does his homework after supper.\n(a) He ___ his homework after supper.\n(b) ___ his homework after supper?", "full": "He does his homework after supper.\n(a) He doesn't do his homework after supper.\n(b) Does he do his homework after supper?", "opts": [["doesn't do", "doesn't", "does not"], ["Does he do", "Does he", "Do he do"]], "ok": [[0], [0]], "why": ["[[(a) doesn't do:]] \"do\" as an ordinary verb (do homework) needs auxiliary \"do\" too: doesn't do. Without the second \"do\" the sentence has no main verb.", "[[(b) Does he do:]] Does + subject + do: the first \"do\" is the auxiliary, the second is the main verb."]}, "47": {"gap": "She has a singing lesson every week.\n(a) She ___ a singing lesson every week.\n(b) ___ a singing lesson every week?", "full": "She has a singing lesson every week.\n(a) She doesn't have a singing lesson every week.\n(b) Does she have a singing lesson every week?", "opts": [["doesn't have", "hasn't", "hasn't got"], ["Does she have", "Has she", "Does she has"]], "ok": [[0], [0]], "why": ["[[(a) doesn't have:]] Here \"has\" is an ordinary verb (have = take part in, again and again), so the negative takes \"do\": doesn't + base form. \"hasn't\" is wrong here.", "[[(b) Does she have:]] Ordinary verb, so the question takes \"do\": Does + subject + base form \"have\". After \"does/did\" the verb takes the base form, never \"-s\" or \"-ed\"."]}, "48": {"gap": "She had to make a speech.\n(a) She ___ make a speech.\n(b) ___ make a speech?", "full": "She had to make a speech.\n(a) She didn't have to make a speech.\n(b) Did she have to make a speech?", "opts": [["didn't have to", "hadn't to", "didn't had to"], ["Did she have to", "Had she to", "Did she had to"]], "ok": [[0], [0]], "why": ["[[(a) didn't have to:]] have to: don't/doesn't/didn't have to = no obligation. \"haven't to\" is old-fashioned and rare. After \"does/did\" the verb takes the base form, never \"-s\" or \"-ed\".", "[[(b) Did she have to:]] have to: Do/Does/Did + subject + have to ...? After \"does/did\" the base form \"have\"."]}, "49": {"gap": "He does his best.\n(a) He ___ his best.\n(b) ___ his best?", "full": "He does his best.\n(a) He doesn't do his best.\n(b) Does he do his best?", "opts": [["doesn't do", "doesn't", "does not"], ["Does he do", "Does he", "Do he do"]], "ok": [[0], [0]], "why": ["[[(a) doesn't do:]] \"do\" as an ordinary verb (do one's best) needs auxiliary \"do\" too: doesn't do. Without the second \"do\" the sentence has no main verb.", "[[(b) Does he do:]] Does + subject + do: the first \"do\" is the auxiliary, the second is the main verb."]}, "50": {"gap": "He has to get up at six every day.\n(a) He ___ get up at six every day.\n(b) ___ get up at six every day?", "full": "He has to get up at six every day.\n(a) He doesn't have to get up at six every day.\n(b) Does he have to get up at six every day?", "opts": [["doesn't have to", "hasn't to", "doesn't has to"], ["Does he have to", "Has he to", "Does he has to"]], "ok": [[0], [0]], "why": ["[[(a) doesn't have to:]] have to: don't/doesn't/didn't have to = no obligation. \"haven't to\" is old-fashioned and rare. After \"does/did\" the verb takes the base form, never \"-s\" or \"-ed\".", "[[(b) Does he have to:]] have to: Do/Does/Did + subject + have to ...? After \"does/did\" the base form \"have\"."]}, "51": {"gap": "The children have dinner at school.\n(a) The children ___ dinner at school.\n(b) ___ dinner at school?", "full": "The children have dinner at school.\n(a) The children don't have dinner at school.\n(b) Do the children have dinner at school?", "opts": [["don't have", "haven't", "haven't got"], ["Do the children have", "Have the children", "Have the children got"]], "ok": [[0], [0]], "why": ["[[(a) don't have:]] Here \"have\" is an ordinary verb (have = eat), so the negative takes \"do\": don't + base form. \"haven't\" is wrong here.", "[[(b) Do the children have:]] Ordinary verb, so the question takes \"do\": Do + subject + base form \"have\"."]}, "52": {"gap": "She dared him to climb it.\n(a) She ___ him to climb it.\n(b) ___ him to climb it?", "full": "She dared him to climb it.\n(a) She didn't dare him to climb it.\n(b) Did she dare him to climb it?", "opts": [["didn't dare", "dared not", "didn't dared"], ["Did she dare", "Dared she", "Did she dared"]], "ok": [[0], [0]], "why": ["[[(a) didn't dare:]] \"dare\" = challenge (dare someone to do something) is always an ordinary verb: didn't dare, Did she dare ...?", "[[(b) Did she dare:]] \"dare\" = challenge (dare someone to do something) is always an ordinary verb: didn't dare, Did she dare ...?"]}, "53": {"gap": "You did it on purpose.\n(a) You ___ it on purpose.\n(b) ___ it on purpose?", "full": "You did it on purpose.\n(a) You didn't do it on purpose.\n(b) Did you do it on purpose?", "opts": [["didn't do", "didn't", "did not"], ["Did you do", "Did you", "Do you did"]], "ok": [[0], [0]], "why": ["[[(a) didn't do:]] \"do\" as an ordinary verb (do it) needs auxiliary \"do\" too: didn't do. Without the second \"do\" the sentence has no main verb.", "[[(b) Did you do:]] Did + subject + do: the first \"do\" is the auxiliary, the second is the main verb."]}, "54": {"gap": "He has his piano tuned regularly.\n(a) He ___ his piano tuned regularly.\n(b) ___ his piano tuned regularly?", "full": "He has his piano tuned regularly.\n(a) He doesn't have his piano tuned regularly.\n(b) Does he have his piano tuned regularly?", "opts": [["doesn't have", "hasn't", "hasn't got"], ["Does he have", "Has he", "Has he got"]], "ok": [[0], [0]], "why": ["[[(a) doesn't have:]] have something done (have the piano tuned) is an ordinary verb: doesn't/didn't have.", "[[(b) Does he have:]] have something done: Does/Did + subject + have ...?"]}, "55": {"gap": "He dares to say that!\n(a) He ___ say that.\n(b) ___ say that?", "full": "He dares to say that!\n(a) He doesn't dare to say that.\n(b) Does he dare to say that?", "opts": [["doesn't dare to", "daren't", "doesn't dares to"], ["Does he dare to", "Dare he", "Does he dares to"]], "ok": [[0, 1], [0, 1]], "why": ["[[(a) doesn't dare to / daren't:]] \"dare\" can be an ordinary verb (doesn't dare to) or an auxiliary (daren't/dared not, no \"to\"). Both are right.", "[[(b) Does he dare to / Dare he:]] Ordinary verb: Does he dare to ...? Auxiliary: Dare he ...? (no \"to\"). Both are right."]}, "56": {"gap": "They had a good time.\n(a) They ___ a good time.\n(b) ___ a good time?", "full": "They had a good time.\n(a) They didn't have a good time.\n(b) Did they have a good time?", "opts": [["didn't have", "hadn't", "hadn't got"], ["Did they have", "Had they", "Did they had"]], "ok": [[0], [0]], "why": ["[[(a) didn't have:]] Here \"had\" is an ordinary verb (have = experience), so the negative takes \"do\": didn't + base form. \"hadn't\" is wrong here.", "[[(b) Did they have:]] Ordinary verb, so the question takes \"do\": Did + subject + base form \"have\"."]}, "57": {"gap": "The drink did him good.\n(a) The drink ___ him good.\n(b) ___ him good?", "full": "The drink did him good.\n(a) The drink didn't do him good.\n(b) Did the drink do him good?", "opts": [["didn't do", "didn't", "did not"], ["Did the drink do", "Did the drink", "Do the drink did"]], "ok": [[0], [0]], "why": ["[[(a) didn't do:]] \"do\" as an ordinary verb (do someone good) needs auxiliary \"do\" too: didn't do. Without the second \"do\" the sentence has no main verb.", "[[(b) Did the drink do:]] Did + subject + do: the first \"do\" is the auxiliary, the second is the main verb."]}, "58": {"gap": "My watch needs cleaning.\n(a) My watch ___ cleaning.\n(b) ___ cleaning?", "full": "My watch needs cleaning.\n(a) My watch doesn't need cleaning.\n(b) Does my watch need cleaning?", "opts": [["doesn't need", "needn't", "needs not"], ["Does my watch need", "Need my watch", "Needs my watch"]], "ok": [[0], [0]], "why": ["[[(a) doesn't need:]] \"need\" + noun (or + -ing) is an ordinary verb: doesn't/didn't need. \"needn't\" is only for need + infinitive without \"to\".", "[[(b) Does my watch need:]] \"need\" + noun (or + -ing) is an ordinary verb: Does/Did + subject + need ...?"]}, "59": {"gap": "He had an accident.\n(a) He ___ an accident.\n(b) ___ an accident?", "full": "He had an accident.\n(a) He didn't have an accident.\n(b) Did he have an accident?", "opts": [["didn't have", "hadn't", "hadn't got"], ["Did he have", "Had he", "Did he had"]], "ok": [[0], [0]], "why": ["[[(a) didn't have:]] Here \"had\" is an ordinary verb (have = experience), so the negative takes \"do\": didn't + base form. \"hadn't\" is wrong here.", "[[(b) Did he have:]] Ordinary verb, so the question takes \"do\": Did + subject + base form \"have\"."]}, "60": {"gap": "You had your house painted.\n(a) You ___ your house painted.\n(b) ___ your house painted?", "full": "You had your house painted.\n(a) You didn't have your house painted.\n(b) Did you have your house painted?", "opts": [["didn't have", "hadn't", "hadn't got"], ["Did you have", "Had you", "Did you had"]], "ok": [[0], [0]], "why": ["[[(a) didn't have:]] have something done (have the piano tuned) is an ordinary verb: doesn't/didn't have.", "[[(b) Did you have:]] have something done: Does/Did + subject + have ...?"]}, "61": {"gap": "She used to make her own clothes.\n(a) She ___ make her own clothes.\n(b) ___ make her own clothes?", "full": "She used to make her own clothes.\n(a) She didn't use to make her own clothes.\n(b) Did she use to make her own clothes?", "opts": [["didn't use to", "used not to", "didn't used to"], ["Did she use to", "Used she to", "Did she used to"]], "ok": [[0, 1], [0, 1]], "why": ["[[(a) didn't use to / used not to:]] used to: didn't use to (after \"did\" the base form \"use\", not \"used\"), or used not to. Both are right.", "[[(b) Did she use to / Used she to:]] used to: Did + subject + use to ...? or Used + subject + to ...? Both are right. Not \"Did ... used to\"."]}, "62": {"gap": "You do the exercises.\n(a) You ___ the exercises.\n(b) ___ the exercises?", "full": "You do the exercises.\n(a) You don't do the exercises.\n(b) Do you do the exercises?", "opts": [["don't do", "don't", "do not"], ["Do you do", "Do you", "Does you do"]], "ok": [[0], [0]], "why": ["[[(a) don't do:]] \"do\" as an ordinary verb (do exercises) needs auxiliary \"do\" too: don't do. Without the second \"do\" the sentence has no main verb.", "[[(b) Do you do:]] Do + subject + do: the first \"do\" is the auxiliary, the second is the main verb."]}, "63": {"gap": "He had difficulty getting a job.\n(a) He ___ difficulty getting a job.\n(b) ___ difficulty getting a job?", "full": "He had difficulty getting a job.\n(a) He didn't have difficulty getting a job.\n(b) Did he have difficulty getting a job?", "opts": [["didn't have", "hadn't", "hadn't got"], ["Did he have", "Had he", "Did he had"]], "ok": [[0], [0]], "why": ["[[(a) didn't have:]] Here \"had\" is an ordinary verb (have = experience), so the negative takes \"do\": didn't + base form. \"hadn't\" is wrong here.", "[[(b) Did he have:]] Ordinary verb, so the question takes \"do\": Did + subject + base form \"have\"."]}, "64": {"gap": "He dared to interrupt the president.\n(a) He ___ interrupt the president.\n(b) ___ interrupt the president?", "full": "He dared to interrupt the president.\n(a) He didn't dare to interrupt the president.\n(b) Did he dare to interrupt the president?", "opts": [["didn't dare to", "dared not", "didn't dared to"], ["Did he dare to", "Dared he", "Did he dared to"]], "ok": [[0, 1], [0, 1]], "why": ["[[(a) didn't dare to / dared not:]] \"dare\" can be an ordinary verb (doesn't dare to) or an auxiliary (daren't/dared not, no \"to\"). Both are right.", "[[(b) Did he dare to / Dared he:]] Ordinary verb: Does he dare to ...? Auxiliary: Dare he ...? (no \"to\"). Both are right."]}}, "da": {"1": {"gap": "Det koster måske 100 pund.\n(a) Det koster ___ 100 pund.\n(b) ___ 100 pund?", "full": "Det koster måske 100 pund.\n(a) Det koster måske ikke 100 pund.\n(b) Tror du, det koster 100 pund?", "opts": [["måske ikke", "ikke måske"], ["Tror du, det koster", "Koster måske det", "Gør det måske koste"]], "ok": [[0], [0]], "why": ["[[(a) måske ikke:]] \"måske ikke\": \"ikke\" comes after \"måske\".", "[[(b) Tror du, det koster:]] Danish also avoids \"måske\" in a question. Use \"Tror du, (at) ...?\". After \"tror du\" the word order is normal."]}, "2": {"gap": "Mænd bør hjælpe med husarbejdet.\n(a) Mænd ___ hjælpe med husarbejdet.\n(b) ___ hjælpe med husarbejdet?", "full": "Mænd bør hjælpe med husarbejdet.\n(a) Mænd bør ikke hjælpe med husarbejdet.\n(b) Bør mænd hjælpe med husarbejdet?", "opts": [["bør ikke", "ikke bør", "gør ikke bør"], ["Bør mænd", "Mænd bør", "Gør mænd bør"]], "ok": [[0], [0]], "why": ["[[(a) bør ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Bør mænd:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "3": {"gap": "Tom ville betale hende.\n(a) Tom ___ betale hende.\n(b) ___ betale hende?", "full": "Tom ville betale hende.\n(a) Tom ville ikke betale hende.\n(b) Ville Tom betale hende?", "opts": [["ville ikke", "ikke ville"], ["Ville Tom", "Tom ville", "Gjorde Tom ville"]], "ok": [[0], [0]], "why": ["[[(a) ville ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Ville Tom:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "4": {"gap": "De kunne spille guitar.\n(a) De ___ spille guitar.\n(b) ___ spille guitar?", "full": "De kunne spille guitar.\n(a) De kunne ikke spille guitar.\n(b) Kunne de spille guitar?", "opts": [["kunne ikke", "ikke kunne"], ["Kunne de", "De kunne", "Gjorde de kunne"]], "ok": [[0], [0]], "why": ["[[(a) kunne ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Kunne de:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "5": {"gap": "Vi ser Mary i morgen.\n(a) Vi ___ Mary i morgen.\n(b) ___ Mary i morgen?", "full": "Vi ser Mary i morgen.\n(a) Vi ser ikke Mary i morgen.\n(b) Ser vi Mary i morgen?", "opts": [["ser ikke", "ikke ser", "gør ikke se"], ["Ser vi", "Vi ser", "Gør vi se"]], "ok": [[0], [0]], "why": ["[[(a) ser ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Ser vi:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "6": {"gap": "Hun burde opbevare det i køleskabet.\n(a) Hun ___ opbevare det i køleskabet.\n(b) ___ opbevare det i køleskabet?", "full": "Hun burde opbevare det i køleskabet.\n(a) Hun burde ikke opbevare det i køleskabet.\n(b) Burde hun opbevare det i køleskabet?", "opts": [["burde ikke", "ikke burde"], ["Burde hun", "Hun burde", "Gjorde hun burde"]], "ok": [[0], [0]], "why": ["[[(a) burde ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Burde hun:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "7": {"gap": "Du kan forstå det.\n(a) Du ___ forstå det.\n(b) ___ forstå det?", "full": "Du kan forstå det.\n(a) Du kan ikke forstå det.\n(b) Kan du forstå det?", "opts": [["kan ikke", "ikke kan"], ["Kan du", "Du kan", "Gør du kunne"]], "ok": [[0], [0]], "why": ["[[(a) kan ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Kan du:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "8": {"gap": "Politiet holdt øje med huset.\n(a) Politiet ___ øje med huset.\n(b) ___ øje med huset?", "full": "Politiet holdt øje med huset.\n(a) Politiet holdt ikke øje med huset.\n(b) Holdt politiet øje med huset?", "opts": [["holdt ikke", "ikke holdt", "gjorde ikke holde"], ["Holdt politiet", "Politiet holdt", "Gjorde politiet holde"]], "ok": [[0], [0]], "why": ["[[(a) holdt ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Holdt politiet:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "9": {"gap": "Du kan tage med ham.\n(a) Du ___ tage med ham.\n(b) ___ tage med ham?", "full": "Du kan tage med ham.\n(a) Du kan ikke tage med ham.\n(b) Kan du tage med ham?", "opts": [["kan ikke", "ikke kan"], ["Kan du", "Du kan", "Gør du kunne"]], "ok": [[0], [0]], "why": ["[[(a) kan ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Kan du:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "10": {"gap": "De har et hus.\n(a) De ___ et hus.\n(b) ___ et hus?", "full": "De har et hus.\n(a) De har ikke et hus.\n(b) Har de et hus?", "opts": [["har ikke", "ikke har", "gør ikke have"], ["Har de", "De har", "Gør de have"]], "ok": [[0], [0]], "why": ["[[(a) har ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Har de:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "11": {"gap": "Din chef bliver vred.\n(a) Din chef ___ vred.\n(b) ___ vred?", "full": "Din chef bliver vred.\n(a) Din chef bliver ikke vred.\n(b) Bliver din chef vred?", "opts": [["bliver ikke", "ikke bliver"], ["Bliver din chef", "Din chef bliver", "Gør din chef blive"]], "ok": [[0], [0]], "why": ["[[(a) bliver ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Bliver din chef:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "12": {"gap": "Tom bør betale bøden.\n(a) Tom ___ betale bøden.\n(b) ___ betale bøden?", "full": "Tom bør betale bøden.\n(a) Tom bør ikke betale bøden.\n(b) Bør Tom betale bøden?", "opts": [["bør ikke", "ikke bør"], ["Bør Tom", "Tom bør", "Gør Tom bør"]], "ok": [[0], [0]], "why": ["[[(a) bør ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Bør Tom:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "13": {"gap": "De kommer måske i aften.\n(a) De kommer ___ i aften.\n(b) ___ i aften?", "full": "De kommer måske i aften.\n(a) De kommer måske ikke i aften.\n(b) Tror du, de kommer i aften?", "opts": [["måske ikke", "ikke måske"], ["Tror du, de kommer", "Kommer måske de", "Gør de måske komme"]], "ok": [[0], [0]], "why": ["[[(a) måske ikke:]] \"måske ikke\": \"ikke\" comes after \"måske\".", "[[(b) Tror du, de kommer:]] Danish also avoids \"måske\" in a question. Use \"Tror du, (at) ...?\". After \"tror du\" the word order is normal."]}, "14": {"gap": "De var ved at pudse deres sko.\n(a) De ___ ved at pudse deres sko.\n(b) ___ ved at pudse deres sko?", "full": "De var ved at pudse deres sko.\n(a) De var ikke ved at pudse deres sko.\n(b) Var de ved at pudse deres sko?", "opts": [["var ikke", "ikke var"], ["Var de", "De var", "Gjorde de være"]], "ok": [[0], [0]], "why": ["[[(a) var ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Var de:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "15": {"gap": "Han skal skrive på fransk.\n(a) Han ___ skrive på fransk.\n(b) ___ skrive på fransk?", "full": "Han skal skrive på fransk.\n(a) Han behøver ikke skrive på fransk.\n(b) Skal han skrive på fransk?", "opts": [["behøver ikke", "må ikke", "ikke behøver"], ["Skal han", "Han skal", "Gør han skulle"]], "ok": [[0], [0]], "why": ["[[(a) behøver ikke:]] No obligation = \"behøver ikke\". \"må ikke\" means it is forbidden (= mustn't).", "[[(b) Skal han:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "16": {"gap": "Du har læst vejledningen.\n(a) Du ___ læst vejledningen.\n(b) ___ læst vejledningen?", "full": "Du har læst vejledningen.\n(a) Du har ikke læst vejledningen.\n(b) Har du læst vejledningen?", "opts": [["har ikke", "ikke har"], ["Har du", "Du har", "Gør du have"]], "ok": [[0], [0]], "why": ["[[(a) har ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Har du:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "17": {"gap": "Disse perler bliver lavet af østers.\n(a) Disse perler ___ lavet af østers.\n(b) ___ lavet af østers?", "full": "Disse perler bliver lavet af østers.\n(a) Disse perler bliver ikke lavet af østers.\n(b) Bliver disse perler lavet af østers?", "opts": [["bliver ikke", "ikke bliver"], ["Bliver disse perler", "Disse perler bliver", "Gør disse perler blive"]], "ok": [[0], [0]], "why": ["[[(a) bliver ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Bliver disse perler:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "18": {"gap": "Isen var tyk nok til at gå på.\n(a) Isen ___ tyk nok til at gå på.\n(b) ___ tyk nok til at gå på?", "full": "Isen var tyk nok til at gå på.\n(a) Isen var ikke tyk nok til at gå på.\n(b) Var isen tyk nok til at gå på?", "opts": [["var ikke", "ikke var"], ["Var isen", "Isen var", "Gjorde isen være"]], "ok": [[0], [0]], "why": ["[[(a) var ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Var isen:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "19": {"gap": "Det her vil tage lang tid.\n(a) Det her ___ tage lang tid.\n(b) ___ tage lang tid?", "full": "Det her vil tage lang tid.\n(a) Det her vil ikke tage lang tid.\n(b) Vil det her tage lang tid?", "opts": [["vil ikke", "ikke vil"], ["Vil det her", "Det her vil", "Gør det her ville"]], "ok": [[0], [0]], "why": ["[[(a) vil ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Vil det her:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "20": {"gap": "De må tage bilen.\n(a) De ___ tage bilen.\n(b) ___ tage bilen?", "full": "De må tage bilen.\n(a) De må ikke tage bilen.\n(b) Må de tage bilen?", "opts": [["må ikke", "ikke må"], ["Må de", "De må", "Gør de måtte"]], "ok": [[0], [0]], "why": ["[[(a) må ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Må de:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "21": {"gap": "Du har lavet en fejl.\n(a) Du ___ lavet en fejl.\n(b) ___ lavet en fejl?", "full": "Du har lavet en fejl.\n(a) Du har ikke lavet en fejl.\n(b) Har du lavet en fejl?", "opts": [["har ikke", "ikke har"], ["Har du", "Du har", "Gør du have"]], "ok": [[0], [0]], "why": ["[[(a) har ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Har du:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "22": {"gap": "Ann kunne godt tænke sig en skiferie.\n(a) Ann ___ sig en skiferie.\n(b) ___ sig en skiferie?", "full": "Ann kunne godt tænke sig en skiferie.\n(a) Ann kunne ikke tænke sig en skiferie.\n(b) Kunne Ann tænke sig en skiferie?", "opts": [["kunne ikke tænke", "kunne godt ikke tænke", "ikke kunne tænke"], ["Kunne Ann tænke", "Ann kunne godt tænke", "Gjorde Ann kunne tænke"]], "ok": [[0], [0]], "why": ["[[(a) kunne ikke tænke:]] \"godt\" falls away in the negative: kunne godt tænke sig -> kunne ikke tænke sig.", "[[(b) Kunne Ann tænke:]] The verb first, then the subject; \"godt\" falls away in the question."]}, "23": {"gap": "Vi skal gøre det med det samme.\n(a) Vi ___ gøre det med det samme.\n(b) ___ gøre det med det samme?", "full": "Vi skal gøre det med det samme.\n(a) Vi behøver ikke gøre det med det samme.\n(b) Skal vi gøre det med det samme?", "opts": [["behøver ikke", "må ikke", "ikke behøver"], ["Skal vi", "Vi skal", "Gør vi skulle"]], "ok": [[0], [0]], "why": ["[[(a) behøver ikke:]] No obligation = \"behøver ikke\". \"må ikke\" means it is forbidden (= mustn't).", "[[(b) Skal vi:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "24": {"gap": "Tom kunne komme.\n(a) Tom ___ komme.\n(b) ___ komme?", "full": "Tom kunne komme.\n(a) Tom kunne ikke komme.\n(b) Kunne Tom komme?", "opts": [["kunne ikke", "ikke kunne"], ["Kunne Tom", "Tom kunne", "Gjorde Tom kunne"]], "ok": [[0], [0]], "why": ["[[(a) kunne ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Kunne Tom:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "25": {"gap": "De havde travlt.\n(a) De ___ travlt.\n(b) ___ travlt?", "full": "De havde travlt.\n(a) De havde ikke travlt.\n(b) Havde de travlt?", "opts": [["havde ikke", "ikke havde"], ["Havde de", "De havde", "Gjorde de have"]], "ok": [[0], [0]], "why": ["[[(a) havde ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Havde de:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "26": {"gap": "Der er salt nok i.\n(a) Der ___ salt nok i.\n(b) ___ salt nok i?", "full": "Der er salt nok i.\n(a) Der er ikke salt nok i.\n(b) Er der salt nok i?", "opts": [["er ikke", "ikke er"], ["Er der", "Der er", "Gør der være"]], "ok": [[0], [0]], "why": ["[[(a) er ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Er der:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "27": {"gap": "Man kunne se havet fra huset.\n(a) Man ___ se havet fra huset.\n(b) ___ se havet fra huset?", "full": "Man kunne se havet fra huset.\n(a) Man kunne ikke se havet fra huset.\n(b) Kunne man se havet fra huset?", "opts": [["kunne ikke", "ikke kunne"], ["Kunne man", "Man kunne", "Gjorde man kunne"]], "ok": [[0], [0]], "why": ["[[(a) kunne ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Kunne man:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "28": {"gap": "Ann vil kunne køre dig.\n(a) Ann ___ køre dig.\n(b) ___ køre dig?", "full": "Ann vil kunne køre dig.\n(a) Ann vil ikke kunne køre dig.\n(b) Vil Ann kunne køre dig?", "opts": [["vil ikke kunne", "vil kunne ikke", "ikke vil kunne"], ["Vil Ann kunne", "Ann vil kunne", "Kan Ann vil"]], "ok": [[0], [0]], "why": ["[[(a) vil ikke kunne:]] With two verbs, \"ikke\" comes after the first (finite) verb: vil ikke kunne.", "[[(b) Vil Ann kunne:]] Only the finite verb (\"vil\") comes before the subject. \"Kan Ann vil\" puts two finite verbs together."]}, "29": {"gap": "De havde skrevet til ham.\n(a) De ___ skrevet til ham.\n(b) ___ skrevet til ham?", "full": "De havde skrevet til ham.\n(a) De havde ikke skrevet til ham.\n(b) Havde de skrevet til ham?", "opts": [["havde ikke", "ikke havde"], ["Havde de", "De havde", "Gjorde de have"]], "ok": [[0], [0]], "why": ["[[(a) havde ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Havde de:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "30": {"gap": "Vi skal stege det i smør.\n(a) Vi ___ stege det i smør.\n(b) ___ stege det i smør?", "full": "Vi skal stege det i smør.\n(a) Vi behøver ikke stege det i smør.\n(b) Skal vi stege det i smør?", "opts": [["behøver ikke", "må ikke", "ikke behøver"], ["Skal vi", "Vi skal", "Gør vi skulle"]], "ok": [[0], [0]], "why": ["[[(a) behøver ikke:]] No obligation = \"behøver ikke\". \"må ikke\" means it is forbidden (= mustn't).", "[[(b) Skal vi:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "31": {"gap": "Det fryser.\n(a) Det ___.\n(b) ___?", "full": "Det fryser.\n(a) Det fryser ikke.\n(b) Fryser det?", "opts": [["fryser ikke", "ikke fryser", "gør ikke fryse"], ["Fryser det", "Det fryser", "Gør det fryse"]], "ok": [[0], [0]], "why": ["[[(a) fryser ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Fryser det:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "32": {"gap": "Hun burde tage imod tilbuddet.\n(a) Hun ___ tage imod tilbuddet.\n(b) ___ tage imod tilbuddet?", "full": "Hun burde tage imod tilbuddet.\n(a) Hun burde ikke tage imod tilbuddet.\n(b) Burde hun tage imod tilbuddet?", "opts": [["burde ikke", "ikke burde"], ["Burde hun", "Hun burde", "Gjorde hun burde"]], "ok": [[0], [0]], "why": ["[[(a) burde ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Burde hun:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "33": {"gap": "Der bliver tid til te.\n(a) Der ___ tid til te.\n(b) ___ tid til te?", "full": "Der bliver tid til te.\n(a) Der bliver ikke tid til te.\n(b) Bliver der tid til te?", "opts": [["bliver ikke", "ikke bliver"], ["Bliver der", "Der bliver", "Gør der blive"]], "ok": [[0], [0]], "why": ["[[(a) bliver ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Bliver der:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "34": {"gap": "Jeg har ret.\n(a) Jeg ___ ret.\n(b) ___ ret?", "full": "Jeg har ret.\n(a) Jeg har ikke ret.\n(b) Har jeg ret?", "opts": [["har ikke", "ikke har"], ["Har jeg", "Jeg har", "Gør jeg have"]], "ok": [[0], [0]], "why": ["[[(a) har ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Har jeg:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "35": {"gap": "Han er måske hjemme.\n(a) Han er ___ hjemme.\n(b) ___ hjemme?", "full": "Han er måske hjemme.\n(a) Han er måske ikke hjemme.\n(b) Tror du, han er hjemme?", "opts": [["måske ikke", "ikke måske"], ["Tror du, han er", "Er måske han", "Gør han måske være"]], "ok": [[0], [0]], "why": ["[[(a) måske ikke:]] \"måske ikke\": \"ikke\" comes after \"måske\".", "[[(b) Tror du, han er:]] Danish also avoids \"måske\" in a question. Use \"Tror du, (at) ...?\". After \"tror du\" the word order is normal."]}, "36": {"gap": "Han plejede at bo her.\n(a) Han ___ at bo her.\n(b) ___ at bo her?", "full": "Han plejede at bo her.\n(a) Han plejede ikke at bo her.\n(b) Plejede han at bo her?", "opts": [["plejede ikke", "ikke plejede", "gjorde ikke pleje"], ["Plejede han", "Han plejede", "Gjorde han pleje"]], "ok": [[0], [0]], "why": ["[[(a) plejede ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Plejede han:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "37": {"gap": "De spiser æg til morgenmad.\n(a) De ___ æg til morgenmad.\n(b) ___ æg til morgenmad?", "full": "De spiser æg til morgenmad.\n(a) De spiser ikke æg til morgenmad.\n(b) Spiser de æg til morgenmad?", "opts": [["spiser ikke", "ikke spiser", "gør ikke spise"], ["Spiser de", "De spiser", "Gør de spise"]], "ok": [[0], [0]], "why": ["[[(a) spiser ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Spiser de:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "38": {"gap": "Han har brug for en ny frakke.\n(a) Han ___ for en ny frakke.\n(b) ___ for en ny frakke?", "full": "Han har brug for en ny frakke.\n(a) Han har ikke brug for en ny frakke.\n(b) Har han brug for en ny frakke?", "opts": [["har ikke brug", "ikke har brug", "gør ikke have brug"], ["Har han brug", "Han har brug", "Gør han have brug"]], "ok": [[0], [0]], "why": ["[[(a) har ikke brug:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Har han brug:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "39": {"gap": "Han plejede at sælge frugt.\n(a) Han ___ at sælge frugt.\n(b) ___ at sælge frugt?", "full": "Han plejede at sælge frugt.\n(a) Han plejede ikke at sælge frugt.\n(b) Plejede han at sælge frugt?", "opts": [["plejede ikke", "ikke plejede", "gjorde ikke pleje"], ["Plejede han", "Han plejede", "Gjorde han pleje"]], "ok": [[0], [0]], "why": ["[[(a) plejede ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Plejede han:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "40": {"gap": "De er nødt til at arbejde hårdt.\n(a) De ___ at arbejde hårdt.\n(b) ___ at arbejde hårdt?", "full": "De er nødt til at arbejde hårdt.\n(a) De er ikke nødt til at arbejde hårdt.\n(b) Er de nødt til at arbejde hårdt?", "opts": [["er ikke nødt til", "ikke er nødt til", "gør ikke være nødt til"], ["Er de nødt til", "De er nødt til", "Gør de være nødt til"]], "ok": [[0], [0]], "why": ["[[(a) er ikke nødt til:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Er de nødt til:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "41": {"gap": "Hun laver husarbejdet.\n(a) Hun ___ husarbejdet.\n(b) ___ husarbejdet?", "full": "Hun laver husarbejdet.\n(a) Hun laver ikke husarbejdet.\n(b) Laver hun husarbejdet?", "opts": [["laver ikke", "ikke laver", "gør ikke lave"], ["Laver hun", "Hun laver", "Gør hun lave"]], "ok": [[0], [0]], "why": ["[[(a) laver ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Laver hun:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "42": {"gap": "Han har brug for flere penge.\n(a) Han ___ for flere penge.\n(b) ___ for flere penge?", "full": "Han har brug for flere penge.\n(a) Han har ikke brug for flere penge.\n(b) Har han brug for flere penge?", "opts": [["har ikke brug", "ikke har brug", "gør ikke have brug"], ["Har han brug", "Han har brug", "Gør han have brug"]], "ok": [[0], [0]], "why": ["[[(a) har ikke brug:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Har han brug:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "43": {"gap": "Han skændtes med sin chef.\n(a) Han ___ med sin chef.\n(b) ___ med sin chef?", "full": "Han skændtes med sin chef.\n(a) Han skændtes ikke med sin chef.\n(b) Skændtes han med sin chef?", "opts": [["skændtes ikke", "ikke skændtes", "gjorde ikke skændes"], ["Skændtes han", "Han skændtes", "Gjorde han skændes"]], "ok": [[0], [0]], "why": ["[[(a) skændtes ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Skændtes han:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "44": {"gap": "Hun fik et hjerteanfald.\n(a) Hun ___ et hjerteanfald.\n(b) ___ et hjerteanfald?", "full": "Hun fik et hjerteanfald.\n(a) Hun fik ikke et hjerteanfald.\n(b) Fik hun et hjerteanfald?", "opts": [["fik ikke", "ikke fik", "gjorde ikke få"], ["Fik hun", "Hun fik", "Gjorde hun få"]], "ok": [[0], [0]], "why": ["[[(a) fik ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Fik hun:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "45": {"gap": "Hendes hår trængte til at blive klippet.\n(a) Hendes hår ___ til at blive klippet.\n(b) ___ til at blive klippet?", "full": "Hendes hår trængte til at blive klippet.\n(a) Hendes hår trængte ikke til at blive klippet.\n(b) Trængte hendes hår til at blive klippet?", "opts": [["trængte ikke", "ikke trængte", "gjorde ikke trænge"], ["Trængte hendes hår", "Hendes hår trængte", "Gjorde hendes hår trænge"]], "ok": [[0], [0]], "why": ["[[(a) trængte ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Trængte hendes hår:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "46": {"gap": "Han laver sine lektier efter aftensmaden.\n(a) Han ___ sine lektier efter aftensmaden.\n(b) ___ sine lektier efter aftensmaden?", "full": "Han laver sine lektier efter aftensmaden.\n(a) Han laver ikke sine lektier efter aftensmaden.\n(b) Laver han sine lektier efter aftensmaden?", "opts": [["laver ikke", "ikke laver", "gør ikke lave"], ["Laver han", "Han laver", "Gør han lave"]], "ok": [[0], [0]], "why": ["[[(a) laver ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Laver han:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "47": {"gap": "Hun har sangtime hver uge.\n(a) Hun ___ sangtime hver uge.\n(b) ___ sangtime hver uge?", "full": "Hun har sangtime hver uge.\n(a) Hun har ikke sangtime hver uge.\n(b) Har hun sangtime hver uge?", "opts": [["har ikke", "ikke har", "gør ikke have"], ["Har hun", "Hun har", "Gør hun have"]], "ok": [[0], [0]], "why": ["[[(a) har ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Har hun:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "48": {"gap": "Hun måtte holde en tale.\n(a) Hun ___ holde en tale.\n(b) ___ holde en tale?", "full": "Hun måtte holde en tale.\n(a) Hun behøvede ikke holde en tale.\n(b) Måtte hun holde en tale?", "opts": [["behøvede ikke", "måtte ikke", "ikke behøvede"], ["Måtte hun", "Hun måtte", "Gjorde hun måtte"]], "ok": [[0], [0]], "why": ["[[(a) behøvede ikke:]] No obligation = \"behøver ikke\". \"må ikke\" means it was not allowed.", "[[(b) Måtte hun:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "49": {"gap": "Han gør sit bedste.\n(a) Han ___ sit bedste.\n(b) ___ sit bedste?", "full": "Han gør sit bedste.\n(a) Han gør ikke sit bedste.\n(b) Gør han sit bedste?", "opts": [["gør ikke", "ikke gør"], ["Gør han", "Han gør", "Gør han gøre"]], "ok": [[0], [0]], "why": ["[[(a) gør ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Gør han:]] Question: the verb first, then the subject. Here \"gøre\" is the main verb itself (gøre sit bedste), so it appears only once."]}, "50": {"gap": "Han skal stå op klokken seks hver dag.\n(a) Han ___ stå op klokken seks hver dag.\n(b) ___ stå op klokken seks hver dag?", "full": "Han skal stå op klokken seks hver dag.\n(a) Han behøver ikke stå op klokken seks hver dag.\n(b) Skal han stå op klokken seks hver dag?", "opts": [["behøver ikke", "må ikke", "ikke behøver"], ["Skal han", "Han skal", "Gør han skulle"]], "ok": [[0], [0]], "why": ["[[(a) behøver ikke:]] No obligation = \"behøver ikke\". \"må ikke\" means it is forbidden (= mustn't).", "[[(b) Skal han:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "51": {"gap": "Børnene spiser frokost i skolen.\n(a) Børnene ___ frokost i skolen.\n(b) ___ frokost i skolen?", "full": "Børnene spiser frokost i skolen.\n(a) Børnene spiser ikke frokost i skolen.\n(b) Spiser børnene frokost i skolen?", "opts": [["spiser ikke", "ikke spiser", "gør ikke spise"], ["Spiser børnene", "Børnene spiser", "Gør børnene spise"]], "ok": [[0], [0]], "why": ["[[(a) spiser ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Spiser børnene:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "52": {"gap": "Hun udfordrede ham til at klatre op i det.\n(a) Hun ___ til at klatre op i det.\n(b) ___ til at klatre op i det?", "full": "Hun udfordrede ham til at klatre op i det.\n(a) Hun udfordrede ham ikke til at klatre op i det.\n(b) Udfordrede hun ham til at klatre op i det?", "opts": [["udfordrede ham ikke", "udfordrede ikke ham", "ikke udfordrede ham"], ["Udfordrede hun ham", "Hun udfordrede ham", "Gjorde hun udfordre ham"]], "ok": [[0], [0]], "why": ["[[(a) udfordrede ham ikke:]] A short pronoun object (det, ham, sig) comes before \"ikke\" when the verb is a single word: gjorde det ikke.", "[[(b) Udfordrede hun ham:]] Question: the verb first, then the subject, then the short pronoun: Gjorde du det ...?"]}, "53": {"gap": "Du gjorde det med vilje.\n(a) Du ___ med vilje.\n(b) ___ med vilje?", "full": "Du gjorde det med vilje.\n(a) Du gjorde det ikke med vilje.\n(b) Gjorde du det med vilje?", "opts": [["gjorde det ikke", "gjorde ikke det", "ikke gjorde det"], ["Gjorde du det", "Du gjorde det", "Gjorde det du"]], "ok": [[0], [0]], "why": ["[[(a) gjorde det ikke:]] A short pronoun object (det, ham, sig) comes before \"ikke\" when the verb is a single word: gjorde det ikke.", "[[(b) Gjorde du det:]] Question: the verb first, then the subject, then the short pronoun: Gjorde du det ...?"]}, "54": {"gap": "Han får sit klaver stemt jævnligt.\n(a) Han ___ sit klaver stemt jævnligt.\n(b) ___ sit klaver stemt jævnligt?", "full": "Han får sit klaver stemt jævnligt.\n(a) Han får ikke sit klaver stemt jævnligt.\n(b) Får han sit klaver stemt jævnligt?", "opts": [["får ikke", "ikke får", "gør ikke få"], ["Får han", "Han får", "Gør han få"]], "ok": [[0], [0]], "why": ["[[(a) får ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Får han:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "55": {"gap": "Han tør sige det!\n(a) Han ___ sige det.\n(b) ___ sige det?", "full": "Han tør sige det!\n(a) Han tør ikke sige det.\n(b) Tør han sige det?", "opts": [["tør ikke", "ikke tør", "gør ikke turde"], ["Tør han", "Han tør", "Gør han turde"]], "ok": [[0], [0]], "why": ["[[(a) tør ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Tør han:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "56": {"gap": "De morede sig.\n(a) De ___.\n(b) ___?", "full": "De morede sig.\n(a) De morede sig ikke.\n(b) Morede de sig?", "opts": [["morede sig ikke", "morede ikke sig", "ikke morede sig"], ["Morede de sig", "De morede sig", "Gjorde de more sig"]], "ok": [[0], [0]], "why": ["[[(a) morede sig ikke:]] A short pronoun object (det, ham, sig) comes before \"ikke\" when the verb is a single word: gjorde det ikke.", "[[(b) Morede de sig:]] Question: the verb first, then the subject, then the short pronoun: Gjorde du det ...?"]}, "57": {"gap": "Drinken gjorde ham godt.\n(a) Drinken ___ godt.\n(b) ___ godt?", "full": "Drinken gjorde ham godt.\n(a) Drinken gjorde ham ikke godt.\n(b) Gjorde drinken ham godt?", "opts": [["gjorde ham ikke", "gjorde ikke ham", "ikke gjorde ham"], ["Gjorde drinken ham", "Drinken gjorde ham", "Gjorde ham drinken"]], "ok": [[0], [0]], "why": ["[[(a) gjorde ham ikke:]] A short pronoun object (det, ham, sig) comes before \"ikke\" when the verb is a single word: gjorde det ikke.", "[[(b) Gjorde drinken ham:]] Question: the verb first, then the subject, then the short pronoun: Gjorde du det ...?"]}, "58": {"gap": "Mit ur trænger til at blive renset.\n(a) Mit ur ___ til at blive renset.\n(b) ___ til at blive renset?", "full": "Mit ur trænger til at blive renset.\n(a) Mit ur trænger ikke til at blive renset.\n(b) Trænger mit ur til at blive renset?", "opts": [["trænger ikke", "ikke trænger", "gør ikke trænge"], ["Trænger mit ur", "Mit ur trænger", "Gør mit ur trænge"]], "ok": [[0], [0]], "why": ["[[(a) trænger ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Trænger mit ur:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "59": {"gap": "Han kom ud for en ulykke.\n(a) Han ___ ud for en ulykke.\n(b) ___ ud for en ulykke?", "full": "Han kom ud for en ulykke.\n(a) Han kom ikke ud for en ulykke.\n(b) Kom han ud for en ulykke?", "opts": [["kom ikke", "ikke kom", "gjorde ikke komme"], ["Kom han", "Han kom", "Gjorde han komme"]], "ok": [[0], [0]], "why": ["[[(a) kom ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Kom han:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "60": {"gap": "Du fik dit hus malet.\n(a) Du ___ dit hus malet.\n(b) ___ dit hus malet?", "full": "Du fik dit hus malet.\n(a) Du fik ikke dit hus malet.\n(b) Fik du dit hus malet?", "opts": [["fik ikke", "ikke fik", "gjorde ikke få"], ["Fik du", "Du fik", "Gjorde du få"]], "ok": [[0], [0]], "why": ["[[(a) fik ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Fik du:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "61": {"gap": "Hun plejede at sy sit eget tøj.\n(a) Hun ___ at sy sit eget tøj.\n(b) ___ at sy sit eget tøj?", "full": "Hun plejede at sy sit eget tøj.\n(a) Hun plejede ikke at sy sit eget tøj.\n(b) Plejede hun at sy sit eget tøj?", "opts": [["plejede ikke", "ikke plejede", "gjorde ikke pleje"], ["Plejede hun", "Hun plejede", "Gjorde hun pleje"]], "ok": [[0], [0]], "why": ["[[(a) plejede ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Plejede hun:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "62": {"gap": "Du laver øvelserne.\n(a) Du ___ øvelserne.\n(b) ___ øvelserne?", "full": "Du laver øvelserne.\n(a) Du laver ikke øvelserne.\n(b) Laver du øvelserne?", "opts": [["laver ikke", "ikke laver", "gør ikke lave"], ["Laver du", "Du laver", "Gør du lave"]], "ok": [[0], [0]], "why": ["[[(a) laver ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Laver du:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "63": {"gap": "Han havde svært ved at få et job.\n(a) Han ___ svært ved at få et job.\n(b) ___ svært ved at få et job?", "full": "Han havde svært ved at få et job.\n(a) Han havde ikke svært ved at få et job.\n(b) Havde han svært ved at få et job?", "opts": [["havde ikke", "ikke havde", "gjorde ikke have"], ["Havde han", "Han havde", "Gjorde han have"]], "ok": [[0], [0]], "why": ["[[(a) havde ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Havde han:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}, "64": {"gap": "Han turde afbryde præsidenten.\n(a) Han ___ afbryde præsidenten.\n(b) ___ afbryde præsidenten?", "full": "Han turde afbryde præsidenten.\n(a) Han turde ikke afbryde præsidenten.\n(b) Turde han afbryde præsidenten?", "opts": [["turde ikke", "ikke turde", "gjorde ikke turde"], ["Turde han", "Han turde", "Gjorde han turde"]], "ok": [[0], [0]], "why": ["[[(a) turde ikke:]] Main clause: \"ikke\" comes after the finite verb. Danish never uses \"gøre\" the way English uses \"do\".", "[[(b) Turde han:]] Question: the finite verb comes first, then the subject. Danish has no \"do\": no \"gøre\"."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdef'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdef'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">Ingen huller i denne sætning (se forklaringen).</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+</body>
+</html>

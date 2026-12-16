@@ -1,0 +1,3607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>have something done</title>
+<meta property="og:title" content="have something done">
+<meta property="og:description" content="have something done (the causative). In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose the right form for each gap. Tap a sentence to select it. Tap again to see the translation. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="have something done" data-dk="få noget gjort" data-gap="have something done">have something done (få noget gjort)</span></h1>
+  <div class="instrbox"><span class="s" data-da="Part 1. Insert the correct form of have. Use am/is/are having as a future form." data-dk="Del 1. Indsæt den rigtige form af få." data-gap="Part 1. Insert the correct form of have. Use am/is/are having as a future form.">Del 1. Indsæt den rigtige form af have. Brug am/is/are having som fremtid.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="I ___ my house painted. That is why there is all this mess." data-da="I am having my house painted. That is why there is all this mess.">Jeg er ved at få mit hus malet. Derfor er der alt det rod.</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="My hair looks dreadful; I think I ___ it set tomorrow." data-da="My hair looks dreadful; I think I will have it set tomorrow.">Mit hår ser forfærdeligt ud; jeg tror, jeg får det sat i morgen.</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="The attic was dark so last year we ___ a skylight put in." data-da="The attic was dark so last year we had a skylight put in.">Loftet var mørkt, så sidste år fik vi sat et ovenlysvindue i.</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="That dead tree is dangerous. I ___ it cut down tomorrow." data-da="That dead tree is dangerous. I am having it cut down tomorrow.">Det døde træ er farligt. Jeg får det fældet i morgen.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="We ___ just ___ central heating installed. The house is warm!" data-da="We have just had central heating installed. The house is warm!">Vi har lige fået installeret centralvarme. Huset er varmt!</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="I can&#x27;t read Greek so I ___ the documents translated. My nephew is helping with the translation." data-da="I can&#x27;t read Greek so I am having the documents translated. My nephew is helping with the translation.">Jeg kan ikke læse græsk, så jeg får dokumenterne oversat. Min nevø hjælper med oversættelsen.</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="___ you ___ the film developed or did you develop it yourself?" data-da="Did you have the film developed or did you develop it yourself?">Fik du filmen fremkaldt, eller fremkaldte du den selv?</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="Why ___ he ___ all his shoes specially made? - He says that he has to because his feet are different sizes." data-da="Why does he have all his shoes specially made? - He says that he has to because his feet are different sizes.">Hvorfor får han alle sine sko specialfremstillet? - Han siger, at det er han nødt til, fordi hans fødder har forskellig størrelse.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="___ you ___ your milk delivered or do you go to the shop for it?" data-da="Do you have your milk delivered or do you go to the shop for it?">Får du mælken bragt, eller går du selv i butikken efter den?</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="If you hate cleaning fish why ___ you ___ them cleaned at the fishmonger&#x27;s?" data-da="If you hate cleaning fish why don&#x27;t you have them cleaned at the fishmonger&#x27;s?">Hvis du hader at rense fisk, hvorfor får du dem så ikke renset hos fiskehandleren?</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="How often ___ you ___ your brakes tested?" data-da="How often do you have your brakes tested?">Hvor tit får du dine bremser efterset?</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="I&#x27;m afraid it&#x27;s rather draughty here but I ___ that broken pane replaced tomorrow." data-da="I&#x27;m afraid it&#x27;s rather draughty here but I am having that broken pane replaced tomorrow.">Jeg er bange for, at det trækker her, men jeg får den knuste rude skiftet i morgen.</span></p>
+  <hr>
+  <div class="instrbox"><span class="s" data-da="Part 2. Insert the correct form of have, the past participle of the verb and, where necessary, a pronoun." data-dk="Del 2. Indsæt få + kort stedord + kort tillægsform." data-gap="Part 2. Insert the correct form of have, the past participle of the verb and, where necessary, a pronoun.">Del 2. Indsæt have, verbets kort tillægsform og evt. et stedord.</span></div>
+  <p class="item"><span class="s" data-k="13" data-gap="Your ankle is very swollen. You&#x27;d better ___." data-da="Your ankle is very swollen. You&#x27;d better have it X-rayed.">Din ankel er meget hævet. Du må hellere få den røntgenfotograferet.</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="Your roof is leaking, you should ___." data-da="Your roof is leaking, you should have it repaired.">Dit tag er utæt; du burde få det repareret.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="The trousers are too long; I must ___." data-da="The trousers are too long; I must have them shortened.">Bukserne er for lange; jeg må få dem lagt op.</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="No one will be able to read your notes. - I know; I ___." data-da="No one will be able to read your notes. - I know; I will have them typed.">Ingen vil kunne læse dine noter. - Det ved jeg; jeg får dem skrevet rent.</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="That&#x27;s a good piano but you should ___." data-da="That&#x27;s a good piano but you should have it tuned.">Det er et godt klaver, men du burde få det stemt.</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="Why don&#x27;t you ___?" data-da="Why don&#x27;t you have the document photocopied?">Hvorfor får du ikke dokumentet kopieret?</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="He didn&#x27;t like the colour of the curtains so he ___." data-da="He didn&#x27;t like the colour of the curtains so he had them dyed.">Han kunne ikke lide farven på gardinerne, så han fik dem farvet.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="He went to a garage to ___." data-da="He went to a garage to have the puncture mended.">Han tog på et værksted for at få punkteringen lappet.</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="His arm was broken so he had to go to hospital to ___." data-da="His arm was broken so he had to go to hospital to have it set.">Hans arm var brækket, så han måtte på hospitalet for at få den sat på plads.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="The battery is all right now. I&#x27;ve just ___." data-da="The battery is all right now. I&#x27;ve just had it recharged.">Batteriet er i orden nu. Jeg har lige fået det opladet.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="It&#x27;s a beautiful photo. I&#x27;m going to ___." data-da="It&#x27;s a beautiful photo. I&#x27;m going to have it enlarged.">Det er et smukt foto. Jeg vil få det forstørret.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="Be careful of those knives. I&#x27;ve just ___." data-da="Be careful of those knives. I&#x27;ve just had them sharpened.">Pas på de knive. Jeg har lige fået dem slebet.</span></p>
+  <hr>
+  <div class="instrbox"><span class="s" data-da="Part 3. Rewrite the sentences using have + object + past participle. I employed a plumber to examine my boiler. → I had my boiler examined." data-dk="Del 3. Omskriv sætningerne med få + genstand + kort tillægsform. Jeg fik min kedel efterset." data-gap="Part 3. Rewrite the sentences using have + object + past participle. I employed a plumber to examine my boiler. → I had my boiler examined.">Del 3. Omskriv sætningerne med have + genstand + kort tillægsform.</span></div>
+  <p class="item"><span class="s" data-k="25" data-gap="I pay a garage to service my car. → I ___." data-da="I pay a garage to service my car. → I have my car serviced.">Jeg betaler et værksted for at servicere min bil. → Jeg får min bil serviceret.</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="The tap keeps dripping so I must send for a plumber to see to it. → The tap keeps dripping so I must ___." data-da="The tap keeps dripping so I must send for a plumber to see to it. → The tap keeps dripping so I must have it seen to.">Hanen drypper hele tiden, så jeg må sende bud efter en blikkenslager, der kan ordne den. → Hanen drypper hele tiden, så jeg må få den ordnet.</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="I paid a watchmaker to clean my watch. → I ___." data-da="I paid a watchmaker to clean my watch. → I had my watch cleaned.">Jeg betalte en urmager for at rense mit ur. → Jeg fik mit ur renset.</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="An artist is painting her portrait. → She ___." data-da="An artist is painting her portrait. → She is having her portrait painted.">En kunstner maler hendes portræt. → Hun får sit portræt malet.</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="They arranged for the police to arrest the man. → They ___." data-da="They arranged for the police to arrest the man. → They had the man arrested.">De sørgede for, at politiet arresterede manden. → De fik manden arresteret.</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="He paid a lorry driver to tow the car to a garage. → He ___ to a garage." data-da="He paid a lorry driver to tow the car to a garage. → He had the car towed to a garage.">Han betalte en lastbilchauffør for at slæbe bilen til et værksted. → Han fik bilen slæbt til et værksted.</span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="They are employing builders to build a garage. → They ___." data-da="They are employing builders to build a garage. → They are having a garage built.">De lader nogle håndværkere bygge en garage. → De får bygget en garage.</span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="I pay a window cleaner to clean my windows every month. → I ___ every month." data-da="I pay a window cleaner to clean my windows every month. → I have my windows cleaned every month.">Jeg betaler en vinduespudser for at pudse mine vinduer hver måned. → Jeg får mine vinduer pudset hver måned.</span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="I went to an oculist and he tested my eyes for me. → I ___." data-da="I went to an oculist and he tested my eyes for me. → I had my eyes tested.">Jeg gik til en øjenlæge, og han undersøgte mine øjne. → Jeg fik mine øjne undersøgt.</span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="The old gypsy is telling Tom&#x27;s fortune. → Tom ___." data-da="The old gypsy is telling Tom&#x27;s fortune. → Tom is having his fortune told.">Den gamle spåkone spår Tom. → Tom får sin fremtid spået.</span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="I asked the fishmonger to open the oysters for me. → I ___." data-da="I asked the fishmonger to open the oysters for me. → I had the oysters opened.">Jeg bad fiskehandleren om at åbne østersene for mig. → Jeg fik østersene åbnet.</span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="I went to a jeweller and he pierced my ears for me. → I ___." data-da="I went to a jeweller and he pierced my ears for me. → I had my ears pierced.">Jeg gik til en guldsmed, og han lavede huller i mine ører. → Jeg fik huller lavet i ørerne.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1:]] I am having my house painted. That is why there is all this mess — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I am having my house painted. That is why there is all this mess — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I am having my house painted. That is why there is all this mess — [[progressive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I am having my house painted. That is why there is all this mess"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "house",
+    "noun"
+   ],
+   [
+    "painted",
+    "participle"
+   ],
+   [
+    "That",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "why",
+    "adverb"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "this",
+    "pronoun"
+   ],
+   [
+    "mess",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] am having"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1:]] My hair looks dreadful; I think I will have it set tomorrow — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] My hair looks dreadful; I think I will have it set tomorrow — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] My hair looks dreadful; I think I will have it set tomorrow — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] My hair looks dreadful; I think I will have it set tomorrow"
+  ],
+  "pos": [
+   [
+    "My",
+    "pronoun"
+   ],
+   [
+    "hair",
+    "noun"
+   ],
+   [
+    "looks",
+    "noun"
+   ],
+   [
+    "dreadful",
+    "adjective"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "think",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "set",
+    "participle"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] will have"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1:]] The attic was dark so last year we had a skylight put in — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The attic was dark so last year we had a skylight put in — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The attic was dark so last year we had a skylight put in — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The attic was dark so last year we had a skylight put in"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "attic",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "dark",
+    "adjective"
+   ],
+   [
+    "so",
+    "conjunction"
+   ],
+   [
+    "last",
+    "adjective"
+   ],
+   [
+    "year",
+    "noun"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "skylight",
+    "noun"
+   ],
+   [
+    "put",
+    "participle"
+   ],
+   [
+    "in",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] had"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1:]] That dead tree is dangerous. I am having it cut down tomorrow — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] That dead tree is dangerous. I am having it cut down tomorrow — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] That dead tree is dangerous. I am having it cut down tomorrow — [[prospective, arranged]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] That dead tree is dangerous. I am having it cut down tomorrow"
+  ],
+  "pos": [
+   [
+    "That",
+    "pronoun"
+   ],
+   [
+    "dead",
+    "adjective"
+   ],
+   [
+    "tree",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "dangerous",
+    "adjective"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "cut",
+    "participle"
+   ],
+   [
+    "down",
+    "adverb"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] am having"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1:]] We have just had central heating installed. The house is warm — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We have just had central heating installed. The house is warm — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We have just had central heating installed. The house is warm — [[perfect]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We have just had central heating installed. The house is warm"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "just",
+    "adverb"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "central",
+    "adjective"
+   ],
+   [
+    "heating",
+    "participle"
+   ],
+   [
+    "installed",
+    "participle"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "house",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "warm",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] had"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1:]] I can't read Greek so I am having the documents translated. My nephew is helping with the translation — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I can't read Greek so I am having the documents translated. My nephew is helping with the translation — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I can't read Greek so I am having the documents translated. My nephew is helping with the translation — [[progressive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I can't read Greek so I am having the documents translated. My nephew is helping with the translation"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "read",
+    "noun (infinitive)"
+   ],
+   [
+    "Greek",
+    "noun"
+   ],
+   [
+    "so",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "documents",
+    "noun"
+   ],
+   [
+    "translated",
+    "participle"
+   ],
+   [
+    "My",
+    "pronoun"
+   ],
+   [
+    "nephew",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "helping",
+    "participle"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "translation",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] am having"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1:]] Did you have the film developed or did you develop it yourself — [[indicative, inquisitive]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Did you have the film developed or did you develop it yourself — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Did you have the film developed or did you develop it yourself — [[habitual or past, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Did you have the film developed or did you develop it yourself"
+  ],
+  "pos": [
+   [
+    "Did",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "film",
+    "noun"
+   ],
+   [
+    "developed",
+    "participle"
+   ],
+   [
+    "or",
+    "conjunction"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "develop",
+    "noun"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "yourself",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1:]] Why does he have all his shoes specially made? - He says that he has to because his feet are different sizes — [[indicative, inquisitive]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Why does he have all his shoes specially made? - He says that he has to because his feet are different sizes — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Why does he have all his shoes specially made? - He says that he has to because his feet are different sizes — [[habitual or past, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Why does he have all his shoes specially made? - He says that he has to because his feet are different sizes"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "does",
+    "verb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "shoes",
+    "noun"
+   ],
+   [
+    "specially",
+    "adverb"
+   ],
+   [
+    "made",
+    "participle"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "says",
+    "verb"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "because",
+    "conjunction"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "feet",
+    "noun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "different",
+    "adjective"
+   ],
+   [
+    "sizes",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1:]] Do you have your milk delivered or do you go to the shop for it — [[indicative, inquisitive]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Do you have your milk delivered or do you go to the shop for it — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Do you have your milk delivered or do you go to the shop for it — [[habitual or past, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Do you have your milk delivered or do you go to the shop for it"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "milk",
+    "noun"
+   ],
+   [
+    "delivered",
+    "participle"
+   ],
+   [
+    "or",
+    "conjunction"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "go",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "shop",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1:]] If you hate cleaning fish why don't you have them cleaned at the fishmonger's — [[indicative, inquisitive]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] If you hate cleaning fish why don't you have them cleaned at the fishmonger's — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] If you hate cleaning fish why don't you have them cleaned at the fishmonger's — [[habitual or past, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] If you hate cleaning fish why don't you have them cleaned at the fishmonger's"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "hate",
+    "noun"
+   ],
+   [
+    "cleaning",
+    "noun"
+   ],
+   [
+    "fish",
+    "noun"
+   ],
+   [
+    "why",
+    "adverb"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "them",
+    "pronoun"
+   ],
+   [
+    "cleaned",
+    "participle"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "fishmonger",
+    "noun"
+   ],
+   [
+    "'s",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1:]] How often do you have your brakes tested — [[indicative, inquisitive]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] How often do you have your brakes tested — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] How often do you have your brakes tested — [[habitual or past, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] How often do you have your brakes tested"
+  ],
+  "pos": [
+   [
+    "How",
+    "adverb"
+   ],
+   [
+    "often",
+    "adverb"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "brakes",
+    "noun"
+   ],
+   [
+    "tested",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1:]] I'm afraid it's rather draughty here but I am having that broken pane replaced tomorrow — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I'm afraid it's rather draughty here but I am having that broken pane replaced tomorrow — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I'm afraid it's rather draughty here but I am having that broken pane replaced tomorrow — [[prospective, arranged]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I'm afraid it's rather draughty here but I am having that broken pane replaced tomorrow"
+  ],
+  "pos": [
+   [
+    "I'm",
+    "pronoun"
+   ],
+   [
+    "afraid",
+    "adjective"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "rather",
+    "adverb"
+   ],
+   [
+    "draughty",
+    "adjective"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "broken",
+    "adjective"
+   ],
+   [
+    "pane",
+    "noun"
+   ],
+   [
+    "replaced",
+    "participle"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] am having"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1:]] Your ankle is very swollen. You'd better have it X-rayed — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Your ankle is very swollen. You'd better have it X-rayed — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Your ankle is very swollen. You'd better have it X-rayed — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Your ankle is very swollen. You'd better have it X-rayed"
+  ],
+  "pos": [
+   [
+    "Your",
+    "pronoun"
+   ],
+   [
+    "ankle",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "swollen",
+    "adjective"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "'d",
+    "verb"
+   ],
+   [
+    "better",
+    "adjective"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "X-rayed",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have it X-rayed"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1:]] Your roof is leaking, you should have it repaired — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Your roof is leaking, you should have it repaired — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Your roof is leaking, you should have it repaired — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Your roof is leaking, you should have it repaired"
+  ],
+  "pos": [
+   [
+    "Your",
+    "pronoun"
+   ],
+   [
+    "roof",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "leaking",
+    "participle"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "repaired",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have it repaired"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1:]] The trousers are too long; I must have them shortened — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The trousers are too long; I must have them shortened — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The trousers are too long; I must have them shortened — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The trousers are too long; I must have them shortened"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "trousers",
+    "noun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "too",
+    "adverb"
+   ],
+   [
+    "long",
+    "adjective"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "them",
+    "pronoun"
+   ],
+   [
+    "shortened",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have them shortened"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1:]] No one will be able to read your notes. - I know; I will have them typed — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] No one will be able to read your notes. - I know; I will have them typed — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] No one will be able to read your notes. - I know; I will have them typed — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] No one will be able to read your notes. - I know; I will have them typed"
+  ],
+  "pos": [
+   [
+    "No",
+    "adverb"
+   ],
+   [
+    "one",
+    "adjective (numerical)"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "able",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "read",
+    "noun (infinitive)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "notes",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "know",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "them",
+    "pronoun"
+   ],
+   [
+    "typed",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] will have them typed"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1:]] That's a good piano but you should have it tuned — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] That's a good piano but you should have it tuned — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] That's a good piano but you should have it tuned — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] That's a good piano but you should have it tuned"
+  ],
+  "pos": [
+   [
+    "That",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "good",
+    "adjective"
+   ],
+   [
+    "piano",
+    "noun"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "tuned",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have it tuned"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1:]] Why don't you have the document photocopied — [[indicative, inquisitive]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Why don't you have the document photocopied — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Why don't you have the document photocopied — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Why don't you have the document photocopied"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "document",
+    "noun"
+   ],
+   [
+    "photocopied",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have the document photocopied"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1:]] He didn't like the colour of the curtains so he had them dyed — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He didn't like the colour of the curtains so he had them dyed — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He didn't like the colour of the curtains so he had them dyed — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He didn't like the colour of the curtains so he had them dyed"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "colour",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "curtains",
+    "noun"
+   ],
+   [
+    "so",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "them",
+    "pronoun"
+   ],
+   [
+    "dyed",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] had them dyed"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1:]] He went to a garage to have the puncture mended — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He went to a garage to have the puncture mended — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He went to a garage to have the puncture mended — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He went to a garage to have the puncture mended"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "went",
+    "verb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "garage",
+    "noun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "puncture",
+    "noun"
+   ],
+   [
+    "mended",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have the puncture mended"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1:]] His arm was broken so he had to go to hospital to have it set — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] His arm was broken so he had to go to hospital to have it set — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] His arm was broken so he had to go to hospital to have it set — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] His arm was broken so he had to go to hospital to have it set"
+  ],
+  "pos": [
+   [
+    "His",
+    "pronoun"
+   ],
+   [
+    "arm",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "broken",
+    "adjective"
+   ],
+   [
+    "so",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "go",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "hospital",
+    "noun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "set",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have it set"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1:]] The battery is all right now. I've just had it recharged — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The battery is all right now. I've just had it recharged — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The battery is all right now. I've just had it recharged — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The battery is all right now. I've just had it recharged"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "battery",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "right",
+    "adjective"
+   ],
+   [
+    "now",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "just",
+    "adverb"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "recharged",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] had it recharged"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1:]] It's a beautiful photo. I'm going to have it enlarged — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It's a beautiful photo. I'm going to have it enlarged — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It's a beautiful photo. I'm going to have it enlarged — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It's a beautiful photo. I'm going to have it enlarged"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "beautiful",
+    "adjective"
+   ],
+   [
+    "photo",
+    "noun"
+   ],
+   [
+    "I'm",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "enlarged",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have it enlarged"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1:]] Be careful of those knives. I've just had them sharpened — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Be careful of those knives. I've just had them sharpened — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Be careful of those knives. I've just had them sharpened — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Be careful of those knives. I've just had them sharpened"
+  ],
+  "pos": [
+   [
+    "Be",
+    "verb"
+   ],
+   [
+    "careful",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "those",
+    "noun"
+   ],
+   [
+    "knives",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "just",
+    "adverb"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "them",
+    "pronoun"
+   ],
+   [
+    "sharpened",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] had them sharpened"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1:]] I have my car serviced — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I have my car serviced — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I have my car serviced — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I have my car serviced"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "car",
+    "noun"
+   ],
+   [
+    "serviced",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have my car serviced"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1:]] The tap keeps dripping so I must have it seen to — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The tap keeps dripping so I must have it seen to — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The tap keeps dripping so I must have it seen to — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The tap keeps dripping so I must have it seen to"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "tap",
+    "noun"
+   ],
+   [
+    "keeps",
+    "verb"
+   ],
+   [
+    "dripping",
+    "noun (gerund)"
+   ],
+   [
+    "so",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "seen",
+    "participle"
+   ],
+   [
+    "to",
+    "preposition"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have it seen to"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1:]] I had my watch cleaned — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I had my watch cleaned — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I had my watch cleaned — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I had my watch cleaned"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "watch",
+    "noun"
+   ],
+   [
+    "cleaned",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] had my watch cleaned"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1:]] She is having her portrait painted — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She is having her portrait painted — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She is having her portrait painted — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She is having her portrait painted"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "portrait",
+    "noun"
+   ],
+   [
+    "painted",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] is having her portrait painted"
+  ]
+ },
+ "29": {
+  "mood": [
+   "[[Clause 1:]] They had the man arrested — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They had the man arrested — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They had the man arrested — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They had the man arrested"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "man",
+    "noun"
+   ],
+   [
+    "arrested",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] had the man arrested"
+  ]
+ },
+ "30": {
+  "mood": [
+   "[[Clause 1:]] He had the car towed to a garage — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He had the car towed to a garage — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He had the car towed to a garage — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He had the car towed to a garage"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "car",
+    "noun"
+   ],
+   [
+    "towed",
+    "participle"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "garage",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] had the car towed"
+  ]
+ },
+ "31": {
+  "mood": [
+   "[[Clause 1:]] They are having a garage built — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They are having a garage built — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They are having a garage built — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They are having a garage built"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "garage",
+    "noun"
+   ],
+   [
+    "built",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] are having a garage built"
+  ]
+ },
+ "32": {
+  "mood": [
+   "[[Clause 1:]] I have my windows cleaned every month — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I have my windows cleaned every month — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I have my windows cleaned every month — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I have my windows cleaned every month"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "windows",
+    "noun"
+   ],
+   [
+    "cleaned",
+    "participle"
+   ],
+   [
+    "every",
+    "determiner"
+   ],
+   [
+    "month",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] have my windows cleaned"
+  ]
+ },
+ "33": {
+  "mood": [
+   "[[Clause 1:]] I had my eyes tested — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I had my eyes tested — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I had my eyes tested — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I had my eyes tested"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "eyes",
+    "noun"
+   ],
+   [
+    "tested",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] had my eyes tested"
+  ]
+ },
+ "34": {
+  "mood": [
+   "[[Clause 1:]] Tom is having his fortune told — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Tom is having his fortune told — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Tom is having his fortune told — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Tom is having his fortune told"
+  ],
+  "pos": [
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "fortune",
+    "noun"
+   ],
+   [
+    "told",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] is having his fortune told"
+  ]
+ },
+ "35": {
+  "mood": [
+   "[[Clause 1:]] I had the oysters opened — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I had the oysters opened — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I had the oysters opened — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I had the oysters opened"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "oysters",
+    "noun"
+   ],
+   [
+    "opened",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] had the oysters opened"
+  ]
+ },
+ "36": {
+  "mood": [
+   "[[Clause 1:]] I had my ears pierced — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I had my ears pierced — [[middle (the subject has it done to something of his by someone else)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I had my ears pierced — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I had my ears pierced"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "ears",
+    "noun"
+   ],
+   [
+    "pierced",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Pattern:]] have + object + past participle · [[Construction:]] had my ears pierced"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "house",
+   "hus"
+  ],
+  [
+   "paint",
+   "male"
+  ],
+  [
+   "that is why",
+   "derfor"
+  ],
+  [
+   "mess",
+   "rod"
+  ]
+ ],
+ "2": [
+  [
+   "hair",
+   "hår"
+  ],
+  [
+   "look",
+   "se ud"
+  ],
+  [
+   "dreadful",
+   "forfærdelig"
+  ],
+  [
+   "think",
+   "tro"
+  ],
+  [
+   "set (hair)",
+   "sætte (hår)"
+  ],
+  [
+   "tomorrow",
+   "i morgen"
+  ]
+ ],
+ "3": [
+  [
+   "attic",
+   "loft"
+  ],
+  [
+   "dark",
+   "mørk"
+  ],
+  [
+   "last year",
+   "sidste år"
+  ],
+  [
+   "skylight",
+   "ovenlysvindue"
+  ],
+  [
+   "put in",
+   "sætte i"
+  ]
+ ],
+ "4": [
+  [
+   "dead",
+   "død"
+  ],
+  [
+   "tree",
+   "træ"
+  ],
+  [
+   "dangerous",
+   "farlig"
+  ],
+  [
+   "cut down",
+   "fælde"
+  ]
+ ],
+ "5": [
+  [
+   "just",
+   "lige"
+  ],
+  [
+   "central heating",
+   "centralvarme"
+  ],
+  [
+   "install",
+   "installere"
+  ],
+  [
+   "warm",
+   "varm"
+  ]
+ ],
+ "6": [
+  [
+   "read",
+   "læse"
+  ],
+  [
+   "Greek",
+   "græsk"
+  ],
+  [
+   "document",
+   "dokument"
+  ],
+  [
+   "translate",
+   "oversætte"
+  ],
+  [
+   "nephew",
+   "nevø"
+  ],
+  [
+   "help with",
+   "hjælpe med"
+  ],
+  [
+   "translation",
+   "oversættelse"
+  ]
+ ],
+ "7": [
+  [
+   "film",
+   "film"
+  ],
+  [
+   "develop",
+   "fremkalde"
+  ],
+  [
+   "or",
+   "eller"
+  ],
+  [
+   "yourself",
+   "selv"
+  ]
+ ],
+ "8": [
+  [
+   "shoes",
+   "sko"
+  ],
+  [
+   "specially made",
+   "specialfremstillet"
+  ],
+  [
+   "has to",
+   "er nødt til"
+  ],
+  [
+   "because",
+   "fordi"
+  ],
+  [
+   "feet",
+   "fødder"
+  ],
+  [
+   "different",
+   "forskellig"
+  ],
+  [
+   "size",
+   "størrelse"
+  ]
+ ],
+ "9": [
+  [
+   "milk",
+   "mælk"
+  ],
+  [
+   "deliver",
+   "bringe ud, levere"
+  ],
+  [
+   "shop",
+   "butik"
+  ],
+  [
+   "go for",
+   "gå efter"
+  ]
+ ],
+ "10": [
+  [
+   "if",
+   "hvis"
+  ],
+  [
+   "hate",
+   "hade"
+  ],
+  [
+   "clean fish",
+   "rense fisk"
+  ],
+  [
+   "the fishmonger's",
+   "fiskehandleren"
+  ]
+ ],
+ "11": [
+  [
+   "how often",
+   "hvor tit"
+  ],
+  [
+   "brakes",
+   "bremser"
+  ],
+  [
+   "test",
+   "efterse, teste"
+  ]
+ ],
+ "12": [
+  [
+   "I'm afraid",
+   "jeg er bange for"
+  ],
+  [
+   "rather",
+   "temmelig"
+  ],
+  [
+   "draughty",
+   "det trækker"
+  ],
+  [
+   "broken",
+   "knust"
+  ],
+  [
+   "pane",
+   "rude"
+  ],
+  [
+   "replace",
+   "skifte"
+  ]
+ ],
+ "13": [
+  [
+   "ankle",
+   "ankel"
+  ],
+  [
+   "swollen",
+   "hævet"
+  ],
+  [
+   "you'd better",
+   "du må hellere"
+  ],
+  [
+   "X-ray",
+   "røntgenfotografere"
+  ]
+ ],
+ "14": [
+  [
+   "roof",
+   "tag"
+  ],
+  [
+   "leak",
+   "være utæt"
+  ],
+  [
+   "should",
+   "burde"
+  ],
+  [
+   "repair",
+   "reparere"
+  ]
+ ],
+ "15": [
+  [
+   "trousers",
+   "bukser"
+  ],
+  [
+   "too long",
+   "for lange"
+  ],
+  [
+   "shorten",
+   "lægge op, afkorte"
+  ]
+ ],
+ "16": [
+  [
+   "no one",
+   "ingen"
+  ],
+  [
+   "be able to",
+   "kunne"
+  ],
+  [
+   "notes",
+   "noter"
+  ],
+  [
+   "know",
+   "vide"
+  ],
+  [
+   "type",
+   "skrive rent (på maskine)"
+  ]
+ ],
+ "17": [
+  [
+   "piano",
+   "klaver"
+  ],
+  [
+   "tune",
+   "stemme"
+  ]
+ ],
+ "18": [
+  [
+   "document",
+   "dokument"
+  ],
+  [
+   "photocopy",
+   "kopiere, fotokopiere"
+  ]
+ ],
+ "19": [
+  [
+   "colour",
+   "farve"
+  ],
+  [
+   "curtains",
+   "gardiner"
+  ],
+  [
+   "dye",
+   "farve"
+  ]
+ ],
+ "20": [
+  [
+   "garage",
+   "værksted"
+  ],
+  [
+   "puncture",
+   "punktering"
+  ],
+  [
+   "mend",
+   "lappe, reparere"
+  ]
+ ],
+ "21": [
+  [
+   "arm",
+   "arm"
+  ],
+  [
+   "broken",
+   "brækket"
+  ],
+  [
+   "hospital",
+   "hospital"
+  ],
+  [
+   "set (a bone)",
+   "sætte på plads"
+  ]
+ ],
+ "22": [
+  [
+   "battery",
+   "batteri"
+  ],
+  [
+   "all right",
+   "i orden"
+  ],
+  [
+   "just",
+   "lige"
+  ],
+  [
+   "recharge",
+   "oplade"
+  ]
+ ],
+ "23": [
+  [
+   "beautiful",
+   "smuk"
+  ],
+  [
+   "photo",
+   "foto"
+  ],
+  [
+   "I'm going to",
+   "jeg vil, jeg skal"
+  ],
+  [
+   "enlarge",
+   "forstørre"
+  ]
+ ],
+ "24": [
+  [
+   "be careful of",
+   "pas på"
+  ],
+  [
+   "knives",
+   "knive"
+  ],
+  [
+   "knife",
+   "kniv"
+  ],
+  [
+   "sharpen",
+   "slibe"
+  ]
+ ],
+ "25": [
+  [
+   "pay",
+   "betale"
+  ],
+  [
+   "garage",
+   "værksted"
+  ],
+  [
+   "service",
+   "servicere, efterse"
+  ],
+  [
+   "car",
+   "bil"
+  ]
+ ],
+ "26": [
+  [
+   "tap",
+   "vandhane"
+  ],
+  [
+   "keep dripping",
+   "dryppe hele tiden"
+  ],
+  [
+   "send for",
+   "sende bud efter"
+  ],
+  [
+   "plumber",
+   "blikkenslager, VVS-mand"
+  ],
+  [
+   "see to",
+   "ordne"
+  ]
+ ],
+ "27": [
+  [
+   "watchmaker",
+   "urmager"
+  ],
+  [
+   "clean",
+   "rense"
+  ],
+  [
+   "watch",
+   "ur"
+  ]
+ ],
+ "28": [
+  [
+   "artist",
+   "kunstner"
+  ],
+  [
+   "paint",
+   "male"
+  ],
+  [
+   "portrait",
+   "portræt"
+  ]
+ ],
+ "29": [
+  [
+   "arrange for",
+   "sørge for"
+  ],
+  [
+   "police",
+   "politi"
+  ],
+  [
+   "arrest",
+   "arrestere"
+  ],
+  [
+   "man",
+   "mand"
+  ]
+ ],
+ "30": [
+  [
+   "lorry driver",
+   "lastbilchauffør"
+  ],
+  [
+   "tow",
+   "slæbe, bugsere"
+  ],
+  [
+   "garage",
+   "værksted"
+  ]
+ ],
+ "31": [
+  [
+   "employ",
+   "ansætte, bruge"
+  ],
+  [
+   "builder",
+   "håndværker, bygmester"
+  ],
+  [
+   "build",
+   "bygge"
+  ],
+  [
+   "garage",
+   "garage"
+  ]
+ ],
+ "32": [
+  [
+   "window cleaner",
+   "vinduespudser"
+  ],
+  [
+   "clean windows",
+   "pudse vinduer"
+  ],
+  [
+   "every month",
+   "hver måned"
+  ]
+ ],
+ "33": [
+  [
+   "oculist",
+   "øjenlæge"
+  ],
+  [
+   "test",
+   "undersøge, teste"
+  ],
+  [
+   "eyes",
+   "øjne"
+  ]
+ ],
+ "34": [
+  [
+   "old",
+   "gammel"
+  ],
+  [
+   "fortune teller",
+   "spåkone"
+  ],
+  [
+   "tell someone's fortune",
+   "spå en"
+  ]
+ ],
+ "35": [
+  [
+   "ask",
+   "bede"
+  ],
+  [
+   "fishmonger",
+   "fiskehandler"
+  ],
+  [
+   "open",
+   "åbne"
+  ],
+  [
+   "oyster",
+   "østers"
+  ]
+ ],
+ "36": [
+  [
+   "jeweller",
+   "guldsmed"
+  ],
+  [
+   "pierce",
+   "lave hul i, gennembore"
+  ],
+  [
+   "ears",
+   "ører"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "få + object + past participle: Jeg får klippet håret / får håret klippet.",
+        "Someone else does it for the subject.",
+        "The past participle (malet, repareret), never the infinitive."
+      ] : [
+        "have + object + past participle: I have my hair cut.",
+        "Someone else does it for the subject.",
+        "have is an ordinary verb here: do/does/did in questions and negatives; continuous possible."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>have something done</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>have something done</h1>
+<p class="sub">The causative: I cut my hair / I have my hair cut. Jeg klipper mit hår / Jeg får klippet mit hår.</p>
+
+<h2>1. Who does it?</h2>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">I cut my hair every month.</span></h3>
+    <p class="ex">I do it myself. I hold the scissors.</p>
+    <p class="ex">Jeg klipper mit hår hver måned.</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">I have my hair cut every month.</span></h3>
+    <p class="ex">Someone else (a hairdresser) does it, because I arrange it or pay for it. The result is for me.</p>
+    <p class="ex">Jeg får klippet mit hår hver måned.</p>
+  </div>
+</div>
+<p>The subject is not the one who does the action, and the one who does it is usually not mentioned. The subject causes it to be done, and it is done to something of the subject's: my hair, my car, my house.</p>
+
+<h2>2. The form</h2>
+<table>
+  <tr><th>have</th><th>+ object</th><th>+ past participle</th></tr>
+  <tr><td>I have</td><td>my car</td><td>serviced.</td></tr>
+  <tr><td>She is having</td><td>her portrait</td><td>painted.</td></tr>
+  <tr><td>We have just had</td><td>central heating</td><td>installed.</td></tr>
+</table>
+<p>"have" is an ordinary verb here. It can be in any tense, it takes do/does/did in questions and negatives, and it can be continuous:</p>
+<table>
+  <tr><td>Now / future arrangement</td><td>I am having my house painted. I am having it cut down tomorrow.</td></tr>
+  <tr><td>Habit</td><td>How often do you have your brakes tested?</td></tr>
+  <tr><td>Past</td><td>Did you have the film developed? We had a skylight put in.</td></tr>
+  <tr><td>Perfect</td><td>I've just had it recharged.</td></tr>
+</table>
+
+<div class="note"><b>Word order changes the meaning.</b> "I had my watch cleaned" = someone cleaned it for me. "I had cleaned my watch" = the past perfect: I cleaned it myself, before something else. "get" can replace "have" (I got my watch cleaned), but it is more colloquial.</div>
+
+<h2>3. Danish: få + participle</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>I have my hair cut.</td><td>Jeg får klippet mit hår. / Jeg får mit hår klippet.</td></tr>
+  <tr><td>I'm having it cut down tomorrow.</td><td>Jeg får det fældet i morgen.</td></tr>
+  <tr><td>I've just had it recharged.</td><td>Jeg har lige fået det opladet.</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> The construction is the same in both languages: English have = Danish få. Use the past participle (malet, repareret, cut, repaired), never the infinitive. With a pronoun, the pronoun comes first: få det repareret, have it repaired.</div>
+
+<h2>4. Diathesis</h2>
+<p>The energy goes out from the subject (the subject arranges it) and comes back to the subject (it is done to the subject's hair, car or house). So the diathesis is middle, even though someone else carries out the action.</p>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    if (!b.querySelector('iframe')) {
+      var f = document.createElement('iframe');
+      f.title = 'Theory: have something done';
+      f.srcdoc = document.getElementById('theorySrc').textContent;
+      b.appendChild(f);
+    }
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "I ___ my house painted. That is why there is all this mess.", "full": "I am having my house painted. That is why there is all this mess.", "opts": [["am having", "have", "had"]], "ok": [[0]], "why": ["[[(a) am having:]] have + object + past participle, happening now: am/is/are having it done."]}, "2": {"gap": "My hair looks dreadful; I think I ___ it set tomorrow.", "full": "My hair looks dreadful; I think I will have it set tomorrow.", "opts": [["will have", "had", "have had"]], "ok": [[0]], "why": ["[[(a) will have:]] A decision made now (I think ...): will have it done."]}, "3": {"gap": "The attic was dark so last year we ___ a skylight put in.", "full": "The attic was dark so last year we had a skylight put in.", "opts": [["had", "have", "were having"]], "ok": [[0]], "why": ["[[(a) had:]] The past: had it done."]}, "4": {"gap": "That dead tree is dangerous. I ___ it cut down tomorrow.", "full": "That dead tree is dangerous. I am having it cut down tomorrow.", "opts": [["am having", "had", "have had"]], "ok": [[0]], "why": ["[[(a) am having:]] A future arrangement: am/is/are having it done."]}, "5": {"gap": "We ___ just ___ central heating installed. The house is warm!", "full": "We have just had central heating installed. The house is warm!", "opts": [["have", "had", "are"], ["had", "have", "having"]], "ok": [[0], [0]], "why": ["[[(a) have:]] The present perfect with \"just\": have just had it done.", "[[(b) had:]] The present perfect with \"just\": have just had it done."]}, "6": {"gap": "I can't read Greek so I ___ the documents translated. My nephew is helping with the translation.", "full": "I can't read Greek so I am having the documents translated. My nephew is helping with the translation.", "opts": [["am having", "had", "have had"]], "ok": [[0]], "why": ["[[(a) am having:]] have + object + past participle, happening now: am/is/are having it done."]}, "7": {"gap": "___ you ___ the film developed or did you develop it yourself?", "full": "Did you have the film developed or did you develop it yourself?", "opts": [["Did", "Have", "Were"], ["have", "had", "having"]], "ok": [[0], [0]], "why": ["[[(a) Did:]] \"have\" here is an ordinary verb, so questions and negatives take do/does/did: Did you have ...? Why does he have ...?", "[[(b) have:]] After do/does/did the base form \"have\", then the object and the past participle."]}, "8": {"gap": "Why ___ he ___ all his shoes specially made? - He says that he has to because his feet are different sizes.", "full": "Why does he have all his shoes specially made? - He says that he has to because his feet are different sizes.", "opts": [["does", "is", "has"], ["have", "having", "had"]], "ok": [[0], [0]], "why": ["[[(a) does:]] \"have\" here is an ordinary verb, so questions and negatives take do/does/did: Did you have ...? Why does he have ...?", "[[(b) have:]] After do/does/did the base form \"have\", then the object and the past participle."]}, "9": {"gap": "___ you ___ your milk delivered or do you go to the shop for it?", "full": "Do you have your milk delivered or do you go to the shop for it?", "opts": [["Do", "Are", "Have"], ["have", "having", "had"]], "ok": [[0], [0]], "why": ["[[(a) Do:]] \"have\" here is an ordinary verb, so questions and negatives take do/does/did: Did you have ...? Why does he have ...?", "[[(b) have:]] After do/does/did the base form \"have\", then the object and the past participle."]}, "10": {"gap": "If you hate cleaning fish why ___ you ___ them cleaned at the fishmonger's?", "full": "If you hate cleaning fish why don't you have them cleaned at the fishmonger's?", "opts": [["don't", "aren't", "haven't"], ["have", "having", "had"]], "ok": [[0], [0]], "why": ["[[(a) don't:]] \"have\" here is an ordinary verb, so questions and negatives take do/does/did: Did you have ...? Why does he have ...?", "[[(b) have:]] After do/does/did the base form \"have\", then the object and the past participle."]}, "11": {"gap": "How often ___ you ___ your brakes tested?", "full": "How often do you have your brakes tested?", "opts": [["do", "are", "have"], ["have", "having", "had"]], "ok": [[0], [0]], "why": ["[[(a) do:]] \"have\" here is an ordinary verb, so questions and negatives take do/does/did: Did you have ...? Why does he have ...?", "[[(b) have:]] After do/does/did the base form \"have\", then the object and the past participle."]}, "12": {"gap": "I'm afraid it's rather draughty here but I ___ that broken pane replaced tomorrow.", "full": "I'm afraid it's rather draughty here but I am having that broken pane replaced tomorrow.", "opts": [["am having", "had", "have"]], "ok": [[0]], "why": ["[[(a) am having:]] A future arrangement: am/is/are having it done."]}, "13": {"gap": "Your ankle is very swollen. You'd better ___.", "full": "Your ankle is very swollen. You'd better have it X-rayed.", "opts": [["have it X-rayed", "have X-rayed it", "have it X-ray"]], "ok": [[0]], "why": ["[[(a) have it X-rayed:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "14": {"gap": "Your roof is leaking, you should ___.", "full": "Your roof is leaking, you should have it repaired.", "opts": [["have it repaired", "have repaired it", "have it repair"]], "ok": [[0]], "why": ["[[(a) have it repaired:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "15": {"gap": "The trousers are too long; I must ___.", "full": "The trousers are too long; I must have them shortened.", "opts": [["have them shortened", "have shortened them", "have them shorten"]], "ok": [[0]], "why": ["[[(a) have them shortened:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "16": {"gap": "No one will be able to read your notes. - I know; I ___.", "full": "No one will be able to read your notes. - I know; I will have them typed.", "opts": [["will have them typed", "will have typed them", "will have them type"]], "ok": [[0]], "why": ["[[(a) will have them typed:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "17": {"gap": "That's a good piano but you should ___.", "full": "That's a good piano but you should have it tuned.", "opts": [["have it tuned", "have tuned it", "have it tune"]], "ok": [[0]], "why": ["[[(a) have it tuned:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "18": {"gap": "Why don't you ___?", "full": "Why don't you have the document photocopied?", "opts": [["have the document photocopied", "have photocopied the document", "have the document photocopy"]], "ok": [[0]], "why": ["[[(a) have the document photocopied:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "19": {"gap": "He didn't like the colour of the curtains so he ___.", "full": "He didn't like the colour of the curtains so he had them dyed.", "opts": [["had them dyed", "had dyed them", "had them dye"]], "ok": [[0]], "why": ["[[(a) had them dyed:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "20": {"gap": "He went to a garage to ___.", "full": "He went to a garage to have the puncture mended.", "opts": [["have the puncture mended", "have mended the puncture", "have the puncture mend"]], "ok": [[0]], "why": ["[[(a) have the puncture mended:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "21": {"gap": "His arm was broken so he had to go to hospital to ___.", "full": "His arm was broken so he had to go to hospital to have it set.", "opts": [["have it set", "have set it", "have it to set"]], "ok": [[0]], "why": ["[[(a) have it set:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "22": {"gap": "The battery is all right now. I've just ___.", "full": "The battery is all right now. I've just had it recharged.", "opts": [["had it recharged", "had recharged it", "had it recharge"]], "ok": [[0]], "why": ["[[(a) had it recharged:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "23": {"gap": "It's a beautiful photo. I'm going to ___.", "full": "It's a beautiful photo. I'm going to have it enlarged.", "opts": [["have it enlarged", "have enlarged it", "have it enlarge"]], "ok": [[0]], "why": ["[[(a) have it enlarged:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "24": {"gap": "Be careful of those knives. I've just ___.", "full": "Be careful of those knives. I've just had them sharpened.", "opts": [["had them sharpened", "had sharpened them", "had them sharpen"]], "ok": [[0]], "why": ["[[(a) had them sharpened:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "25": {"gap": "I pay a garage to service my car. → I ___.", "full": "I pay a garage to service my car. → I have my car serviced.", "opts": [["have my car serviced", "have serviced my car", "have my car service"]], "ok": [[0]], "why": ["[[(a) have my car serviced:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "26": {"gap": "The tap keeps dripping so I must send for a plumber to see to it. → The tap keeps dripping so I must ___.", "full": "The tap keeps dripping so I must send for a plumber to see to it. → The tap keeps dripping so I must have it seen to.", "opts": [["have it seen to", "have seen to it", "have it see to"]], "ok": [[0]], "why": ["[[(a) have it seen to:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "27": {"gap": "I paid a watchmaker to clean my watch. → I ___.", "full": "I paid a watchmaker to clean my watch. → I had my watch cleaned.", "opts": [["had my watch cleaned", "had cleaned my watch", "had my watch clean"]], "ok": [[0]], "why": ["[[(a) had my watch cleaned:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "28": {"gap": "An artist is painting her portrait. → She ___.", "full": "An artist is painting her portrait. → She is having her portrait painted.", "opts": [["is having her portrait painted", "has painted her portrait", "is having her portrait paint"]], "ok": [[0]], "why": ["[[(a) is having her portrait painted:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "29": {"gap": "They arranged for the police to arrest the man. → They ___.", "full": "They arranged for the police to arrest the man. → They had the man arrested.", "opts": [["had the man arrested", "had arrested the man", "had the man arrest"]], "ok": [[0]], "why": ["[[(a) had the man arrested:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "30": {"gap": "He paid a lorry driver to tow the car to a garage. → He ___ to a garage.", "full": "He paid a lorry driver to tow the car to a garage. → He had the car towed to a garage.", "opts": [["had the car towed", "had towed the car", "had the car tow"]], "ok": [[0]], "why": ["[[(a) had the car towed:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "31": {"gap": "They are employing builders to build a garage. → They ___.", "full": "They are employing builders to build a garage. → They are having a garage built.", "opts": [["are having a garage built", "are having built a garage", "are having a garage build"]], "ok": [[0]], "why": ["[[(a) are having a garage built:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "32": {"gap": "I pay a window cleaner to clean my windows every month. → I ___ every month.", "full": "I pay a window cleaner to clean my windows every month. → I have my windows cleaned every month.", "opts": [["have my windows cleaned", "have cleaned my windows", "have my windows clean"]], "ok": [[0]], "why": ["[[(a) have my windows cleaned:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "33": {"gap": "I went to an oculist and he tested my eyes for me. → I ___.", "full": "I went to an oculist and he tested my eyes for me. → I had my eyes tested.", "opts": [["had my eyes tested", "had tested my eyes", "had my eyes test"]], "ok": [[0]], "why": ["[[(a) had my eyes tested:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "34": {"gap": "The old gypsy is telling Tom's fortune. → Tom ___.", "full": "The old gypsy is telling Tom's fortune. → Tom is having his fortune told.", "opts": [["is having his fortune told", "has told his fortune", "is having his fortune tell"]], "ok": [[0]], "why": ["[[(a) is having his fortune told:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "35": {"gap": "I asked the fishmonger to open the oysters for me. → I ___.", "full": "I asked the fishmonger to open the oysters for me. → I had the oysters opened.", "opts": [["had the oysters opened", "had opened the oysters", "had the oysters open"]], "ok": [[0]], "why": ["[[(a) had the oysters opened:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}, "36": {"gap": "I went to a jeweller and he pierced my ears for me. → I ___.", "full": "I went to a jeweller and he pierced my ears for me. → I had my ears pierced.", "opts": [["had my ears pierced", "had pierced my ears", "had my ears pierce"]], "ok": [[0]], "why": ["[[(a) had my ears pierced:]] Word order: have + OBJECT + PAST PARTICIPLE. \"have repaired it\" is the perfect tense (you did it yourself), and the base form (repair) is wrong after the object."]}}, "da": {"1": {"gap": "Jeg ___ mit hus malet. Derfor er der alt det rod.", "full": "Jeg er ved at få mit hus malet. Derfor er der alt det rod.", "opts": [["er ved at få", "fik", "har fået"]], "ok": [[0]], "why": ["[[(a) er ved at få:]] Danish has the same construction: få + object + past participle. In progress now: er ved at få ... malet."]}, "2": {"gap": "Mit hår ser forfærdeligt ud; jeg tror, jeg ___ det sat i morgen.", "full": "Mit hår ser forfærdeligt ud; jeg tror, jeg får det sat i morgen.", "opts": [["får", "fik", "har fået"]], "ok": [[0]], "why": ["[[(a) får:]] få + object + past participle. Present tense + time word (i morgen) = future."]}, "3": {"gap": "Loftet var mørkt, så sidste år ___ sat et ovenlysvindue i.", "full": "Loftet var mørkt, så sidste år fik vi sat et ovenlysvindue i.", "opts": [["fik vi", "vi fik", "får vi"]], "ok": [[0]], "why": ["[[(a) fik vi:]] The sentence starts with \"sidste år\", so the verb comes before the subject: fik vi."]}, "4": {"gap": "Det døde træ er farligt. Jeg ___ det fældet i morgen.", "full": "Det døde træ er farligt. Jeg får det fældet i morgen.", "opts": [["får", "fik", "har fået"]], "ok": [[0]], "why": ["[[(a) får:]] få + object + past participle. Present tense + time word (i morgen) = future."]}, "5": {"gap": "Vi ___ installeret centralvarme. Huset er varmt!", "full": "Vi har lige fået installeret centralvarme. Huset er varmt!", "opts": [["har lige fået", "fik lige", "får lige"]], "ok": [[0]], "why": ["[[(a) har lige fået:]] få + object + past participle. Perfect: har (lige) fået."]}, "6": {"gap": "Jeg kan ikke læse græsk, så jeg ___ dokumenterne oversat. Min nevø hjælper med oversættelsen.", "full": "Jeg kan ikke læse græsk, så jeg får dokumenterne oversat. Min nevø hjælper med oversættelsen.", "opts": [["får", "fik", "har fået"]], "ok": [[0]], "why": ["[[(a) får:]] få + object + past participle. Present tense + time word (i morgen) = future."]}, "7": {"gap": "___ filmen fremkaldt, eller fremkaldte du den selv?", "full": "Fik du filmen fremkaldt, eller fremkaldte du den selv?", "opts": [["Fik du", "Du fik", "Får du"]], "ok": [[0]], "why": ["[[(a) Fik du:]] Question: the verb (får/fik) first, then the subject."]}, "8": {"gap": "Hvorfor ___ alle sine sko specialfremstillet? - Han siger, at det er han nødt til, fordi hans fødder har forskellig størrelse.", "full": "Hvorfor får han alle sine sko specialfremstillet? - Han siger, at det er han nødt til, fordi hans fødder har forskellig størrelse.", "opts": [["får han", "han får", "fik han"]], "ok": [[0]], "why": ["[[(a) får han:]] Question: the verb (får/fik) first, then the subject."]}, "9": {"gap": "___ mælken bragt, eller går du selv i butikken efter den?", "full": "Får du mælken bragt, eller går du selv i butikken efter den?", "opts": [["Får du", "Du får", "Fik du"]], "ok": [[0]], "why": ["[[(a) Får du:]] Question: the verb (får/fik) first, then the subject."]}, "10": {"gap": "Hvis du hader at rense fisk, hvorfor ___ renset hos fiskehandleren?", "full": "Hvis du hader at rense fisk, hvorfor får du dem så ikke renset hos fiskehandleren?", "opts": [["får du dem så ikke", "du får dem så ikke", "får du ikke dem så"]], "ok": [[0]], "why": ["[[(a) får du dem så ikke:]] A short pronoun (dem) comes before \"så ikke\": hvorfor får du dem så ikke renset?"]}, "11": {"gap": "Hvor tit ___ dine bremser efterset?", "full": "Hvor tit får du dine bremser efterset?", "opts": [["får du", "du får", "fik du"]], "ok": [[0]], "why": ["[[(a) får du:]] Question: the verb (får/fik) first, then the subject."]}, "12": {"gap": "Jeg er bange for, at det trækker her, men jeg ___ den knuste rude skiftet i morgen.", "full": "Jeg er bange for, at det trækker her, men jeg får den knuste rude skiftet i morgen.", "opts": [["får", "fik", "har fået"]], "ok": [[0]], "why": ["[[(a) får:]] få + object + past participle. Present tense + time word (i morgen) = future."]}, "13": {"gap": "Din ankel er meget hævet. Du må hellere ___.", "full": "Din ankel er meget hævet. Du må hellere få den røntgenfotograferet.", "opts": [["få den røntgenfotograferet", "få den røntgenfotografere", "få den at røntgenfotografere"]], "ok": [[0]], "why": ["[[(a) få den røntgenfotograferet:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "14": {"gap": "Dit tag er utæt; du burde ___.", "full": "Dit tag er utæt; du burde få det repareret.", "opts": [["få det repareret", "få det reparere", "få det at reparere"]], "ok": [[0]], "why": ["[[(a) få det repareret:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "15": {"gap": "Bukserne er for lange; jeg må ___.", "full": "Bukserne er for lange; jeg må få dem lagt op.", "opts": [["få dem lagt op", "få dem lægge op", "få dem at lægge op"]], "ok": [[0]], "why": ["[[(a) få dem lagt op:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "16": {"gap": "Ingen vil kunne læse dine noter. - Det ved jeg; jeg ___.", "full": "Ingen vil kunne læse dine noter. - Det ved jeg; jeg får dem skrevet rent.", "opts": [["får dem skrevet rent", "får dem skrive rent", "får dem at skrive rent"]], "ok": [[0]], "why": ["[[(a) får dem skrevet rent:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "17": {"gap": "Det er et godt klaver, men du burde ___.", "full": "Det er et godt klaver, men du burde få det stemt.", "opts": [["få det stemt", "få det stemme", "få det at stemme"]], "ok": [[0]], "why": ["[[(a) få det stemt:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "18": {"gap": "Hvorfor ___?", "full": "Hvorfor får du ikke dokumentet kopieret?", "opts": [["får du ikke dokumentet kopieret", "får du ikke dokumentet kopiere", "får du ikke dokumentet at kopiere"]], "ok": [[0]], "why": ["[[(a) får du ikke dokumentet kopieret:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "19": {"gap": "Han kunne ikke lide farven på gardinerne, så han ___.", "full": "Han kunne ikke lide farven på gardinerne, så han fik dem farvet.", "opts": [["fik dem farvet", "fik dem farve", "fik dem at farve"]], "ok": [[0]], "why": ["[[(a) fik dem farvet:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "20": {"gap": "Han tog på et værksted for at ___.", "full": "Han tog på et værksted for at få punkteringen lappet.", "opts": [["få punkteringen lappet", "få punkteringen lappe", "få punkteringen at lappe"]], "ok": [[0]], "why": ["[[(a) få punkteringen lappet:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "21": {"gap": "Hans arm var brækket, så han måtte på hospitalet for at ___.", "full": "Hans arm var brækket, så han måtte på hospitalet for at få den sat på plads.", "opts": [["få den sat på plads", "få den sætte på plads", "få den at sætte på plads"]], "ok": [[0]], "why": ["[[(a) få den sat på plads:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "22": {"gap": "Batteriet er i orden nu. Jeg har lige ___.", "full": "Batteriet er i orden nu. Jeg har lige fået det opladet.", "opts": [["fået det opladet", "fået det oplade", "fået det at oplade"]], "ok": [[0]], "why": ["[[(a) fået det opladet:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "23": {"gap": "Det er et smukt foto. Jeg vil ___.", "full": "Det er et smukt foto. Jeg vil få det forstørret.", "opts": [["få det forstørret", "få det forstørre", "få det at forstørre"]], "ok": [[0]], "why": ["[[(a) få det forstørret:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "24": {"gap": "Pas på de knive. Jeg har lige ___.", "full": "Pas på de knive. Jeg har lige fået dem slebet.", "opts": [["fået dem slebet", "fået dem slibe", "fået dem at slibe"]], "ok": [[0]], "why": ["[[(a) fået dem slebet:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "25": {"gap": "Jeg betaler et værksted for at servicere min bil. → Jeg ___.", "full": "Jeg betaler et værksted for at servicere min bil. → Jeg får min bil serviceret.", "opts": [["får min bil serviceret", "får min bil servicere", "får servicere min bil"]], "ok": [[0]], "why": ["[[(a) får min bil serviceret:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "26": {"gap": "Hanen drypper hele tiden, så jeg må sende bud efter en blikkenslager, der kan ordne den. → Hanen drypper hele tiden, så jeg må ___.", "full": "Hanen drypper hele tiden, så jeg må sende bud efter en blikkenslager, der kan ordne den. → Hanen drypper hele tiden, så jeg må få den ordnet.", "opts": [["få den ordnet", "få den ordne", "få ordne den"]], "ok": [[0]], "why": ["[[(a) få den ordnet:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "27": {"gap": "Jeg betalte en urmager for at rense mit ur. → Jeg ___.", "full": "Jeg betalte en urmager for at rense mit ur. → Jeg fik mit ur renset.", "opts": [["fik mit ur renset", "fik mit ur rense", "fik rense mit ur"]], "ok": [[0]], "why": ["[[(a) fik mit ur renset:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "28": {"gap": "En kunstner maler hendes portræt. → Hun ___.", "full": "En kunstner maler hendes portræt. → Hun får sit portræt malet.", "opts": [["får sit portræt malet", "får sit portræt male", "får male sit portræt"]], "ok": [[0]], "why": ["[[(a) får sit portræt malet:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "29": {"gap": "De sørgede for, at politiet arresterede manden. → De ___.", "full": "De sørgede for, at politiet arresterede manden. → De fik manden arresteret.", "opts": [["fik manden arresteret", "fik manden arrestere", "fik arrestere manden"]], "ok": [[0]], "why": ["[[(a) fik manden arresteret:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "30": {"gap": "Han betalte en lastbilchauffør for at slæbe bilen til et værksted. → Han ___ til et værksted.", "full": "Han betalte en lastbilchauffør for at slæbe bilen til et værksted. → Han fik bilen slæbt til et værksted.", "opts": [["fik bilen slæbt", "fik bilen slæbe", "fik slæbe bilen"]], "ok": [[0]], "why": ["[[(a) fik bilen slæbt:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "31": {"gap": "De lader nogle håndværkere bygge en garage. → De ___.", "full": "De lader nogle håndværkere bygge en garage. → De får bygget en garage.", "opts": [["får bygget en garage", "får en garage bygget", "får bygge en garage"]], "ok": [[0, 1]], "why": ["[[(a) får bygget en garage / får en garage bygget:]] Both orders are right in Danish with a noun: får bygget en garage / får en garage bygget."]}, "32": {"gap": "Jeg betaler en vinduespudser for at pudse mine vinduer hver måned. → Jeg ___ hver måned.", "full": "Jeg betaler en vinduespudser for at pudse mine vinduer hver måned. → Jeg får mine vinduer pudset hver måned.", "opts": [["får mine vinduer pudset", "får mine vinduer pudse", "får pudse mine vinduer"]], "ok": [[0]], "why": ["[[(a) får mine vinduer pudset:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "33": {"gap": "Jeg gik til en øjenlæge, og han undersøgte mine øjne. → Jeg ___.", "full": "Jeg gik til en øjenlæge, og han undersøgte mine øjne. → Jeg fik mine øjne undersøgt.", "opts": [["fik mine øjne undersøgt", "fik mine øjne undersøge", "fik undersøge mine øjne"]], "ok": [[0]], "why": ["[[(a) fik mine øjne undersøgt:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "34": {"gap": "Den gamle spåkone spår Tom. → Tom ___.", "full": "Den gamle spåkone spår Tom. → Tom får sin fremtid spået.", "opts": [["får sin fremtid spået", "får sin fremtid spå", "får spå sin fremtid"]], "ok": [[0]], "why": ["[[(a) får sin fremtid spået:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "35": {"gap": "Jeg bad fiskehandleren om at åbne østersene for mig. → Jeg ___.", "full": "Jeg bad fiskehandleren om at åbne østersene for mig. → Jeg fik østersene åbnet.", "opts": [["fik østersene åbnet", "fik østersene åbne", "fik åbne østersene"]], "ok": [[0]], "why": ["[[(a) fik østersene åbnet:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}, "36": {"gap": "Jeg gik til en guldsmed, og han lavede huller i mine ører. → Jeg ___.", "full": "Jeg gik til en guldsmed, og han lavede huller i mine ører. → Jeg fik huller lavet i ørerne.", "opts": [["fik huller lavet i ørerne", "fik huller lave i ørerne", "fik lave huller i ørerne"]], "ok": [[0]], "why": ["[[(a) fik huller lavet i ørerne:]] få + object + PAST PARTICIPLE (repareret, malet, stemt), never the infinitive."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdef'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdef'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+</body>
+</html>
