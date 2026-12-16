@@ -135,6 +135,11 @@
   .instrbox .s { cursor: pointer; }
   .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
   .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
 </style>
 </head>
 <body>
@@ -149,7 +154,7 @@
 <div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
   <h1><span class="s" data-da="For eller fordi?" data-gap="For eller fordi?">For or fordi?</span></h1>
 
-  <div class="instrbox"><span class="s" data-da="Vælg for eller fordi." data-gap="Vælg for eller fordi.">Exercise. Choose for or fordi.</span></div>
+  <div class="instrbox"><span class="s" data-da="Øvelse 1. Vælg for eller fordi." data-gap="Øvelse. Vælg for eller fordi.">Exercise. Choose for or fordi.</span></div>
 
   <p class="item"><span class="s" data-k="1" data-gap="Det må have regnet i nat, ___ gaden er våd." data-da="Det må have regnet i nat, for gaden er våd." data-ans="for">It must have rained last night, because the street is wet.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
   <p class="item"><span class="s" data-k="2" data-gap="Isen smeltede, ___ solen skinnede hele dagen." data-da="Isen smeltede, fordi solen skinnede hele dagen." data-ans="fordi">The ice melted because the sun shone all day.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
@@ -173,7 +178,7 @@
   <p class="item"><span class="s" data-k="20" data-gap="Telefonen gik død, ___ batteriet var fladt." data-da="Telefonen gik død, fordi batteriet var fladt." data-ans="fordi">The phone died because the battery was flat.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span></p>
   <hr>
   <h1><span class="s" data-da="Fra Folketinget" data-gap="Fra Folketinget">From the Danish Parliament</span></h1>
-  <div class="instrbox"><span class="s" data-da="Autentiske sætninger fra Folketinget. Vælg for eller fordi." data-gap="Autentiske sætninger fra Folketinget. Vælg for eller fordi.">Exercise 2. Authentic sentences from the Danish Parliament. Choose for or fordi.</span></div>
+  <div class="instrbox"><span class="s" data-da="Øvelse 2. Autentiske sætninger fra Folketinget. Vælg for eller fordi." data-gap="Øvelse 2. Autentiske sætninger fra Folketinget. Vælg for eller fordi.">Exercise 2. Authentic sentences from the Danish Parliament. Choose for or fordi.</span></div>
   <p class="item"><span class="s" data-k="21" data-gap="Mere retvisende ville det nok være at sige frarivning, ___ det er det, der foregår." data-da="Mere retvisende ville det nok være at sige frarivning, for det er det, der foregår." data-ans="for">It would probably be more accurate to say &quot;frarivning&quot; (tearing away), because that is what is going on.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 4.2.2025, kl. 13:28 · Carl Valentin (SF)</span></p>
   <p class="item"><span class="s" data-k="22" data-gap="Lige nu vil vi opleve forsinkelser, ___ vi simpelt hen ikke producerer hurtigt nok." data-da="Lige nu vil vi opleve forsinkelser, fordi vi simpelt hen ikke producerer hurtigt nok." data-ans="fordi">Right now we will experience delays because we simply do not produce fast enough.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 18.2.2025, kl. 13:48 · Mette Frederiksen (statsminister)</span></p>
   <p class="item"><span class="s" data-k="23" data-gap="Det synes jeg at vi skal holde fast i, ___ det er et helt grundlæggende princip i dansk strafferet." data-da="Det synes jeg at vi skal holde fast i, for det er et helt grundlæggende princip i dansk strafferet." data-ans="for">I think we should hold on to that, because it is a completely fundamental principle in Danish criminal law.</span><span class="ch"><button data-w="for">for</button><button data-w="fordi">fordi</button></span><span class="src">Folketinget (Folketingstidende), 8.1.2025, kl. 13:16 · Peter Hummelgaard (justitsminister)</span></p>
@@ -212,6 +217,7 @@
 <div class="gbar">
   <div class="row"><button onclick="setAll(false)" title="All English" aria-label="All English"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="All Danish" aria-label="All Danish"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
   <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
   <button class="whyBtn" onclick="showG('why')">For / fordi?</button>
   <button onclick="showG('mood')">Mood</button>
   <button onclick="showG('diath')">Diathesis</button>
@@ -6015,6 +6021,308 @@ var GRAM = {
   // start in Danish, with the gaps showing
   spans.forEach(function (el) { show(el, true); });
   updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>"For" and "fordi" in Danish: why "for" and not "fordi"</title>
+<style>
+  :root {
+    --ink: #1d1d1f;
+    --muted: #5f6368;
+    --line: #dcdcdc;
+    --paper: #fbfaf7;
+    --for: #8a3b12;
+    --for-bg: #fbeee6;
+    --fordi: #1f4e79;
+    --fordi-bg: #e8f0f8;
+    --note-bg: #f3f1ea;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.4rem; margin: 48px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1.1rem; margin: 0 0 8px; }
+  p { margin: 0 0 12px; }
+  .sub { color: var(--muted); margin-bottom: 32px; }
+  .for { color: var(--for); font-weight: bold; }
+  .fordi { color: var(--fordi); font-weight: bold; }
+  .principle {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0;
+  }
+  .box { padding: 16px 18px; border-radius: 6px; }
+  .box.for-box { background: var(--for-bg); border-left: 4px solid var(--for); }
+  .box.fordi-box { background: var(--fordi-bg); border-left: 4px solid var(--fordi); }
+  .box p:last-child { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { background: #efede6; font-weight: bold; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    padding: 20px 22px; margin: 20px 0;
+  }
+  .card .num {
+    display: inline-block; min-width: 28px; height: 28px; line-height: 28px;
+    text-align: center; border-radius: 50%; background: var(--for); color: #fff;
+    font-size: 0.9rem; margin-right: 8px;
+  }
+  .card.fordi-card .num { background: var(--fordi); }
+  .da { font-style: italic; margin: 6px 0 2px; }
+  .en { color: var(--muted); margin-bottom: 14px; }
+  .label { font-weight: bold; display: block; margin-top: 12px; }
+  .wo { font-family: "Courier New", monospace; font-size: 0.92rem; background: var(--note-bg); padding: 1px 5px; border-radius: 3px; }
+  .note { background: var(--note-bg); padding: 14px 18px; border-radius: 6px; margin: 16px 0; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 640px) { .principle { grid-template-columns: 1fr; } }
+  @media print {
+    body { background: #fff; font-size: 12pt; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>"For" and "fordi" in Danish</h1>
+<p class="sub">Why the speaker says "for" and not "fordi": an analysis of ten sentences</p>
+
+<h2>1. The principle</h2>
+
+<p>English uses "because" for two different concepts. Danish keeps them apart with two different words. The concepts are grammar, so they are the same in every language. Only the words differ, and that is paragrammar.</p>
+
+<div class="principle">
+  <div class="box for-box">
+    <h3><span class="for">for</span> = grounds for saying it</h3>
+    <p>The "for" clause gives the speaker's grounds for saying the other clause: a claim, a refusal, a request, a defence or a question. It is addressed to the listener. It answers the question "why should I accept what you are saying?"</p>
+  </div>
+  <div class="box fordi-box">
+    <h3><span class="fordi">fordi</span> = cause of the occurrence</h3>
+    <p>The "fordi" clause gives the cause of the occurrence in the other clause. It is about the world, not about the act of speaking. It answers the question "why did this happen?"</p>
+  </div>
+</div>
+
+<p>So, to understand the choice, first ask what the first clause <b>expresses</b>. If it is a speech act aimed at the listener (a claim, a refusal, a request, a defence, a question), the speaker backs it up with "for". If it reports an occurrence whose cause is being given, the speaker uses "fordi".</p>
+
+<p>The relation between the clauses therefore differs:</p>
+<ul>
+  <li><span class="for">for</span>: a <b>justificatory</b> relation. The clause joins the act of speaking, which is often only implied ("I say this", "I ask this").</li>
+  <li><span class="fordi">fordi</span>: a <b>causal</b> relation. The clause joins the occurrence itself.</li>
+</ul>
+
+<h2>2. Three tests</h2>
+
+<table>
+  <tr><th>Test</th><th><span class="for">for</span></th><th><span class="fordi">fordi</span></th></tr>
+  <tr>
+    <td>Focus with "kun" or "ikke ... men"</td>
+    <td>Impossible: "kun for" does not work. A reason for speaking cannot be focused.</td>
+    <td>Possible: "kun fordi der ikke er noget bedre alternativ" (7).</td>
+  </tr>
+  <tr>
+    <td>Stand-alone answer to "Hvorfor?"</td>
+    <td>Impossible: "For ..." cannot answer a question.</td>
+    <td>Possible: "Fordi du er min far" (9).</td>
+  </tr>
+  <tr>
+    <td>Placed before the other clause</td>
+    <td>Impossible.</td>
+    <td>Possible: "Fordi der ikke er noget bedre alternativ, stemmer vi for."</td>
+  </tr>
+</table>
+
+<div class="note">
+  <b>A sign, not a test: word order.</b> Word order is form (paragrammar), so it cannot prove the meaning, but it usually shows it.
+  <ul>
+    <li><span class="for">for</span>: main-clause order. The verb comes before "ikke": <span class="wo">for der er ikke noget bedre alternativ</span> = CAVAS (conjunction, adverb, verb, adverb, subject). Any element can also be put first, with the verb straight after it: <span class="wo">for her er der noget</span> (3). The form is that of a main clause, but the meaning is not: as grounds, the clause still depends on the clause it justifies.</li>
+    <li><span class="fordi">fordi</span>: subordinate-clause order. "ikke" comes before the verb: <span class="wo">fordi der ikke er noget bedre alternativ</span> = CAAVS (conjunction, adverb, adverb, verb, subject). Nothing else can be put first.</li>
+  </ul>
+  The sign can fail: in spoken Danish "fordi" sometimes takes "for" word order, and then the meaning is "for" (see 10).
+</div>
+
+<h2>3. The five "for" sentences</h2>
+
+<div class="card">
+  <h3><span class="num">1</span>A claim of competence</h3>
+  <p class="da">Jeg ved, hvad jeg taler om, <span class="for">for</span> jeg har hørt 25 af dem, og de sidste syv åbningstaler har jeg selv holdt.</p>
+  <p class="en">I know what I am talking about because I have heard 25 of them, and I have delivered the last seven opening speeches myself.</p>
+
+  <span class="label">What the first clause expresses</span>
+  <p>A claim of competence: the speaker says he is qualified to judge the subject. He says it to win the audience's trust, so it is really a claim to authority. A claim needs backing.</p>
+
+  <span class="label">Why "for"</span>
+  <p>He is not explaining how he came to know. He is giving the audience proof that his claim is true. "For" answers "why should we believe you?"</p>
+
+  <span class="label">Why not "fordi"</span>
+  <p>"Fordi" would answer "how did you come to know?" and would give the cause of the knowing. The second clause shows that this is not the point. Having delivered the last seven speeches himself is not really what caused him to know. It is a credential, so it works as evidence and not as a cause.</p>
+
+  <span class="label">The form agrees</span>
+  <p><span class="wo">de sidste syv åbningstaler har jeg selv holdt</span> puts the object first: OVSAV (object, verb, subject, adverb, verb). After "fordi" he would have had to say <span class="wo">fordi jeg selv har holdt de sidste syv</span>: CSAVVO.</p>
+</div>
+
+<div class="card">
+  <h3><span class="num">2</span>A refusal</h3>
+  <p class="da">Jeg har ikke mulighed for at komme i dag, <span class="for">for</span> jeg skal være der for min familie.</p>
+  <p class="en">I cannot come today because I need to be there for my family.</p>
+
+  <span class="label">What the first clause expresses</span>
+  <p>A refusal. The speaker is turning down an invitation and telling the listener so.</p>
+
+  <span class="label">Why "for"</span>
+  <p>"For jeg skal være der for min familie" justifies the refusal to the listener. It is an excuse offered to the person who invited him.</p>
+
+  <span class="label">Why not "fordi"</span>
+  <p>"Fordi" would only give the cause of his not being able to come, as a fact about his situation.</p>
+
+  <div class="note"><b>A borderline case.</b> Here "fordi" would also be correct, because the family really is the cause of his not coming. The choice of "for" turns the clause from a cause into an excuse addressed to the listener. Spoken Danish often uses "for" in this way.</div>
+</div>
+
+<div class="card">
+  <h3><span class="num">3</span>A request</h3>
+  <p class="da">Nu vil jeg gerne tale på mit modersmål, <span class="for">for</span> her er der noget, der er særlig vigtigt for mig.</p>
+  <p class="en">Now I would like to speak in my mother tongue because there is something here that is particularly important to me.</p>
+
+  <span class="label">What the first clause expresses</span>
+  <p>A request. The speaker asks the audience to accept a change of language. The audience is the one being addressed, so the clause is optative: he hopes they will go along with it.</p>
+
+  <span class="label">Why "for"</span>
+  <p>"For her er der noget, der er særlig vigtigt for mig" gives the audience a reason to grant the request. A request is addressed to the listener, so its reason is addressed to the listener too.</p>
+
+  <span class="label">Why not "fordi"</span>
+  <p>"Fordi" would only give the cause of his wanting, as a fact about him.</p>
+
+  <span class="label">The form agrees</span>
+  <p><span class="wo">for her er der</span> is CAVAS (conjunction, adverb, verb, adverb, subject). After "fordi" it would be <span class="wo">fordi der her er noget</span>: CAAVS.</p>
+</div>
+
+<div class="card">
+  <h3><span class="num">4</span>A defence</h3>
+  <p class="da">I Socialdemokratiet havde vi forventet at gå tilbage. <span class="for">For</span> det er sådan set normalen, når man søger genvalg for tredje gang.</p>
+  <p class="en">In the Social Democratic Party, we had expected to lose ground because that is generally the norm when seeking re-election for the third time.</p>
+
+  <span class="label">What the first clause expresses</span>
+  <p>A defence. The party presents its loss as something it foresaw, so the result does not look like a failure or a surprise.</p>
+
+  <span class="label">Why "for"</span>
+  <p>"For det er sådan set normalen" backs up the defence for the listeners. Losing ground is the norm when a party seeks re-election for the third time, so expecting it was reasonable. Anyone would have expected the same.</p>
+
+  <span class="label">Why not "fordi"</span>
+  <p>"Fordi" would only explain why they expected the loss, as a fact about their thinking. It would not ask the listeners to accept anything.</p>
+
+  <span class="label">The form agrees</span>
+  <p><span class="wo">for det er sådan set normalen</span> is CSVA (conjunction, subject, verb, adverb), with "er" before "sådan set". After "fordi" it would be <span class="wo">fordi det sådan set er normalen</span>: CSAV.</p>
+  <p>The clause also starts a new sentence. A sentence opening with "Fordi" reads as an answer to a "why?" question, as in sentence 9. Nobody asked why, so the speaker offers grounds instead.</p>
+</div>
+
+<div class="card">
+  <h3><span class="num">5</span>A question</h3>
+  <p class="da">Hvilke ministerposter skal I have, <span class="for">for</span> jeg antager, at du skal være statsminister, hvad med jer to andre?</p>
+  <p class="en">Which ministerial positions will you have, because I assume you will be prime minister, but what about the other two of you?</p>
+
+  <span class="label">What the first clause expresses</span>
+  <p>A request for information. The speaker asks the three leaders to say how they will share out the ministries. The question is addressed to them and hopes for an answer, so it is optative.</p>
+
+  <span class="label">Why "for"</span>
+  <p>"For jeg antager, at du skal være statsminister" gives his grounds for asking the question in this way. He takes one answer for granted, so he asks only about the other two. That is a reason for asking.</p>
+
+  <span class="label">Why not "fordi"</span>
+  <p>Here "fordi" would make no sense. It would say that his assumption causes the ministerial posts, and an assumption cannot cause that. This is the clearest of the five cases: there is no cause to give, only grounds for asking.</p>
+</div>
+
+<h2>4. The five "fordi" sentences, for contrast</h2>
+
+<p>In each of these, the "fordi" clause gives the cause of an occurrence. None of them backs up a claim, a refusal, a request or a question addressed to the listener (except sentence 10, see below).</p>
+
+<div class="card fordi-card">
+  <h3><span class="num">6</span>Cause of a difficulty</h3>
+  <p class="da">Det er ikke så sjovt [...] ikke at kunne tale med sine kolleger [...], <span class="fordi">fordi</span> de taler et andet sprog end ens eget.</p>
+  <p class="en">It is not much fun being unable to talk to one's colleagues because they speak a different language from one's own.</p>
+  <p>The other language is the cause of not being able to talk to them.</p>
+</div>
+
+<div class="card fordi-card">
+  <h3><span class="num">7</span>The only cause of a decision</h3>
+  <p class="da">Vi stemmer for forslaget, kun <span class="fordi">fordi</span> der ikke er noget bedre alternativ.</p>
+  <p class="en">We are voting for the proposal only because there is no better alternative.</p>
+  <p>The lack of an alternative is the cause of the vote. "Kun" focuses the cause, and only "fordi" allows that ("kun for" is impossible). The adverb comes before the verb: <span class="wo">fordi der ikke er</span> (CAAV).</p>
+</div>
+
+<div class="card fordi-card">
+  <h3><span class="num">8</span>Cause of a reaction</h3>
+  <p class="da">[...] gang på gang nikke genkendende, <span class="fordi">fordi</span> vi har mere til fælles, end vi troede.</p>
+  <p class="en">Time and again nod in recognition because we have more in common than we thought.</p>
+  <p>What they have in common is the cause of the nodding.</p>
+</div>
+
+<div class="card fordi-card">
+  <h3><span class="num">9</span>Cause of an act, as a stand-alone answer</h3>
+  <p class="da">Alligevel tog du toget klokken 7 i morges hjemme fra Aalborg. <span class="fordi">Fordi</span> du er min far, og <span class="fordi">fordi</span> jeg er din datter.</p>
+  <p class="en">Nevertheless, you took the train from Aalborg at seven this morning. Because you are my father and because I am your daughter.</p>
+  <p>Being father and daughter is the cause of the trip. The "fordi" clauses stand alone as an answer to an implied "why did you do it?". A "for" clause could not stand alone like this.</p>
+  <p>"Alligevel" is a conjunction here. It joins the clause to an implied expectation (that he would not come), and the relation is contrast.</p>
+</div>
+
+<div class="card fordi-card">
+  <h3><span class="num">10</span>The word is "fordi", the meaning is "for"</h3>
+  <p class="da">Det behøver jeg ikke at bruge meget tid på, <span class="fordi">fordi</span> det er vi jo sådan set meget uenige i.</p>
+  <p class="en">I do not need to spend much time on that because we actually disagree strongly about it.</p>
+  <p>This "fordi" clause has the order of a "for" clause: <span class="wo">fordi det er vi jo</span> = COVSA (conjunction, object, verb, subject, adverb). The usual "fordi" order would be <span class="wo">fordi vi jo sådan set er meget uenige i det</span>: CSAAV.</p>
+  <p>The meaning matches the form. The clause does not give the cause of an occurrence. It gives the speaker's grounds for a decision about his own speech (not spending time on the topic), addressed to the listeners. So the meaning is "for", even though the word is "fordi". The semantics decides, not the word. Spoken Danish often uses "fordi" like this.</p>
+</div>
+
+<h2>5. Summary</h2>
+
+<table>
+  <tr><th>#</th><th>The first clause expresses</th><th>Conjunction</th><th>What the second clause gives</th></tr>
+  <tr><td>1</td><td>a claim of competence</td><td class="for">for</td><td>evidence for the claim</td></tr>
+  <tr><td>2</td><td>a refusal</td><td class="for">for</td><td>an excuse for the refusal ("fordi" also possible)</td></tr>
+  <tr><td>3</td><td>a request</td><td class="for">for</td><td>a reason to grant the request</td></tr>
+  <tr><td>4</td><td>a defence</td><td class="for">for</td><td>grounds for accepting the defence</td></tr>
+  <tr><td>5</td><td>a question</td><td class="for">for</td><td>grounds for asking it this way ("fordi" impossible)</td></tr>
+  <tr><td>6</td><td>a difficulty</td><td class="fordi">fordi</td><td>its cause</td></tr>
+  <tr><td>7</td><td>a decision</td><td class="fordi">fordi</td><td>its only cause</td></tr>
+  <tr><td>8</td><td>a reaction</td><td class="fordi">fordi</td><td>its cause</td></tr>
+  <tr><td>9</td><td>an act</td><td class="fordi">fordi</td><td>its cause, as a stand-alone answer</td></tr>
+  <tr><td>10</td><td>a decision about one's own speech</td><td class="fordi">fordi</td><td>grounds addressed to the listener: "for" in meaning</td></tr>
+</table>
+
+<div class="note">
+  <b>The rule in one line.</b> Ask what the first clause expresses. If the second clause backs up a speech act addressed to the listener, it is "for". If it gives the cause of an occurrence, it is "fordi".
+</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    if (!b.querySelector('iframe')) {
+      var f = document.createElement('iframe');
+      f.title = 'Theory: for and fordi';
+      f.srcdoc = document.getElementById('theorySrc').textContent;
+      b.appendChild(f);
+    }
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
 </script>
 </body>
 </html>
