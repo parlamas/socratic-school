@@ -10,8 +10,23 @@ import { Analytics } from "@vercel/analytics/next"
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://socratic-school.com"),
   title: "Socratic School",
   description: "Learn through inquiry and discussion",
+  openGraph: {
+    title: "Socratic School",
+    description: "Learn through inquiry and discussion",
+    url: "https://socratic-school.com",
+    siteName: "Socratic School",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Socratic School" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Socratic School",
+    description: "Learn through inquiry and discussion",
+    images: ["/og-image.png"],
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
