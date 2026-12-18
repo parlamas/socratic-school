@@ -1,0 +1,4700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>what or which</title>
+<meta property="og:title" content="what or which">
+<meta property="og:description" content="what or which? In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .passage { border-left: 4px solid #a3241b; background: #faf7f2; padding: 8px 12px; margin: 18px 0 10px; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose what or , which for each gap. Tap a sentence to select it. Tap again to see the translation. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="what or which?" data-dk="hvad eller hvilket?" data-gap="what or which?">what eller which?</span></h1>
+  <div class="instrbox"><span class="s" data-da="Fill the gaps with what or which. When which is used, it is preceded by a comma: choose &quot;, which&quot;." data-dk="Udfyld hullerne med hvad, hvad der, hvilket eller som." data-gap="Fill the gaps with what or which. When which is used, it is preceded by a comma: choose &quot;, which&quot;.">Udfyld hullerne med what eller which. Når which bruges, står der et komma foran: vælg &quot;, which&quot;.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="He didn&#x27;t believe ___ I said___ annoyed me very much." data-da="He didn&#x27;t believe what I said, which annoyed me very much.">Han troede ikke på, hvad jeg sagde, hvilket irriterede mig meget.</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="In detective stories the murderer is always caught___ doesn&#x27;t happen in real life." data-da="In detective stories the murderer is always caught, which doesn&#x27;t happen in real life.">I krimier bliver morderen altid fanget, hvilket ikke sker i virkeligheden.</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="He wasn&#x27;t surprised at ___ he saw because I told him ___ to expect." data-da="He wasn&#x27;t surprised at what he saw because I told him what to expect.">Han var ikke overrasket over, hvad han så, for jeg havde fortalt ham, hvad han kunne forvente.</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="In hospitals they wake patients at 6 a.m.___ is much too early." data-da="In hospitals they wake patients at 6 a.m., which is much too early.">På hospitaler vækker de patienterne kl. 6 om morgenen, hvilket er alt for tidligt.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="There was no directory in the first telephone box___ meant that I had to go to another one." data-da="There was no directory in the first telephone box, which meant that I had to go to another one.">Der var ingen telefonbog i den første telefonboks, hvilket betød, at jeg måtte gå hen til en anden.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="I did ___ I could___ wasn&#x27;t much." data-da="I did what I could, which wasn&#x27;t much.">Jeg gjorde, hvad jeg kunne, hvilket ikke var meget.</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="The clock struck thirteen___ made everyone laugh." data-da="The clock struck thirteen, which made everyone laugh.">Uret slog tretten, hvilket fik alle til at le.</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="I am sure that ___ you say is true." data-da="I am sure that what you say is true.">Jeg er sikker på, at hvad du siger, er sandt.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="We travelled second class___ is cheaper than first class but more crowded." data-da="We travelled second class, which is cheaper than first class but more crowded.">Vi rejste på anden klasse, hvilket er billigere end første klasse, men mere overfyldt.</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="He didn&#x27;t know the language___ made it difficult for him to get a job." data-da="He didn&#x27;t know the language, which made it difficult for him to get a job.">Han kunne ikke sproget, hvilket gjorde det svært for ham at få et job.</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="People whose names begin with A always get taken first___ is most unfair." data-da="People whose names begin with A always get taken first, which is most unfair.">Folk, hvis navne begynder med A, bliver altid taget først, hvilket er meget uretfærdigt.</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="He played the violin all night___ annoyed the neighbours." data-da="He played the violin all night, which annoyed the neighbours.">Han spillede violin hele natten, hvilket irriterede naboerne.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="When the mechanic opened the bonnet he saw at once ___ was wrong with the car." data-da="When the mechanic opened the bonnet he saw at once what was wrong with the car.">Da mekanikeren åbnede motorhjelmen, så han straks, hvad der var galt med bilen.</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="I didn&#x27;t buy anything because I didn&#x27;t see ___ I wanted." data-da="I didn&#x27;t buy anything because I didn&#x27;t see what I wanted.">Jeg købte ikke noget, fordi jeg ikke så, hvad jeg ville have.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="They sang as they marched___ helped them to forget how tired they were." data-da="They sang as they marched, which helped them to forget how tired they were.">De sang, mens de marcherede, hvilket hjalp dem til at glemme, hvor trætte de var.</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="I saw a coat marked down to £10___ was just ___ I was prepared to pay." data-da="I saw a coat marked down to £10, which was just what I was prepared to pay.">Jeg så en frakke sat ned til 10 pund, hvilket var lige, hvad jeg var parat til at betale.</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="He was very rude to the customs officer___ of course made things worse." data-da="He was very rude to the customs officer, which of course made things worse.">Han var meget uhøflig over for tolderen, hvilket selvfølgelig gjorde det hele værre.</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="Show me ___ you&#x27;ve got in your hand." data-da="Show me what you&#x27;ve got in your hand.">Vis mig, hvad du har i hånden.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="Tell me ___ you want me to do." data-da="Tell me what you want me to do.">Sig mig, hvad du vil have, at jeg skal gøre.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="The frogs croaked all night___ kept us awake." data-da="The frogs croaked all night, which kept us awake.">Frøerne kvækkede hele natten, hvilket holdt os vågne.</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="All the roads were blocked by snow___ meant that help could not reach us till the following spring." data-da="All the roads were blocked by snow, which meant that help could not reach us till the following spring.">Alle vejene var spærret af sne, hvilket betød, at hjælpen ikke kunne nå frem til os før det følgende forår.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="You needn&#x27;t think you were unobserved! I saw ___ you did!" data-da="You needn&#x27;t think you were unobserved! I saw what you did!">Du skal ikke tro, at ingen så dig! Jeg så, hvad du gjorde!</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="She was once bitten by a monkey___ made her dislike monkeys for the rest of her life." data-da="She was once bitten by a monkey, which made her dislike monkeys for the rest of her life.">Hun blev engang bidt af en abe, hvilket gjorde, at hun ikke kunne lide aber resten af livet.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="Some dairies have given up electric milk floats and gone back to horsedrawn vehicles___ shows that the horse still has a place in modern transport." data-da="Some dairies have given up electric milk floats and gone back to horsedrawn vehicles, which shows that the horse still has a place in modern transport.">Nogle mejerier er holdt op med at bruge elektriske mælkevogne og er gået tilbage til hestevogne, hvilket viser, at hesten stadig har en plads i moderne transport.</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="She expects me to clean the house in half an hour___ is impossible." data-da="She expects me to clean the house in half an hour, which is impossible.">Hun forventer, at jeg gør huset rent på en halv time, hvilket er umuligt.</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="He poured water on the burning oil stove___ was a crazy thing to do." data-da="He poured water on the burning oil stove, which was a crazy thing to do.">Han hældte vand på den brændende petroleumsovn, hvilket var en vanvittig ting at gøre.</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="Would you know ___ to do if you were bitten by a snake?" data-da="Would you know what to do if you were bitten by a snake?">Ville du vide, hvad du skulle gøre, hvis du blev bidt af en slange?</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="They turned on the street lights___ made it suddenly seem much darker than it really was." data-da="They turned on the street lights, which made it suddenly seem much darker than it really was.">De tændte gadelygterne, hvilket pludselig fik det til at virke meget mørkere, end det i virkeligheden var.</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="I don&#x27;t know ___ delayed the train, but it went much slower than usual___ made me late for my appointment." data-da="I don&#x27;t know what delayed the train, but it went much slower than usual, which made me late for my appointment.">Jeg ved ikke, hvad der forsinkede toget, men det kørte meget langsommere end normalt, hvilket gjorde, at jeg kom for sent til min aftale.</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="He asked a question___ I answered, and then he asked exactly the same question again___ showed me that he hadn&#x27;t been listening." data-da="He asked a question, which I answered, and then he asked exactly the same question again, which showed me that he hadn&#x27;t been listening.">Han stillede et spørgsmål, som jeg besvarede, og så stillede han præcis det samme spørgsmål igen, hvilket viste mig, at han ikke havde hørt efter.</span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="The crime was not discovered till 48 hours later___ gave the criminals plenty of time to get away." data-da="The crime was not discovered till 48 hours later, which gave the criminals plenty of time to get away.">Forbrydelsen blev først opdaget 48 timer senere, hvilket gav forbryderne rigelig tid til at slippe væk.</span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="My neighbours on either side of me have painted their houses___ of course only makes my house look shabbier than it really is." data-da="My neighbours on either side of me have painted their houses, which of course only makes my house look shabbier than it really is.">Mine naboer på begge sider af mig har malet deres huse, hvilket selvfølgelig kun får mit hus til at se mere lurvet ud, end det i virkeligheden er.</span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="The headmaster believed that children should do ___ they liked___ meant, of course, that they didn&#x27;t learn much." data-da="The headmaster believed that children should do what they liked, which meant, of course, that they didn&#x27;t learn much.">Skoleinspektøren mente, at børn skulle gøre, hvad de havde lyst til, hvilket selvfølgelig betød, at de ikke lærte ret meget.</span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="I couldn&#x27;t remember the number of my own car___ made the police suspicious." data-da="I couldn&#x27;t remember the number of my own car, which made the police suspicious.">Jeg kunne ikke huske nummeret på min egen bil, hvilket gjorde politiet mistænksomt.</span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="He said that ___ frightened him was the appalling silence of the place." data-da="He said that what frightened him was the appalling silence of the place.">Han sagde, at hvad der skræmte ham, var den frygtelige stilhed på stedet.</span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="You will be punished for ___ you have done." data-da="You will be punished for what you have done.">Du vil blive straffet for, hvad du har gjort.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1 (main):]] He didn't believe — [[indicative]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of believe):]] what I said — [[indicative]]",
+   "[[Clause 3 (relative, connective (which = and this)):]] which annoyed me very much — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He didn't believe — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of believe):]] what I said — [[active (the energy leaves the subject)]]",
+   "[[Clause 3 (relative, connective (which = and this)):]] which annoyed me very much — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He didn't believe — [[situational]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of believe):]] what I said — [[situational]]",
+   "[[Clause 3 (relative, connective (which = and this)):]] which annoyed me very much — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He didn't believe",
+   "[[Clause 2 (nominal relative (what = the thing that), object of believe):]] what I said",
+   "[[Clause 3 (relative, connective (which = and this)):]] which annoyed me very much"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "believe",
+    "noun (infinitive)"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "annoyed",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "much",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] what / , which"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1 (main):]] In detective stories the murderer is always caught — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which doesn't happen in real life — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] In detective stories the murderer is always caught — [[passive (energy from outside changes the subject physically or in status)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which doesn't happen in real life — [[internal (the energy never leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] In detective stories the murderer is always caught — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which doesn't happen in real life — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] In detective stories the murderer is always caught",
+   "[[Clause 2 (relative, connective (which = and this)):]] which doesn't happen in real life"
+  ],
+  "pos": [
+   [
+    "In",
+    "preposition"
+   ],
+   [
+    "detective",
+    "noun"
+   ],
+   [
+    "stories",
+    "noun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "murderer",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "always",
+    "adverb"
+   ],
+   [
+    "caught",
+    "verb"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "does",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "happen",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "real",
+    "noun"
+   ],
+   [
+    "life",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1 (main):]] He wasn't surprised — [[indicative]]",
+   "[[Clause 2 (nominal relative (what = the thing that), after at):]] what he saw — [[indicative]]",
+   "[[Clause 3 (adverbial (cause)):]] because I told him what to expect — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He wasn't surprised — [[receptive (energy from outside reaches the subject)]]",
+   "[[Clause 2 (nominal relative (what = the thing that), after at):]] what he saw — [[receptive (energy from outside reaches the subject)]]",
+   "[[Clause 3 (adverbial (cause)):]] because I told him what to expect — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He wasn't surprised — [[situational]]",
+   "[[Clause 2 (nominal relative (what = the thing that), after at):]] what he saw — [[situational]]",
+   "[[Clause 3 (adverbial (cause)):]] because I told him what to expect — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He wasn't surprised",
+   "[[Clause 2 (nominal relative (what = the thing that), after at):]] what he saw",
+   "[[Clause 3 (adverbial (cause)):]] because I told him what to expect"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "surprised",
+    "participle"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "saw",
+    "verb"
+   ],
+   [
+    "because",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "expect",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] what / what"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1 (main):]] In hospitals they wake patients at 6 a.m. — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which is much too early — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] In hospitals they wake patients at 6 a.m. — [[active (the energy leaves the subject)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which is much too early — [[internal (the energy never leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] In hospitals they wake patients at 6 a.m. — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which is much too early — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] In hospitals they wake patients at 6 a.m.",
+   "[[Clause 2 (relative, connective (which = and this)):]] which is much too early"
+  ],
+  "pos": [
+   [
+    "In",
+    "preposition"
+   ],
+   [
+    "hospitals",
+    "noun"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "wake",
+    "noun"
+   ],
+   [
+    "patients",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "6",
+    "adjective (numerical)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "m",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "much",
+    "adjective"
+   ],
+   [
+    "too",
+    "adverb"
+   ],
+   [
+    "early",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1 (main):]] There was no directory in the first telephone box — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which meant — [[indicative]]",
+   "[[Clause 3 (nominal (object of meant)):]] that I had to go to another one — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] There was no directory in the first telephone box — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which meant — [[active (the energy leaves the subject)]]",
+   "[[Clause 3 (nominal (object of meant)):]] that I had to go to another one — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] There was no directory in the first telephone box — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which meant — [[situational]]",
+   "[[Clause 3 (nominal (object of meant)):]] that I had to go to another one — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] There was no directory in the first telephone box",
+   "[[Clause 2 (relative, connective (which = and this)):]] which meant",
+   "[[Clause 3 (nominal (object of meant)):]] that I had to go to another one"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "no",
+    "adverb"
+   ],
+   [
+    "directory",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "first",
+    "adjective (numerical)"
+   ],
+   [
+    "telephone",
+    "adjective"
+   ],
+   [
+    "box",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "meant",
+    "verb"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "go",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "another",
+    "pronoun"
+   ],
+   [
+    "one",
+    "adjective (numerical)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1 (main):]] I did — [[indicative]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of did):]] what I could — [[indicative]]",
+   "[[Clause 3 (relative, connective (which = and this)):]] which wasn't much — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I did — [[active (the energy leaves the subject)]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of did):]] what I could — [[active (the energy leaves the subject)]]",
+   "[[Clause 3 (relative, connective (which = and this)):]] which wasn't much — [[internal (the energy never leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I did — [[situational]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of did):]] what I could — [[situational]]",
+   "[[Clause 3 (relative, connective (which = and this)):]] which wasn't much — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I did",
+   "[[Clause 2 (nominal relative (what = the thing that), object of did):]] what I could",
+   "[[Clause 3 (relative, connective (which = and this)):]] which wasn't much"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "much",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] what / , which"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1 (main):]] The clock struck thirteen — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made everyone laugh — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The clock struck thirteen — [[active (the energy leaves the subject)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made everyone laugh — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The clock struck thirteen — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made everyone laugh — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The clock struck thirteen",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made everyone laugh"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "clock",
+    "noun"
+   ],
+   [
+    "struck",
+    "verb"
+   ],
+   [
+    "thirteen",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "made",
+    "noun"
+   ],
+   [
+    "everyone",
+    "pronoun"
+   ],
+   [
+    "laugh",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1 (main):]] I am sure — [[indicative]]",
+   "[[Clause 2 (nominal (that-clause)):]] that ... is true — [[indicative]]",
+   "[[Clause 3 (nominal relative (what = the thing that), subject of is):]] what you say — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I am sure — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 2 (nominal (that-clause)):]] that ... is true — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 3 (nominal relative (what = the thing that), subject of is):]] what you say — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I am sure — [[situational]]",
+   "[[Clause 2 (nominal (that-clause)):]] that ... is true — [[situational]]",
+   "[[Clause 3 (nominal relative (what = the thing that), subject of is):]] what you say — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I am sure",
+   "[[Clause 2 (nominal (that-clause)):]] that ... is true",
+   "[[Clause 3 (nominal relative (what = the thing that), subject of is):]] what you say"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "sure",
+    "adjective"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "say",
+    "verb"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "true",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] what"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1 (main):]] We travelled second class — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which is cheaper than first class but more crowded — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] We travelled second class — [[passive (energy from outside changes the subject physically or in status)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which is cheaper than first class but more crowded — [[internal (the energy never leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] We travelled second class — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which is cheaper than first class but more crowded — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] We travelled second class",
+   "[[Clause 2 (relative, connective (which = and this)):]] which is cheaper than first class but more crowded"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "travelled",
+    "verb"
+   ],
+   [
+    "second",
+    "noun"
+   ],
+   [
+    "class",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "cheaper",
+    "noun"
+   ],
+   [
+    "than",
+    "conjunction"
+   ],
+   [
+    "first",
+    "adjective (numerical)"
+   ],
+   [
+    "class",
+    "noun"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "more",
+    "adjective"
+   ],
+   [
+    "crowded",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1 (main):]] He didn't know the language — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made it difficult for him to get a job — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He didn't know the language — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made it difficult for him to get a job — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He didn't know the language — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made it difficult for him to get a job — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He didn't know the language",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made it difficult for him to get a job"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "know",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "language",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "made",
+    "noun"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "difficult",
+    "adjective"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "job",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1 (main):]] People always get taken first — [[indicative]]",
+   "[[Clause 2 (relative, defining):]] whose names begin with A — [[indicative]]",
+   "[[Clause 3 (relative, connective (which = and this)):]] which is most unfair — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] People always get taken first — [[passive (energy from outside changes the subject physically or in status)]]",
+   "[[Clause 2 (relative, defining):]] whose names begin with A — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 3 (relative, connective (which = and this)):]] which is most unfair — [[internal (the energy never leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] People always get taken first — [[situational]]",
+   "[[Clause 2 (relative, defining):]] whose names begin with A — [[situational]]",
+   "[[Clause 3 (relative, connective (which = and this)):]] which is most unfair — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] People always get taken first",
+   "[[Clause 2 (relative, defining):]] whose names begin with A",
+   "[[Clause 3 (relative, connective (which = and this)):]] which is most unfair"
+  ],
+  "pos": [
+   [
+    "People",
+    "noun"
+   ],
+   [
+    "whose",
+    "pronoun"
+   ],
+   [
+    "names",
+    "noun"
+   ],
+   [
+    "begin",
+    "noun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "A",
+    "article"
+   ],
+   [
+    "always",
+    "adverb"
+   ],
+   [
+    "get",
+    "verb"
+   ],
+   [
+    "taken",
+    "participle"
+   ],
+   [
+    "first",
+    "adjective (numerical)"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "most",
+    "pronoun"
+   ],
+   [
+    "unfair",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1 (main):]] He played the violin all night — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which annoyed the neighbours — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He played the violin all night — [[active (the energy leaves the subject)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which annoyed the neighbours — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He played the violin all night — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which annoyed the neighbours — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He played the violin all night",
+   "[[Clause 2 (relative, connective (which = and this)):]] which annoyed the neighbours"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "played",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "violin",
+    "noun"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "night",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "annoyed",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "neighbours",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1 (adverbial (time)):]] When the mechanic opened the bonnet — [[indicative]]",
+   "[[Clause 2 (main):]] he saw at once — [[indicative]]",
+   "[[Clause 3 (nominal relative (what = the thing that), object of saw):]] what was wrong with the car — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (adverbial (time)):]] When the mechanic opened the bonnet — [[active (the energy leaves the subject)]]",
+   "[[Clause 2 (main):]] he saw at once — [[receptive (energy from outside reaches the subject)]]",
+   "[[Clause 3 (nominal relative (what = the thing that), object of saw):]] what was wrong with the car — [[passive (energy from outside changes the subject physically or in status)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (adverbial (time)):]] When the mechanic opened the bonnet — [[situational]]",
+   "[[Clause 2 (main):]] he saw at once — [[situational]]",
+   "[[Clause 3 (nominal relative (what = the thing that), object of saw):]] what was wrong with the car — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (adverbial (time)):]] When the mechanic opened the bonnet",
+   "[[Clause 2 (main):]] he saw at once",
+   "[[Clause 3 (nominal relative (what = the thing that), object of saw):]] what was wrong with the car"
+  ],
+  "pos": [
+   [
+    "When",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "mechanic",
+    "noun"
+   ],
+   [
+    "opened",
+    "participle"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "bonnet",
+    "noun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "saw",
+    "verb"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "once",
+    "adverb"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "wrong",
+    "adjective"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "car",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] what"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1 (main):]] I didn't buy anything — [[indicative]]",
+   "[[Clause 2 (adverbial (cause)):]] because I didn't see — [[indicative]]",
+   "[[Clause 3 (nominal relative (what = the thing that), object of see):]] what I wanted — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I didn't buy anything — [[middle (the energy leaves the subject and returns to it)]]",
+   "[[Clause 2 (adverbial (cause)):]] because I didn't see — [[receptive (energy from outside reaches the subject)]]",
+   "[[Clause 3 (nominal relative (what = the thing that), object of see):]] what I wanted — [[internal (the energy never leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I didn't buy anything — [[situational]]",
+   "[[Clause 2 (adverbial (cause)):]] because I didn't see — [[situational]]",
+   "[[Clause 3 (nominal relative (what = the thing that), object of see):]] what I wanted — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I didn't buy anything",
+   "[[Clause 2 (adverbial (cause)):]] because I didn't see",
+   "[[Clause 3 (nominal relative (what = the thing that), object of see):]] what I wanted"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "buy",
+    "noun (infinitive)"
+   ],
+   [
+    "anything",
+    "pronoun"
+   ],
+   [
+    "because",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "see",
+    "noun (infinitive)"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "wanted",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] what"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1 (main):]] They sang — [[indicative]]",
+   "[[Clause 2 (adverbial (time)):]] as they marched — [[indicative]]",
+   "[[Clause 3 (relative, connective (which = and this)):]] which helped them to forget — [[indicative]]",
+   "[[Clause 4 (nominal (object of forget)):]] how tired they were — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] They sang — [[active (the energy leaves the subject)]]",
+   "[[Clause 2 (adverbial (time)):]] as they marched — [[active (the energy leaves the subject)]]",
+   "[[Clause 3 (relative, connective (which = and this)):]] which helped them to forget — [[active (the energy leaves the subject)]]",
+   "[[Clause 4 (nominal (object of forget)):]] how tired they were — [[passive (energy from outside changes the subject physically or in status)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] They sang — [[situational]]",
+   "[[Clause 2 (adverbial (time)):]] as they marched — [[situational]]",
+   "[[Clause 3 (relative, connective (which = and this)):]] which helped them to forget — [[situational]]",
+   "[[Clause 4 (nominal (object of forget)):]] how tired they were — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] They sang",
+   "[[Clause 2 (adverbial (time)):]] as they marched",
+   "[[Clause 3 (relative, connective (which = and this)):]] which helped them to forget",
+   "[[Clause 4 (nominal (object of forget)):]] how tired they were"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "sang",
+    "noun"
+   ],
+   [
+    "as",
+    "preposition"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "marched",
+    "verb"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "helped",
+    "verb"
+   ],
+   [
+    "them",
+    "pronoun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "forget",
+    "noun"
+   ],
+   [
+    "how",
+    "adverb"
+   ],
+   [
+    "tired",
+    "verb"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "were",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1 (main):]] I saw a coat marked down to £10 — [[indicative]]",
+   "[[Clause 2 (relative, non-defining):]] which was just — [[indicative]]",
+   "[[Clause 3 (nominal relative (what = the thing that), complement of was):]] what I was prepared to pay — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I saw a coat marked down to £10 — [[receptive (energy from outside reaches the subject)]]",
+   "[[Clause 2 (relative, non-defining):]] which was just — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 3 (nominal relative (what = the thing that), complement of was):]] what I was prepared to pay — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I saw a coat marked down to £10 — [[situational]]",
+   "[[Clause 2 (relative, non-defining):]] which was just — [[situational]]",
+   "[[Clause 3 (nominal relative (what = the thing that), complement of was):]] what I was prepared to pay — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I saw a coat marked down to £10",
+   "[[Clause 2 (relative, non-defining):]] which was just",
+   "[[Clause 3 (nominal relative (what = the thing that), complement of was):]] what I was prepared to pay"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "saw",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "coat",
+    "noun"
+   ],
+   [
+    "marked",
+    "verb"
+   ],
+   [
+    "down",
+    "adverb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "10",
+    "adjective (numerical)"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "just",
+    "adverb"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "prepared",
+    "participle"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "pay",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which / what"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1 (main):]] He was very rude to the customs officer — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which of course made things worse — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He was very rude to the customs officer — [[active (the energy leaves the subject)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which of course made things worse — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He was very rude to the customs officer — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which of course made things worse — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He was very rude to the customs officer",
+   "[[Clause 2 (relative, connective (which = and this)):]] which of course made things worse"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "rude",
+    "adjective"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "customs",
+    "noun"
+   ],
+   [
+    "officer",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "course",
+    "noun"
+   ],
+   [
+    "made",
+    "noun"
+   ],
+   [
+    "things",
+    "noun"
+   ],
+   [
+    "worse",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1 (main):]] Show me — [[imperative]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of show):]] what you've got in your hand — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Show me — [[receptive (energy from outside reaches the subject)]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of show):]] what you've got in your hand — [[middle (the energy leaves the subject and returns to it)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Show me — [[situational]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of show):]] what you've got in your hand — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Show me",
+   "[[Clause 2 (nominal relative (what = the thing that), object of show):]] what you've got in your hand"
+  ],
+  "pos": [
+   [
+    "Show",
+    "noun"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "got",
+    "participle"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "hand",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] what"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1 (main):]] Tell me — [[imperative]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of tell):]] what you want me to do — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Tell me — [[receptive (energy from outside reaches the subject)]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of tell):]] what you want me to do — [[internal (the energy never leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Tell me — [[situational]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of tell):]] what you want me to do — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Tell me",
+   "[[Clause 2 (nominal relative (what = the thing that), object of tell):]] what you want me to do"
+  ],
+  "pos": [
+   [
+    "Tell",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "want",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] what"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1 (main):]] The frogs croaked all night — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which kept us awake — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The frogs croaked all night — [[active (the energy leaves the subject)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which kept us awake — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The frogs croaked all night — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which kept us awake — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The frogs croaked all night",
+   "[[Clause 2 (relative, connective (which = and this)):]] which kept us awake"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "frogs",
+    "noun"
+   ],
+   [
+    "croaked",
+    "verb"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "night",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "kept",
+    "noun"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "awake",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1 (main):]] All the roads were blocked by snow — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which meant — [[indicative]]",
+   "[[Clause 3 (nominal (object of meant)):]] that help could not reach us till the following spring — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] All the roads were blocked by snow — [[passive (energy from outside changes the subject physically or in status)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which meant — [[active (the energy leaves the subject)]]",
+   "[[Clause 3 (nominal (object of meant)):]] that help could not reach us till the following spring — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] All the roads were blocked by snow — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which meant — [[situational]]",
+   "[[Clause 3 (nominal (object of meant)):]] that help could not reach us till the following spring — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] All the roads were blocked by snow",
+   "[[Clause 2 (relative, connective (which = and this)):]] which meant",
+   "[[Clause 3 (nominal (object of meant)):]] that help could not reach us till the following spring"
+  ],
+  "pos": [
+   [
+    "All",
+    "adverb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "roads",
+    "noun"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "blocked",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "snow",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "meant",
+    "verb"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "help",
+    "noun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "reach",
+    "noun"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "till",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "following",
+    "participle"
+   ],
+   [
+    "spring",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1 (main):]] You needn't think — [[indicative]]",
+   "[[Clause 2 (nominal (object of think)):]] you were unobserved — [[indicative]]",
+   "[[Clause 3 (main):]] I saw — [[indicative]]",
+   "[[Clause 4 (nominal relative (what = the thing that), object of saw):]] what you did — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] You needn't think — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 2 (nominal (object of think)):]] you were unobserved — [[receptive (energy from outside reaches the subject)]]",
+   "[[Clause 3 (main):]] I saw — [[receptive (energy from outside reaches the subject)]]",
+   "[[Clause 4 (nominal relative (what = the thing that), object of saw):]] what you did — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] You needn't think — [[situational]]",
+   "[[Clause 2 (nominal (object of think)):]] you were unobserved — [[situational]]",
+   "[[Clause 3 (main):]] I saw — [[situational]]",
+   "[[Clause 4 (nominal relative (what = the thing that), object of saw):]] what you did — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] You needn't think",
+   "[[Clause 2 (nominal (object of think)):]] you were unobserved",
+   "[[Clause 3 (main):]] I saw",
+   "[[Clause 4 (nominal relative (what = the thing that), object of saw):]] what you did"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "think",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "unobserved",
+    "participle"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "saw",
+    "verb"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] what"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1 (main):]] She was once bitten by a monkey — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made her dislike monkeys for the rest of her life — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] She was once bitten by a monkey — [[passive (energy from outside changes the subject physically or in status)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made her dislike monkeys for the rest of her life — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] She was once bitten by a monkey — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made her dislike monkeys for the rest of her life — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] She was once bitten by a monkey",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made her dislike monkeys for the rest of her life"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "once",
+    "adverb"
+   ],
+   [
+    "bitten",
+    "noun"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "monkey",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "made",
+    "noun"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "dislike",
+    "noun"
+   ],
+   [
+    "monkeys",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "rest",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "life",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1 (main):]] Some dairies have given up electric milk floats and gone back to horsedrawn vehicles — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which shows — [[indicative]]",
+   "[[Clause 3 (nominal (object of shows)):]] that the horse still has a place in modern transport — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Some dairies have given up electric milk floats and gone back to horsedrawn vehicles — [[active (the energy leaves the subject)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which shows — [[active (the energy leaves the subject)]]",
+   "[[Clause 3 (nominal (object of shows)):]] that the horse still has a place in modern transport — [[middle (the energy leaves the subject and returns to it)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Some dairies have given up electric milk floats and gone back to horsedrawn vehicles — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which shows — [[situational]]",
+   "[[Clause 3 (nominal (object of shows)):]] that the horse still has a place in modern transport — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Some dairies have given up electric milk floats and gone back to horsedrawn vehicles",
+   "[[Clause 2 (relative, connective (which = and this)):]] which shows",
+   "[[Clause 3 (nominal (object of shows)):]] that the horse still has a place in modern transport"
+  ],
+  "pos": [
+   [
+    "Some",
+    "pronoun"
+   ],
+   [
+    "dairies",
+    "noun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "given",
+    "noun"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "electric",
+    "adjective"
+   ],
+   [
+    "milk",
+    "noun"
+   ],
+   [
+    "floats",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "gone",
+    "noun"
+   ],
+   [
+    "back",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "horsedrawn",
+    "noun"
+   ],
+   [
+    "vehicles",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "shows",
+    "noun"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "horse",
+    "noun"
+   ],
+   [
+    "still",
+    "noun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "place",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "modern",
+    "adjective"
+   ],
+   [
+    "transport",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1 (main):]] She expects me to clean the house in half an hour — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which is impossible — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] She expects me to clean the house in half an hour — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which is impossible — [[internal (the energy never leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] She expects me to clean the house in half an hour — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which is impossible — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] She expects me to clean the house in half an hour",
+   "[[Clause 2 (relative, connective (which = and this)):]] which is impossible"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "expects",
+    "noun"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "clean",
+    "noun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "house",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "half",
+    "adverb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "hour",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "impossible",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1 (main):]] He poured water on the burning oil stove — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which was a crazy thing to do — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He poured water on the burning oil stove — [[active (the energy leaves the subject)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which was a crazy thing to do — [[internal (the energy never leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He poured water on the burning oil stove — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which was a crazy thing to do — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He poured water on the burning oil stove",
+   "[[Clause 2 (relative, connective (which = and this)):]] which was a crazy thing to do"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "poured",
+    "verb"
+   ],
+   [
+    "water",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "burning",
+    "participle"
+   ],
+   [
+    "oil",
+    "noun"
+   ],
+   [
+    "stove",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "crazy",
+    "noun"
+   ],
+   [
+    "thing",
+    "participle"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1 (apodosis (1st hypothetical), a question):]] Would you know what to do — [[subjunctive (unrealizable: hypothetical)]]",
+   "[[Clause 2 (protasis (1st hypothetical)):]] if you were bitten by a snake — [[subjunctive (unrealizable: hypothetical)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis (1st hypothetical), a question):]] Would you know what to do — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 2 (protasis (1st hypothetical)):]] if you were bitten by a snake — [[passive (energy from outside changes the subject physically or in status)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis (1st hypothetical), a question):]] Would you know what to do — [[situational]]",
+   "[[Clause 2 (protasis (1st hypothetical)):]] if you were bitten by a snake — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis (1st hypothetical), a question):]] Would you know what to do",
+   "[[Clause 2 (protasis (1st hypothetical)):]] if you were bitten by a snake"
+  ],
+  "pos": [
+   [
+    "Would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "know",
+    "noun (infinitive)"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "bitten",
+    "noun"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "snake",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] what"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1 (main):]] They turned on the street lights — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made it suddenly seem much darker — [[indicative]]",
+   "[[Clause 3 (adverbial (comparison)):]] than it really was — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] They turned on the street lights — [[active (the energy leaves the subject)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made it suddenly seem much darker — [[active (the energy leaves the subject)]]",
+   "[[Clause 3 (adverbial (comparison)):]] than it really was — [[internal (the energy never leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] They turned on the street lights — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made it suddenly seem much darker — [[situational]]",
+   "[[Clause 3 (adverbial (comparison)):]] than it really was — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] They turned on the street lights",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made it suddenly seem much darker",
+   "[[Clause 3 (adverbial (comparison)):]] than it really was"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "turned",
+    "verb"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "street",
+    "noun"
+   ],
+   [
+    "lights",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "made",
+    "noun"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "suddenly",
+    "adverb"
+   ],
+   [
+    "seem",
+    "noun"
+   ],
+   [
+    "much",
+    "adjective"
+   ],
+   [
+    "darker",
+    "noun"
+   ],
+   [
+    "than",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "really",
+    "adverb"
+   ],
+   [
+    "was",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "29": {
+  "mood": [
+   "[[Clause 1 (main):]] I don't know — [[indicative]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of know):]] what delayed the train — [[indicative]]",
+   "[[Clause 3 (main, contrastive (but)):]] but it went much slower than usual — [[indicative]]",
+   "[[Clause 4 (relative, connective (which = and this)):]] which made me late for my appointment — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I don't know — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of know):]] what delayed the train — [[active (the energy leaves the subject)]]",
+   "[[Clause 3 (main, contrastive (but)):]] but it went much slower than usual — [[active (the energy leaves the subject)]]",
+   "[[Clause 4 (relative, connective (which = and this)):]] which made me late for my appointment — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I don't know — [[situational]]",
+   "[[Clause 2 (nominal relative (what = the thing that), object of know):]] what delayed the train — [[situational]]",
+   "[[Clause 3 (main, contrastive (but)):]] but it went much slower than usual — [[situational]]",
+   "[[Clause 4 (relative, connective (which = and this)):]] which made me late for my appointment — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I don't know",
+   "[[Clause 2 (nominal relative (what = the thing that), object of know):]] what delayed the train",
+   "[[Clause 3 (main, contrastive (but)):]] but it went much slower than usual",
+   "[[Clause 4 (relative, connective (which = and this)):]] which made me late for my appointment"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "know",
+    "noun (infinitive)"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "delayed",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "train",
+    "noun"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "went",
+    "verb"
+   ],
+   [
+    "much",
+    "adjective"
+   ],
+   [
+    "slower",
+    "noun"
+   ],
+   [
+    "than",
+    "conjunction"
+   ],
+   [
+    "usual",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "made",
+    "noun"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "late",
+    "adjective"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "appointment",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] what / , which"
+  ]
+ },
+ "30": {
+  "mood": [
+   "[[Clause 1 (main):]] He asked a question — [[indicative]]",
+   "[[Clause 2 (relative, non-defining):]] which I answered — [[indicative]]",
+   "[[Clause 3 (main, cumulative (and then)):]] and then he asked exactly the same question again — [[indicative]]",
+   "[[Clause 4 (relative, connective (which = and this)):]] which showed me — [[indicative]]",
+   "[[Clause 5 (nominal (object of showed)):]] that he hadn't been listening — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He asked a question — [[active (the energy leaves the subject)]]",
+   "[[Clause 2 (relative, non-defining):]] which I answered — [[active (the energy leaves the subject)]]",
+   "[[Clause 3 (main, cumulative (and then)):]] and then he asked exactly the same question again — [[active (the energy leaves the subject)]]",
+   "[[Clause 4 (relative, connective (which = and this)):]] which showed me — [[active (the energy leaves the subject)]]",
+   "[[Clause 5 (nominal (object of showed)):]] that he hadn't been listening — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He asked a question — [[situational]]",
+   "[[Clause 2 (relative, non-defining):]] which I answered — [[situational]]",
+   "[[Clause 3 (main, cumulative (and then)):]] and then he asked exactly the same question again — [[situational]]",
+   "[[Clause 4 (relative, connective (which = and this)):]] which showed me — [[situational]]",
+   "[[Clause 5 (nominal (object of showed)):]] that he hadn't been listening — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He asked a question",
+   "[[Clause 2 (relative, non-defining):]] which I answered",
+   "[[Clause 3 (main, cumulative (and then)):]] and then he asked exactly the same question again",
+   "[[Clause 4 (relative, connective (which = and this)):]] which showed me",
+   "[[Clause 5 (nominal (object of showed)):]] that he hadn't been listening"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "question",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "answered",
+    "verb"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "then",
+    "adverb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "participle"
+   ],
+   [
+    "exactly",
+    "noun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "same",
+    "adjective"
+   ],
+   [
+    "question",
+    "noun"
+   ],
+   [
+    "again",
+    "adverb"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "showed",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "listening",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which / , which"
+  ]
+ },
+ "31": {
+  "mood": [
+   "[[Clause 1 (main):]] The crime was not discovered till 48 hours later — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which gave the criminals plenty of time to get away — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The crime was not discovered till 48 hours later — [[passive (energy from outside changes the subject physically or in status)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which gave the criminals plenty of time to get away — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The crime was not discovered till 48 hours later — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which gave the criminals plenty of time to get away — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The crime was not discovered till 48 hours later",
+   "[[Clause 2 (relative, connective (which = and this)):]] which gave the criminals plenty of time to get away"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "crime",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "discovered",
+    "participle"
+   ],
+   [
+    "till",
+    "preposition"
+   ],
+   [
+    "48",
+    "adjective (numerical)"
+   ],
+   [
+    "hours",
+    "noun"
+   ],
+   [
+    "later",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "gave",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "criminals",
+    "noun"
+   ],
+   [
+    "plenty",
+    "pronoun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "time",
+    "noun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "away",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "32": {
+  "mood": [
+   "[[Clause 1 (main):]] My neighbours on either side of me have painted their houses — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which of course only makes my house look shabbier — [[indicative]]",
+   "[[Clause 3 (adverbial (comparison)):]] than it really is — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] My neighbours on either side of me have painted their houses — [[active (the energy leaves the subject)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which of course only makes my house look shabbier — [[active (the energy leaves the subject)]]",
+   "[[Clause 3 (adverbial (comparison)):]] than it really is — [[internal (the energy never leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] My neighbours on either side of me have painted their houses — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which of course only makes my house look shabbier — [[situational]]",
+   "[[Clause 3 (adverbial (comparison)):]] than it really is — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] My neighbours on either side of me have painted their houses",
+   "[[Clause 2 (relative, connective (which = and this)):]] which of course only makes my house look shabbier",
+   "[[Clause 3 (adverbial (comparison)):]] than it really is"
+  ],
+  "pos": [
+   [
+    "My",
+    "pronoun"
+   ],
+   [
+    "neighbours",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "either",
+    "noun"
+   ],
+   [
+    "side",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "painted",
+    "participle"
+   ],
+   [
+    "their",
+    "pronoun"
+   ],
+   [
+    "houses",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "course",
+    "noun"
+   ],
+   [
+    "only",
+    "adverb"
+   ],
+   [
+    "makes",
+    "noun"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "house",
+    "noun"
+   ],
+   [
+    "look",
+    "verb"
+   ],
+   [
+    "shabbier",
+    "noun"
+   ],
+   [
+    "than",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "really",
+    "adverb"
+   ],
+   [
+    "is",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "33": {
+  "mood": [
+   "[[Clause 1 (main):]] The headmaster believed — [[indicative]]",
+   "[[Clause 2 (nominal (object of believed)):]] that children should do — [[subjunctive (unverified: advice)]]",
+   "[[Clause 3 (nominal relative (what = the thing that), object of do):]] what they liked — [[indicative]]",
+   "[[Clause 4 (relative, connective (which = and this)):]] which meant, of course — [[indicative]]",
+   "[[Clause 5 (nominal (object of meant)):]] that they didn't learn much — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The headmaster believed — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 2 (nominal (object of believed)):]] that children should do — [[active (the energy leaves the subject)]]",
+   "[[Clause 3 (nominal relative (what = the thing that), object of do):]] what they liked — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 4 (relative, connective (which = and this)):]] which meant, of course — [[active (the energy leaves the subject)]]",
+   "[[Clause 5 (nominal (object of meant)):]] that they didn't learn much — [[middle (the energy leaves the subject and returns to it)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The headmaster believed — [[situational]]",
+   "[[Clause 2 (nominal (object of believed)):]] that children should do — [[situational]]",
+   "[[Clause 3 (nominal relative (what = the thing that), object of do):]] what they liked — [[situational]]",
+   "[[Clause 4 (relative, connective (which = and this)):]] which meant, of course — [[situational]]",
+   "[[Clause 5 (nominal (object of meant)):]] that they didn't learn much — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The headmaster believed",
+   "[[Clause 2 (nominal (object of believed)):]] that children should do",
+   "[[Clause 3 (nominal relative (what = the thing that), object of do):]] what they liked",
+   "[[Clause 4 (relative, connective (which = and this)):]] which meant, of course",
+   "[[Clause 5 (nominal (object of meant)):]] that they didn't learn much"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "headmaster",
+    "noun"
+   ],
+   [
+    "believed",
+    "participle"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "liked",
+    "verb"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "meant",
+    "verb"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "course",
+    "noun"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "learn",
+    "noun (infinitive)"
+   ],
+   [
+    "much",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] what / , which"
+  ]
+ },
+ "34": {
+  "mood": [
+   "[[Clause 1 (main):]] I couldn't remember the number of my own car — [[indicative]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made the police suspicious — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I couldn't remember the number of my own car — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made the police suspicious — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I couldn't remember the number of my own car — [[situational]]",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made the police suspicious — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I couldn't remember the number of my own car",
+   "[[Clause 2 (relative, connective (which = and this)):]] which made the police suspicious"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "remember",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "number",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "own",
+    "adjective"
+   ],
+   [
+    "car",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "made",
+    "noun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "police",
+    "noun"
+   ],
+   [
+    "suspicious",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] , which"
+  ]
+ },
+ "35": {
+  "mood": [
+   "[[Clause 1 (main):]] He said — [[indicative]]",
+   "[[Clause 2 (nominal (object of said)):]] that ... was the appalling silence of the place — [[indicative]]",
+   "[[Clause 3 (nominal relative (what = the thing that), subject of was):]] what frightened him — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He said — [[active (the energy leaves the subject)]]",
+   "[[Clause 2 (nominal (object of said)):]] that ... was the appalling silence of the place — [[internal (the energy never leaves the subject)]]",
+   "[[Clause 3 (nominal relative (what = the thing that), subject of was):]] what frightened him — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He said — [[situational]]",
+   "[[Clause 2 (nominal (object of said)):]] that ... was the appalling silence of the place — [[situational]]",
+   "[[Clause 3 (nominal relative (what = the thing that), subject of was):]] what frightened him — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He said",
+   "[[Clause 2 (nominal (object of said)):]] that ... was the appalling silence of the place",
+   "[[Clause 3 (nominal relative (what = the thing that), subject of was):]] what frightened him"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "frightened",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "appalling",
+    "participle"
+   ],
+   [
+    "silence",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "place",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] what"
+  ]
+ },
+ "36": {
+  "mood": [
+   "[[Clause 1 (main):]] You will be punished — [[indicative]]",
+   "[[Clause 2 (nominal relative (what = the thing that), after for):]] what you have done — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] You will be punished — [[passive (energy from outside changes the subject physically or in status)]]",
+   "[[Clause 2 (nominal relative (what = the thing that), after for):]] what you have done — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] You will be punished — [[situational]]",
+   "[[Clause 2 (nominal relative (what = the thing that), after for):]] what you have done — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] You will be punished",
+   "[[Clause 2 (nominal relative (what = the thing that), after for):]] what you have done"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "punished",
+    "participle"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "done",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] what"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "believe",
+   "tro på"
+  ],
+  [
+   "say",
+   "sige"
+  ],
+  [
+   "annoy",
+   "irritere"
+  ],
+  [
+   "very much",
+   "meget"
+  ]
+ ],
+ "2": [
+  [
+   "detective story",
+   "krimi"
+  ],
+  [
+   "murderer",
+   "morder"
+  ],
+  [
+   "catch",
+   "fange"
+  ],
+  [
+   "happen",
+   "ske"
+  ],
+  [
+   "in real life",
+   "i virkeligheden"
+  ]
+ ],
+ "3": [
+  [
+   "surprised at",
+   "overrasket over"
+  ],
+  [
+   "see",
+   "se"
+  ],
+  [
+   "tell",
+   "fortælle"
+  ],
+  [
+   "expect",
+   "forvente"
+  ]
+ ],
+ "4": [
+  [
+   "hospital",
+   "hospital"
+  ],
+  [
+   "wake",
+   "vække"
+  ],
+  [
+   "patient",
+   "patient"
+  ],
+  [
+   "6 a.m.",
+   "kl. 6 om morgenen"
+  ],
+  [
+   "much too early",
+   "alt for tidligt"
+  ]
+ ],
+ "5": [
+  [
+   "directory",
+   "telefonbog"
+  ],
+  [
+   "telephone box",
+   "telefonboks"
+  ],
+  [
+   "mean",
+   "betyde"
+  ],
+  [
+   "have to",
+   "måtte, være nødt til"
+  ],
+  [
+   "another one",
+   "en anden"
+  ]
+ ],
+ "6": [
+  [
+   "do",
+   "gøre"
+  ],
+  [
+   "could",
+   "kunne"
+  ],
+  [
+   "much",
+   "meget"
+  ]
+ ],
+ "7": [
+  [
+   "clock",
+   "ur"
+  ],
+  [
+   "strike",
+   "slå"
+  ],
+  [
+   "thirteen",
+   "tretten"
+  ],
+  [
+   "make sb laugh",
+   "få nogen til at le"
+  ]
+ ],
+ "8": [
+  [
+   "sure",
+   "sikker"
+  ],
+  [
+   "say",
+   "sige"
+  ],
+  [
+   "true",
+   "sand"
+  ]
+ ],
+ "9": [
+  [
+   "travel",
+   "rejse"
+  ],
+  [
+   "second class",
+   "anden klasse"
+  ],
+  [
+   "cheaper",
+   "billigere"
+  ],
+  [
+   "first class",
+   "første klasse"
+  ],
+  [
+   "crowded",
+   "overfyldt"
+  ]
+ ],
+ "10": [
+  [
+   "know (a language)",
+   "kunne"
+  ],
+  [
+   "language",
+   "sprog"
+  ],
+  [
+   "difficult",
+   "svær"
+  ],
+  [
+   "get a job",
+   "få et job"
+  ]
+ ],
+ "11": [
+  [
+   "people",
+   "folk"
+  ],
+  [
+   "whose",
+   "hvis"
+  ],
+  [
+   "name",
+   "navn"
+  ],
+  [
+   "begin with",
+   "begynde med"
+  ],
+  [
+   "take",
+   "tage"
+  ],
+  [
+   "first",
+   "først"
+  ],
+  [
+   "most unfair",
+   "meget uretfærdigt"
+  ]
+ ],
+ "12": [
+  [
+   "play the violin",
+   "spille violin"
+  ],
+  [
+   "all night",
+   "hele natten"
+  ],
+  [
+   "annoy",
+   "irritere"
+  ],
+  [
+   "neighbour",
+   "nabo"
+  ]
+ ],
+ "13": [
+  [
+   "mechanic",
+   "mekaniker"
+  ],
+  [
+   "open",
+   "åbne"
+  ],
+  [
+   "bonnet",
+   "motorhjelm"
+  ],
+  [
+   "at once",
+   "straks"
+  ],
+  [
+   "be wrong with",
+   "være galt med"
+  ]
+ ],
+ "14": [
+  [
+   "buy",
+   "købe"
+  ],
+  [
+   "anything",
+   "noget"
+  ],
+  [
+   "see",
+   "se"
+  ],
+  [
+   "want",
+   "ville have"
+  ]
+ ],
+ "15": [
+  [
+   "sing",
+   "synge"
+  ],
+  [
+   "as",
+   "mens"
+  ],
+  [
+   "march",
+   "marchere"
+  ],
+  [
+   "help",
+   "hjælpe"
+  ],
+  [
+   "forget",
+   "glemme"
+  ],
+  [
+   "tired",
+   "træt"
+  ]
+ ],
+ "16": [
+  [
+   "coat",
+   "frakke"
+  ],
+  [
+   "marked down",
+   "sat ned"
+  ],
+  [
+   "just",
+   "lige, præcis"
+  ],
+  [
+   "be prepared to",
+   "være parat til at"
+  ],
+  [
+   "pay",
+   "betale"
+  ]
+ ],
+ "17": [
+  [
+   "rude to",
+   "uhøflig over for"
+  ],
+  [
+   "customs officer",
+   "tolder"
+  ],
+  [
+   "of course",
+   "selvfølgelig"
+  ],
+  [
+   "make things worse",
+   "gøre det hele værre"
+  ]
+ ],
+ "18": [
+  [
+   "show",
+   "vise"
+  ],
+  [
+   "have got",
+   "have"
+  ],
+  [
+   "hand",
+   "hånd"
+  ]
+ ],
+ "19": [
+  [
+   "tell",
+   "sige, fortælle"
+  ],
+  [
+   "want sb to do",
+   "ville have, at nogen gør"
+  ]
+ ],
+ "20": [
+  [
+   "frog",
+   "frø"
+  ],
+  [
+   "croak",
+   "kvække"
+  ],
+  [
+   "all night",
+   "hele natten"
+  ],
+  [
+   "keep awake",
+   "holde vågen"
+  ]
+ ],
+ "21": [
+  [
+   "road",
+   "vej"
+  ],
+  [
+   "block",
+   "spærre"
+  ],
+  [
+   "snow",
+   "sne"
+  ],
+  [
+   "mean",
+   "betyde"
+  ],
+  [
+   "help",
+   "hjælp"
+  ],
+  [
+   "reach",
+   "nå frem til"
+  ],
+  [
+   "the following spring",
+   "det følgende forår"
+  ]
+ ],
+ "22": [
+  [
+   "needn't think",
+   "skal ikke tro"
+  ],
+  [
+   "unobserved",
+   "ubemærket"
+  ],
+  [
+   "see",
+   "se"
+  ],
+  [
+   "do",
+   "gøre"
+  ]
+ ],
+ "23": [
+  [
+   "once",
+   "engang"
+  ],
+  [
+   "bite",
+   "bide"
+  ],
+  [
+   "monkey",
+   "abe"
+  ],
+  [
+   "dislike",
+   "ikke kunne lide"
+  ],
+  [
+   "the rest of her life",
+   "resten af livet"
+  ]
+ ],
+ "24": [
+  [
+   "dairy",
+   "mejeri"
+  ],
+  [
+   "give up",
+   "holde op med"
+  ],
+  [
+   "electric milk float",
+   "elektrisk mælkevogn"
+  ],
+  [
+   "go back to",
+   "gå tilbage til"
+  ],
+  [
+   "horsedrawn vehicle",
+   "hestevogn"
+  ],
+  [
+   "show",
+   "vise"
+  ],
+  [
+   "still",
+   "stadig"
+  ],
+  [
+   "place",
+   "plads"
+  ],
+  [
+   "modern transport",
+   "moderne transport"
+  ]
+ ],
+ "25": [
+  [
+   "expect",
+   "forvente"
+  ],
+  [
+   "clean",
+   "gøre rent"
+  ],
+  [
+   "house",
+   "hus"
+  ],
+  [
+   "half an hour",
+   "en halv time"
+  ],
+  [
+   "impossible",
+   "umulig"
+  ]
+ ],
+ "26": [
+  [
+   "pour",
+   "hælde"
+  ],
+  [
+   "water",
+   "vand"
+  ],
+  [
+   "burning",
+   "brændende"
+  ],
+  [
+   "oil stove",
+   "petroleumsovn"
+  ],
+  [
+   "crazy",
+   "vanvittig"
+  ]
+ ],
+ "27": [
+  [
+   "know",
+   "vide"
+  ],
+  [
+   "what to do",
+   "hvad man skal gøre"
+  ],
+  [
+   "bite",
+   "bide"
+  ],
+  [
+   "snake",
+   "slange"
+  ]
+ ],
+ "28": [
+  [
+   "turn on",
+   "tænde"
+  ],
+  [
+   "street lights",
+   "gadelygter"
+  ],
+  [
+   "suddenly",
+   "pludselig"
+  ],
+  [
+   "seem",
+   "virke"
+  ],
+  [
+   "darker",
+   "mørkere"
+  ],
+  [
+   "really",
+   "i virkeligheden"
+  ]
+ ],
+ "29": [
+  [
+   "know",
+   "vide"
+  ],
+  [
+   "delay",
+   "forsinke"
+  ],
+  [
+   "train",
+   "tog"
+  ],
+  [
+   "slower",
+   "langsommere"
+  ],
+  [
+   "than usual",
+   "end normalt"
+  ],
+  [
+   "late for",
+   "for sent til"
+  ],
+  [
+   "appointment",
+   "aftale"
+  ]
+ ],
+ "30": [
+  [
+   "ask a question",
+   "stille et spørgsmål"
+  ],
+  [
+   "answer",
+   "besvare"
+  ],
+  [
+   "exactly",
+   "præcis"
+  ],
+  [
+   "the same",
+   "det samme"
+  ],
+  [
+   "again",
+   "igen"
+  ],
+  [
+   "show",
+   "vise"
+  ],
+  [
+   "listen",
+   "høre efter"
+  ]
+ ],
+ "31": [
+  [
+   "crime",
+   "forbrydelse"
+  ],
+  [
+   "discover",
+   "opdage"
+  ],
+  [
+   "not ... till",
+   "først"
+  ],
+  [
+   "later",
+   "senere"
+  ],
+  [
+   "criminal",
+   "forbryder"
+  ],
+  [
+   "plenty of time",
+   "rigelig tid"
+  ],
+  [
+   "get away",
+   "slippe væk"
+  ]
+ ],
+ "32": [
+  [
+   "neighbour",
+   "nabo"
+  ],
+  [
+   "on either side",
+   "på begge sider"
+  ],
+  [
+   "paint",
+   "male"
+  ],
+  [
+   "of course",
+   "selvfølgelig"
+  ],
+  [
+   "only",
+   "kun"
+  ],
+  [
+   "shabby",
+   "lurvet"
+  ],
+  [
+   "really",
+   "i virkeligheden"
+  ]
+ ],
+ "33": [
+  [
+   "headmaster",
+   "skoleinspektør"
+  ],
+  [
+   "believe",
+   "mene"
+  ],
+  [
+   "children",
+   "børn"
+  ],
+  [
+   "like",
+   "have lyst til"
+  ],
+  [
+   "mean",
+   "betyde"
+  ],
+  [
+   "of course",
+   "selvfølgelig"
+  ],
+  [
+   "learn",
+   "lære"
+  ]
+ ],
+ "34": [
+  [
+   "remember",
+   "huske"
+  ],
+  [
+   "number",
+   "nummer"
+  ],
+  [
+   "own",
+   "egen"
+  ],
+  [
+   "police",
+   "politi"
+  ],
+  [
+   "suspicious",
+   "mistænksom"
+  ]
+ ],
+ "35": [
+  [
+   "say",
+   "sige"
+  ],
+  [
+   "frighten",
+   "skræmme"
+  ],
+  [
+   "appalling",
+   "frygtelig"
+  ],
+  [
+   "silence",
+   "stilhed"
+  ],
+  [
+   "place",
+   "sted"
+  ]
+ ],
+ "36": [
+  [
+   "punish",
+   "straffe"
+  ],
+  [
+   "do",
+   "gøre"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "hvad (der) = what: the thing that. hvilket / hvad der after a comma = which: about the whole clause.",
+        "der marks the subject: hvad der var galt (what was wrong).",
+        "som: about a noun (et spørgsmål, som jeg besvarede)."
+      ] : [
+        "what = the thing(s) that: it has no noun before it, and no comma.",
+        "which after a comma = and this: it refers to the whole clause before it (connective).",
+        "Test: can you say the thing that? Then what. Can you say and this? Then , which."
+                  ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>what or which</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>what or which?</h1>
+<p class="sub">Two different words for two different jobs</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">what</span> = the thing(s) that</h3>
+    <p>It has no noun before it: it contains its own antecedent. No comma.</p>
+    <p class="ex">I did what I could. (= the thing that I could do)</p>
+    <p class="ex">He saw at once what was wrong. (= the thing that was wrong)</p>
+    <p class="ex">Would you know what to do? (what + infinitive)</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">, which</span> = and this</h3>
+    <p>It refers back to the whole clause before it. Always a comma before it.</p>
+    <p class="ex">He played the violin all night, which annoyed the neighbours. (= and this annoyed them)</p>
+    <p class="ex">It went much slower than usual, which made me late.</p>
+  </div>
+</div>
+
+<h2>The test</h2>
+<table>
+  <tr><th>Can you say ...</th><th>Then</th><th>Example</th></tr>
+  <tr><td>the thing that</td><td>what</td><td>Show me what (= the thing that) you've got in your hand.</td></tr>
+  <tr><td>and this</td><td>, which</td><td>The clock struck thirteen, which (= and this) made everyone laugh.</td></tr>
+  <tr><td>and it (a noun before it)</td><td>, which</td><td>He asked a question, which (= and it) I answered.</td></tr>
+</table>
+
+<h2>The clauses</h2>
+<p>A what-clause is a <b>nominal relative clause</b>: it does the job of a noun in the sentence. It can be the object (I didn't believe what I said), the subject (what frightened him was the silence), or come after a preposition (punished for what you have done).</p>
+<p>A which-clause after a comma is a <b>connective relative clause</b>: it moves the story on, as "and this" does. Its relationship to the clause before it is cumulative.</p>
+
+<h2>Danish</h2>
+<table>
+  <tr><th>English</th><th>Danish</th><th>Example</th></tr>
+  <tr><td>what (object)</td><td>hvad</td><td>Jeg gjorde, hvad jeg kunne.</td></tr>
+  <tr><td>what (subject)</td><td>hvad der</td><td>Han så straks, hvad der var galt med bilen.</td></tr>
+  <tr><td>what to do</td><td>hvad (man skal) gøre</td><td>Ville du vide, hvad du skulle gøre?</td></tr>
+  <tr><td>, which (the whole clause)</td><td>, hvilket / , hvad der</td><td>..., hvilket irriterede naboerne.</td></tr>
+  <tr><td>, which (a noun)</td><td>, som</td><td>et spørgsmål, som jeg besvarede</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> Danish "hvad der" can mean both "what" (hvad der var galt) and ", which" (..., hvad der irriterede naboerne). English must choose: "what" when you can say "the thing that", ", which" when you can say "and this". And Danish puts a comma before both, so the comma does not help you in Danish, but in English the comma belongs only to which.</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+
+<h1>what eller which?</h1>
+<p class="sub">To forskellige ord til to forskellige opgaver</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">what</span> = det, som</h3>
+    <p>Der står intet navneord før det: det indeholder sit eget korrelat. Intet komma.</p>
+    <p class="ex">I did what I could. (= det, som jeg kunne gøre)</p>
+    <p class="ex">He saw at once what was wrong. (= det, der var galt)</p>
+    <p class="ex">Would you know what to do? (what + navnemåde)</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">, which</span> = og det</h3>
+    <p>Det henviser til hele sætningen før. Altid komma foran.</p>
+    <p class="ex">He played the violin all night, which annoyed the neighbours. (= og det irriterede dem)</p>
+    <p class="ex">It went much slower than usual, which made me late.</p>
+  </div>
+</div>
+
+<h2>Testen</h2>
+<table>
+  <tr><th>Kan man sige ...</th><th>Så</th><th>Eksempel</th></tr>
+  <tr><td>det, som</td><td>what</td><td>Show me what (= det, som) you've got in your hand.</td></tr>
+  <tr><td>og det</td><td>, which</td><td>The clock struck thirteen, which (= og det) made everyone laugh.</td></tr>
+  <tr><td>og det (et navneord før)</td><td>, which</td><td>He asked a question, which (= og det) I answered.</td></tr>
+</table>
+
+<h2>Sætningerne</h2>
+<p>En what-sætning er en <b>nominal relativsætning</b>: den har et navneords funktion i sætningen. Den kan være genstandsled (I didn't believe what I said), grundled (what frightened him was the silence) eller stå efter et forholdsord (punished for what you have done).</p>
+<p>En which-sætning efter et komma er en <b>fortsættende relativsætning</b>: den fører historien videre, som "og det" gør. Forholdet til sætningen før er kumulativt.</p>
+
+<h2>Dansk</h2>
+<table>
+  <tr><th>Engelsk</th><th>Dansk</th><th>Eksempel</th></tr>
+  <tr><td>what (genstandsled)</td><td>hvad</td><td>Jeg gjorde, hvad jeg kunne.</td></tr>
+  <tr><td>what (grundled)</td><td>hvad der</td><td>Han så straks, hvad der var galt med bilen.</td></tr>
+  <tr><td>what to do</td><td>hvad (man skal) gøre</td><td>Ville du vide, hvad du skulle gøre?</td></tr>
+  <tr><td>, which (hele sætningen)</td><td>, hvilket / , hvad der</td><td>..., hvilket irriterede naboerne.</td></tr>
+  <tr><td>, which (et navneord)</td><td>, som</td><td>et spørgsmål, som jeg besvarede</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Dansk "hvad der" kan betyde både "what" (hvad der var galt) og ", which" (..., hvad der irriterede naboerne). Engelsk skal vælge: "what", når man kan sige "det, som", og ", which", når man kan sige "og det". Og dansk sætter komma før begge, så kommaet hjælper ikke på dansk, men på engelsk hører kommaet kun til which.</div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "He didn't believe ___ I said___ annoyed me very much.", "full": "He didn't believe what I said, which annoyed me very much.", "opts": [["what", ", which"], [", which", "what"]], "ok": [[0], [0]], "why": ["[[(a) what:]] what = the thing(s) that; it is the object in its own clause. No comma: the clause is part of the sentence.", "[[(b) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "2": {"gap": "In detective stories the murderer is always caught___ doesn't happen in real life.", "full": "In detective stories the murderer is always caught, which doesn't happen in real life.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "3": {"gap": "He wasn't surprised at ___ he saw because I told him ___ to expect.", "full": "He wasn't surprised at what he saw because I told him what to expect.", "opts": [["what", ", which"], ["what", ", which"]], "ok": [[0], [0]], "why": ["[[(a) what:]] what = the thing(s) that; it is the object in its own clause. No comma: the clause is part of the sentence.", "[[(b) what:]] what + infinitive (what to do, what to expect) = the thing that one should do / expect."]}, "4": {"gap": "In hospitals they wake patients at 6 a.m.___ is much too early.", "full": "In hospitals they wake patients at 6 a.m., which is much too early.", "opts": [[", which", "What"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "5": {"gap": "There was no directory in the first telephone box___ meant that I had to go to another one.", "full": "There was no directory in the first telephone box, which meant that I had to go to another one.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "6": {"gap": "I did ___ I could___ wasn't much.", "full": "I did what I could, which wasn't much.", "opts": [["what", ", which"], [", which", "what"]], "ok": [[0], [0]], "why": ["[[(a) what:]] what = the thing(s) that; it is the object in its own clause. No comma: the clause is part of the sentence.", "[[(b) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "7": {"gap": "The clock struck thirteen___ made everyone laugh.", "full": "The clock struck thirteen, which made everyone laugh.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "8": {"gap": "I am sure that ___ you say is true.", "full": "I am sure that what you say is true.", "opts": [["what", ", which"]], "ok": [[0]], "why": ["[[(a) what:]] what = the thing(s) that; it is the object in its own clause. No comma: the clause is part of the sentence."]}, "9": {"gap": "We travelled second class___ is cheaper than first class but more crowded.", "full": "We travelled second class, which is cheaper than first class but more crowded.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "10": {"gap": "He didn't know the language___ made it difficult for him to get a job.", "full": "He didn't know the language, which made it difficult for him to get a job.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "11": {"gap": "People whose names begin with A always get taken first___ is most unfair.", "full": "People whose names begin with A always get taken first, which is most unfair.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "12": {"gap": "He played the violin all night___ annoyed the neighbours.", "full": "He played the violin all night, which annoyed the neighbours.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "13": {"gap": "When the mechanic opened the bonnet he saw at once ___ was wrong with the car.", "full": "When the mechanic opened the bonnet he saw at once what was wrong with the car.", "opts": [["what", ", which"]], "ok": [[0]], "why": ["[[(a) what:]] what = the thing that; it is the subject of its own clause. No comma."]}, "14": {"gap": "I didn't buy anything because I didn't see ___ I wanted.", "full": "I didn't buy anything because I didn't see what I wanted.", "opts": [["what", ", which"]], "ok": [[0]], "why": ["[[(a) what:]] what = the thing(s) that; it is the object in its own clause. No comma: the clause is part of the sentence."]}, "15": {"gap": "They sang as they marched___ helped them to forget how tired they were.", "full": "They sang as they marched, which helped them to forget how tired they were.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "16": {"gap": "I saw a coat marked down to £10___ was just ___ I was prepared to pay.", "full": "I saw a coat marked down to £10, which was just what I was prepared to pay.", "opts": [[", which", "what"], ["what", ", which"]], "ok": [[0], [0]], "why": ["[[(a) , which:]] , which: it refers to the noun before it (non-defining). A comma before it.", "[[(b) what:]] what = the thing(s) that; it is the object in its own clause. No comma: the clause is part of the sentence."]}, "17": {"gap": "He was very rude to the customs officer___ of course made things worse.", "full": "He was very rude to the customs officer, which of course made things worse.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "18": {"gap": "Show me ___ you've got in your hand.", "full": "Show me what you've got in your hand.", "opts": [["what", ", which"]], "ok": [[0]], "why": ["[[(a) what:]] what = the thing(s) that; it is the object in its own clause. No comma: the clause is part of the sentence."]}, "19": {"gap": "Tell me ___ you want me to do.", "full": "Tell me what you want me to do.", "opts": [["what", ", which"]], "ok": [[0]], "why": ["[[(a) what:]] what = the thing(s) that; it is the object in its own clause. No comma: the clause is part of the sentence."]}, "20": {"gap": "The frogs croaked all night___ kept us awake.", "full": "The frogs croaked all night, which kept us awake.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "21": {"gap": "All the roads were blocked by snow___ meant that help could not reach us till the following spring.", "full": "All the roads were blocked by snow, which meant that help could not reach us till the following spring.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "22": {"gap": "You needn't think you were unobserved! I saw ___ you did!", "full": "You needn't think you were unobserved! I saw what you did!", "opts": [["what", ", which"]], "ok": [[0]], "why": ["[[(a) what:]] what = the thing(s) that; it is the object in its own clause. No comma: the clause is part of the sentence."]}, "23": {"gap": "She was once bitten by a monkey___ made her dislike monkeys for the rest of her life.", "full": "She was once bitten by a monkey, which made her dislike monkeys for the rest of her life.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "24": {"gap": "Some dairies have given up electric milk floats and gone back to horsedrawn vehicles___ shows that the horse still has a place in modern transport.", "full": "Some dairies have given up electric milk floats and gone back to horsedrawn vehicles, which shows that the horse still has a place in modern transport.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "25": {"gap": "She expects me to clean the house in half an hour___ is impossible.", "full": "She expects me to clean the house in half an hour, which is impossible.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "26": {"gap": "He poured water on the burning oil stove___ was a crazy thing to do.", "full": "He poured water on the burning oil stove, which was a crazy thing to do.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "27": {"gap": "Would you know ___ to do if you were bitten by a snake?", "full": "Would you know what to do if you were bitten by a snake?", "opts": [["what", ", which"]], "ok": [[0]], "why": ["[[(a) what:]] what + infinitive (what to do, what to expect) = the thing that one should do / expect."]}, "28": {"gap": "They turned on the street lights___ made it suddenly seem much darker than it really was.", "full": "They turned on the street lights, which made it suddenly seem much darker than it really was.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "29": {"gap": "I don't know ___ delayed the train, but it went much slower than usual___ made me late for my appointment.", "full": "I don't know what delayed the train, but it went much slower than usual, which made me late for my appointment.", "opts": [["what", ", which"], [", which", "what"]], "ok": [[0], [0]], "why": ["[[(a) what:]] what = the thing that; it is the subject of its own clause. No comma.", "[[(b) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "30": {"gap": "He asked a question___ I answered, and then he asked exactly the same question again___ showed me that he hadn't been listening.", "full": "He asked a question, which I answered, and then he asked exactly the same question again, which showed me that he hadn't been listening.", "opts": [[", which", "what"], [", which", "what"]], "ok": [[0], [0]], "why": ["[[(a) , which:]] , which: it refers to the noun before it (non-defining). A comma before it.", "[[(b) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "31": {"gap": "The crime was not discovered till 48 hours later___ gave the criminals plenty of time to get away.", "full": "The crime was not discovered till 48 hours later, which gave the criminals plenty of time to get away.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "32": {"gap": "My neighbours on either side of me have painted their houses___ of course only makes my house look shabbier than it really is.", "full": "My neighbours on either side of me have painted their houses, which of course only makes my house look shabbier than it really is.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "33": {"gap": "The headmaster believed that children should do ___ they liked___ meant, of course, that they didn't learn much.", "full": "The headmaster believed that children should do what they liked, which meant, of course, that they didn't learn much.", "opts": [["what", ", which"], [", which", "what"]], "ok": [[0], [0]], "why": ["[[(a) what:]] what = the thing(s) that; it is the object in its own clause. No comma: the clause is part of the sentence.", "[[(b) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "34": {"gap": "I couldn't remember the number of my own car___ made the police suspicious.", "full": "I couldn't remember the number of my own car, which made the police suspicious.", "opts": [[", which", "what"]], "ok": [[0]], "why": ["[[(a) , which:]] , which: it refers to the whole clause before it (= and this). A comma before it."]}, "35": {"gap": "He said that ___ frightened him was the appalling silence of the place.", "full": "He said that what frightened him was the appalling silence of the place.", "opts": [["what", ", which"]], "ok": [[0]], "why": ["[[(a) what:]] what = the thing that; it is the subject of its own clause. No comma."]}, "36": {"gap": "You will be punished for ___ you have done.", "full": "You will be punished for what you have done.", "opts": [["what", ", which"]], "ok": [[0]], "why": ["[[(a) what:]] what = the thing(s) that; it is the object in its own clause. No comma: the clause is part of the sentence."]}}, "da": {"1": {"gap": "Han troede ikke på, ___ jeg sagde, ___ irriterede mig meget.", "full": "Han troede ikke på, hvad jeg sagde, hvilket irriterede mig meget.", "opts": [["hvad", "hvad der", "hvilket"], ["hvilket", "hvad der", "hvad"]], "ok": [[0], [0, 1]], "why": ["[[(a) hvad:]] hvad = det, som (what): the object in its own clause.", "[[(b) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "2": {"gap": "I krimier bliver morderen altid fanget, ___ ikke sker i virkeligheden.", "full": "I krimier bliver morderen altid fanget, hvilket ikke sker i virkeligheden.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "3": {"gap": "Han var ikke overrasket over, ___ han så, for jeg havde fortalt ham, ___ han kunne forvente.", "full": "Han var ikke overrasket over, hvad han så, for jeg havde fortalt ham, hvad han kunne forvente.", "opts": [["hvad", "hvad der", "hvilket"], ["hvad", "hvad der", "hvilket"]], "ok": [[0], [0]], "why": ["[[(a) hvad:]] hvad = det, som (what): the object in its own clause.", "[[(b) hvad:]] hvad + du skulle / han kunne ...: English what + infinitive."]}, "4": {"gap": "På hospitaler vækker de patienterne kl. 6 om morgenen, ___ er alt for tidligt.", "full": "På hospitaler vækker de patienterne kl. 6 om morgenen, hvilket er alt for tidligt.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "5": {"gap": "Der var ingen telefonbog i den første telefonboks, ___ betød, at jeg måtte gå hen til en anden.", "full": "Der var ingen telefonbog i den første telefonboks, hvilket betød, at jeg måtte gå hen til en anden.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "6": {"gap": "Jeg gjorde, ___ jeg kunne, ___ ikke var meget.", "full": "Jeg gjorde, hvad jeg kunne, hvilket ikke var meget.", "opts": [["hvad", "hvad der", "hvilket"], ["hvilket", "hvad der", "hvad"]], "ok": [[0], [0, 1]], "why": ["[[(a) hvad:]] hvad = det, som (what): the object in its own clause.", "[[(b) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "7": {"gap": "Uret slog tretten, ___ fik alle til at le.", "full": "Uret slog tretten, hvilket fik alle til at le.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "8": {"gap": "Jeg er sikker på, at ___ du siger, er sandt.", "full": "Jeg er sikker på, at hvad du siger, er sandt.", "opts": [["hvad", "hvad der", "hvilket"]], "ok": [[0]], "why": ["[[(a) hvad:]] hvad = det, som (what): the object in its own clause."]}, "9": {"gap": "Vi rejste på anden klasse, ___ er billigere end første klasse, men mere overfyldt.", "full": "Vi rejste på anden klasse, hvilket er billigere end første klasse, men mere overfyldt.", "opts": [["hvilket", "hvad der", "som", "hvad"]], "ok": [[0, 1, 2]], "why": ["[[(a) hvilket / hvad der / som:]] hvilket (about the whole clause) or som (about the noun before it): both are right."]}, "10": {"gap": "Han kunne ikke sproget, ___ gjorde det svært for ham at få et job.", "full": "Han kunne ikke sproget, hvilket gjorde det svært for ham at få et job.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "11": {"gap": "Folk, hvis navne begynder med A, bliver altid taget først, ___ er meget uretfærdigt.", "full": "Folk, hvis navne begynder med A, bliver altid taget først, hvilket er meget uretfærdigt.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "12": {"gap": "Han spillede violin hele natten, ___ irriterede naboerne.", "full": "Han spillede violin hele natten, hvilket irriterede naboerne.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "13": {"gap": "Da mekanikeren åbnede motorhjelmen, så han straks, ___ var galt med bilen.", "full": "Da mekanikeren åbnede motorhjelmen, så han straks, hvad der var galt med bilen.", "opts": [["hvad der", "hvad", "hvilket"]], "ok": [[0]], "why": ["[[(a) hvad der:]] hvad der = det, der (what): the subject of its own clause; der marks the subject."]}, "14": {"gap": "Jeg købte ikke noget, fordi jeg ikke så, ___ jeg ville have.", "full": "Jeg købte ikke noget, fordi jeg ikke så, hvad jeg ville have.", "opts": [["hvad", "hvad der", "hvilket"]], "ok": [[0]], "why": ["[[(a) hvad:]] hvad = det, som (what): the object in its own clause."]}, "15": {"gap": "De sang, mens de marcherede, ___ hjalp dem til at glemme, hvor trætte de var.", "full": "De sang, mens de marcherede, hvilket hjalp dem til at glemme, hvor trætte de var.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "16": {"gap": "Jeg så en frakke sat ned til 10 pund, ___ var lige, ___ jeg var parat til at betale.", "full": "Jeg så en frakke sat ned til 10 pund, hvilket var lige, hvad jeg var parat til at betale.", "opts": [["hvilket", "som", "hvad"], ["hvad", "hvad der", "hvilket"]], "ok": [[0, 1], [0]], "why": ["[[(a) hvilket / som:]] hvilket (about the whole clause) or som (about the noun before it): both are right.", "[[(b) hvad:]] hvad = det, som (what): the object in its own clause."]}, "17": {"gap": "Han var meget uhøflig over for tolderen, ___ selvfølgelig gjorde det hele værre.", "full": "Han var meget uhøflig over for tolderen, hvilket selvfølgelig gjorde det hele værre.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "18": {"gap": "Vis mig, ___ du har i hånden.", "full": "Vis mig, hvad du har i hånden.", "opts": [["hvad", "hvad der", "hvilket"]], "ok": [[0]], "why": ["[[(a) hvad:]] hvad = det, som (what): the object in its own clause."]}, "19": {"gap": "Sig mig, ___ du vil have, at jeg skal gøre.", "full": "Sig mig, hvad du vil have, at jeg skal gøre.", "opts": [["hvad", "hvad der", "hvilket"]], "ok": [[0]], "why": ["[[(a) hvad:]] hvad = det, som (what): the object in its own clause."]}, "20": {"gap": "Frøerne kvækkede hele natten, ___ holdt os vågne.", "full": "Frøerne kvækkede hele natten, hvilket holdt os vågne.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "21": {"gap": "Alle vejene var spærret af sne, ___ betød, at hjælpen ikke kunne nå frem til os før det følgende forår.", "full": "Alle vejene var spærret af sne, hvilket betød, at hjælpen ikke kunne nå frem til os før det følgende forår.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "22": {"gap": "Du skal ikke tro, at ingen så dig! Jeg så, ___ du gjorde!", "full": "Du skal ikke tro, at ingen så dig! Jeg så, hvad du gjorde!", "opts": [["hvad", "hvad der", "hvilket"]], "ok": [[0]], "why": ["[[(a) hvad:]] hvad = det, som (what): the object in its own clause."]}, "23": {"gap": "Hun blev engang bidt af en abe, ___ gjorde, at hun ikke kunne lide aber resten af livet.", "full": "Hun blev engang bidt af en abe, hvilket gjorde, at hun ikke kunne lide aber resten af livet.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "24": {"gap": "Nogle mejerier er holdt op med at bruge elektriske mælkevogne og er gået tilbage til hestevogne, ___ viser, at hesten stadig har en plads i moderne transport.", "full": "Nogle mejerier er holdt op med at bruge elektriske mælkevogne og er gået tilbage til hestevogne, hvilket viser, at hesten stadig har en plads i moderne transport.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "25": {"gap": "Hun forventer, at jeg gør huset rent på en halv time, ___ er umuligt.", "full": "Hun forventer, at jeg gør huset rent på en halv time, hvilket er umuligt.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "26": {"gap": "Han hældte vand på den brændende petroleumsovn, ___ var en vanvittig ting at gøre.", "full": "Han hældte vand på den brændende petroleumsovn, hvilket var en vanvittig ting at gøre.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "27": {"gap": "Ville du vide, ___ du skulle gøre, hvis du blev bidt af en slange?", "full": "Ville du vide, hvad du skulle gøre, hvis du blev bidt af en slange?", "opts": [["hvad", "hvad der", "hvilket"]], "ok": [[0]], "why": ["[[(a) hvad:]] hvad + du skulle / han kunne ...: English what + infinitive."]}, "28": {"gap": "De tændte gadelygterne, ___ pludselig fik det til at virke meget mørkere, end det i virkeligheden var.", "full": "De tændte gadelygterne, hvilket pludselig fik det til at virke meget mørkere, end det i virkeligheden var.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "29": {"gap": "Jeg ved ikke, ___ forsinkede toget, men det kørte meget langsommere end normalt, ___ gjorde, at jeg kom for sent til min aftale.", "full": "Jeg ved ikke, hvad der forsinkede toget, men det kørte meget langsommere end normalt, hvilket gjorde, at jeg kom for sent til min aftale.", "opts": [["hvad der", "hvad", "hvilket"], ["hvilket", "hvad der", "hvad"]], "ok": [[0], [0, 1]], "why": ["[[(a) hvad der:]] hvad der = det, der (what): the subject of its own clause; der marks the subject.", "[[(b) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "30": {"gap": "Han stillede et spørgsmål, ___ jeg besvarede, og så stillede han præcis det samme spørgsmål igen, ___ viste mig, at han ikke havde hørt efter.", "full": "Han stillede et spørgsmål, som jeg besvarede, og så stillede han præcis det samme spørgsmål igen, hvilket viste mig, at han ikke havde hørt efter.", "opts": [["som", "hvilket", "hvad"], ["hvilket", "hvad der", "hvad"]], "ok": [[0, 1], [0, 1]], "why": ["[[(a) som / hvilket:]] som: about the noun \"et spørgsmål\"; hvilket is also possible in formal written Danish.", "[[(b) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "31": {"gap": "Forbrydelsen blev først opdaget 48 timer senere, ___ gav forbryderne rigelig tid til at slippe væk.", "full": "Forbrydelsen blev først opdaget 48 timer senere, hvilket gav forbryderne rigelig tid til at slippe væk.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "32": {"gap": "Mine naboer på begge sider af mig har malet deres huse, ___ selvfølgelig kun får mit hus til at se mere lurvet ud, end det i virkeligheden er.", "full": "Mine naboer på begge sider af mig har malet deres huse, hvilket selvfølgelig kun får mit hus til at se mere lurvet ud, end det i virkeligheden er.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "33": {"gap": "Skoleinspektøren mente, at børn skulle gøre, ___ de havde lyst til, ___ selvfølgelig betød, at de ikke lærte ret meget.", "full": "Skoleinspektøren mente, at børn skulle gøre, hvad de havde lyst til, hvilket selvfølgelig betød, at de ikke lærte ret meget.", "opts": [["hvad", "hvad der", "hvilket"], ["hvilket", "hvad der", "hvad"]], "ok": [[0], [0, 1]], "why": ["[[(a) hvad:]] hvad = det, som (what): the object in its own clause.", "[[(b) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "34": {"gap": "Jeg kunne ikke huske nummeret på min egen bil, ___ gjorde politiet mistænksomt.", "full": "Jeg kunne ikke huske nummeret på min egen bil, hvilket gjorde politiet mistænksomt.", "opts": [["hvilket", "hvad der", "hvad"]], "ok": [[0, 1]], "why": ["[[(a) hvilket / hvad der:]] hvilket or hvad der: about the whole clause before it (= og det)."]}, "35": {"gap": "Han sagde, at ___ skræmte ham, var den frygtelige stilhed på stedet.", "full": "Han sagde, at hvad der skræmte ham, var den frygtelige stilhed på stedet.", "opts": [["hvad der", "hvad", "hvilket"]], "ok": [[0]], "why": ["[[(a) hvad der:]] hvad der = det, der (what): the subject of its own clause; der marks the subject."]}, "36": {"gap": "Du vil blive straffet for, ___ du har gjort.", "full": "Du vil blive straffet for, hvad du har gjort.", "opts": [["hvad", "hvad der", "hvilket"]], "ok": [[0]], "why": ["[[(a) hvad:]] hvad = det, som (what): the object in its own clause."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdef'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdef'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'intet pronomen' : 'no pronoun';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+</body>
+</html>

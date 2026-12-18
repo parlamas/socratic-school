@@ -1,0 +1,3816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Future simple</title>
+<meta property="og:title" content="Future simple">
+<meta property="og:description" content="The future simple. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose the future simple for each gap. Tap a sentence to select it. Tap again to see the translation. Hover over a sentence number to see the sentence in the other language. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="The future simple" data-dk="Fremtid" data-gap="The future simple">Fremtid med will (future simple)</span></h1>
+  <div class="instrbox"><span class="s" data-da="Put the verbs in brackets into the future simple." data-dk="Vælg den rigtige form af verbet." data-gap="Put the verbs in brackets into the future simple.">Sæt verberne i parentes i future simple.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="I ___ the result in a week." data-da="I will know the result in a week.">Jeg kender resultatet om en uge.</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="You ___ in Rome tonight." data-da="You will be in Rome tonight.">Du er i Rom i aften.</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="___ time to help me tomorrow?" data-da="Will you have time to help me tomorrow?">Har du tid til at hjælpe mig i morgen?</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="___ if I don&#x27;t come home till morning?" data-da="Will it matter if I don&#x27;t come home till morning?">Gør det noget, hvis jeg ikke kommer hjem før i morgen tidlig?</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="You ___ able to drive after another five lessons." data-da="You will be able to drive after another five lessons.">Du kan køre efter fem timer mere.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="Do you think that he ___ me?" data-da="Do you think that he will recognize me?">Tror du, at han vil genkende mig?</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="Unless he runs he ___ the train." data-da="Unless he runs he won&#x27;t catch the train.">Medmindre han løber, når han ikke toget.</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="He ___ it to you if you ask him." data-da="He will lend it to you if you ask him.">Han låner dig den, hvis du beder ham om det.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="I hope I ___ it." data-da="I hope I will find it.">Jeg håber, at jeg finder den.</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="If petrol pump attendants go on strike we ___ any petrol." data-da="If petrol pump attendants go on strike we won&#x27;t have any petrol.">Hvis tankpasserne strejker, får vi ikke noget benzin.</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="He ___ whatever you tell him." data-da="He will believe whatever you tell him.">Han vil tro på alt, hvad du siger til ham.</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="I ___ this day all my life." data-da="I will remember this day all my life.">Jeg vil huske denne dag hele mit liv.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="Perhaps he ___ in time for lunch." data-da="Perhaps he will arrive in time for lunch.">Måske kommer han i tide til frokost.</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="If he works well I ___ him £10." data-da="If he works well I will pay him £10.">Hvis han arbejder godt, betaler jeg ham 10 pund.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="I wonder how many of us ___ here next year." data-da="I wonder how many of us will still be here next year.">Jeg spekulerer på, hvor mange af os der stadig er her næste år.</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="If you think it over you ___ that I am right." data-da="If you think it over you will see that I am right.">Hvis du tænker over det, vil du se, at jeg har ret.</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="If you learn another language you ___ a better job." data-da="If you learn another language you will get a better job.">Hvis du lærer et andet sprog, får du et bedre job.</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="I am sure that you ___ our new house." data-da="I am sure that you will like our new house.">Jeg er sikker på, at du vil kunne lide vores nye hus.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="Newspaper announcement: The President ___ along the High Street in an open carriage." data-da="Newspaper announcement: The President will drive along the High Street in an open carriage.">Avismeddelelse: Præsidenten kører ned ad High Street i en åben vogn.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="___ if I bring my dog?" data-da="Will he mind if I bring my dog?">Har han noget imod, at jeg tager min hund med?</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="You ___ a visa if you are going to Spain." data-da="You will need a visa if you are going to Spain.">Du får brug for et visum, hvis du skal til Spanien.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="If you open that trapdoor you ___ some steps." data-da="If you open that trapdoor you will see some steps.">Hvis du åbner den lem, ser du nogle trapper.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="You ___ better when you&#x27;ve had a meal." data-da="You will feel better when you&#x27;ve had a meal.">Du får det bedre, når du har fået noget at spise.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="He ___ offended if you don&#x27;t invite him." data-da="He will be offended if you don&#x27;t invite him.">Han bliver fornærmet, hvis du ikke inviterer ham.</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="She ___ £1000 a year when she is twenty-one." data-da="She will have £1000 a year when she is twenty-one.">Hun får 1000 pund om året, når hun fylder enogtyve.</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="If you put any more polish on that floor someone ___ on it." data-da="If you put any more polish on that floor someone will slip on it.">Hvis du kommer mere polish på det gulv, kommer der nogen til at glide på det.</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="I wonder if he ___." data-da="I wonder if he will succeed.">Jeg spekulerer på, om han vil lykkes.</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="Papers ___ delivered on the Bank Holiday." data-da="Papers won&#x27;t be delivered on the Bank Holiday.">Aviserne bliver ikke omdelt på helligdagen.</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="I hope he ___ to buy wine." data-da="I hope he will remember to buy wine.">Jeg håber, at han husker at købe vin.</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="If you leave your roller skates on the path someone ___ over them." data-da="If you leave your roller skates on the path someone will fall over them.">Hvis du lader dine rulleskøjter ligge på stien, falder nogen over dem.</span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="If they fall over them and hurt themselves they ___ you." data-da="If they fall over them and hurt themselves they will sue you.">Hvis de falder over dem og slår sig, sagsøger de dig.</span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="Announcement: Mrs Pitt ___ the prizes." data-da="Announcement: Mrs Pitt will present the prizes.">Meddelelse: Fru Pitt overrækker præmierne.</span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="If you want twenty cigarettes you ___ to give me more money." data-da="If you want twenty cigarettes you will have to give me more money.">Hvis du vil have tyve cigaretter, bliver du nødt til at give mig flere penge.</span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="Notice: The management ___ responsible for articles left on the seats." data-da="Notice: The management will not be responsible for articles left on the seats.">Opslag: Ledelsen påtager sig ikke ansvar for genstande, der efterlades på sæderne.</span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="If I drop this it ___." data-da="If I drop this it will explode.">Hvis jeg taber det her, eksploderer det.</span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="What ___ when he hears about this accident?
+— He ___ much but he ___ me the car again." data-da="What will your father say when he hears about this accident?
+— He won&#x27;t say much but he won&#x27;t lend me the car again.">Hvad siger din far, når han hører om denne ulykke?
+— Han siger ikke ret meget, men han låner mig ikke bilen igen.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1 (main):]] I will know the result in a week — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I will know the result in a week — [[internal (the energy never leaves the subject): knowledge]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I will know the result in a week — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I will know the result in a week"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "know",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "result",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "week",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] will know · [[Direct object:]] the result · [[Adverb:]] in a week"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1 (main):]] You will be in Rome tonight — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] You will be in Rome tonight — [[internal (the energy never leaves the subject): presence]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] You will be in Rome tonight — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] You will be in Rome tonight"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "Rome",
+    "noun"
+   ],
+   [
+    "tonight",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] You · [[Verb:]] will be · [[Adverb:]] in Rome · [[Adverb:]] tonight"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1 (main):]] Will you have time to help me tomorrow — [[subjunctive (unverified: the future), a question]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will you have time to help me tomorrow — [[middle (the energy leaves the subject and returns to it): having (time)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will you have time to help me tomorrow — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will you have time to help me tomorrow"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "time",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "help",
+    "noun"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … have · [[Subject:]] you · [[Direct object:]] time to help me · [[Adverb:]] tomorrow"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] Will it matter — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (protasis: if):]] if I don't come home till morning — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] Will it matter — [[internal (the energy never leaves the subject): importance]]",
+   "[[Clause 2 (protasis: if):]] if I don't come home till morning — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] Will it matter — [[prospective]]",
+   "[[Clause 2 (protasis: if):]] if I don't come home till morning — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] Will it matter",
+   "[[Clause 2 (protasis: if):]] if I don't come home till morning"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "matter",
+    "noun (infinitive)"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ],
+   [
+    "home",
+    "adverb"
+   ],
+   [
+    "till",
+    "preposition"
+   ],
+   [
+    "morning",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] — [[Verb:]] Will … matter · [[Subject:]] it",
+   "[[Clause 2 (protasis: if):]] — [[Conjunction:]] if · [[Subject:]] I · [[Verb:]] do … come · [[Adverb:]] n't · [[Adverb:]] home · [[Adverb:]] till morning"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1 (main):]] You will be able to drive after another five lessons — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] You will be able to drive after another five lessons — [[internal (the energy never leaves the subject): an ability]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] You will be able to drive after another five lessons — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] You will be able to drive after another five lessons"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "able",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "drive",
+    "noun (infinitive)"
+   ],
+   [
+    "after",
+    "preposition"
+   ],
+   [
+    "another",
+    "adjective"
+   ],
+   [
+    "five",
+    "adjective (numerical)"
+   ],
+   [
+    "lessons",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] You · [[Copular verb:]] will be · [[Subject predicative:]] able to drive · [[Adverb:]] after another five lessons"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1 (main):]] Do you think — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (nominal (object of think)):]] that he will recognize me — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Do you think — [[internal (the energy never leaves the subject): an opinion]]",
+   "[[Clause 2 (nominal (object of think)):]] that he will recognize me — [[internal (the energy never leaves the subject): recognition]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Do you think — [[situational]]",
+   "[[Clause 2 (nominal (object of think)):]] that he will recognize me — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Do you think",
+   "[[Clause 2 (nominal (object of think)):]] that he will recognize me"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "think",
+    "noun (infinitive)"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "recognize",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Do … think · [[Subject:]] you",
+   "[[Clause 2 (nominal (object of think)):]] — [[Conjunction:]] that · [[Subject:]] he · [[Verb:]] will recognize · [[Direct object:]] me"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1 (protasis: unless):]] Unless he runs — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] he won't catch the train — [[subjunctive (unverified: the future), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis: unless):]] Unless he runs — [[active (the energy leaves the subject): running]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] he won't catch the train — [[receptive (energy from outside reaches the subject): catching]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis: unless):]] Unless he runs — [[prospective]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] he won't catch the train — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis: unless):]] Unless he runs",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] he won't catch the train"
+  ],
+  "pos": [
+   [
+    "Unless",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "runs",
+    "verb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "catch",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "train",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis: unless):]] — [[Conjunction:]] Unless · [[Subject:]] he · [[Verb:]] runs",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] — [[Subject:]] he · [[Verb:]] wo … catch · [[Adverb:]] n't · [[Direct object:]] the train"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] He will lend it to you — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (protasis: if):]] if you ask him — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] He will lend it to you — [[active (the energy leaves the subject): lending]]",
+   "[[Clause 2 (protasis: if):]] if you ask him — [[active (the energy leaves the subject): asking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] He will lend it to you — [[prospective]]",
+   "[[Clause 2 (protasis: if):]] if you ask him — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] He will lend it to you",
+   "[[Clause 2 (protasis: if):]] if you ask him"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "lend",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "ask",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] — [[Subject:]] He · [[Verb:]] will lend · [[Direct object:]] it · [[Indirect object:]] to you",
+   "[[Clause 2 (protasis: if):]] — [[Conjunction:]] if · [[Subject:]] you · [[Verb:]] ask · [[Direct object:]] him"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1 (main):]] I hope — [[indicative]]",
+   "[[Clause 2 (nominal (that omitted)):]] I will find it — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I hope — [[internal (the energy never leaves the subject): a hope]]",
+   "[[Clause 2 (nominal (that omitted)):]] I will find it — [[receptive (energy from outside reaches the subject): finding]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I hope — [[situational]]",
+   "[[Clause 2 (nominal (that omitted)):]] I will find it — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I hope",
+   "[[Clause 2 (nominal (that omitted)):]] I will find it"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "hope",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "find",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] hope",
+   "[[Clause 2 (nominal (that omitted)):]] — [[Subject:]] I · [[Verb:]] will find · [[Direct object:]] it"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1 (protasis: if):]] If petrol pump attendants go on strike — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] we won't have any petrol — [[subjunctive (unverified: the future), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis: if):]] If petrol pump attendants go on strike — [[internal (the energy never leaves the subject): a state (being on strike)]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] we won't have any petrol — [[middle (the energy leaves the subject and returns to it): having (a supply)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis: if):]] If petrol pump attendants go on strike — [[prospective]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] we won't have any petrol — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis: if):]] If petrol pump attendants go on strike",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] we won't have any petrol"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "petrol",
+    "noun"
+   ],
+   [
+    "pump",
+    "noun"
+   ],
+   [
+    "attendants",
+    "noun"
+   ],
+   [
+    "go",
+    "verb"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "strike",
+    "noun"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "petrol",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis: if):]] — [[Conjunction:]] If · [[Subject:]] petrol pump attendants · [[Verb:]] go · [[Adverb:]] on strike",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] — [[Subject:]] we · [[Verb:]] wo … have · [[Adverb:]] n't · [[Direct object:]] any petrol"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1 (main):]] He will believe — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (nominal (object of believe)):]] whatever you tell him — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He will believe — [[internal (the energy never leaves the subject): a belief]]",
+   "[[Clause 2 (nominal (object of believe)):]] whatever you tell him — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He will believe — [[prospective]]",
+   "[[Clause 2 (nominal (object of believe)):]] whatever you tell him — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He will believe",
+   "[[Clause 2 (nominal (object of believe)):]] whatever you tell him"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "believe",
+    "noun (infinitive)"
+   ],
+   [
+    "whatever",
+    "pronoun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "tell",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] will believe",
+   "[[Clause 2 (nominal (object of believe)):]] — [[Direct object:]] whatever · [[Subject:]] you · [[Verb:]] tell · [[Indirect object:]] him"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1 (main):]] I will remember this day all my life — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I will remember this day all my life — [[internal (the energy never leaves the subject): memory]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I will remember this day all my life — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I will remember this day all my life"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "remember",
+    "noun (infinitive)"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "day",
+    "noun"
+   ],
+   [
+    "all",
+    "pronoun"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "life",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] will remember · [[Direct object:]] this day · [[Adverb:]] all my life"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1 (main):]] Perhaps he will arrive in time for lunch — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Perhaps he will arrive in time for lunch — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Perhaps he will arrive in time for lunch — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Perhaps he will arrive in time for lunch"
+  ],
+  "pos": [
+   [
+    "Perhaps",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "arrive",
+    "noun (infinitive)"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "time",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "lunch",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Conjunction:]] Perhaps · [[Subject:]] he · [[Verb:]] will arrive · [[Adverb:]] in time for lunch"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1 (protasis: if):]] If he works well — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] I will pay him £10 — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis: if):]] If he works well — [[active (the energy leaves the subject): working]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] I will pay him £10 — [[active (the energy leaves the subject): paying]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis: if):]] If he works well — [[prospective]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] I will pay him £10 — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis: if):]] If he works well",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] I will pay him £10"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "works",
+    "verb"
+   ],
+   [
+    "well",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "pay",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "10",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis: if):]] — [[Conjunction:]] If · [[Subject:]] he · [[Verb:]] works · [[Adverb:]] well",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] — [[Subject:]] I · [[Verb:]] will pay · [[Indirect object:]] him · [[Direct object:]] £10"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1 (main):]] I wonder — [[indicative]]",
+   "[[Clause 2 (nominal (an indirect question, object of wonder)):]] how many of us will still be here next year — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I wonder — [[internal (the energy never leaves the subject): a mental state]]",
+   "[[Clause 2 (nominal (an indirect question, object of wonder)):]] how many of us will still be here next year — [[internal (the energy never leaves the subject): presence]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I wonder — [[situational]]",
+   "[[Clause 2 (nominal (an indirect question, object of wonder)):]] how many of us will still be here next year — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I wonder",
+   "[[Clause 2 (nominal (an indirect question, object of wonder)):]] how many of us will still be here next year"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "wonder",
+    "verb"
+   ],
+   [
+    "how",
+    "adverb"
+   ],
+   [
+    "many",
+    "adjective"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "still",
+    "adverb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "next",
+    "adjective"
+   ],
+   [
+    "year",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] wonder",
+   "[[Clause 2 (nominal (an indirect question, object of wonder)):]] — [[Subject:]] how many of us · [[Verb:]] will … be · [[Adverb:]] still · [[Adverb:]] here · [[Adverb:]] next year"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1 (protasis: if):]] If you think it over — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will see — [[subjunctive (unverified: the future)]]",
+   "[[Clause 3 (nominal (object of see)):]] that I am right — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis: if):]] If you think it over — [[internal (the energy never leaves the subject): thinking]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will see — [[internal (the energy never leaves the subject): realization]]",
+   "[[Clause 3 (nominal (object of see)):]] that I am right — [[internal (the energy never leaves the subject): a quality]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis: if):]] If you think it over — [[prospective]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will see — [[prospective]]",
+   "[[Clause 3 (nominal (object of see)):]] that I am right — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis: if):]] If you think it over",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will see",
+   "[[Clause 3 (nominal (object of see)):]] that I am right"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "think",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "over",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "see",
+    "noun (infinitive)"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "right",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] think over · [[Direct object:]] it",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] — [[Subject:]] you · [[Verb:]] will see",
+   "[[Clause 3 (nominal (object of see)):]] — [[Conjunction:]] that · [[Subject:]] I · [[Copular verb:]] am · [[Subject predicative:]] right"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1 (protasis: if):]] If you learn another language — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will get a better job — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis: if):]] If you learn another language — [[middle (the energy leaves the subject and returns to it): learning]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will get a better job — [[receptive (energy from outside reaches the subject): getting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis: if):]] If you learn another language — [[prospective]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will get a better job — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis: if):]] If you learn another language",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will get a better job"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "learn",
+    "verb"
+   ],
+   [
+    "another",
+    "determiner"
+   ],
+   [
+    "language",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "better",
+    "adjective"
+   ],
+   [
+    "job",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] learn · [[Direct object:]] another language",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] — [[Subject:]] you · [[Verb:]] will get · [[Direct object:]] a better job"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1 (main):]] I am sure — [[indicative]]",
+   "[[Clause 2 (nominal (that)):]] that you will like our new house — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I am sure — [[internal (the energy never leaves the subject): certainty]]",
+   "[[Clause 2 (nominal (that)):]] that you will like our new house — [[internal (the energy never leaves the subject): a liking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I am sure — [[situational]]",
+   "[[Clause 2 (nominal (that)):]] that you will like our new house — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I am sure",
+   "[[Clause 2 (nominal (that)):]] that you will like our new house"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "sure",
+    "adjective"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "our",
+    "pronoun"
+   ],
+   [
+    "new",
+    "adjective"
+   ],
+   [
+    "house",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Copular verb:]] am · [[Subject predicative:]] sure",
+   "[[Clause 2 (nominal (that)):]] — [[Conjunction:]] that · [[Subject:]] you · [[Verb:]] will like · [[Direct object:]] our new house"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1 (main):]] The President will drive along the High Street in an open carriage — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The President will drive along the High Street in an open carriage — [[passive (energy from outside changes the subject physically or in status): a carriage moves the subject]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The President will drive along the High Street in an open carriage — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The President will drive along the High Street in an open carriage"
+  ],
+  "pos": [
+   [
+    "Newspaper",
+    "noun"
+   ],
+   [
+    "announcement",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "President",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "drive",
+    "noun (infinitive)"
+   ],
+   [
+    "along",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "High",
+    "adjective"
+   ],
+   [
+    "Street",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "open",
+    "adjective"
+   ],
+   [
+    "carriage",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] The President · [[Verb:]] will drive · [[Adverb:]] along the High Street · [[Adverb:]] in an open carriage"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] Will he mind — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (protasis: if):]] if I bring my dog — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] Will he mind — [[internal (the energy never leaves the subject): an attitude]]",
+   "[[Clause 2 (protasis: if):]] if I bring my dog — [[active (the energy leaves the subject): bringing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] Will he mind — [[prospective]]",
+   "[[Clause 2 (protasis: if):]] if I bring my dog — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] Will he mind",
+   "[[Clause 2 (protasis: if):]] if I bring my dog"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "mind",
+    "noun (infinitive)"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "bring",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "dog",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] — [[Verb:]] Will … mind · [[Subject:]] he",
+   "[[Clause 2 (protasis: if):]] — [[Conjunction:]] if · [[Subject:]] I · [[Verb:]] bring · [[Direct object:]] my dog"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] You will need a visa — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (protasis: if):]] if you are going to Spain — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] You will need a visa — [[internal (the energy never leaves the subject): a need]]",
+   "[[Clause 2 (protasis: if):]] if you are going to Spain — [[passive (energy from outside changes the subject physically or in status): a vehicle moves the subject]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] You will need a visa — [[prospective]]",
+   "[[Clause 2 (protasis: if):]] if you are going to Spain — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] You will need a visa",
+   "[[Clause 2 (protasis: if):]] if you are going to Spain"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "need",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "visa",
+    "noun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "Spain",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] — [[Subject:]] You · [[Verb:]] will need · [[Direct object:]] a visa",
+   "[[Clause 2 (protasis: if):]] — [[Conjunction:]] if · [[Subject:]] you · [[Verb:]] are going · [[Adverb:]] to Spain"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1 (protasis: if):]] If you open that trapdoor — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will see some steps — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis: if):]] If you open that trapdoor — [[active (the energy leaves the subject): opening]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will see some steps — [[receptive (energy from outside reaches the subject): seeing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis: if):]] If you open that trapdoor — [[prospective]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will see some steps — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis: if):]] If you open that trapdoor",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will see some steps"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "open",
+    "verb"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "trapdoor",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "see",
+    "noun (infinitive)"
+   ],
+   [
+    "some",
+    "determiner"
+   ],
+   [
+    "steps",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] open · [[Direct object:]] that trapdoor",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] — [[Subject:]] you · [[Verb:]] will see · [[Direct object:]] some steps"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1 (main):]] You will feel better — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: when)):]] when you've had a meal — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] You will feel better — [[internal (the energy never leaves the subject): a feeling]]",
+   "[[Clause 2 (adverbial (time: when)):]] when you've had a meal — [[middle (the energy leaves the subject and returns to it): eating]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] You will feel better — [[prospective]]",
+   "[[Clause 2 (adverbial (time: when)):]] when you've had a meal — [[perfect (in the future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] You will feel better",
+   "[[Clause 2 (adverbial (time: when)):]] when you've had a meal"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "feel",
+    "noun (infinitive)"
+   ],
+   [
+    "better",
+    "adjective"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "had",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "meal",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] You · [[Copular verb:]] will feel · [[Subject predicative:]] better",
+   "[[Clause 2 (adverbial (time: when)):]] — [[Conjunction:]] when · [[Subject:]] you · [[Verb:]] 've had · [[Direct object:]] a meal"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] He will be offended — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (protasis: if):]] if you don't invite him — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] He will be offended — [[internal (the energy never leaves the subject): a feeling]]",
+   "[[Clause 2 (protasis: if):]] if you don't invite him — [[active (the energy leaves the subject): inviting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] He will be offended — [[prospective]]",
+   "[[Clause 2 (protasis: if):]] if you don't invite him — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] He will be offended",
+   "[[Clause 2 (protasis: if):]] if you don't invite him"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "offended",
+    "participle"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "invite",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 2nd conditional: future, realizable):]] — [[Subject:]] He · [[Copular verb:]] will be · [[Subject predicative:]] offended",
+   "[[Clause 2 (protasis: if):]] — [[Conjunction:]] if · [[Subject:]] you · [[Verb:]] do … invite · [[Adverb:]] n't · [[Direct object:]] him"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1 (main):]] She will have £1000 a year — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: when)):]] when she is twenty-one — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] She will have £1000 a year — [[middle (the energy leaves the subject and returns to it): having (possession)]]",
+   "[[Clause 2 (adverbial (time: when)):]] when she is twenty-one — [[internal (the energy never leaves the subject): an age]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] She will have £1000 a year — [[prospective]]",
+   "[[Clause 2 (adverbial (time: when)):]] when she is twenty-one — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] She will have £1000 a year",
+   "[[Clause 2 (adverbial (time: when)):]] when she is twenty-one"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "1000",
+    "noun"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "year",
+    "noun"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "twenty-one",
+    "adjective (numerical)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] She · [[Verb:]] will have · [[Direct object:]] £1000 · [[Adverb:]] a year",
+   "[[Clause 2 (adverbial (time: when)):]] — [[Conjunction:]] when · [[Subject:]] she · [[Copular verb:]] is · [[Subject predicative:]] twenty-one"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1 (protasis: if):]] If you put any more polish on that floor — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] someone will slip on it — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis: if):]] If you put any more polish on that floor — [[active (the energy leaves the subject): putting]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] someone will slip on it — [[passive (energy from outside changes the subject physically or in status): gravity moves the subject]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis: if):]] If you put any more polish on that floor — [[prospective]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] someone will slip on it — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis: if):]] If you put any more polish on that floor",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] someone will slip on it"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "put",
+    "verb"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "more",
+    "determiner"
+   ],
+   [
+    "polish",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "floor",
+    "noun"
+   ],
+   [
+    "someone",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "slip",
+    "noun (infinitive)"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] put · [[Direct object:]] any more polish · [[Adverb:]] on that floor",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] — [[Subject:]] someone · [[Verb:]] will slip · [[Adverb:]] on it"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1 (main):]] I wonder — [[indicative]]",
+   "[[Clause 2 (nominal (an indirect question, object of wonder)):]] if he will succeed — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I wonder — [[internal (the energy never leaves the subject): a mental state]]",
+   "[[Clause 2 (nominal (an indirect question, object of wonder)):]] if he will succeed — [[internal (the energy never leaves the subject): success]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I wonder — [[situational]]",
+   "[[Clause 2 (nominal (an indirect question, object of wonder)):]] if he will succeed — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I wonder",
+   "[[Clause 2 (nominal (an indirect question, object of wonder)):]] if he will succeed"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "wonder",
+    "verb"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "succeed",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] wonder",
+   "[[Clause 2 (nominal (an indirect question, object of wonder)):]] — [[Conjunction:]] if · [[Subject:]] he · [[Verb:]] will succeed"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1 (main):]] Papers won't be delivered on the Bank Holiday — [[subjunctive (unverified: the future), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Papers won't be delivered on the Bank Holiday — [[passive (energy from outside changes the subject physically or in status): someone brings them]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Papers won't be delivered on the Bank Holiday — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Papers won't be delivered on the Bank Holiday"
+  ],
+  "pos": [
+   [
+    "Papers",
+    "noun"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "delivered",
+    "participle"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "Bank",
+    "noun"
+   ],
+   [
+    "Holiday",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] Papers · [[Verb:]] wo … be delivered · [[Adverb:]] n't · [[Adverb:]] on the Bank Holiday"
+  ]
+ },
+ "29": {
+  "mood": [
+   "[[Clause 1 (main):]] I hope — [[indicative]]",
+   "[[Clause 2 (nominal (that omitted)):]] he will remember to buy wine — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I hope — [[internal (the energy never leaves the subject): a hope]]",
+   "[[Clause 2 (nominal (that omitted)):]] he will remember to buy wine — [[internal (the energy never leaves the subject): memory]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I hope — [[situational]]",
+   "[[Clause 2 (nominal (that omitted)):]] he will remember to buy wine — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I hope",
+   "[[Clause 2 (nominal (that omitted)):]] he will remember to buy wine"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "hope",
+    "verb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "remember",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "buy",
+    "noun (infinitive)"
+   ],
+   [
+    "wine",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] hope",
+   "[[Clause 2 (nominal (that omitted)):]] — [[Subject:]] he · [[Verb:]] will remember · [[Direct object:]] to buy wine"
+  ]
+ },
+ "30": {
+  "mood": [
+   "[[Clause 1 (protasis: if):]] If you leave your roller skates on the path — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] someone will fall over them — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis: if):]] If you leave your roller skates on the path — [[active (the energy leaves the subject): leaving]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] someone will fall over them — [[passive (energy from outside changes the subject physically or in status): gravity moves the subject]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis: if):]] If you leave your roller skates on the path — [[prospective]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] someone will fall over them — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis: if):]] If you leave your roller skates on the path",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] someone will fall over them"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "leave",
+    "verb"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "roller",
+    "noun"
+   ],
+   [
+    "skates",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "path",
+    "noun"
+   ],
+   [
+    "someone",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "fall",
+    "noun (infinitive)"
+   ],
+   [
+    "over",
+    "preposition"
+   ],
+   [
+    "them",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] leave · [[Direct object:]] your roller skates · [[Adverb:]] on the path",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] — [[Subject:]] someone · [[Verb:]] will fall · [[Adverb:]] over them"
+  ]
+ },
+ "31": {
+  "mood": [
+   "[[Clause 1 (protasis: if):]] If they fall over them and hurt themselves — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] they will sue you — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis: if):]] If they fall over them and hurt themselves — [[passive (energy from outside changes the subject physically or in status): gravity moves the subject]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] they will sue you — [[active (the energy leaves the subject): suing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis: if):]] If they fall over them and hurt themselves — [[prospective]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] they will sue you — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis: if):]] If they fall over them and hurt themselves",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] they will sue you"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "fall",
+    "verb"
+   ],
+   [
+    "over",
+    "preposition"
+   ],
+   [
+    "them",
+    "pronoun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "hurt",
+    "verb"
+   ],
+   [
+    "themselves",
+    "pronoun"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "sue",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis: if):]] — [[Conjunction:]] If · [[Subject:]] they · [[Verb:]] fall · [[Adverb:]] over them · [[Conjunction:]] and · [[Verb:]] hurt · [[Direct object:]] themselves",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] — [[Subject:]] they · [[Verb:]] will sue · [[Direct object:]] you"
+  ]
+ },
+ "32": {
+  "mood": [
+   "[[Clause 1 (main):]] Mrs Pitt will present the prizes — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Mrs Pitt will present the prizes — [[active (the energy leaves the subject): presenting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Mrs Pitt will present the prizes — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Mrs Pitt will present the prizes"
+  ],
+  "pos": [
+   [
+    "Announcement",
+    "noun"
+   ],
+   [
+    "Mrs",
+    "noun"
+   ],
+   [
+    "Pitt",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "present",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "prizes",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] Mrs Pitt · [[Verb:]] will present · [[Direct object:]] the prizes"
+  ]
+ },
+ "33": {
+  "mood": [
+   "[[Clause 1 (protasis: if):]] If you want twenty cigarettes — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will have to give me more money — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis: if):]] If you want twenty cigarettes — [[internal (the energy never leaves the subject): a wish]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will have to give me more money — [[active (the energy leaves the subject): giving]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis: if):]] If you want twenty cigarettes — [[prospective]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will have to give me more money — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis: if):]] If you want twenty cigarettes",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] you will have to give me more money"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "want",
+    "verb"
+   ],
+   [
+    "twenty",
+    "adjective (numerical)"
+   ],
+   [
+    "cigarettes",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "give",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "more",
+    "adjective"
+   ],
+   [
+    "money",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] want · [[Direct object:]] twenty cigarettes",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] — [[Subject:]] you · [[Verb:]] will have to give · [[Indirect object:]] me · [[Direct object:]] more money"
+  ]
+ },
+ "34": {
+  "mood": [
+   "[[Clause 1 (main):]] The management will not be responsible for articles — [[subjunctive (unverified: the future), here negated]]",
+   "[[Clause 2 (participial, expandable (= which are left)):]] left on the seats — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The management will not be responsible for articles — [[passive (energy from outside changes the subject physically or in status): a status (responsibility)]]",
+   "[[Clause 2 (participial, expandable (= which are left)):]] left on the seats — [[passive (energy from outside changes the subject physically or in status): someone leaves them]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The management will not be responsible for articles — [[prospective]]",
+   "[[Clause 2 (participial, expandable (= which are left)):]] left on the seats — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The management will not be responsible for articles",
+   "[[Clause 2 (participial, expandable (= which are left)):]] left on the seats"
+  ],
+  "pos": [
+   [
+    "Notice",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "management",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "responsible",
+    "adjective"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "articles",
+    "noun"
+   ],
+   [
+    "left",
+    "participle"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "seats",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] The management · [[Copular verb:]] will … be · [[Adverb:]] not · [[Subject predicative:]] responsible for articles",
+   "[[Clause 2 (participial, expandable (= which are left)):]] — [[Verb:]] left · [[Adverb:]] on the seats"
+  ]
+ },
+ "35": {
+  "mood": [
+   "[[Clause 1 (protasis: if):]] If I drop this — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] it will explode — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis: if):]] If I drop this — [[active (the energy leaves the subject): dropping]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] it will explode — [[passive (energy from outside changes the subject physically or in status): a shock changes it physically]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis: if):]] If I drop this — [[prospective]]",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] it will explode — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis: if):]] If I drop this",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] it will explode"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "drop",
+    "verb"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "explode",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis: if):]] — [[Conjunction:]] If · [[Subject:]] I · [[Verb:]] drop · [[Direct object:]] this",
+   "[[Clause 2 (apodosis of a 2nd conditional: future, realizable):]] — [[Subject:]] it · [[Verb:]] will explode"
+  ]
+ },
+ "36": {
+  "mood": [
+   "[[Clause 1 (main):]] What will your father say — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (adverbial (time: when)):]] when he hears about this accident — [[subjunctive (unverified: the future)]]",
+   "[[Clause 3 (main):]] He won't say much — [[subjunctive (unverified: the future), here negated]]",
+   "[[Clause 4 (main, contrastive (but)):]] but he won't lend me the car again — [[subjunctive (unverified: the future), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] What will your father say — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 2 (adverbial (time: when)):]] when he hears about this accident — [[receptive (energy from outside reaches the subject): hearing]]",
+   "[[Clause 3 (main):]] He won't say much — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 4 (main, contrastive (but)):]] but he won't lend me the car again — [[active (the energy leaves the subject): lending]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] What will your father say — [[prospective]]",
+   "[[Clause 2 (adverbial (time: when)):]] when he hears about this accident — [[prospective]]",
+   "[[Clause 3 (main):]] He won't say much — [[prospective]]",
+   "[[Clause 4 (main, contrastive (but)):]] but he won't lend me the car again — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] What will your father say",
+   "[[Clause 2 (adverbial (time: when)):]] when he hears about this accident",
+   "[[Clause 3 (main):]] He won't say much",
+   "[[Clause 4 (main, contrastive (but)):]] but he won't lend me the car again"
+  ],
+  "pos": [
+   [
+    "What",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "father",
+    "noun"
+   ],
+   [
+    "say",
+    "noun (infinitive)"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "hears",
+    "verb"
+   ],
+   [
+    "about",
+    "preposition"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "accident",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "say",
+    "noun (infinitive)"
+   ],
+   [
+    "much",
+    "adverb"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "lend",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "car",
+    "noun"
+   ],
+   [
+    "again",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Direct object:]] What · [[Verb:]] will … say · [[Subject:]] your father",
+   "[[Clause 2 (adverbial (time: when)):]] — [[Conjunction:]] when · [[Subject:]] he · [[Verb:]] hears · [[Adverb:]] about this accident",
+   "[[Clause 3 (main):]] — [[Subject:]] He · [[Verb:]] wo … say · [[Adverb:]] n't · [[Direct object:]] much",
+   "[[Clause 4 (main, contrastive (but)):]] — [[Conjunction:]] but · [[Subject:]] he · [[Verb:]] wo … lend · [[Adverb:]] n't · [[Indirect object:]] me · [[Direct object:]] the car · [[Adverb:]] again"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "know",
+   "kende, vide"
+  ],
+  [
+   "result",
+   "resultat"
+  ],
+  [
+   "in a week",
+   "om en uge"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "2": [
+  [
+   "Rome",
+   "Rom"
+  ],
+  [
+   "tonight",
+   "i aften"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "3": [
+  [
+   "have time",
+   "have tid"
+  ],
+  [
+   "help",
+   "hjælpe"
+  ],
+  [
+   "tomorrow",
+   "i morgen"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "4": [
+  [
+   "matter",
+   "gøre noget, betyde noget"
+  ],
+  [
+   "come home",
+   "komme hjem"
+  ],
+  [
+   "till morning",
+   "før i morgen tidlig"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "5": [
+  [
+   "be able to",
+   "kunne"
+  ],
+  [
+   "drive",
+   "køre"
+  ],
+  [
+   "after",
+   "efter"
+  ],
+  [
+   "another five lessons",
+   "fem timer mere"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "6": [
+  [
+   "think",
+   "tro"
+  ],
+  [
+   "recognize",
+   "genkende"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "7": [
+  [
+   "unless",
+   "medmindre"
+  ],
+  [
+   "run",
+   "løbe"
+  ],
+  [
+   "catch the train",
+   "nå toget"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "8": [
+  [
+   "lend",
+   "låne (ud)"
+  ],
+  [
+   "ask",
+   "bede"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "9": [
+  [
+   "hope",
+   "håbe"
+  ],
+  [
+   "find",
+   "finde"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "10": [
+  [
+   "petrol pump attendant",
+   "tankpasser"
+  ],
+  [
+   "go on strike",
+   "strejke"
+  ],
+  [
+   "petrol",
+   "benzin"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "11": [
+  [
+   "believe",
+   "tro på"
+  ],
+  [
+   "whatever",
+   "alt, hvad"
+  ],
+  [
+   "tell",
+   "sige til"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "12": [
+  [
+   "remember",
+   "huske"
+  ],
+  [
+   "this day",
+   "denne dag"
+  ],
+  [
+   "all my life",
+   "hele mit liv"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "13": [
+  [
+   "perhaps",
+   "måske"
+  ],
+  [
+   "arrive",
+   "komme"
+  ],
+  [
+   "in time for lunch",
+   "i tide til frokost"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "14": [
+  [
+   "work well",
+   "arbejde godt"
+  ],
+  [
+   "pay",
+   "betale"
+  ],
+  [
+   "£10",
+   "10 pund"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "15": [
+  [
+   "wonder",
+   "spekulere på"
+  ],
+  [
+   "how many of us",
+   "hvor mange af os"
+  ],
+  [
+   "still",
+   "stadig"
+  ],
+  [
+   "next year",
+   "næste år"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "16": [
+  [
+   "think over",
+   "tænke over"
+  ],
+  [
+   "see",
+   "se"
+  ],
+  [
+   "right",
+   "have ret"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "17": [
+  [
+   "learn",
+   "lære"
+  ],
+  [
+   "another language",
+   "et andet sprog"
+  ],
+  [
+   "get",
+   "få"
+  ],
+  [
+   "better job",
+   "bedre job"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "18": [
+  [
+   "sure",
+   "sikker"
+  ],
+  [
+   "like",
+   "kunne lide"
+  ],
+  [
+   "new house",
+   "nyt hus"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "19": [
+  [
+   "newspaper announcement",
+   "avismeddelelse"
+  ],
+  [
+   "President",
+   "præsident"
+  ],
+  [
+   "drive along",
+   "køre ned ad"
+  ],
+  [
+   "open carriage",
+   "åben vogn"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "20": [
+  [
+   "mind",
+   "have noget imod"
+  ],
+  [
+   "bring",
+   "tage med"
+  ],
+  [
+   "dog",
+   "hund"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "21": [
+  [
+   "need",
+   "få brug for"
+  ],
+  [
+   "visa",
+   "visum"
+  ],
+  [
+   "Spain",
+   "Spanien"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "22": [
+  [
+   "open",
+   "åbne"
+  ],
+  [
+   "trapdoor",
+   "lem"
+  ],
+  [
+   "steps",
+   "trapper"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "23": [
+  [
+   "feel better",
+   "få det bedre"
+  ],
+  [
+   "have a meal",
+   "få noget at spise"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "24": [
+  [
+   "offended",
+   "fornærmet"
+  ],
+  [
+   "invite",
+   "invitere"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "25": [
+  [
+   "£1000 a year",
+   "1000 pund om året"
+  ],
+  [
+   "be twenty-one",
+   "fylde enogtyve"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "26": [
+  [
+   "put",
+   "komme"
+  ],
+  [
+   "polish",
+   "polish"
+  ],
+  [
+   "floor",
+   "gulv"
+  ],
+  [
+   "someone",
+   "nogen"
+  ],
+  [
+   "slip",
+   "glide"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "27": [
+  [
+   "wonder",
+   "spekulere på"
+  ],
+  [
+   "if",
+   "om"
+  ],
+  [
+   "succeed",
+   "lykkes"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "28": [
+  [
+   "papers",
+   "aviser"
+  ],
+  [
+   "deliver",
+   "omdele"
+  ],
+  [
+   "Bank Holiday",
+   "helligdag"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "29": [
+  [
+   "hope",
+   "håbe"
+  ],
+  [
+   "remember",
+   "huske"
+  ],
+  [
+   "buy",
+   "købe"
+  ],
+  [
+   "wine",
+   "vin"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "30": [
+  [
+   "leave",
+   "lade ligge"
+  ],
+  [
+   "roller skates",
+   "rulleskøjter"
+  ],
+  [
+   "path",
+   "sti"
+  ],
+  [
+   "fall over",
+   "falde over"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "31": [
+  [
+   "hurt oneself",
+   "slå sig"
+  ],
+  [
+   "sue",
+   "sagsøge"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "32": [
+  [
+   "announcement",
+   "meddelelse"
+  ],
+  [
+   "present",
+   "overrække"
+  ],
+  [
+   "prize",
+   "præmie"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "33": [
+  [
+   "want",
+   "ville have"
+  ],
+  [
+   "twenty",
+   "tyve"
+  ],
+  [
+   "cigarette",
+   "cigaret"
+  ],
+  [
+   "have to",
+   "blive nødt til"
+  ],
+  [
+   "more money",
+   "flere penge"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "34": [
+  [
+   "notice",
+   "opslag"
+  ],
+  [
+   "management",
+   "ledelse"
+  ],
+  [
+   "responsible",
+   "ansvarlig"
+  ],
+  [
+   "article",
+   "genstand"
+  ],
+  [
+   "leave",
+   "efterlade"
+  ],
+  [
+   "seat",
+   "sæde"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "35": [
+  [
+   "drop",
+   "tabe"
+  ],
+  [
+   "explode",
+   "eksplodere"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ],
+ "36": [
+  [
+   "say",
+   "sige"
+  ],
+  [
+   "father",
+   "far"
+  ],
+  [
+   "hear about",
+   "høre om"
+  ],
+  [
+   "accident",
+   "ulykke"
+  ],
+  [
+   "much",
+   "ret meget"
+  ],
+  [
+   "lend",
+   "låne"
+  ],
+  [
+   "car",
+   "bil"
+  ],
+  [
+   "again",
+   "igen"
+  ],
+  [
+   "will",
+   "vil, (nutid)"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Danish often uses the simple present for the future: Jeg kender resultatet om en uge.",
+        "After vil the verb is an infinitive: vil tro, not vil tror.",
+        "Passive: bliver + participle (bliver omdelt)."
+      ] : [
+        "Future simple: will + infinitive (I / we: will or shall). No -s on the infinitive: she will have.",
+        "Negative: won't + infinitive; question: Will you ...?",
+        "In conditionals: if + present, will + infinitive (If you ask him, he will lend it to you)."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future simple</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>The future simple</h1>
+<p class="sub">I will know / he won't catch the train, in English and in Danish</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Form</span></h3>
+    <p class="ex">will + infinitive (I / we: will or shall)</p>
+    <p class="ex">negative: won't (will not) + infinitive</p>
+    <p class="ex">question: Will you have time? Will it matter?</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Use</span></h3>
+    <p class="ex">what will happen: You will be in Rome tonight.</p>
+    <p class="ex">after hope, think, be sure, wonder, perhaps</p>
+    <p class="ex">announcements: The President will drive along the High Street.</p>
+  </div>
+</div>
+
+<h2>Conditionals</h2>
+<p>The if / unless clause is in the present; the other clause has will + infinitive: If he works well, I will pay him £10. Unless he runs, he won't catch the train. Not "if he will work".</p>
+
+<h2>No -s after will</h2>
+<p>will is followed by the infinitive, so there is never an -s: she will have, it will matter, he won't say.</p>
+
+<h2>Danish</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>I will know the result in a week.</td><td>Jeg kender resultatet om en uge.</td></tr>
+  <tr><td>I will remember this day all my life.</td><td>Jeg vil huske denne dag hele mit liv.</td></tr>
+  <tr><td>If he works well, I will pay him £10.</td><td>Hvis han arbejder godt, betaler jeg ham 10 pund.</td></tr>
+  <tr><td>Papers won't be delivered.</td><td>Aviserne bliver ikke omdelt.</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> Danish often uses the simple present for the future, where English needs will: Jeg kender resultatet om en uge = I will know the result in a week. After vil the verb is an infinitive (vil tro, not vil tror), as in English (will believe, not will believes).</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+
+<h1>Fremtid med will (future simple)</h1>
+<p class="sub">I will know / he won't catch the train, på engelsk og på dansk</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Form</span></h3>
+    <p class="ex">will + navnemåde (I / we: will eller shall)</p>
+    <p class="ex">nægtende: won't (will not) + navnemåde</p>
+    <p class="ex">spørgende: Will you have time? Will it matter?</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Brug</span></h3>
+    <p class="ex">hvad der vil ske: You will be in Rome tonight.</p>
+    <p class="ex">efter hope, think, be sure, wonder, perhaps</p>
+    <p class="ex">meddelelser: The President will drive along the High Street.</p>
+  </div>
+</div>
+
+<h2>Betingelser</h2>
+<p>if / unless-sætningen står i nutid; den anden sætning har will + navnemåde: If he works well, I will pay him £10. Unless he runs, he won't catch the train. Ikke "if he will work".</p>
+
+<h2>Intet -s efter will</h2>
+<p>Efter will kommer navnemåde, så der er aldrig -s: she will have, it will matter, he won't say.</p>
+
+<h2>Dansk</h2>
+<table>
+  <tr><th>Engelsk</th><th>Dansk</th></tr>
+  <tr><td>I will know the result in a week.</td><td>Jeg kender resultatet om en uge.</td></tr>
+  <tr><td>I will remember this day all my life.</td><td>Jeg vil huske denne dag hele mit liv.</td></tr>
+  <tr><td>If he works well, I will pay him £10.</td><td>Hvis han arbejder godt, betaler jeg ham 10 pund.</td></tr>
+  <tr><td>Papers won't be delivered.</td><td>Aviserne bliver ikke omdelt.</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Dansk bruger ofte simpel nutid om fremtiden, hvor engelsk skal bruge will: Jeg kender resultatet om en uge = I will know the result in a week. Efter vil står verbet i navnemåde (vil tro, ikke vil tror), ligesom på engelsk (will believe, ikke will believes).</div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "I ___ the result in a week.", "full": "I will know the result in a week.", "opts": [["will know", "shall know", "will knows", "know"]], "ok": [[0, 1]], "why": ["[[(a) will know / shall know:]] Future simple: will + infinitive (with I / we, shall is also possible in British English). The infinitive has no -s: he will know, not he will knows."]}, "2": {"gap": "You ___ in Rome tonight.", "full": "You will be in Rome tonight.", "opts": [["will be", "will are", "are"]], "ok": [[0]], "why": ["[[(a) will be:]] Future simple: will + infinitive (with I / we, shall is also possible in British English). The infinitive has no -s: he will know, not he will knows."]}, "3": {"gap": "___ time to help me tomorrow?", "full": "Will you have time to help me tomorrow?", "opts": [["Will you have", "Will you has", "Do you have"]], "ok": [[0]], "why": ["[[(a) Will you have:]] Question: Will + subject + infinitive: Will you have time ...? Will it matter ...? Not do / does: that would be the present."]}, "4": {"gap": "___ if I don't come home till morning?", "full": "Will it matter if I don't come home till morning?", "opts": [["Will it matter", "Will it matters", "Does it matter"]], "ok": [[0]], "why": ["[[(a) Will it matter:]] Question: Will + subject + infinitive: Will you have time ...? Will it matter ...? Not do / does: that would be the present."]}, "5": {"gap": "You ___ able to drive after another five lessons.", "full": "You will be able to drive after another five lessons.", "opts": [["will be", "will are", "are"]], "ok": [[0]], "why": ["[[(a) will be:]] Future simple: will + infinitive (with I / we, shall is also possible in British English). The infinitive has no -s: he will know, not he will knows."]}, "6": {"gap": "Do you think that he ___ me?", "full": "Do you think that he will recognize me?", "opts": [["will recognize", "will recognizes", "recognize"]], "ok": [[0]], "why": ["[[(a) will recognize:]] After hope, think, be sure, wonder, perhaps: will + infinitive for the future: I hope he will remember."]}, "7": {"gap": "Unless he runs he ___ the train.", "full": "Unless he runs he won't catch the train.", "opts": [["won't catch", "won't catches", "don't catch"]], "ok": [[0]], "why": ["[[(a) won't catch:]] In a conditional, the if / unless clause is in the present (if you ask, unless he runs) and the other clause in the future: will + infinitive."]}, "8": {"gap": "He ___ it to you if you ask him.", "full": "He will lend it to you if you ask him.", "opts": [["will lend", "will lends", "lend"]], "ok": [[0]], "why": ["[[(a) will lend:]] In a conditional, the if / unless clause is in the present (if you ask, unless he runs) and the other clause in the future: will + infinitive."]}, "9": {"gap": "I hope I ___ it.", "full": "I hope I will find it.", "opts": [["will find", "shall find", "will finds", "find"]], "ok": [[0, 1]], "why": ["[[(a) will find / shall find:]] After hope, think, be sure, wonder, perhaps: will + infinitive for the future: I hope he will remember."]}, "10": {"gap": "If petrol pump attendants go on strike we ___ any petrol.", "full": "If petrol pump attendants go on strike we won't have any petrol.", "opts": [["won't have", "shan't have", "won't has", "don't have"]], "ok": [[0, 1]], "why": ["[[(a) won't have / shan't have:]] In a conditional, the if / unless clause is in the present (if you ask, unless he runs) and the other clause in the future: will + infinitive."]}, "11": {"gap": "He ___ whatever you tell him.", "full": "He will believe whatever you tell him.", "opts": [["will believe", "will believes", "believe"]], "ok": [[0]], "why": ["[[(a) will believe:]] Future simple: will + infinitive (with I / we, shall is also possible in British English). The infinitive has no -s: he will know, not he will knows."]}, "12": {"gap": "I ___ this day all my life.", "full": "I will remember this day all my life.", "opts": [["will remember", "shall remember", "will remembers", "remember"]], "ok": [[0, 1]], "why": ["[[(a) will remember / shall remember:]] Future simple: will + infinitive (with I / we, shall is also possible in British English). The infinitive has no -s: he will know, not he will knows."]}, "13": {"gap": "Perhaps he ___ in time for lunch.", "full": "Perhaps he will arrive in time for lunch.", "opts": [["will arrive", "will arrives", "arrive"]], "ok": [[0]], "why": ["[[(a) will arrive:]] After hope, think, be sure, wonder, perhaps: will + infinitive for the future: I hope he will remember."]}, "14": {"gap": "If he works well I ___ him £10.", "full": "If he works well I will pay him £10.", "opts": [["will pay", "shall pay", "will pays", "pay"]], "ok": [[0, 1]], "why": ["[[(a) will pay / shall pay:]] In a conditional, the if / unless clause is in the present (if you ask, unless he runs) and the other clause in the future: will + infinitive."]}, "15": {"gap": "I wonder how many of us ___ here next year.", "full": "I wonder how many of us will still be here next year.", "opts": [["will still be", "still will be", "will still are"]], "ok": [[0]], "why": ["[[(a) will still be:]] After hope, think, be sure, wonder, perhaps: will + infinitive for the future: I hope he will remember."]}, "16": {"gap": "If you think it over you ___ that I am right.", "full": "If you think it over you will see that I am right.", "opts": [["will see", "will sees", "see"]], "ok": [[0]], "why": ["[[(a) will see:]] In a conditional, the if / unless clause is in the present (if you ask, unless he runs) and the other clause in the future: will + infinitive."]}, "17": {"gap": "If you learn another language you ___ a better job.", "full": "If you learn another language you will get a better job.", "opts": [["will get", "will gets", "get"]], "ok": [[0]], "why": ["[[(a) will get:]] In a conditional, the if / unless clause is in the present (if you ask, unless he runs) and the other clause in the future: will + infinitive."]}, "18": {"gap": "I am sure that you ___ our new house.", "full": "I am sure that you will like our new house.", "opts": [["will like", "will likes", "like"]], "ok": [[0]], "why": ["[[(a) will like:]] After hope, think, be sure, wonder, perhaps: will + infinitive for the future: I hope he will remember."]}, "19": {"gap": "Newspaper announcement: The President ___ along the High Street in an open carriage.", "full": "Newspaper announcement: The President will drive along the High Street in an open carriage.", "opts": [["will drive", "will drives", "drive"]], "ok": [[0]], "why": ["[[(a) will drive:]] Announcements and notices use will (+ not) + infinitive: The President will drive ...; The management will not be responsible ..."]}, "20": {"gap": "___ if I bring my dog?", "full": "Will he mind if I bring my dog?", "opts": [["Will he mind", "Will he minds", "Does he mind"]], "ok": [[0]], "why": ["[[(a) Will he mind:]] Question: Will + subject + infinitive: Will you have time ...? Will it matter ...? Not do / does: that would be the present."]}, "21": {"gap": "You ___ a visa if you are going to Spain.", "full": "You will need a visa if you are going to Spain.", "opts": [["will need", "will needs", "need"]], "ok": [[0]], "why": ["[[(a) will need:]] In a conditional, the if / unless clause is in the present (if you ask, unless he runs) and the other clause in the future: will + infinitive."]}, "22": {"gap": "If you open that trapdoor you ___ some steps.", "full": "If you open that trapdoor you will see some steps.", "opts": [["will see", "will sees", "see"]], "ok": [[0]], "why": ["[[(a) will see:]] In a conditional, the if / unless clause is in the present (if you ask, unless he runs) and the other clause in the future: will + infinitive."]}, "23": {"gap": "You ___ better when you've had a meal.", "full": "You will feel better when you've had a meal.", "opts": [["will feel", "will feels", "feel"]], "ok": [[0]], "why": ["[[(a) will feel:]] Future simple: will + infinitive (with I / we, shall is also possible in British English). The infinitive has no -s: he will know, not he will knows."]}, "24": {"gap": "He ___ offended if you don't invite him.", "full": "He will be offended if you don't invite him.", "opts": [["will be", "will is", "is"]], "ok": [[0]], "why": ["[[(a) will be:]] In a conditional, the if / unless clause is in the present (if you ask, unless he runs) and the other clause in the future: will + infinitive."]}, "25": {"gap": "She ___ £1000 a year when she is twenty-one.", "full": "She will have £1000 a year when she is twenty-one.", "opts": [["will have", "will has", "has"]], "ok": [[0]], "why": ["[[(a) will have:]] Future simple: will + infinitive (with I / we, shall is also possible in British English). The infinitive has no -s: he will know, not he will knows."]}, "26": {"gap": "If you put any more polish on that floor someone ___ on it.", "full": "If you put any more polish on that floor someone will slip on it.", "opts": [["will slip", "will slips", "slip"]], "ok": [[0]], "why": ["[[(a) will slip:]] In a conditional, the if / unless clause is in the present (if you ask, unless he runs) and the other clause in the future: will + infinitive."]}, "27": {"gap": "I wonder if he ___.", "full": "I wonder if he will succeed.", "opts": [["will succeed", "will succeeds", "succeed"]], "ok": [[0]], "why": ["[[(a) will succeed:]] After hope, think, be sure, wonder, perhaps: will + infinitive for the future: I hope he will remember."]}, "28": {"gap": "Papers ___ delivered on the Bank Holiday.", "full": "Papers won't be delivered on the Bank Holiday.", "opts": [["won't be", "won't are", "don't be"]], "ok": [[0]], "why": ["[[(a) won't be:]] Passive future: will (not) be + past participle: Papers won't be delivered."]}, "29": {"gap": "I hope he ___ to buy wine.", "full": "I hope he will remember to buy wine.", "opts": [["will remember", "will remembers", "remember"]], "ok": [[0]], "why": ["[[(a) will remember:]] After hope, think, be sure, wonder, perhaps: will + infinitive for the future: I hope he will remember."]}, "30": {"gap": "If you leave your roller skates on the path someone ___ over them.", "full": "If you leave your roller skates on the path someone will fall over them.", "opts": [["will fall", "will falls", "fall"]], "ok": [[0]], "why": ["[[(a) will fall:]] In a conditional, the if / unless clause is in the present (if you ask, unless he runs) and the other clause in the future: will + infinitive."]}, "31": {"gap": "If they fall over them and hurt themselves they ___ you.", "full": "If they fall over them and hurt themselves they will sue you.", "opts": [["will sue", "will sues", "sue"]], "ok": [[0]], "why": ["[[(a) will sue:]] In a conditional, the if / unless clause is in the present (if you ask, unless he runs) and the other clause in the future: will + infinitive."]}, "32": {"gap": "Announcement: Mrs Pitt ___ the prizes.", "full": "Announcement: Mrs Pitt will present the prizes.", "opts": [["will present", "will presents", "present"]], "ok": [[0]], "why": ["[[(a) will present:]] Announcements and notices use will (+ not) + infinitive: The President will drive ...; The management will not be responsible ..."]}, "33": {"gap": "If you want twenty cigarettes you ___ to give me more money.", "full": "If you want twenty cigarettes you will have to give me more money.", "opts": [["will have", "will has", "have"]], "ok": [[0]], "why": ["[[(a) will have:]] In a conditional, the if / unless clause is in the present (if you ask, unless he runs) and the other clause in the future: will + infinitive."]}, "34": {"gap": "Notice: The management ___ responsible for articles left on the seats.", "full": "Notice: The management will not be responsible for articles left on the seats.", "opts": [["will not be", "will not is", "do not be"]], "ok": [[0]], "why": ["[[(a) will not be:]] Announcements and notices use will (+ not) + infinitive: The President will drive ...; The management will not be responsible ..."]}, "35": {"gap": "If I drop this it ___.", "full": "If I drop this it will explode.", "opts": [["will explode", "will explodes", "explode"]], "ok": [[0]], "why": ["[[(a) will explode:]] In a conditional, the if / unless clause is in the present (if you ask, unless he runs) and the other clause in the future: will + infinitive."]}, "36": {"gap": "What ___ when he hears about this accident?\n— He ___ much but he ___ me the car again.", "full": "What will your father say when he hears about this accident?\n— He won't say much but he won't lend me the car again.", "opts": [["will your father say", "will your father says", "does your father say"], ["won't say", "won't says", "doesn't say"], ["won't lend", "won't lends", "doesn't lend"]], "ok": [[0], [0], [0]], "why": ["[[(a) will your father say:]] Question: Will + subject + infinitive: Will you have time ...? Will it matter ...? Not do / does: that would be the present.", "[[(b) won't say:]] Negative: won't (will not) + infinitive: He won't say much. Not \"won't says\".", "[[(c) won't lend:]] Negative: won't (will not) + infinitive: He won't say much. Not \"won't says\"."]}}, "da": {"1": {"gap": "Jeg ___ resultatet om en uge.", "full": "Jeg kender resultatet om en uge.", "opts": [["kender", "vil kender", "kendte"]], "ok": [[0]], "why": ["[[(a) kender:]] Danish often uses the simple present for the future (Jeg kender resultatet om en uge). After vil the verb is in the infinitive: not \"vil kender\". Not the past."]}, "2": {"gap": "Du ___ i Rom i aften.", "full": "Du er i Rom i aften.", "opts": [["er", "vil er", "var"]], "ok": [[0]], "why": ["[[(a) er:]] Danish often uses the simple present for the future (Jeg kender resultatet om en uge). After vil the verb is in the infinitive: not \"vil kender\". Not the past."]}, "3": {"gap": "___ tid til at hjælpe mig i morgen?", "full": "Har du tid til at hjælpe mig i morgen?", "opts": [["Har du", "Vil du har", "Havde du"]], "ok": [[0]], "why": ["[[(a) Har du:]] Question: the verb first: Har du tid ...? Gør det noget ...? Hvad siger din far?"]}, "4": {"gap": "___, hvis jeg ikke kommer hjem før i morgen tidlig?", "full": "Gør det noget, hvis jeg ikke kommer hjem før i morgen tidlig?", "opts": [["Gør det noget", "Vil det gør noget", "Gjorde det noget"]], "ok": [[0]], "why": ["[[(a) Gør det noget:]] Question: the verb first: Har du tid ...? Gør det noget ...? Hvad siger din far?"]}, "5": {"gap": "Du ___ køre efter fem timer mere.", "full": "Du kan køre efter fem timer mere.", "opts": [["kan", "vil kan", "kunne"]], "ok": [[0]], "why": ["[[(a) kan:]] Danish often uses the simple present for the future (Jeg kender resultatet om en uge). After vil the verb is in the infinitive: not \"vil kender\". Not the past."]}, "6": {"gap": "Tror du, at han ___ mig?", "full": "Tror du, at han vil genkende mig?", "opts": [["vil genkende", "vil genkender", "genkendte"]], "ok": [[0]], "why": ["[[(a) vil genkende:]] vil + infinitive: Han vil tro på alt. Not \"vil tror\": after vil, the infinitive (no -r)."]}, "7": {"gap": "Medmindre han løber, ___ toget.", "full": "Medmindre han løber, når han ikke toget.", "opts": [["når han ikke", "han når ikke", "vil han ikke når"]], "ok": [[0]], "why": ["[[(a) når han ikke:]] A clause or another element comes first (hvis ..., medmindre ..., måske), so the verb comes before the subject: får vi ikke, betaler jeg."]}, "8": {"gap": "Han ___ dig den, hvis du beder ham om det.", "full": "Han låner dig den, hvis du beder ham om det.", "opts": [["låner", "vil låner", "lånte"]], "ok": [[0]], "why": ["[[(a) låner:]] Danish often uses the simple present for the future (Jeg kender resultatet om en uge). After vil the verb is in the infinitive: not \"vil kender\". Not the past."]}, "9": {"gap": "Jeg håber, at jeg ___ den.", "full": "Jeg håber, at jeg finder den.", "opts": [["finder", "vil finder", "fandt"]], "ok": [[0]], "why": ["[[(a) finder:]] Danish often uses the simple present for the future (Jeg kender resultatet om en uge). After vil the verb is in the infinitive: not \"vil kender\". Not the past."]}, "10": {"gap": "Hvis tankpasserne strejker, ___ noget benzin.", "full": "Hvis tankpasserne strejker, får vi ikke noget benzin.", "opts": [["får vi ikke", "vi får ikke", "vil vi ikke får"]], "ok": [[0]], "why": ["[[(a) får vi ikke:]] A clause or another element comes first (hvis ..., medmindre ..., måske), so the verb comes before the subject: får vi ikke, betaler jeg."]}, "11": {"gap": "Han ___ på alt, hvad du siger til ham.", "full": "Han vil tro på alt, hvad du siger til ham.", "opts": [["vil tro", "vil tror", "troede"]], "ok": [[0]], "why": ["[[(a) vil tro:]] vil + infinitive: Han vil tro på alt. Not \"vil tror\": after vil, the infinitive (no -r)."]}, "12": {"gap": "Jeg ___ denne dag hele mit liv.", "full": "Jeg vil huske denne dag hele mit liv.", "opts": [["vil huske", "vil husker", "huskede"]], "ok": [[0]], "why": ["[[(a) vil huske:]] vil + infinitive: Han vil tro på alt. Not \"vil tror\": after vil, the infinitive (no -r)."]}, "13": {"gap": "Måske ___ i tide til frokost.", "full": "Måske kommer han i tide til frokost.", "opts": [["kommer han", "han kommer", "vil han kommer"]], "ok": [[0]], "why": ["[[(a) kommer han:]] A clause or another element comes first (hvis ..., medmindre ..., måske), so the verb comes before the subject: får vi ikke, betaler jeg."]}, "14": {"gap": "Hvis han arbejder godt, ___ ham 10 pund.", "full": "Hvis han arbejder godt, betaler jeg ham 10 pund.", "opts": [["betaler jeg", "jeg betaler", "vil jeg betaler"]], "ok": [[0]], "why": ["[[(a) betaler jeg:]] A clause or another element comes first (hvis ..., medmindre ..., måske), so the verb comes before the subject: får vi ikke, betaler jeg."]}, "15": {"gap": "Jeg spekulerer på, hvor mange af os der stadig ___ her næste år.", "full": "Jeg spekulerer på, hvor mange af os der stadig er her næste år.", "opts": [["er", "vil er", "var"]], "ok": [[0]], "why": ["[[(a) er:]] Danish often uses the simple present for the future (Jeg kender resultatet om en uge). After vil the verb is in the infinitive: not \"vil kender\". Not the past."]}, "16": {"gap": "Hvis du tænker over det, ___, at jeg har ret.", "full": "Hvis du tænker over det, vil du se, at jeg har ret.", "opts": [["vil du se", "du vil se", "vil du ser"]], "ok": [[0]], "why": ["[[(a) vil du se:]] A clause or another element comes first (hvis ..., medmindre ..., måske), so the verb comes before the subject: får vi ikke, betaler jeg."]}, "17": {"gap": "Hvis du lærer et andet sprog, ___ et bedre job.", "full": "Hvis du lærer et andet sprog, får du et bedre job.", "opts": [["får du", "du får", "vil du får"]], "ok": [[0]], "why": ["[[(a) får du:]] A clause or another element comes first (hvis ..., medmindre ..., måske), so the verb comes before the subject: får vi ikke, betaler jeg."]}, "18": {"gap": "Jeg er sikker på, at du ___ lide vores nye hus.", "full": "Jeg er sikker på, at du vil kunne lide vores nye hus.", "opts": [["vil kunne", "vil kan", "kunne"]], "ok": [[0]], "why": ["[[(a) vil kunne:]] vil + infinitive: Han vil tro på alt. Not \"vil tror\": after vil, the infinitive (no -r)."]}, "19": {"gap": "Avismeddelelse: Præsidenten ___ ned ad High Street i en åben vogn.", "full": "Avismeddelelse: Præsidenten kører ned ad High Street i en åben vogn.", "opts": [["kører", "vil kører", "kørte"]], "ok": [[0]], "why": ["[[(a) kører:]] Danish often uses the simple present for the future (Jeg kender resultatet om en uge). After vil the verb is in the infinitive: not \"vil kender\". Not the past."]}, "20": {"gap": "___, at jeg tager min hund med?", "full": "Har han noget imod, at jeg tager min hund med?", "opts": [["Har han noget imod", "Vil han har noget imod", "Havde han noget imod"]], "ok": [[0]], "why": ["[[(a) Har han noget imod:]] Question: the verb first: Har du tid ...? Gør det noget ...? Hvad siger din far?"]}, "21": {"gap": "Du ___ et visum, hvis du skal til Spanien.", "full": "Du får brug for et visum, hvis du skal til Spanien.", "opts": [["får brug for", "vil får brug for", "fik brug for"]], "ok": [[0]], "why": ["[[(a) får brug for:]] Danish often uses the simple present for the future (Jeg kender resultatet om en uge). After vil the verb is in the infinitive: not \"vil kender\". Not the past."]}, "22": {"gap": "Hvis du åbner den lem, ___ nogle trapper.", "full": "Hvis du åbner den lem, ser du nogle trapper.", "opts": [["ser du", "du ser", "vil du ser"]], "ok": [[0]], "why": ["[[(a) ser du:]] A clause or another element comes first (hvis ..., medmindre ..., måske), so the verb comes before the subject: får vi ikke, betaler jeg."]}, "23": {"gap": "Du ___ bedre, når du har fået noget at spise.", "full": "Du får det bedre, når du har fået noget at spise.", "opts": [["får det", "vil får det", "fik det"]], "ok": [[0]], "why": ["[[(a) får det:]] Danish often uses the simple present for the future (Jeg kender resultatet om en uge). After vil the verb is in the infinitive: not \"vil kender\". Not the past."]}, "24": {"gap": "Han ___ fornærmet, hvis du ikke inviterer ham.", "full": "Han bliver fornærmet, hvis du ikke inviterer ham.", "opts": [["bliver", "vil bliver", "blev"]], "ok": [[0]], "why": ["[[(a) bliver:]] Danish often uses the simple present for the future (Jeg kender resultatet om en uge). After vil the verb is in the infinitive: not \"vil kender\". Not the past."]}, "25": {"gap": "Hun ___ 1000 pund om året, når hun fylder enogtyve.", "full": "Hun får 1000 pund om året, når hun fylder enogtyve.", "opts": [["får", "vil får", "fik"]], "ok": [[0]], "why": ["[[(a) får:]] Danish often uses the simple present for the future (Jeg kender resultatet om en uge). After vil the verb is in the infinitive: not \"vil kender\". Not the past."]}, "26": {"gap": "Hvis du kommer mere polish på det gulv, ___ på det.", "full": "Hvis du kommer mere polish på det gulv, kommer der nogen til at glide på det.", "opts": [["kommer der nogen til at glide", "der kommer nogen til at glide", "vil der nogen glider"]], "ok": [[0]], "why": ["[[(a) kommer der nogen til at glide:]] A prediction: kommer til at + infinitive: kommer der nogen til at glide."]}, "27": {"gap": "Jeg spekulerer på, om han ___.", "full": "Jeg spekulerer på, om han vil lykkes.", "opts": [["vil lykkes", "vil lykkedes", "lykkedes"]], "ok": [[0]], "why": ["[[(a) vil lykkes:]] vil + infinitive: Han vil tro på alt. Not \"vil tror\": after vil, the infinitive (no -r)."]}, "28": {"gap": "Aviserne ___ omdelt på helligdagen.", "full": "Aviserne bliver ikke omdelt på helligdagen.", "opts": [["bliver ikke", "vil ikke bliver", "blev ikke"]], "ok": [[0]], "why": ["[[(a) bliver ikke:]] Passive future: bliver + past participle: Aviserne bliver ikke omdelt."]}, "29": {"gap": "Jeg håber, at han ___ at købe vin.", "full": "Jeg håber, at han husker at købe vin.", "opts": [["husker", "vil husker", "huskede"]], "ok": [[0]], "why": ["[[(a) husker:]] Danish often uses the simple present for the future (Jeg kender resultatet om en uge). After vil the verb is in the infinitive: not \"vil kender\". Not the past."]}, "30": {"gap": "Hvis du lader dine rulleskøjter ligge på stien, ___ over dem.", "full": "Hvis du lader dine rulleskøjter ligge på stien, falder nogen over dem.", "opts": [["falder nogen", "nogen falder", "vil nogen falder"]], "ok": [[0]], "why": ["[[(a) falder nogen:]] A clause or another element comes first (hvis ..., medmindre ..., måske), so the verb comes before the subject: får vi ikke, betaler jeg."]}, "31": {"gap": "Hvis de falder over dem og slår sig, ___ dig.", "full": "Hvis de falder over dem og slår sig, sagsøger de dig.", "opts": [["sagsøger de", "de sagsøger", "vil de sagsøger"]], "ok": [[0]], "why": ["[[(a) sagsøger de:]] A clause or another element comes first (hvis ..., medmindre ..., måske), so the verb comes before the subject: får vi ikke, betaler jeg."]}, "32": {"gap": "Meddelelse: Fru Pitt ___ præmierne.", "full": "Meddelelse: Fru Pitt overrækker præmierne.", "opts": [["overrækker", "vil overrækker", "overrakte"]], "ok": [[0]], "why": ["[[(a) overrækker:]] Danish often uses the simple present for the future (Jeg kender resultatet om en uge). After vil the verb is in the infinitive: not \"vil kender\". Not the past."]}, "33": {"gap": "Hvis du vil have tyve cigaretter, ___ at give mig flere penge.", "full": "Hvis du vil have tyve cigaretter, bliver du nødt til at give mig flere penge.", "opts": [["bliver du nødt til", "du bliver nødt til", "vil du bliver nødt til"]], "ok": [[0]], "why": ["[[(a) bliver du nødt til:]] A clause or another element comes first (hvis ..., medmindre ..., måske), so the verb comes before the subject: får vi ikke, betaler jeg."]}, "34": {"gap": "Opslag: Ledelsen ___ ansvar for genstande, der efterlades på sæderne.", "full": "Opslag: Ledelsen påtager sig ikke ansvar for genstande, der efterlades på sæderne.", "opts": [["påtager sig ikke", "påtager ikke sig", "vil ikke påtager sig"]], "ok": [[0]], "why": ["[[(a) påtager sig ikke:]] Main clause: ikke after the verb: siger ikke, påtager sig ikke."]}, "35": {"gap": "Hvis jeg taber det her, ___.", "full": "Hvis jeg taber det her, eksploderer det.", "opts": [["eksploderer det", "det eksploderer", "vil det eksploderer"]], "ok": [[0]], "why": ["[[(a) eksploderer det:]] A clause or another element comes first (hvis ..., medmindre ..., måske), so the verb comes before the subject: får vi ikke, betaler jeg."]}, "36": {"gap": "___, når han hører om denne ulykke?\n— Han ___ ret meget, men han ___ bilen igen.", "full": "Hvad siger din far, når han hører om denne ulykke?\n— Han siger ikke ret meget, men han låner mig ikke bilen igen.", "opts": [["Hvad siger din far", "Hvad din far siger", "Hvad vil din far siger"], ["siger ikke", "ikke siger", "vil ikke siger"], ["låner mig ikke", "låner ikke mig", "vil ikke låner mig"]], "ok": [[0], [0], [0]], "why": ["[[(a) Hvad siger din far:]] Question: the verb first: Har du tid ...? Gør det noget ...? Hvad siger din far?", "[[(b) siger ikke:]] Main clause: ikke after the verb: siger ikke, påtager sig ikke.", "[[(c) låner mig ikke:]] A short unstressed pronoun (mig) comes before ikke: låner mig ikke."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdefghijklmnop'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdefghijklmnop'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+</body>
+</html>

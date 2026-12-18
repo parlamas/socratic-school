@@ -1,0 +1,3693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>have as an action</title>
+<meta property="og:title" content="have as an action">
+<meta property="og:description" content="have as an action: take, entertain, encounter, enjoy. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose the correct form of have for each gap. Tap a sentence to select it. Tap again to see the translation. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="have = take, entertain, encounter, enjoy" data-dk="have som handling" data-gap="have = take, entertain, encounter, enjoy">have som handling</span></h1>
+  <div class="instrbox"><span class="s" data-da="Put the correct form of have into the sentences. Here have means take (a meal, a lesson, a bath), entertain (guests), encounter (difficulty) or enjoy (a time, a journey): it takes do in questions and negatives, and it can be used in the continuous tenses. Use am having, is having, etc. as a future form." data-dk="Udfyld hullerne med den rigtige form af verbet. Dansk bruger ofte et mere præcist verbum: spise, holde, få, have det." data-gap="Put the correct form of have into the sentences. Here have means take (a meal, a lesson, a bath), entertain (guests), encounter (difficulty) or enjoy (a time, a journey): it takes do in questions and negatives, and it can be used in the continuous tenses. Use am having, is having, etc. as a future form.">Indsæt den rigtige form af have. Her betyder have tage, have gæster, møde (vanskeligheder) eller nyde: det danner spørgsmål og nægtelse med do og kan stå i udvidet form. Brug am having osv. som fremtid.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="We ___ some friends in for dinner tomorrow night." data-da="We are having some friends in for dinner tomorrow night.">Vi får nogle venner til middag i morgen aften.</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="___ a good journey yesterday?" data-da="Did you have a good journey yesterday?">Havde du en god rejse i går?</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="Don&#x27;t disturb him; he ___ a rest." data-da="Don&#x27;t disturb him; he is having a rest.">Lad være med at forstyrre ham; han hviler sig.</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="We ___ lunch early tomorrow." data-da="We are having lunch early tomorrow.">Vi spiser frokost tidligt i morgen.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="How many lessons ___ a week? - He usually ___ four." data-da="How many lessons does he have a week? - He usually has four.">Hvor mange timer har han om ugen? - Han har som regel fire.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="___ earthquakes in your country?" data-da="Do you have earthquakes in your country?">Har I jordskælv i jeres land?</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="What time ___ breakfast? - We usually ___ it at 8.00." data-da="What time do you have breakfast? - We usually have it at 8.00.">Hvornår spiser I morgenmad? - Vi spiser den som regel klokken 8.</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="What ___ for breakfast? - We ___ toast and coffee." data-da="What do you have for breakfast? - We have toast and coffee.">Hvad spiser I til morgenmad? - Vi spiser ristet brød og drikker kaffe.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="Why ___ a cooked breakfast? - It&#x27;s too much trouble." data-da="Why don&#x27;t you have a cooked breakfast? - It&#x27;s too much trouble.">Hvorfor spiser du ikke varm morgenmad? - Det er for besværligt.</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="Why were they making such a noise? - They ___ an argument." data-da="Why were they making such a noise? - They were having an argument.">Hvorfor larmede de sådan? - De skændtes.</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="___ a thunderstorm yesterday?" data-da="Did you have a thunderstorm yesterday?">Havde I tordenvejr i går?</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="Come in, we ___ a debate." data-da="Come in, we are having a debate.">Kom ind, vi holder en debat.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="___ a cup of coffee? - Yes, please." data-da="Will you have a cup of coffee? - Yes, please.">Vil du have en kop kaffe? - Ja tak.</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="We ___ a meeting tomorrow to discuss safety precautions." data-da="We are having a meeting tomorrow to discuss safety precautions.">Vi holder møde i morgen for at drøfte sikkerhedsforanstaltninger.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="The tree just missed the roof; we ___ a very lucky escape." data-da="The tree just missed the roof; we had a very lucky escape.">Træet ramte lige ved siden af taget; vi slap meget heldigt.</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="How did you damage your car? ___ an accident?" data-da="How did you damage your car? Did you have an accident?">Hvordan har du ødelagt din bil? Har du været ude for et uheld?</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="I ___ a look at that house tomorrow. If I like it I&#x27;ll buy it." data-da="I am having a look at that house tomorrow. If I like it I&#x27;ll buy it.">Jeg kigger på det hus i morgen. Hvis jeg kan lide det, køber jeg det.</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="We ___ very bad weather just now." data-da="We are having very bad weather just now.">Vi har meget dårligt vejr lige nu.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="I ___ a very interesting conversation with the milkman when my neighbour interrupted me." data-da="I was having a very interesting conversation with the milkman when my neighbour interrupted me.">Jeg havde en meget interessant samtale med mælkemanden, da min nabo afbrød mig.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="___ roast beef for lunch on Sundays?" data-da="Do English people always have roast beef for lunch on Sundays?">Spiser englændere altid roastbeef til frokost om søndagen?</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="It is difficult to learn a foreign language when you ___ an opportunity of speaking it." data-da="It is difficult to learn a foreign language when you don&#x27;t have an opportunity of speaking it.">Det er svært at lære et fremmedsprog, når man ikke har mulighed for at tale det.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="The farmers ___ a lot of trouble with foxes at present." data-da="The farmers are having a lot of trouble with foxes at present.">Landmændene har for tiden mange problemer med ræve.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="On the whole women drivers ___ so many accidents as men drivers." data-da="On the whole women drivers don&#x27;t have so many accidents as men drivers.">Alt i alt har kvindelige bilister ikke så mange ulykker som mandlige bilister.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="___ anything to eat before you left home? - Oh yes, I ___ bacon and eggs." data-da="Did you have anything to eat before you left home? - Oh yes, I had bacon and eggs.">Fik du noget at spise, før du gik hjemmefra? - Ja, jeg fik bacon og æg.</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="___ any difficulty getting into your flat last night?" data-da="Did you have any difficulty getting into your flat last night?">Havde du nogen problemer med at komme ind i din lejlighed i går aftes?</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="Are you enjoying yourself? - Yes, I ___ a wonderful time." data-da="Are you enjoying yourself? - Yes, I am having a wonderful time.">Morer du dig? - Ja, jeg har det vidunderligt.</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="How often ___ a singing lesson?" data-da="How often does he have a singing lesson?">Hvor tit har han sangtime?</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="___ a good night? - No, I slept very badly." data-da="Did you have a good night? - No, I slept very badly.">Sov du godt i nat? - Nej, jeg sov meget dårligt.</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="Why were they late? - They ___ a puncture." data-da="Why were they late? - They had a puncture.">Hvorfor kom de for sent? - De fik en punktering.</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="We ___ a party here next week. Would you like to come?" data-da="We are having a party here next week. Would you like to come?">Vi holder fest her i næste uge. Har du lyst til at komme?</span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="Why didn&#x27;t you speak to her? - I ___ a chance." data-da="Why didn&#x27;t you speak to her? - I didn&#x27;t have a chance.">Hvorfor talte du ikke med hende? - Jeg fik ikke chancen.</span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="We ___ a lecture next Monday." data-da="We are having a lecture next Monday.">Vi har en forelæsning næste mandag.</span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="I ___ tea with her tomorrow." data-da="I am having tea with her tomorrow.">Jeg drikker te med hende i morgen.</span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="He ___ an operation next week." data-da="He is having an operation next week.">Han skal opereres i næste uge.</span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="___ nightmares?" data-da="Does he ever have nightmares?">Har han nogensinde mareridt?</span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="When he got tired of it I ___ a try. - ___ any luck? - Yes, I caught a great big fish." data-da="When he got tired of it I had a try. - Did you have any luck? - Yes, I caught a great big fish.">Da han blev træt af det, prøvede jeg. - Fik du noget? - Ja, jeg fangede en kæmpe stor fisk.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1:]] We are having some friends in for dinner tomorrow night — [[subjunctive (unverified: a planned future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We are having some friends in for dinner tomorrow night — [[middle (the energy goes out and returns to the subject): entertaining]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We are having some friends in for dinner tomorrow night — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We are having some friends in for dinner tomorrow night"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "some",
+    "pronoun"
+   ],
+   [
+    "friends",
+    "noun"
+   ],
+   [
+    "in",
+    "adverb"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "dinner",
+    "noun"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ],
+   [
+    "night",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] are having · [[Direct object:]] some friends · [[Adverb:]] in for dinner · [[Adverb:]] tomorrow night"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1:]] Did you have a good journey yesterday — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Did you have a good journey yesterday — [[receptive (it reaches the subject): experiencing]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Did you have a good journey yesterday — [[synoptic past, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Did you have a good journey yesterday"
+  ],
+  "pos": [
+   [
+    "Did",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "good",
+    "adjective"
+   ],
+   [
+    "journey",
+    "noun"
+   ],
+   [
+    "yesterday",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Did … have · [[Subject:]] you · [[Direct object:]] a good journey · [[Adverb:]] yesterday"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1:]] Don't disturb him; he is having a rest — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Don't disturb him; he is having a rest — [[middle (the energy goes out and returns to the subject): resting]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Don't disturb him; he is having a rest — [[progressive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Don't disturb him; he is having a rest"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "disturb",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "rest",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] he · [[Verb:]] is having · [[Direct object:]] a rest"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1:]] We are having lunch early tomorrow — [[subjunctive (unverified: a planned future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We are having lunch early tomorrow — [[middle (the energy goes out and returns to the subject): eating]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We are having lunch early tomorrow — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We are having lunch early tomorrow"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "lunch",
+    "noun"
+   ],
+   [
+    "early",
+    "adverb"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] are having · [[Direct object:]] lunch · [[Adverb:]] early · [[Adverb:]] tomorrow"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1:]] How many lessons does he have a week? - He usually has four — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] How many lessons does he have a week? - He usually has four — [[receptive (it reaches the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] How many lessons does he have a week? - He usually has four — [[habitual, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] How many lessons does he have a week? - He usually has four"
+  ],
+  "pos": [
+   [
+    "How",
+    "adverb"
+   ],
+   [
+    "many",
+    "pronoun"
+   ],
+   [
+    "lessons",
+    "noun"
+   ],
+   [
+    "does",
+    "verb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "week",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "usually",
+    "adverb"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "four",
+    "adjective (numerical)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Direct object:]] How many lessons · [[Verb:]] does … have · [[Subject:]] he · [[Adverb:]] a week"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1:]] Do you have earthquakes in your country — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Do you have earthquakes in your country — [[receptive (it reaches the subject): experiencing]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Do you have earthquakes in your country — [[habitual, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Do you have earthquakes in your country"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "earthquakes",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "country",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Do … have · [[Subject:]] you · [[Direct object:]] earthquakes · [[Adverb:]] in your country"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1:]] What time do you have breakfast? - We usually have it at 8.00 — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] What time do you have breakfast? - We usually have it at 8.00 — [[middle (the energy goes out and returns to the subject): eating]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] What time do you have breakfast? - We usually have it at 8.00 — [[habitual, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] What time do you have breakfast? - We usually have it at 8.00"
+  ],
+  "pos": [
+   [
+    "What",
+    "pronoun"
+   ],
+   [
+    "time",
+    "noun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "breakfast",
+    "noun"
+   ],
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "usually",
+    "adverb"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "8",
+    "adjective (numerical)"
+   ],
+   [
+    "00",
+    "adjective (numerical)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] What time · [[Verb:]] do … have · [[Subject:]] you · [[Direct object:]] breakfast"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1:]] What do you have for breakfast? - We have toast and coffee — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] What do you have for breakfast? - We have toast and coffee — [[middle (the energy goes out and returns to the subject): eating]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] What do you have for breakfast? - We have toast and coffee — [[habitual, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] What do you have for breakfast? - We have toast and coffee"
+  ],
+  "pos": [
+   [
+    "What",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "breakfast",
+    "noun"
+   ],
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "toast",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "coffee",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Direct object:]] What · [[Verb:]] do … have · [[Subject:]] you · [[Adverb:]] for breakfast"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1:]] Why don't you have a cooked breakfast? - It's too much trouble — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Why don't you have a cooked breakfast? - It's too much trouble — [[middle (the energy goes out and returns to the subject): eating]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Why don't you have a cooked breakfast? - It's too much trouble — [[habitual, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Why don't you have a cooked breakfast? - It's too much trouble"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "cooked",
+    "adjective"
+   ],
+   [
+    "breakfast",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "too",
+    "adverb"
+   ],
+   [
+    "much",
+    "adjective"
+   ],
+   [
+    "trouble",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] Why · [[Verb:]] do … have · [[Adverb:]] n't · [[Subject:]] you · [[Direct object:]] a cooked breakfast"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1:]] Why were they making such a noise? - They were having an argument — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Why were they making such a noise? - They were having an argument — [[middle (the energy goes out and returns to the subject): arguing]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Why were they making such a noise? - They were having an argument — [[progressive past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Why were they making such a noise? - They were having an argument"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "making",
+    "participle"
+   ],
+   [
+    "such",
+    "adjective"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "noise",
+    "noun"
+   ],
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "argument",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] were having · [[Direct object:]] an argument"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1:]] Did you have a thunderstorm yesterday — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Did you have a thunderstorm yesterday — [[receptive (it reaches the subject): experiencing]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Did you have a thunderstorm yesterday — [[synoptic past, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Did you have a thunderstorm yesterday"
+  ],
+  "pos": [
+   [
+    "Did",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "thunderstorm",
+    "noun"
+   ],
+   [
+    "yesterday",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Did … have · [[Subject:]] you · [[Direct object:]] a thunderstorm · [[Adverb:]] yesterday"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1:]] Come in, we are having a debate — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Come in, we are having a debate — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Come in, we are having a debate — [[progressive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Come in, we are having a debate"
+  ],
+  "pos": [
+   [
+    "Come",
+    "verb"
+   ],
+   [
+    "in",
+    "adverb"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "debate",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] we · [[Verb:]] are having · [[Direct object:]] a debate"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1:]] Will you have a cup of coffee? - Yes, please — [[optative (an offer)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Will you have a cup of coffee? - Yes, please — [[middle (the energy goes out and returns to the subject): drinking]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Will you have a cup of coffee? - Yes, please — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Will you have a cup of coffee? - Yes, please"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "cup",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "coffee",
+    "noun"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "please",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Will … have · [[Subject:]] you · [[Direct object:]] a cup of coffee"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1:]] We are having a meeting tomorrow to discuss safety precautions — [[subjunctive (unverified: a planned future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We are having a meeting tomorrow to discuss safety precautions — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We are having a meeting tomorrow to discuss safety precautions — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We are having a meeting tomorrow to discuss safety precautions"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "meeting",
+    "noun"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "discuss",
+    "noun (infinitive)"
+   ],
+   [
+    "safety",
+    "noun"
+   ],
+   [
+    "precautions",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] are having · [[Direct object:]] a meeting · [[Adverb:]] tomorrow · [[Adverb:]] to discuss safety precautions"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1:]] The tree just missed the roof; we had a very lucky escape — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The tree just missed the roof; we had a very lucky escape — [[receptive (it reaches the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The tree just missed the roof; we had a very lucky escape — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The tree just missed the roof; we had a very lucky escape"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "tree",
+    "noun"
+   ],
+   [
+    "just",
+    "adverb"
+   ],
+   [
+    "missed",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "roof",
+    "noun"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "lucky",
+    "adjective"
+   ],
+   [
+    "escape",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] we · [[Verb:]] had · [[Direct object:]] a very lucky escape"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1:]] How did you damage your car? Did you have an accident — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] How did you damage your car? Did you have an accident — [[passive (it comes to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] How did you damage your car? Did you have an accident — [[synoptic past, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] How did you damage your car? Did you have an accident"
+  ],
+  "pos": [
+   [
+    "How",
+    "adverb"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "damage",
+    "noun (infinitive)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "car",
+    "noun"
+   ],
+   [
+    "Did",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "accident",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Did … have · [[Subject:]] you · [[Direct object:]] an accident"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1:]] I am having a look at that house tomorrow. If I like it I'll buy it — [[subjunctive (unverified: a planned future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I am having a look at that house tomorrow. If I like it I'll buy it — [[receptive (it reaches the subject): looking]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I am having a look at that house tomorrow. If I like it I'll buy it — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I am having a look at that house tomorrow. If I like it I'll buy it"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "look",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "house",
+    "noun"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ],
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "like",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'ll",
+    "verb"
+   ],
+   [
+    "buy",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] am having · [[Direct object:]] a look · [[Adverb:]] at that house · [[Adverb:]] tomorrow"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1:]] We are having very bad weather just now — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We are having very bad weather just now — [[receptive (it reaches the subject): experiencing]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We are having very bad weather just now — [[progressive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We are having very bad weather just now"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "bad",
+    "adjective"
+   ],
+   [
+    "weather",
+    "noun"
+   ],
+   [
+    "just",
+    "adverb"
+   ],
+   [
+    "now",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] are having · [[Direct object:]] very bad weather · [[Adverb:]] just now"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1:]] I was having a very interesting conversation with the milkman when my neighbour interrupted me — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I was having a very interesting conversation with the milkman when my neighbour interrupted me — [[middle (the energy goes out and returns to the subject): talking]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I was having a very interesting conversation with the milkman when my neighbour interrupted me — [[progressive past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I was having a very interesting conversation with the milkman when my neighbour interrupted me"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "interesting",
+    "adjective"
+   ],
+   [
+    "conversation",
+    "noun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "milkman",
+    "noun"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "neighbour",
+    "noun"
+   ],
+   [
+    "interrupted",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] was having · [[Direct object:]] a very interesting conversation · [[Adverb:]] with the milkman · [[Adverb:]] when my neighbour interrupted me"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1:]] Do English people always have roast beef for lunch on Sundays — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Do English people always have roast beef for lunch on Sundays — [[middle (the energy goes out and returns to the subject): eating]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Do English people always have roast beef for lunch on Sundays — [[habitual, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Do English people always have roast beef for lunch on Sundays"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb"
+   ],
+   [
+    "English",
+    "noun"
+   ],
+   [
+    "people",
+    "noun"
+   ],
+   [
+    "always",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "roast",
+    "noun"
+   ],
+   [
+    "beef",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "lunch",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "Sundays",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Do … have · [[Subject:]] English people · [[Adverb:]] always · [[Direct object:]] roast beef · [[Adverb:]] for lunch · [[Adverb:]] on Sundays"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1:]] It is difficult to learn a foreign language when you don't have an opportunity of speaking it — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It is difficult to learn a foreign language when you don't have an opportunity of speaking it — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It is difficult to learn a foreign language when you don't have an opportunity of speaking it — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It is difficult to learn a foreign language when you don't have an opportunity of speaking it"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "difficult",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "learn",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "foreign",
+    "adjective"
+   ],
+   [
+    "language",
+    "noun"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "opportunity",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "speaking",
+    "noun (gerund)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] It (= to learn a foreign language) · [[Copular verb:]] is · [[Subject predicative:]] difficult"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1:]] The farmers are having a lot of trouble with foxes at present — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The farmers are having a lot of trouble with foxes at present — [[receptive (it reaches the subject): experiencing]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The farmers are having a lot of trouble with foxes at present — [[progressive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The farmers are having a lot of trouble with foxes at present"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "farmers",
+    "noun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "lot",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "trouble",
+    "noun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "foxes",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "present",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] The farmers · [[Verb:]] are having · [[Direct object:]] a lot of trouble · [[Adverb:]] with foxes · [[Adverb:]] at present"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1:]] On the whole women drivers don't have so many accidents as men drivers — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] On the whole women drivers don't have so many accidents as men drivers — [[passive (it comes to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] On the whole women drivers don't have so many accidents as men drivers — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] On the whole women drivers don't have so many accidents as men drivers"
+  ],
+  "pos": [
+   [
+    "On",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "whole",
+    "noun"
+   ],
+   [
+    "women",
+    "noun"
+   ],
+   [
+    "drivers",
+    "noun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "so",
+    "adverb"
+   ],
+   [
+    "many",
+    "pronoun"
+   ],
+   [
+    "accidents",
+    "noun"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "men",
+    "noun"
+   ],
+   [
+    "drivers",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] On the whole · [[Subject:]] women drivers · [[Verb:]] do … have · [[Adverb:]] n't · [[Direct object:]] so many accidents · [[Adverb:]] as men drivers"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1:]] Did you have anything to eat before you left home? - Oh yes, I had bacon and eggs — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Did you have anything to eat before you left home? - Oh yes, I had bacon and eggs — [[middle (the energy goes out and returns to the subject): eating]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Did you have anything to eat before you left home? - Oh yes, I had bacon and eggs — [[synoptic past, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Did you have anything to eat before you left home? - Oh yes, I had bacon and eggs"
+  ],
+  "pos": [
+   [
+    "Did",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "anything",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "eat",
+    "noun (infinitive)"
+   ],
+   [
+    "before",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "left",
+    "verb"
+   ],
+   [
+    "home",
+    "noun"
+   ],
+   [
+    "Oh",
+    "interjection"
+   ],
+   [
+    "yes",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "bacon",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "eggs",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Did … have · [[Subject:]] you · [[Direct object:]] anything to eat · [[Adverb:]] before you left home"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1:]] Did you have any difficulty getting into your flat last night — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Did you have any difficulty getting into your flat last night — [[receptive (it reaches the subject): experiencing]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Did you have any difficulty getting into your flat last night — [[synoptic past, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Did you have any difficulty getting into your flat last night"
+  ],
+  "pos": [
+   [
+    "Did",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "difficulty",
+    "noun"
+   ],
+   [
+    "getting",
+    "noun (gerund)"
+   ],
+   [
+    "into",
+    "preposition"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "flat",
+    "noun"
+   ],
+   [
+    "last",
+    "adjective"
+   ],
+   [
+    "night",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Did … have · [[Subject:]] you · [[Direct object:]] any difficulty getting into your flat · [[Adverb:]] last night"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1:]] Are you enjoying yourself? - Yes, I am having a wonderful time — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Are you enjoying yourself? - Yes, I am having a wonderful time — [[receptive (it reaches the subject): enjoyment]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Are you enjoying yourself? - Yes, I am having a wonderful time — [[progressive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Are you enjoying yourself? - Yes, I am having a wonderful time"
+  ],
+  "pos": [
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "enjoying",
+    "participle"
+   ],
+   [
+    "yourself",
+    "pronoun"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "wonderful",
+    "adjective"
+   ],
+   [
+    "time",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] am having · [[Direct object:]] a wonderful time"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1:]] How often does he have a singing lesson — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] How often does he have a singing lesson — [[receptive (it reaches the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] How often does he have a singing lesson — [[habitual, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] How often does he have a singing lesson"
+  ],
+  "pos": [
+   [
+    "How",
+    "adverb"
+   ],
+   [
+    "often",
+    "adverb"
+   ],
+   [
+    "does",
+    "verb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "singing",
+    "noun (gerund)"
+   ],
+   [
+    "lesson",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] How often · [[Verb:]] does … have · [[Subject:]] he · [[Direct object:]] a singing lesson"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1:]] Did you have a good night? - No, I slept very badly — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Did you have a good night? - No, I slept very badly — [[receptive (it reaches the subject): experiencing]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Did you have a good night? - No, I slept very badly — [[synoptic past, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Did you have a good night? - No, I slept very badly"
+  ],
+  "pos": [
+   [
+    "Did",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "good",
+    "adjective"
+   ],
+   [
+    "night",
+    "noun"
+   ],
+   [
+    "No",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "slept",
+    "verb"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "badly",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Did … have · [[Subject:]] you · [[Direct object:]] a good night"
+  ]
+ },
+ "29": {
+  "mood": [
+   "[[Clause 1:]] Why were they late? - They had a puncture — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Why were they late? - They had a puncture — [[passive (it comes to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Why were they late? - They had a puncture — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Why were they late? - They had a puncture"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "late",
+    "adjective"
+   ],
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "puncture",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] had · [[Direct object:]] a puncture"
+  ]
+ },
+ "30": {
+  "mood": [
+   "[[Clause 1:]] We are having a party here next week. Would you like to come — [[subjunctive (unverified: a planned future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We are having a party here next week. Would you like to come — [[active (the energy leaves the subject): entertaining]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We are having a party here next week. Would you like to come — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We are having a party here next week. Would you like to come"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "party",
+    "noun"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "next",
+    "adjective"
+   ],
+   [
+    "week",
+    "noun"
+   ],
+   [
+    "Would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] are having · [[Direct object:]] a party · [[Adverb:]] here · [[Adverb:]] next week"
+  ]
+ },
+ "31": {
+  "mood": [
+   "[[Clause 1:]] Why didn't you speak to her? - I didn't have a chance — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Why didn't you speak to her? - I didn't have a chance — [[receptive (it reaches the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Why didn't you speak to her? - I didn't have a chance — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Why didn't you speak to her? - I didn't have a chance"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "speak",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "chance",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] did … have · [[Adverb:]] n't · [[Direct object:]] a chance"
+  ]
+ },
+ "32": {
+  "mood": [
+   "[[Clause 1:]] We are having a lecture next Monday — [[subjunctive (unverified: a planned future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We are having a lecture next Monday — [[receptive (it reaches the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We are having a lecture next Monday — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We are having a lecture next Monday"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "lecture",
+    "noun"
+   ],
+   [
+    "next",
+    "adjective"
+   ],
+   [
+    "Monday",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] are having · [[Direct object:]] a lecture · [[Adverb:]] next Monday"
+  ]
+ },
+ "33": {
+  "mood": [
+   "[[Clause 1:]] I am having tea with her tomorrow — [[subjunctive (unverified: a planned future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I am having tea with her tomorrow — [[middle (the energy goes out and returns to the subject): drinking]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I am having tea with her tomorrow — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I am having tea with her tomorrow"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "tea",
+    "noun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] am having · [[Direct object:]] tea · [[Adverb:]] with her · [[Adverb:]] tomorrow"
+  ]
+ },
+ "34": {
+  "mood": [
+   "[[Clause 1:]] He is having an operation next week — [[subjunctive (unverified: a planned future)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He is having an operation next week — [[passive (it comes to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He is having an operation next week — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He is having an operation next week"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "having",
+    "participle"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "operation",
+    "noun"
+   ],
+   [
+    "next",
+    "adjective"
+   ],
+   [
+    "week",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] is having · [[Direct object:]] an operation · [[Adverb:]] next week"
+  ]
+ },
+ "35": {
+  "mood": [
+   "[[Clause 1:]] Does he ever have nightmares — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Does he ever have nightmares — [[passive (it comes to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Does he ever have nightmares — [[habitual, inquisitive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Does he ever have nightmares"
+  ],
+  "pos": [
+   [
+    "Does",
+    "verb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "ever",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "nightmares",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Does … have · [[Subject:]] he · [[Adverb:]] ever · [[Direct object:]] nightmares"
+  ]
+ },
+ "36": {
+  "mood": [
+   "[[Clause 1:]] When he got tired of it I had a try. - Did you have any luck? - Yes, I caught a great big fish — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] When he got tired of it I had a try. - Did you have any luck? - Yes, I caught a great big fish — [[active (the energy leaves the subject): trying]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] When he got tired of it I had a try. - Did you have any luck? - Yes, I caught a great big fish — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] When he got tired of it I had a try. - Did you have any luck? - Yes, I caught a great big fish"
+  ],
+  "pos": [
+   [
+    "When",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "got",
+    "verb"
+   ],
+   [
+    "tired",
+    "adjective"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "try",
+    "noun"
+   ],
+   [
+    "Did",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "luck",
+    "noun"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "caught",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "great",
+    "adjective"
+   ],
+   [
+    "big",
+    "adjective"
+   ],
+   [
+    "fish",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] When he got tired of it · [[Subject:]] I · [[Verb:]] had · [[Direct object:]] a try"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "have friends in",
+   "have gæster, få besøg"
+  ],
+  [
+   "some",
+   "nogle"
+  ],
+  [
+   "friend",
+   "ven"
+  ],
+  [
+   "for dinner",
+   "til middag"
+  ],
+  [
+   "tomorrow night",
+   "i morgen aften"
+  ]
+ ],
+ "2": [
+  [
+   "good",
+   "god"
+  ],
+  [
+   "journey",
+   "rejse"
+  ],
+  [
+   "yesterday",
+   "i går"
+  ]
+ ],
+ "3": [
+  [
+   "don't",
+   "lad være med"
+  ],
+  [
+   "disturb",
+   "forstyrre"
+  ],
+  [
+   "have a rest",
+   "hvile sig"
+  ]
+ ],
+ "4": [
+  [
+   "have lunch",
+   "spise frokost"
+  ],
+  [
+   "early",
+   "tidligt"
+  ],
+  [
+   "tomorrow",
+   "i morgen"
+  ]
+ ],
+ "5": [
+  [
+   "how many",
+   "hvor mange"
+  ],
+  [
+   "lesson",
+   "time, lektion"
+  ],
+  [
+   "a week",
+   "om ugen"
+  ],
+  [
+   "usually",
+   "som regel"
+  ],
+  [
+   "four",
+   "fire"
+  ]
+ ],
+ "6": [
+  [
+   "earthquake",
+   "jordskælv"
+  ],
+  [
+   "country",
+   "land"
+  ]
+ ],
+ "7": [
+  [
+   "what time",
+   "hvornår, hvad tid"
+  ],
+  [
+   "have breakfast",
+   "spise morgenmad"
+  ],
+  [
+   "usually",
+   "som regel"
+  ],
+  [
+   "at 8.00",
+   "klokken 8"
+  ]
+ ],
+ "8": [
+  [
+   "what",
+   "hvad"
+  ],
+  [
+   "for breakfast",
+   "til morgenmad"
+  ],
+  [
+   "toast",
+   "ristet brød"
+  ],
+  [
+   "coffee",
+   "kaffe"
+  ]
+ ],
+ "9": [
+  [
+   "why",
+   "hvorfor"
+  ],
+  [
+   "cooked breakfast",
+   "varm morgenmad"
+  ],
+  [
+   "too much trouble",
+   "for besværligt"
+  ]
+ ],
+ "10": [
+  [
+   "make a noise",
+   "larme"
+  ],
+  [
+   "such",
+   "sådan"
+  ],
+  [
+   "argument",
+   "skænderi"
+  ],
+  [
+   "have an argument",
+   "skændes"
+  ]
+ ],
+ "11": [
+  [
+   "thunderstorm",
+   "tordenvejr"
+  ],
+  [
+   "yesterday",
+   "i går"
+  ]
+ ],
+ "12": [
+  [
+   "come in",
+   "kom ind"
+  ],
+  [
+   "debate",
+   "debat"
+  ],
+  [
+   "have a debate",
+   "holde en debat"
+  ]
+ ],
+ "13": [
+  [
+   "a cup of",
+   "en kop"
+  ],
+  [
+   "coffee",
+   "kaffe"
+  ],
+  [
+   "yes, please",
+   "ja tak"
+  ]
+ ],
+ "14": [
+  [
+   "meeting",
+   "møde"
+  ],
+  [
+   "tomorrow",
+   "i morgen"
+  ],
+  [
+   "discuss",
+   "drøfte, diskutere"
+  ],
+  [
+   "safety precaution",
+   "sikkerhedsforanstaltning"
+  ]
+ ],
+ "15": [
+  [
+   "tree",
+   "træ"
+  ],
+  [
+   "just missed",
+   "ramte lige ved siden af"
+  ],
+  [
+   "roof",
+   "tag"
+  ],
+  [
+   "lucky",
+   "heldig"
+  ],
+  [
+   "have a lucky escape",
+   "slippe heldigt"
+  ]
+ ],
+ "16": [
+  [
+   "how",
+   "hvordan"
+  ],
+  [
+   "damage",
+   "skade, ødelægge"
+  ],
+  [
+   "car",
+   "bil"
+  ],
+  [
+   "accident",
+   "uheld, ulykke"
+  ]
+ ],
+ "17": [
+  [
+   "have a look at",
+   "kigge på"
+  ],
+  [
+   "house",
+   "hus"
+  ],
+  [
+   "if",
+   "hvis"
+  ],
+  [
+   "like",
+   "kunne lide"
+  ],
+  [
+   "buy",
+   "købe"
+  ]
+ ],
+ "18": [
+  [
+   "bad",
+   "dårlig"
+  ],
+  [
+   "weather",
+   "vejr"
+  ],
+  [
+   "just now",
+   "lige nu"
+  ]
+ ],
+ "19": [
+  [
+   "interesting",
+   "interessant"
+  ],
+  [
+   "conversation",
+   "samtale"
+  ],
+  [
+   "milkman",
+   "mælkemand"
+  ],
+  [
+   "neighbour",
+   "nabo"
+  ],
+  [
+   "interrupt",
+   "afbryde"
+  ]
+ ],
+ "20": [
+  [
+   "English people",
+   "englændere"
+  ],
+  [
+   "always",
+   "altid"
+  ],
+  [
+   "roast beef",
+   "roastbeef, oksesteg"
+  ],
+  [
+   "for lunch",
+   "til frokost"
+  ],
+  [
+   "on Sundays",
+   "om søndagen"
+  ]
+ ],
+ "21": [
+  [
+   "difficult",
+   "svær"
+  ],
+  [
+   "learn",
+   "lære"
+  ],
+  [
+   "foreign language",
+   "fremmedsprog"
+  ],
+  [
+   "opportunity",
+   "mulighed"
+  ],
+  [
+   "speak",
+   "tale"
+  ]
+ ],
+ "22": [
+  [
+   "farmer",
+   "landmand"
+  ],
+  [
+   "a lot of",
+   "mange, en masse"
+  ],
+  [
+   "trouble",
+   "problemer, besvær"
+  ],
+  [
+   "fox",
+   "ræv"
+  ],
+  [
+   "at present",
+   "for tiden"
+  ]
+ ],
+ "23": [
+  [
+   "on the whole",
+   "alt i alt"
+  ],
+  [
+   "woman driver",
+   "kvindelig bilist"
+  ],
+  [
+   "so many ... as",
+   "så mange ... som"
+  ],
+  [
+   "accident",
+   "ulykke"
+  ],
+  [
+   "man driver",
+   "mandlig bilist"
+  ]
+ ],
+ "24": [
+  [
+   "anything",
+   "noget"
+  ],
+  [
+   "eat",
+   "spise"
+  ],
+  [
+   "before",
+   "før"
+  ],
+  [
+   "leave home",
+   "gå hjemmefra"
+  ],
+  [
+   "bacon and eggs",
+   "bacon og æg"
+  ]
+ ],
+ "25": [
+  [
+   "difficulty",
+   "vanskelighed, problem"
+  ],
+  [
+   "get into",
+   "komme ind i"
+  ],
+  [
+   "flat",
+   "lejlighed"
+  ],
+  [
+   "last night",
+   "i går aftes"
+  ]
+ ],
+ "26": [
+  [
+   "enjoy oneself",
+   "more sig"
+  ],
+  [
+   "wonderful",
+   "vidunderlig"
+  ],
+  [
+   "have a good time",
+   "have det godt"
+  ]
+ ],
+ "27": [
+  [
+   "how often",
+   "hvor tit"
+  ],
+  [
+   "singing lesson",
+   "sangtime"
+  ]
+ ],
+ "28": [
+  [
+   "a good night",
+   "en god nat (sove godt)"
+  ],
+  [
+   "slept",
+   "sov"
+  ],
+  [
+   "sleep",
+   "sove"
+  ],
+  [
+   "badly",
+   "dårligt"
+  ]
+ ],
+ "29": [
+  [
+   "late",
+   "for sent"
+  ],
+  [
+   "puncture",
+   "punktering"
+  ]
+ ],
+ "30": [
+  [
+   "have a party",
+   "holde fest"
+  ],
+  [
+   "here",
+   "her"
+  ],
+  [
+   "next week",
+   "i næste uge"
+  ],
+  [
+   "would you like to",
+   "har du lyst til at"
+  ]
+ ],
+ "31": [
+  [
+   "speak to",
+   "tale med"
+  ],
+  [
+   "chance",
+   "chance, mulighed"
+  ]
+ ],
+ "32": [
+  [
+   "lecture",
+   "forelæsning"
+  ],
+  [
+   "next Monday",
+   "næste mandag"
+  ]
+ ],
+ "33": [
+  [
+   "have tea",
+   "drikke te"
+  ],
+  [
+   "with her",
+   "med hende"
+  ],
+  [
+   "tomorrow",
+   "i morgen"
+  ]
+ ],
+ "34": [
+  [
+   "operation",
+   "operation"
+  ],
+  [
+   "be operated on",
+   "blive opereret"
+  ],
+  [
+   "next week",
+   "i næste uge"
+  ]
+ ],
+ "35": [
+  [
+   "ever",
+   "nogensinde"
+  ],
+  [
+   "nightmare",
+   "mareridt"
+  ]
+ ],
+ "36": [
+  [
+   "get tired of",
+   "blive træt af"
+  ],
+  [
+   "have a try",
+   "prøve"
+  ],
+  [
+   "luck",
+   "held"
+  ],
+  [
+   "caught",
+   "fangede"
+  ],
+  [
+   "catch",
+   "fange"
+  ],
+  [
+   "great big",
+   "kæmpe stor"
+  ],
+  [
+   "fish",
+   "fisk"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Danish often uses a more exact verb: spise, drikke, holde, få, have det.",
+        "No continuous form: the present tense for now and, with a time word, for the future.",
+        "Question: the verb first. Subordinate clause: ikke before the verb."
+      ] : [
+        "have = take, entertain, encounter, enjoy: an action, so no got.",
+        "Questions and negatives with do/does/did.",
+        "Continuous possible: am having now, or as a future arrangement."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>have as an action</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>have as an action</h1>
+<p class="sub">have a meal, have guests, have difficulty, have a good time</p>
+
+<h2>1. Two kinds of have</h2>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">have = possess</span> (a state)</h3>
+    <p class="ex">I've got a watch. Have you got a match? No continuous: never "I'm having a watch".</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">have = an action</span></h3>
+    <p class="ex">take (a meal, a lesson, a bath, a rest), entertain (guests), encounter (difficulty, an accident), enjoy (a time, a journey)</p>
+    <p class="ex">No got. Questions and negatives with do. Continuous possible.</p>
+  </div>
+</div>
+
+<h2>2. Forms of have as an action</h2>
+<table>
+  <tr><th>Meaning</th><th>Form</th><th>Example</th></tr>
+  <tr><td>Happening now</td><td>am/is/are having</td><td>Don't disturb him; he is having a rest.</td></tr>
+  <tr><td>Future arrangement</td><td>am/is/are having</td><td>We are having some friends in for dinner tomorrow.</td></tr>
+  <tr><td>Habit</td><td>have / do you have?</td><td>What time do you have breakfast? We usually have it at 8.</td></tr>
+  <tr><td>Past, one event</td><td>had / did you have?</td><td>Did you have a good journey? They had a puncture.</td></tr>
+  <tr><td>In progress in the past</td><td>was/were having</td><td>I was having a conversation when my neighbour interrupted me.</td></tr>
+  <tr><td>Offer</td><td>Will you have ...?</td><td>Will you have a cup of coffee?</td></tr>
+</table>
+
+<h2>3. Danish</h2>
+<p>Danish usually says it with a more exact verb, and it has no continuous form:</p>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>have lunch / breakfast</td><td>spise frokost / morgenmad</td></tr>
+  <tr><td>have tea</td><td>drikke te</td></tr>
+  <tr><td>have a party / a meeting / a debate</td><td>holde fest / møde / en debat</td></tr>
+  <tr><td>have friends in</td><td>få gæster</td></tr>
+  <tr><td>have a rest</td><td>hvile sig</td></tr>
+  <tr><td>have an argument</td><td>skændes</td></tr>
+  <tr><td>have a good time</td><td>have det godt, more sig</td></tr>
+  <tr><td>have a puncture / a chance</td><td>få en punktering / chancen</td></tr>
+  <tr><td>We are having lunch early tomorrow.</td><td>Vi spiser frokost tidligt i morgen. (present tense + time word = future)</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> If Danish uses spise, drikke, holde, få or another action verb, English "have" is an action: no "got", and "do" in questions and negatives.</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+
+<h1>have som handling</h1>
+<p class="sub">have a meal, have guests, have difficulty, have a good time</p>
+
+<h2>1. To slags have</h2>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">have = eje</span> (en tilstand)</h3>
+    <p class="ex">I've got a watch. Have you got a match? Ingen udvidet form: aldrig "I'm having a watch".</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">have = en handling</span></h3>
+    <p class="ex">tage (et måltid, en time, et bad, et hvil), have besøg (gæster), møde (vanskeligheder, en ulykke), nyde (en tid, en rejse)</p>
+    <p class="ex">Intet got. Spørgsmål og nægtelser med do. Udvidet form er mulig.</p>
+  </div>
+</div>
+
+<h2>2. Former af have som handling</h2>
+<table>
+  <tr><th>Betydning</th><th>Form</th><th>Eksempel</th></tr>
+  <tr><td>Sker nu</td><td>am/is/are having</td><td>Don't disturb him; he is having a rest.</td></tr>
+  <tr><td>Aftale i fremtiden</td><td>am/is/are having</td><td>We are having some friends in for dinner tomorrow.</td></tr>
+  <tr><td>Vane</td><td>have / do you have?</td><td>What time do you have breakfast? We usually have it at 8.</td></tr>
+  <tr><td>Datid, én begivenhed</td><td>had / did you have?</td><td>Did you have a good journey? They had a puncture.</td></tr>
+  <tr><td>I gang i datid</td><td>was/were having</td><td>I was having a conversation when my neighbour interrupted me.</td></tr>
+  <tr><td>Tilbud</td><td>Will you have ...?</td><td>Will you have a cup of coffee?</td></tr>
+</table>
+
+<h2>3. Dansk</h2>
+<p>Dansk siger det som regel med et mere præcist udsagnsord, og det har ingen udvidet form:</p>
+<table>
+  <tr><th>Engelsk</th><th>Dansk</th></tr>
+  <tr><td>have lunch / breakfast</td><td>spise frokost / morgenmad</td></tr>
+  <tr><td>have tea</td><td>drikke te</td></tr>
+  <tr><td>have a party / a meeting / a debate</td><td>holde fest / møde / en debat</td></tr>
+  <tr><td>have friends in</td><td>få gæster</td></tr>
+  <tr><td>have a rest</td><td>hvile sig</td></tr>
+  <tr><td>have an argument</td><td>skændes</td></tr>
+  <tr><td>have a good time</td><td>have det godt, more sig</td></tr>
+  <tr><td>have a puncture / a chance</td><td>få en punktering / chancen</td></tr>
+  <tr><td>We are having lunch early tomorrow.</td><td>Vi spiser frokost tidligt i morgen. (nutid + tidsord = fremtid)</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Hvis dansk bruger spise, drikke, holde, få eller et andet handlingsudsagnsord, er engelsk "have" en handling: intet "got", og "do" i spørgsmål og nægtelser.</div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "We ___ some friends in for dinner tomorrow night.", "full": "We are having some friends in for dinner tomorrow night.", "opts": [["are having", "have got", "had"]], "ok": [[0]], "why": ["[[(a) are having:]] A future arrangement: am/is/are having. \"have\" here is an action (take, entertain), so the continuous is possible."]}, "2": {"gap": "___ a good journey yesterday?", "full": "Did you have a good journey yesterday?", "opts": [["Did you have", "Had you got", "Were you having"]], "ok": [[0]], "why": ["[[(a) Did you have:]] The past, one event: did ... have / had. No \"got\": \"have\" here is an action."]}, "3": {"gap": "Don't disturb him; he ___ a rest.", "full": "Don't disturb him; he is having a rest.", "opts": [["is having", "has got", "has"]], "ok": [[0]], "why": ["[[(a) is having:]] An action going on now: am/is/are having."]}, "4": {"gap": "We ___ lunch early tomorrow.", "full": "We are having lunch early tomorrow.", "opts": [["are having", "have got", "had"]], "ok": [[0]], "why": ["[[(a) are having:]] A future arrangement: am/is/are having. \"have\" here is an action (take, entertain), so the continuous is possible."]}, "5": {"gap": "How many lessons ___ a week? - He usually ___ four.", "full": "How many lessons does he have a week? - He usually has four.", "opts": [["does he have", "has he got", "is he having"], ["has", "has got", "is having"]], "ok": [[0], [0]], "why": ["[[(a) does he have:]] A habit, question: do/does ... have. No \"got\": \"have\" here is an action.", "[[(b) has:]] A habit: have/has, without \"got\"."]}, "6": {"gap": "___ earthquakes in your country?", "full": "Do you have earthquakes in your country?", "opts": [["Do you have", "Have you got", "Are you having"]], "ok": [[0]], "why": ["[[(a) Do you have:]] A habit, question: do/does ... have. No \"got\": \"have\" here is an action."]}, "7": {"gap": "What time ___ breakfast? - We usually ___ it at 8.00.", "full": "What time do you have breakfast? - We usually have it at 8.00.", "opts": [["do you have", "have you got", "are you having"], ["have", "have got", "are having"]], "ok": [[0], [0]], "why": ["[[(a) do you have:]] A habit, question: do/does ... have. No \"got\": \"have\" here is an action.", "[[(b) have:]] A habit: have/has, without \"got\"."]}, "8": {"gap": "What ___ for breakfast? - We ___ toast and coffee.", "full": "What do you have for breakfast? - We have toast and coffee.", "opts": [["do you have", "are you having", "have you got"], ["have", "are having", "have got"]], "ok": [[0, 1], [0, 1]], "why": ["[[(a) do you have / are you having:]] Both are right: do you have (every day) or are you having (this morning).", "[[(b) have / are having:]] Both are right: have (usually) or are having (today)."]}, "9": {"gap": "Why ___ a cooked breakfast? - It's too much trouble.", "full": "Why don't you have a cooked breakfast? - It's too much trouble.", "opts": [["don't you have", "haven't you got", "aren't you having"]], "ok": [[0]], "why": ["[[(a) don't you have:]] A habit, negative: don't/doesn't have."]}, "10": {"gap": "Why were they making such a noise? - They ___ an argument.", "full": "Why were they making such a noise? - They were having an argument.", "opts": [["were having", "had got", "have"]], "ok": [[0]], "why": ["[[(a) were having:]] An action in progress in the past: was/were having."]}, "11": {"gap": "___ a thunderstorm yesterday?", "full": "Did you have a thunderstorm yesterday?", "opts": [["Did you have", "Had you got", "Were you having"]], "ok": [[0]], "why": ["[[(a) Did you have:]] The past, one event: did ... have / had. No \"got\": \"have\" here is an action."]}, "12": {"gap": "Come in, we ___ a debate.", "full": "Come in, we are having a debate.", "opts": [["are having", "have got", "have"]], "ok": [[0]], "why": ["[[(a) are having:]] An action going on now: am/is/are having."]}, "13": {"gap": "___ a cup of coffee? - Yes, please.", "full": "Will you have a cup of coffee? - Yes, please.", "opts": [["Will you have", "Have you got", "Do you have got"]], "ok": [[0]], "why": ["[[(a) Will you have:]] An offer: Will you have ...?"]}, "14": {"gap": "We ___ a meeting tomorrow to discuss safety precautions.", "full": "We are having a meeting tomorrow to discuss safety precautions.", "opts": [["are having", "have got", "had"]], "ok": [[0]], "why": ["[[(a) are having:]] A future arrangement: am/is/are having. \"have\" here is an action (take, entertain), so the continuous is possible."]}, "15": {"gap": "The tree just missed the roof; we ___ a very lucky escape.", "full": "The tree just missed the roof; we had a very lucky escape.", "opts": [["had", "had got", "were having"]], "ok": [[0]], "why": ["[[(a) had:]] The past, one event: did ... have / had. No \"got\": \"have\" here is an action."]}, "16": {"gap": "How did you damage your car? ___ an accident?", "full": "How did you damage your car? Did you have an accident?", "opts": [["Did you have", "Have you had", "Had you got"]], "ok": [[0, 1]], "why": ["[[(a) Did you have / Have you had:]] Did you have ...? or Have you had ...? Both are right."]}, "17": {"gap": "I ___ a look at that house tomorrow. If I like it I'll buy it.", "full": "I am having a look at that house tomorrow. If I like it I'll buy it.", "opts": [["am having", "have got", "had"]], "ok": [[0]], "why": ["[[(a) am having:]] A future arrangement: am/is/are having. \"have\" here is an action (take, entertain), so the continuous is possible."]}, "18": {"gap": "We ___ very bad weather just now.", "full": "We are having very bad weather just now.", "opts": [["are having", "have got", "had got"]], "ok": [[0]], "why": ["[[(a) are having:]] An action going on now: am/is/are having."]}, "19": {"gap": "I ___ a very interesting conversation with the milkman when my neighbour interrupted me.", "full": "I was having a very interesting conversation with the milkman when my neighbour interrupted me.", "opts": [["was having", "had got", "have had"]], "ok": [[0]], "why": ["[[(a) was having:]] An action in progress in the past: was/were having."]}, "20": {"gap": "___ roast beef for lunch on Sundays?", "full": "Do English people always have roast beef for lunch on Sundays?", "opts": [["Do English people always have", "Have English people always got", "Are English people always having"]], "ok": [[0]], "why": ["[[(a) Do English people always have:]] A habit, question: do/does ... have. No \"got\": \"have\" here is an action."]}, "21": {"gap": "It is difficult to learn a foreign language when you ___ an opportunity of speaking it.", "full": "It is difficult to learn a foreign language when you don't have an opportunity of speaking it.", "opts": [["don't have", "haven't got", "aren't having"]], "ok": [[0, 1]], "why": ["[[(a) don't have / haven't got:]] Both are right: don't have or haven't got."]}, "22": {"gap": "The farmers ___ a lot of trouble with foxes at present.", "full": "The farmers are having a lot of trouble with foxes at present.", "opts": [["are having", "have got", "had got"]], "ok": [[0]], "why": ["[[(a) are having:]] An action going on now: am/is/are having."]}, "23": {"gap": "On the whole women drivers ___ so many accidents as men drivers.", "full": "On the whole women drivers don't have so many accidents as men drivers.", "opts": [["don't have", "haven't got", "aren't having"]], "ok": [[0]], "why": ["[[(a) don't have:]] A habit, negative: don't/doesn't have."]}, "24": {"gap": "___ anything to eat before you left home? - Oh yes, I ___ bacon and eggs.", "full": "Did you have anything to eat before you left home? - Oh yes, I had bacon and eggs.", "opts": [["Did you have", "Had you got", "Were you having"], ["had", "had got", "was having"]], "ok": [[0], [0]], "why": ["[[(a) Did you have:]] The past, one event: did ... have / had. No \"got\": \"have\" here is an action.", "[[(b) had:]] The past, one event: did ... have / had. No \"got\": \"have\" here is an action."]}, "25": {"gap": "___ any difficulty getting into your flat last night?", "full": "Did you have any difficulty getting into your flat last night?", "opts": [["Did you have", "Had you got", "Were you having"]], "ok": [[0]], "why": ["[[(a) Did you have:]] The past, one event: did ... have / had. No \"got\": \"have\" here is an action."]}, "26": {"gap": "Are you enjoying yourself? - Yes, I ___ a wonderful time.", "full": "Are you enjoying yourself? - Yes, I am having a wonderful time.", "opts": [["am having", "have got", "have"]], "ok": [[0]], "why": ["[[(a) am having:]] An action going on now: am/is/are having."]}, "27": {"gap": "How often ___ a singing lesson?", "full": "How often does he have a singing lesson?", "opts": [["does he have", "has he got", "is he having"]], "ok": [[0]], "why": ["[[(a) does he have:]] A habit, question: do/does ... have. No \"got\": \"have\" here is an action."]}, "28": {"gap": "___ a good night? - No, I slept very badly.", "full": "Did you have a good night? - No, I slept very badly.", "opts": [["Did you have", "Had you got", "Were you having"]], "ok": [[0]], "why": ["[[(a) Did you have:]] The past, one event: did ... have / had. No \"got\": \"have\" here is an action."]}, "29": {"gap": "Why were they late? - They ___ a puncture.", "full": "Why were they late? - They had a puncture.", "opts": [["had", "had got", "were having"]], "ok": [[0]], "why": ["[[(a) had:]] The past, one event: did ... have / had. No \"got\": \"have\" here is an action."]}, "30": {"gap": "We ___ a party here next week. Would you like to come?", "full": "We are having a party here next week. Would you like to come?", "opts": [["are having", "have got", "had"]], "ok": [[0]], "why": ["[[(a) are having:]] A future arrangement: am/is/are having. \"have\" here is an action (take, entertain), so the continuous is possible."]}, "31": {"gap": "Why didn't you speak to her? - I ___ a chance.", "full": "Why didn't you speak to her? - I didn't have a chance.", "opts": [["didn't have", "hadn't got", "wasn't having"]], "ok": [[0]], "why": ["[[(a) didn't have:]] The past, one event: did ... have / had. No \"got\": \"have\" here is an action."]}, "32": {"gap": "We ___ a lecture next Monday.", "full": "We are having a lecture next Monday.", "opts": [["are having", "have got", "had"]], "ok": [[0]], "why": ["[[(a) are having:]] A future arrangement: am/is/are having. \"have\" here is an action (take, entertain), so the continuous is possible."]}, "33": {"gap": "I ___ tea with her tomorrow.", "full": "I am having tea with her tomorrow.", "opts": [["am having", "have got", "had"]], "ok": [[0]], "why": ["[[(a) am having:]] A future arrangement: am/is/are having. \"have\" here is an action (take, entertain), so the continuous is possible."]}, "34": {"gap": "He ___ an operation next week.", "full": "He is having an operation next week.", "opts": [["is having", "has got", "had"]], "ok": [[0]], "why": ["[[(a) is having:]] A future arrangement: am/is/are having. \"have\" here is an action (take, entertain), so the continuous is possible."]}, "35": {"gap": "___ nightmares?", "full": "Does he ever have nightmares?", "opts": [["Does he ever have", "Has he ever got", "Is he ever having"]], "ok": [[0]], "why": ["[[(a) Does he ever have:]] A habit, question: do/does ... have. No \"got\": \"have\" here is an action."]}, "36": {"gap": "When he got tired of it I ___ a try. - ___ any luck? - Yes, I caught a great big fish.", "full": "When he got tired of it I had a try. - Did you have any luck? - Yes, I caught a great big fish.", "opts": [["had", "had got", "was having"], ["Did you have", "Had you got", "Were you having"]], "ok": [[0], [0]], "why": ["[[(a) had:]] The past, one event: did ... have / had. No \"got\": \"have\" here is an action.", "[[(b) Did you have:]] The past, one event: did ... have / had. No \"got\": \"have\" here is an action."]}}, "da": {"1": {"gap": "Vi ___ nogle venner til middag i morgen aften.", "full": "Vi får nogle venner til middag i morgen aften.", "opts": [["får", "fik", "har fået"]], "ok": [[0]], "why": ["[[(a) får:]] Present tense. With a time word (i morgen, næste uge) the present tense is the future, as English \"am having\"."]}, "2": {"gap": "___ en god rejse i går?", "full": "Havde du en god rejse i går?", "opts": [["Havde du", "Har du", "Du havde"]], "ok": [[0]], "why": ["[[(a) Havde du:]] Question: the verb comes first, then the subject."]}, "3": {"gap": "Lad være med at forstyrre ham; han ___.", "full": "Lad være med at forstyrre ham; han hviler sig.", "opts": [["hviler sig", "hvilede sig", "har hvilet sig"]], "ok": [[0]], "why": ["[[(a) hviler sig:]] Danish has no continuous form: the present tense says what is happening now."]}, "4": {"gap": "Vi ___ frokost tidligt i morgen.", "full": "Vi spiser frokost tidligt i morgen.", "opts": [["spiser", "spiste", "har spist"]], "ok": [[0]], "why": ["[[(a) spiser:]] Present tense. With a time word (i morgen, næste uge) the present tense is the future, as English \"am having\"."]}, "5": {"gap": "Hvor mange timer ___ om ugen? - Han ___ som regel fire.", "full": "Hvor mange timer har han om ugen? - Han har som regel fire.", "opts": [["har han", "han har", "havde han"], ["har", "havde", "har haft"]], "ok": [[0], [0]], "why": ["[[(a) har han:]] Question: the verb comes first, then the subject.", "[[(b) har:]] Present tense. With a time word (i morgen, næste uge) the present tense is the future, as English \"am having\"."]}, "6": {"gap": "___ jordskælv i jeres land?", "full": "Har I jordskælv i jeres land?", "opts": [["Har I", "I har", "Havde I"]], "ok": [[0]], "why": ["[[(a) Har I:]] Question: the verb comes first, then the subject."]}, "7": {"gap": "Hvornår ___ morgenmad? - Vi ___ den som regel klokken 8.", "full": "Hvornår spiser I morgenmad? - Vi spiser den som regel klokken 8.", "opts": [["spiser I", "I spiser", "spiste I"], ["spiser", "spiste", "har spist"]], "ok": [[0], [0]], "why": ["[[(a) spiser I:]] Question: the verb comes first, then the subject.", "[[(b) spiser:]] Present tense. With a time word (i morgen, næste uge) the present tense is the future, as English \"am having\"."]}, "8": {"gap": "Hvad ___ til morgenmad? - Vi ___ ristet brød og drikker kaffe.", "full": "Hvad spiser I til morgenmad? - Vi spiser ristet brød og drikker kaffe.", "opts": [["spiser I", "I spiser", "spiste I"], ["spiser", "spiste", "har spist"]], "ok": [[0], [0]], "why": ["[[(a) spiser I:]] Question: the verb comes first, then the subject.", "[[(b) spiser:]] Present tense. With a time word (i morgen, næste uge) the present tense is the future, as English \"am having\"."]}, "9": {"gap": "Hvorfor ___ varm morgenmad? - Det er for besværligt.", "full": "Hvorfor spiser du ikke varm morgenmad? - Det er for besværligt.", "opts": [["spiser du ikke", "du spiser ikke", "spiser ikke du"]], "ok": [[0]], "why": ["[[(a) spiser du ikke:]] Negative question: the verb, the subject, then ikke."]}, "10": {"gap": "Hvorfor larmede de sådan? - De ___.", "full": "Hvorfor larmede de sådan? - De skændtes.", "opts": [["skændtes", "skændes", "har skændtes"]], "ok": [[0]], "why": ["[[(a) skændtes:]] Past tense (datid)."]}, "11": {"gap": "___ tordenvejr i går?", "full": "Havde I tordenvejr i går?", "opts": [["Havde I", "Har I", "I havde"]], "ok": [[0]], "why": ["[[(a) Havde I:]] Question: the verb comes first, then the subject."]}, "12": {"gap": "Kom ind, vi ___ en debat.", "full": "Kom ind, vi holder en debat.", "opts": [["holder", "holdt", "har holdt"]], "ok": [[0]], "why": ["[[(a) holder:]] Danish has no continuous form: the present tense says what is happening now."]}, "13": {"gap": "___ en kop kaffe? - Ja tak.", "full": "Vil du have en kop kaffe? - Ja tak.", "opts": [["Vil du have", "Har du", "Du vil have"]], "ok": [[0]], "why": ["[[(a) Vil du have:]] Question: the verb comes first, then the subject."]}, "14": {"gap": "Vi ___ møde i morgen for at drøfte sikkerhedsforanstaltninger.", "full": "Vi holder møde i morgen for at drøfte sikkerhedsforanstaltninger.", "opts": [["holder", "holdt", "har holdt"]], "ok": [[0]], "why": ["[[(a) holder:]] Present tense. With a time word (i morgen, næste uge) the present tense is the future, as English \"am having\"."]}, "15": {"gap": "Træet ramte lige ved siden af taget; vi ___ meget heldigt.", "full": "Træet ramte lige ved siden af taget; vi slap meget heldigt.", "opts": [["slap", "slipper", "er sluppet"]], "ok": [[0]], "why": ["[[(a) slap:]] Past tense (datid)."]}, "16": {"gap": "Hvordan har du ødelagt din bil? ___ et uheld?", "full": "Hvordan har du ødelagt din bil? Har du været ude for et uheld?", "opts": [["Har du været ude for", "Var du ude for", "Du har været ude for"]], "ok": [[0, 1]], "why": ["[[(a) Har du været ude for / Var du ude for:]] Both are right: Har du været ude for ...? or Var du ude for ...?"]}, "17": {"gap": "Jeg ___ det hus i morgen. Hvis jeg kan lide det, køber jeg det.", "full": "Jeg kigger på det hus i morgen. Hvis jeg kan lide det, køber jeg det.", "opts": [["kigger på", "kiggede på", "har kigget på"]], "ok": [[0]], "why": ["[[(a) kigger på:]] Present tense. With a time word (i morgen, næste uge) the present tense is the future, as English \"am having\"."]}, "18": {"gap": "Vi ___ meget dårligt vejr lige nu.", "full": "Vi har meget dårligt vejr lige nu.", "opts": [["har", "havde", "har haft"]], "ok": [[0]], "why": ["[[(a) har:]] Danish has no continuous form: the present tense says what is happening now."]}, "19": {"gap": "Jeg ___ en meget interessant samtale med mælkemanden, da min nabo afbrød mig.", "full": "Jeg havde en meget interessant samtale med mælkemanden, da min nabo afbrød mig.", "opts": [["havde", "har", "har haft"]], "ok": [[0]], "why": ["[[(a) havde:]] Past tense (datid)."]}, "20": {"gap": "___ altid roastbeef til frokost om søndagen?", "full": "Spiser englændere altid roastbeef til frokost om søndagen?", "opts": [["Spiser englændere", "Englændere spiser", "Spiste englændere"]], "ok": [[0]], "why": ["[[(a) Spiser englændere:]] Question: the verb comes first, then the subject."]}, "21": {"gap": "Det er svært at lære et fremmedsprog, når man ___ mulighed for at tale det.", "full": "Det er svært at lære et fremmedsprog, når man ikke har mulighed for at tale det.", "opts": [["ikke har", "har ikke", "ikke havde"]], "ok": [[0]], "why": ["[[(a) ikke har:]] Subordinate clause (når ...): ikke comes before the verb."]}, "22": {"gap": "Landmændene ___ for tiden mange problemer med ræve.", "full": "Landmændene har for tiden mange problemer med ræve.", "opts": [["har", "havde", "har haft"]], "ok": [[0]], "why": ["[[(a) har:]] Danish has no continuous form: the present tense says what is happening now."]}, "23": {"gap": "Alt i alt ___ ikke så mange ulykker som mandlige bilister.", "full": "Alt i alt har kvindelige bilister ikke så mange ulykker som mandlige bilister.", "opts": [["har kvindelige bilister", "kvindelige bilister har", "havde kvindelige bilister"]], "ok": [[0]], "why": ["[[(a) har kvindelige bilister:]] The sentence starts with another element (Alt i alt, Da ...), so the verb comes before the subject."]}, "24": {"gap": "___ noget at spise, før du gik hjemmefra? - Ja, jeg ___ bacon og æg.", "full": "Fik du noget at spise, før du gik hjemmefra? - Ja, jeg fik bacon og æg.", "opts": [["Fik du", "Får du", "Du fik"], ["fik", "får", "har fået"]], "ok": [[0], [0]], "why": ["[[(a) Fik du:]] Question: the verb comes first, then the subject.", "[[(b) fik:]] få/fik = receive, get."]}, "25": {"gap": "___ nogen problemer med at komme ind i din lejlighed i går aftes?", "full": "Havde du nogen problemer med at komme ind i din lejlighed i går aftes?", "opts": [["Havde du", "Har du", "Du havde"]], "ok": [[0]], "why": ["[[(a) Havde du:]] Question: the verb comes first, then the subject."]}, "26": {"gap": "Morer du dig? - Ja, jeg ___ vidunderligt.", "full": "Morer du dig? - Ja, jeg har det vidunderligt.", "opts": [["har det", "havde det", "har haft det"]], "ok": [[0]], "why": ["[[(a) har det:]] har det + adverb: have a good time = have det godt."]}, "27": {"gap": "Hvor tit ___ sangtime?", "full": "Hvor tit har han sangtime?", "opts": [["har han", "han har", "havde han"]], "ok": [[0]], "why": ["[[(a) har han:]] Question: the verb comes first, then the subject."]}, "28": {"gap": "___ i nat? - Nej, jeg sov meget dårligt.", "full": "Sov du godt i nat? - Nej, jeg sov meget dårligt.", "opts": [["Sov du godt", "Du sov godt", "Sover du godt"]], "ok": [[0]], "why": ["[[(a) Sov du godt:]] Question: the verb comes first, then the subject."]}, "29": {"gap": "Hvorfor kom de for sent? - De ___ en punktering.", "full": "Hvorfor kom de for sent? - De fik en punktering.", "opts": [["fik", "får", "har fået"]], "ok": [[0]], "why": ["[[(a) fik:]] få/fik = receive, get."]}, "30": {"gap": "Vi ___ fest her i næste uge. Har du lyst til at komme?", "full": "Vi holder fest her i næste uge. Har du lyst til at komme?", "opts": [["holder", "holdt", "har holdt"]], "ok": [[0]], "why": ["[[(a) holder:]] Present tense. With a time word (i morgen, næste uge) the present tense is the future, as English \"am having\"."]}, "31": {"gap": "Hvorfor talte du ikke med hende? - Jeg ___ chancen.", "full": "Hvorfor talte du ikke med hende? - Jeg fik ikke chancen.", "opts": [["fik ikke", "får ikke", "har ikke fået"]], "ok": [[0]], "why": ["[[(a) fik ikke:]] få/fik = receive, get."]}, "32": {"gap": "Vi ___ en forelæsning næste mandag.", "full": "Vi har en forelæsning næste mandag.", "opts": [["har", "havde", "har haft"]], "ok": [[0]], "why": ["[[(a) har:]] Present tense. With a time word (i morgen, næste uge) the present tense is the future, as English \"am having\"."]}, "33": {"gap": "Jeg ___ te med hende i morgen.", "full": "Jeg drikker te med hende i morgen.", "opts": [["drikker", "drak", "har drukket"]], "ok": [[0]], "why": ["[[(a) drikker:]] Present tense. With a time word (i morgen, næste uge) the present tense is the future, as English \"am having\"."]}, "34": {"gap": "Han ___ i næste uge.", "full": "Han skal opereres i næste uge.", "opts": [["skal opereres", "blev opereret", "er blevet opereret"]], "ok": [[0]], "why": ["[[(a) skal opereres:]] Danish uses the passive: han skal opereres."]}, "35": {"gap": "___ mareridt?", "full": "Har han nogensinde mareridt?", "opts": [["Har han nogensinde", "Han har nogensinde", "Havde han nogensinde"]], "ok": [[0]], "why": ["[[(a) Har han nogensinde:]] Question: the verb comes first, then the subject."]}, "36": {"gap": "Da han blev træt af det, ___. - ___ noget? - Ja, jeg fangede en kæmpe stor fisk.", "full": "Da han blev træt af det, prøvede jeg. - Fik du noget? - Ja, jeg fangede en kæmpe stor fisk.", "opts": [["prøvede jeg", "jeg prøvede", "prøver jeg"], ["Fik du", "Du fik", "Får du"]], "ok": [[0], [0]], "why": ["[[(a) prøvede jeg:]] The sentence starts with another element (Alt i alt, Da ...), so the verb comes before the subject.", "[[(b) Fik du:]] Question: the verb comes first, then the subject."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdef'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdef'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+</body>
+</html>

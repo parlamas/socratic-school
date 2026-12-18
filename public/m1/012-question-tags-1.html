@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question tags</title>
+<meta property="og:title" content="Question tags">
+<meta property="og:description" content="Question tags after negative statements. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Add a question tag to each statement. Tap a sentence to select it. Tap again to see the translation. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="Question tags" data-dk="Spørgehaler" data-gap="Question tags">Spørgehaler</span></h1>
+  <div class="instrbox"><span class="s" data-da="Add question tags to the statements. Bill doesn&#x27;t know Ann, does he? this/that (subject) becomes it in the tag; there stays: That isn&#x27;t Tom, is it? There won&#x27;t be time, will there?" data-dk="Tilføj en spørgehale: gentag verbet (Bill kender ikke Ann, gør han?) eller brug &quot;vel?&quot;." data-gap="Add question tags to the statements. Bill doesn&#x27;t know Ann, does he? this/that (subject) becomes it in the tag; there stays: That isn&#x27;t Tom, is it? There won&#x27;t be time, will there?">Tilføj spørgehaler. this/that (grundled) bliver til it; there forbliver there.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="You aren&#x27;t afraid of snakes, ___?" data-da="You aren&#x27;t afraid of snakes, are you?">Du er ikke bange for slanger, er du?</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="Ann isn&#x27;t at home, ___?" data-da="Ann isn&#x27;t at home, is she?">Ann er ikke hjemme, er hun?</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="You don&#x27;t know French, ___?" data-da="You don&#x27;t know French, do you?">Du kan ikke fransk, kan du?</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="Tom didn&#x27;t see her, ___?" data-da="Tom didn&#x27;t see her, did he?">Tom så hende ikke, gjorde han?</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="This isn&#x27;t yours, ___?" data-da="This isn&#x27;t yours, is it?">Det her er ikke dit, er det?</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="Mary wasn&#x27;t angry, ___?" data-da="Mary wasn&#x27;t angry, was she?">Mary var ikke vred, var hun?</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="Bill hasn&#x27;t had breakfast, ___?" data-da="Bill hasn&#x27;t had breakfast, has he?">Bill har ikke spist morgenmad, har han?</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="You won&#x27;t tell anyone, ___?" data-da="You won&#x27;t tell anyone, will you?">Du siger det ikke til nogen, gør du?</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="I didn&#x27;t wake you up, ___?" data-da="I didn&#x27;t wake you up, did I?">Jeg vækkede dig ikke, gjorde jeg?</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="Tom doesn&#x27;t like oysters, ___?" data-da="Tom doesn&#x27;t like oysters, does he?">Tom kan ikke lide østers, kan han?</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="You don&#x27;t want to sell the house, ___?" data-da="You don&#x27;t want to sell the house, do you?">Du vil ikke sælge huset, vil du?</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="It doesn&#x27;t hurt, ___?" data-da="It doesn&#x27;t hurt, does it?">Det gør ikke ondt, gør det?</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="People shouldn&#x27;t drink and drive, ___?" data-da="People shouldn&#x27;t drink and drive, should they?">Folk bør ikke drikke og køre, bør de?</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="You aren&#x27;t going alone, ___?" data-da="You aren&#x27;t going alone, are you?">Du tager ikke alene af sted, gør du?</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="They couldn&#x27;t pay the rent, ___?" data-da="They couldn&#x27;t pay the rent, could they?">De kunne ikke betale huslejen, kunne de?</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="You don&#x27;t agree with Bill, ___?" data-da="You don&#x27;t agree with Bill, do you?">Du er ikke enig med Bill, er du?</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="There wasn&#x27;t a lot to do, ___?" data-da="There wasn&#x27;t a lot to do, was there?">Der var ikke meget at lave, var der?</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="I needn&#x27;t say anything, ___?" data-da="I needn&#x27;t say anything, need I?">Jeg behøver ikke sige noget, behøver jeg?</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="That wasn&#x27;t Ann on the phone, ___?" data-da="That wasn&#x27;t Ann on the phone, was it?">Det var ikke Ann i telefonen, var det?</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="You didn&#x27;t do it on purpose, ___?" data-da="You didn&#x27;t do it on purpose, did you?">Du gjorde det ikke med vilje, gjorde du?</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="This won&#x27;t take long, ___?" data-da="This won&#x27;t take long, will it?">Det her tager ikke lang tid, gør det?</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="She doesn&#x27;t believe you, ___?" data-da="She doesn&#x27;t believe you, does she?">Hun tror ikke på dig, gør hun?</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="It didn&#x27;t matter very much, ___?" data-da="It didn&#x27;t matter very much, did it?">Det betød ikke ret meget, gjorde det?</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="He shouldn&#x27;t put so much salt in it, ___?" data-da="He shouldn&#x27;t put so much salt in it, should he?">Han burde ikke komme så meget salt i, burde han?</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="Mary couldn&#x27;t leave the children alone, ___?" data-da="Mary couldn&#x27;t leave the children alone, could she?">Mary kunne ikke lade børnene være alene, kunne hun?</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="You aren&#x27;t doing anything tonight, ___?" data-da="You aren&#x27;t doing anything tonight, are you?">Du skal ikke lave noget i aften, skal du?</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="You wouldn&#x27;t mind helping me with this, ___?" data-da="You wouldn&#x27;t mind helping me with this, would you?">Du ville ikke have noget imod at hjælpe mig med det her, ville du?</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="George hadn&#x27;t been there before, ___?" data-da="George hadn&#x27;t been there before, had he?">George havde ikke været der før, havde han?</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="The children weren&#x27;t surprised, ___?" data-da="The children weren&#x27;t surprised, were they?">Børnene var ikke overraskede, var de?</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="You wouldn&#x27;t like another drink, ___?" data-da="You wouldn&#x27;t like another drink, would you?">Du kunne ikke tænke dig en drink til, kunne du?</span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="Tom doesn&#x27;t have to go to lectures, ___?" data-da="Tom doesn&#x27;t have to go to lectures, does he?">Tom behøver ikke gå til forelæsninger, behøver han?</span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="Bill hasn&#x27;t got a car, ___?" data-da="Bill hasn&#x27;t got a car, has he?">Bill har ikke en bil, har han?</span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="Bill couldn&#x27;t have prevented it, ___?" data-da="Bill couldn&#x27;t have prevented it, could he?">Bill kunne ikke have forhindret det, kunne han?</span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="I needn&#x27;t wait any longer, ___?" data-da="I needn&#x27;t wait any longer, need I?">Jeg behøver ikke vente længere, behøver jeg?</span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="There weren&#x27;t any mosquitoes, ___?" data-da="There weren&#x27;t any mosquitoes, were there?">Der var ikke nogen myg, var der?</span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="The fire wasn&#x27;t started deliberately, ___?" data-da="The fire wasn&#x27;t started deliberately, was it?">Branden blev ikke påsat med vilje, blev den?</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1:]] You aren't afraid of snakes — [[indicative, here negated]]",
+   "[[Tag:]] are you — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You aren't afraid of snakes — [[passive (changed from outside): fear comes to the subject]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You aren't afraid of snakes — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You aren't afraid of snakes",
+   "[[Tag:]] are you — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "afraid",
+    "adjective"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "snakes",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Copular verb:]] are · [[Adverb:]] n't · [[Subject predicative:]] afraid of snakes"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1:]] Ann isn't at home — [[indicative, here negated]]",
+   "[[Tag:]] is she — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Ann isn't at home — [[internal (the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Ann isn't at home — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Ann isn't at home",
+   "[[Tag:]] is she — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "home",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Ann · [[Verb:]] is · [[Adverb:]] n't · [[Adverb:]] at home"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1:]] You don't know French — [[indicative, here negated]]",
+   "[[Tag:]] do you — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You don't know French — [[internal (the energy stays in the subject): knowledge]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You don't know French — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You don't know French",
+   "[[Tag:]] do you — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "know",
+    "noun (infinitive)"
+   ],
+   [
+    "French",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] do … know · [[Adverb:]] n't · [[Direct object:]] French"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1:]] Tom didn't see her — [[indicative, here negated]]",
+   "[[Tag:]] did he — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Tom didn't see her — [[receptive (it reaches the subject): seeing]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Tom didn't see her — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Tom didn't see her",
+   "[[Tag:]] did he — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "see",
+    "noun (infinitive)"
+   ],
+   [
+    "her",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Tom · [[Verb:]] did … see · [[Adverb:]] n't · [[Direct object:]] her"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1:]] This isn't yours — [[indicative, here negated]]",
+   "[[Tag:]] is it — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] This isn't yours — [[internal (identifying): belonging]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] This isn't yours — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] This isn't yours",
+   "[[Tag:]] is it — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "This",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "yours",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] This · [[Copular verb:]] is · [[Adverb:]] n't · [[Subject predicative:]] yours"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1:]] Mary wasn't angry — [[indicative, here negated]]",
+   "[[Tag:]] was she — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Mary wasn't angry — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Mary wasn't angry — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Mary wasn't angry",
+   "[[Tag:]] was she — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "Mary",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "angry",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Mary · [[Copular verb:]] was · [[Adverb:]] n't · [[Subject predicative:]] angry"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1:]] Bill hasn't had breakfast — [[indicative, here negated]]",
+   "[[Tag:]] has he — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Bill hasn't had breakfast — [[middle (the energy goes out and returns to the subject): eating]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Bill hasn't had breakfast — [[perfect]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Bill hasn't had breakfast",
+   "[[Tag:]] has he — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "Bill",
+    "noun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "breakfast",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Bill · [[Verb:]] has … had · [[Adverb:]] n't · [[Direct object:]] breakfast"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1:]] You won't tell anyone — [[subjunctive (unverified: the future), here negated]]",
+   "[[Tag:]] will you — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You won't tell anyone — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You won't tell anyone — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You won't tell anyone",
+   "[[Tag:]] will you — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "tell",
+    "noun (infinitive)"
+   ],
+   [
+    "anyone",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] wo … tell · [[Adverb:]] n't · [[Indirect object:]] anyone"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1:]] I didn't wake you up — [[indicative, here negated]]",
+   "[[Tag:]] did I — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I didn't wake you up — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I didn't wake you up — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I didn't wake you up",
+   "[[Tag:]] did I — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "wake",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "up",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] did … wake up · [[Adverb:]] n't · [[Direct object:]] you"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1:]] Tom doesn't like oysters — [[indicative, here negated]]",
+   "[[Tag:]] does he — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Tom doesn't like oysters — [[internal (the energy stays in the subject): a liking]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Tom doesn't like oysters — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Tom doesn't like oysters",
+   "[[Tag:]] does he — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "does",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "oysters",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Tom · [[Verb:]] does … like · [[Adverb:]] n't · [[Direct object:]] oysters"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1:]] You don't want to sell the house — [[indicative, here negated]]",
+   "[[Tag:]] do you — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You don't want to sell the house — [[internal (the energy stays in the subject): a wish]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You don't want to sell the house — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You don't want to sell the house",
+   "[[Tag:]] do you — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "want",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "sell",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "house",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] do … want · [[Adverb:]] n't · [[Direct object:]] to sell the house"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1:]] It doesn't hurt — [[indicative, here negated]]",
+   "[[Tag:]] does it — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It doesn't hurt — [[internal (the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It doesn't hurt — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It doesn't hurt",
+   "[[Tag:]] does it — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "does",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "hurt",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] It · [[Verb:]] does … hurt · [[Adverb:]] n't"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1:]] People shouldn't drink and drive — [[subjunctive (unverified: advice), here negated]]",
+   "[[Tag:]] should they — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] People shouldn't drink and drive — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] People shouldn't drink and drive — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] People shouldn't drink and drive",
+   "[[Tag:]] should they — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "People",
+    "noun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "drink",
+    "noun (infinitive)"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "drive",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] People · [[Verb:]] should … drink and drive · [[Adverb:]] n't"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1:]] You aren't going alone — [[subjunctive (unverified: the future), here negated]]",
+   "[[Tag:]] are you — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You aren't going alone — [[active (the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You aren't going alone — [[progressive, planned future]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You aren't going alone",
+   "[[Tag:]] are you — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "alone",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] are … going · [[Adverb:]] n't · [[Adverb:]] alone"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1:]] They couldn't pay the rent — [[indicative, here negated]]",
+   "[[Tag:]] could they — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They couldn't pay the rent — [[active (the energy leaves the subject): an ability]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They couldn't pay the rent — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They couldn't pay the rent",
+   "[[Tag:]] could they — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "pay",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "rent",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] could … pay · [[Adverb:]] n't · [[Direct object:]] the rent"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1:]] You don't agree with Bill — [[indicative, here negated]]",
+   "[[Tag:]] do you — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You don't agree with Bill — [[internal (the energy stays in the subject): an opinion]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You don't agree with Bill — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You don't agree with Bill",
+   "[[Tag:]] do you — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "agree",
+    "noun (infinitive)"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "Bill",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] do … agree · [[Adverb:]] n't · [[Adverb:]] with Bill"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1:]] There wasn't a lot to do — [[indicative, here negated]]",
+   "[[Tag:]] was there — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There wasn't a lot to do — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There wasn't a lot to do — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There wasn't a lot to do",
+   "[[Tag:]] was there — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "lot",
+    "noun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] There · [[Verb:]] was · [[Adverb:]] n't · [[Subject:]] a lot to do"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1:]] I needn't say anything — [[subjunctive (unverified: an obligation), here negated]]",
+   "[[Tag:]] need I — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I needn't say anything — [[active (the energy leaves the subject): saying]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I needn't say anything — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I needn't say anything",
+   "[[Tag:]] need I — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "say",
+    "noun (infinitive)"
+   ],
+   [
+    "anything",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] need … say · [[Adverb:]] n't · [[Direct object:]] anything"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1:]] That wasn't Ann on the phone — [[indicative, here negated]]",
+   "[[Tag:]] was it — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] That wasn't Ann on the phone — [[internal (identifying)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] That wasn't Ann on the phone — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] That wasn't Ann on the phone",
+   "[[Tag:]] was it — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "That",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "phone",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] That · [[Copular verb:]] was · [[Adverb:]] n't · [[Subject predicative:]] Ann · [[Adverb:]] on the phone"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1:]] You didn't do it on purpose — [[indicative, here negated]]",
+   "[[Tag:]] did you — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You didn't do it on purpose — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You didn't do it on purpose — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You didn't do it on purpose",
+   "[[Tag:]] did you — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "purpose",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] did … do · [[Adverb:]] n't · [[Direct object:]] it · [[Adverb:]] on purpose"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1:]] This won't take long — [[subjunctive (unverified: the future), here negated]]",
+   "[[Tag:]] will it — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] This won't take long — [[internal (the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] This won't take long — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] This won't take long",
+   "[[Tag:]] will it — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "This",
+    "pronoun"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "take",
+    "noun (infinitive)"
+   ],
+   [
+    "long",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] This · [[Verb:]] wo … take · [[Adverb:]] n't · [[Adverb:]] long"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1:]] She doesn't believe you — [[indicative, here negated]]",
+   "[[Tag:]] does she — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She doesn't believe you — [[internal (the energy stays in the subject): a belief]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She doesn't believe you — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She doesn't believe you",
+   "[[Tag:]] does she — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "does",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "believe",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] does … believe · [[Adverb:]] n't · [[Direct object:]] you"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1:]] It didn't matter very much — [[indicative, here negated]]",
+   "[[Tag:]] did it — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It didn't matter very much — [[internal (a quality)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It didn't matter very much — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It didn't matter very much",
+   "[[Tag:]] did it — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "matter",
+    "noun (infinitive)"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "much",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] It · [[Verb:]] did … matter · [[Adverb:]] n't · [[Adverb:]] very much"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1:]] He shouldn't put so much salt in it — [[subjunctive (unverified: advice), here negated]]",
+   "[[Tag:]] should he — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He shouldn't put so much salt in it — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He shouldn't put so much salt in it — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He shouldn't put so much salt in it",
+   "[[Tag:]] should he — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "put",
+    "noun (infinitive)"
+   ],
+   [
+    "so",
+    "adverb"
+   ],
+   [
+    "much",
+    "adjective"
+   ],
+   [
+    "salt",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] should … put · [[Adverb:]] n't · [[Direct object:]] so much salt · [[Adverb:]] in it"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1:]] Mary couldn't leave the children alone — [[indicative, here negated]]",
+   "[[Tag:]] could she — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Mary couldn't leave the children alone — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Mary couldn't leave the children alone — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Mary couldn't leave the children alone",
+   "[[Tag:]] could she — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "Mary",
+    "noun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "leave",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "alone",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Mary · [[Verb:]] could … leave · [[Adverb:]] n't · [[Direct object:]] the children · [[Object predicative:]] alone"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1:]] You aren't doing anything tonight — [[subjunctive (unverified: the future), here negated]]",
+   "[[Tag:]] are you — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You aren't doing anything tonight — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You aren't doing anything tonight — [[progressive, planned future]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You aren't doing anything tonight",
+   "[[Tag:]] are you — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "doing",
+    "participle"
+   ],
+   [
+    "anything",
+    "pronoun"
+   ],
+   [
+    "tonight",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] are … doing · [[Adverb:]] n't · [[Direct object:]] anything · [[Adverb:]] tonight"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1:]] You wouldn't mind helping me with this — [[subjunctive (unverified: hypothetical), here negated]]",
+   "[[Tag:]] would you — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You wouldn't mind helping me with this — [[internal (the energy stays in the subject): an attitude]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You wouldn't mind helping me with this — [[hypothetical]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You wouldn't mind helping me with this",
+   "[[Tag:]] would you — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "mind",
+    "noun (infinitive)"
+   ],
+   [
+    "helping",
+    "noun (gerund)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "this",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] would … mind · [[Adverb:]] n't · [[Direct object:]] helping me with this"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1:]] George hadn't been there before — [[indicative, here negated]]",
+   "[[Tag:]] had he — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] George hadn't been there before — [[internal (the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] George hadn't been there before — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] George hadn't been there before",
+   "[[Tag:]] had he — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "George",
+    "noun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "there",
+    "adverb (place: presence)"
+   ],
+   [
+    "before",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] George · [[Verb:]] had … been · [[Adverb:]] n't · [[Adverb:]] there · [[Adverb:]] before"
+  ]
+ },
+ "29": {
+  "mood": [
+   "[[Clause 1:]] The children weren't surprised — [[indicative, here negated]]",
+   "[[Tag:]] were they — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The children weren't surprised — [[passive (changed from outside): it comes to the subject]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The children weren't surprised — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The children weren't surprised",
+   "[[Tag:]] were they — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "surprised",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] The children · [[Copular verb:]] were · [[Adverb:]] n't · [[Subject predicative:]] surprised"
+  ]
+ },
+ "30": {
+  "mood": [
+   "[[Clause 1:]] You wouldn't like another drink — [[subjunctive (unverified: hypothetical), here negated]]",
+   "[[Tag:]] would you — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You wouldn't like another drink — [[internal (the energy stays in the subject): a wish]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You wouldn't like another drink — [[hypothetical, an offer]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You wouldn't like another drink",
+   "[[Tag:]] would you — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "another",
+    "determiner"
+   ],
+   [
+    "drink",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] You · [[Verb:]] would … like · [[Adverb:]] n't · [[Direct object:]] another drink"
+  ]
+ },
+ "31": {
+  "mood": [
+   "[[Clause 1:]] Tom doesn't have to go to lectures — [[subjunctive (unverified: an obligation), here negated]]",
+   "[[Tag:]] does he — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Tom doesn't have to go to lectures — [[active (the subject's own movement)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Tom doesn't have to go to lectures — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Tom doesn't have to go to lectures",
+   "[[Tag:]] does he — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "does",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "go",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "lectures",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Tom · [[Verb:]] does … have to go · [[Adverb:]] n't · [[Adverb:]] to lectures"
+  ]
+ },
+ "32": {
+  "mood": [
+   "[[Clause 1:]] Bill hasn't got a car — [[indicative, here negated]]",
+   "[[Tag:]] has he — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Bill hasn't got a car — [[middle (the energy goes out and returns to the subject): having]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Bill hasn't got a car — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Bill hasn't got a car",
+   "[[Tag:]] has he — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "Bill",
+    "noun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "got",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "car",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Bill · [[Verb:]] has … got · [[Adverb:]] n't · [[Direct object:]] a car"
+  ]
+ },
+ "33": {
+  "mood": [
+   "[[Clause 1:]] Bill couldn't have prevented it — [[subjunctive (unverified: a past possibility), here negated]]",
+   "[[Tag:]] could he — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Bill couldn't have prevented it — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Bill couldn't have prevented it — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Bill couldn't have prevented it",
+   "[[Tag:]] could he — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "Bill",
+    "noun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "prevented",
+    "participle"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] Bill · [[Verb:]] could … have prevented · [[Adverb:]] n't · [[Direct object:]] it"
+  ]
+ },
+ "34": {
+  "mood": [
+   "[[Clause 1:]] I needn't wait any longer — [[subjunctive (unverified: an obligation), here negated]]",
+   "[[Tag:]] need I — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I needn't wait any longer — [[internal (the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I needn't wait any longer — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I needn't wait any longer",
+   "[[Tag:]] need I — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "wait",
+    "noun (infinitive)"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "longer",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] need … wait · [[Adverb:]] n't · [[Adverb:]] any longer"
+  ]
+ },
+ "35": {
+  "mood": [
+   "[[Clause 1:]] There weren't any mosquitoes — [[indicative, here negated]]",
+   "[[Tag:]] were there — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There weren't any mosquitoes — [[internal (existence)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There weren't any mosquitoes — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There weren't any mosquitoes",
+   "[[Tag:]] were there — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "mosquitoes",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] There · [[Verb:]] were · [[Adverb:]] n't · [[Subject:]] any mosquitoes"
+  ]
+ },
+ "36": {
+  "mood": [
+   "[[Clause 1:]] The fire wasn't started deliberately — [[indicative, here negated]]",
+   "[[Tag:]] was it — [[indicative, inquisitive (asks for agreement)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The fire wasn't started deliberately — [[passive (changed from outside)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The fire wasn't started deliberately — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The fire wasn't started deliberately",
+   "[[Tag:]] was it — [[question tag: auxiliary + pronoun, affirmative after a negative statement]]"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "fire",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "started",
+    "participle"
+   ],
+   [
+    "deliberately",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] The fire · [[Verb:]] was … started · [[Adverb:]] n't · [[Adverb:]] deliberately"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "afraid of",
+   "bange for"
+  ],
+  [
+   "snake",
+   "slange"
+  ]
+ ],
+ "2": [
+  [
+   "at home",
+   "hjemme"
+  ]
+ ],
+ "3": [
+  [
+   "know a language",
+   "kunne et sprog"
+  ]
+ ],
+ "4": [
+  [
+   "see",
+   "se"
+  ]
+ ],
+ "5": [
+  [
+   "yours",
+   "din, dit"
+  ]
+ ],
+ "6": [
+  [
+   "angry",
+   "vred"
+  ]
+ ],
+ "7": [
+  [
+   "have breakfast",
+   "spise morgenmad"
+  ]
+ ],
+ "8": [
+  [
+   "anyone",
+   "nogen"
+  ]
+ ],
+ "9": [
+  [
+   "wake up",
+   "vække"
+  ]
+ ],
+ "10": [
+  [
+   "oyster",
+   "østers"
+  ]
+ ],
+ "11": [
+  [
+   "sell",
+   "sælge"
+  ]
+ ],
+ "12": [
+  [
+   "hurt",
+   "gøre ondt"
+  ]
+ ],
+ "13": [
+  [
+   "drink and drive",
+   "køre spirituskørsel"
+  ]
+ ],
+ "14": [
+  [
+   "alone",
+   "alene"
+  ]
+ ],
+ "15": [
+  [
+   "rent",
+   "husleje"
+  ]
+ ],
+ "16": [
+  [
+   "agree with",
+   "være enig med"
+  ]
+ ],
+ "17": [
+  [
+   "a lot",
+   "meget"
+  ]
+ ],
+ "18": [
+  [
+   "needn't",
+   "behøver ikke"
+  ]
+ ],
+ "19": [
+  [
+   "on the phone",
+   "i telefonen"
+  ]
+ ],
+ "20": [
+  [
+   "on purpose",
+   "med vilje"
+  ]
+ ],
+ "21": [
+  [
+   "take long",
+   "tage lang tid"
+  ]
+ ],
+ "22": [
+  [
+   "believe",
+   "tro på"
+  ]
+ ],
+ "23": [
+  [
+   "matter",
+   "betyde noget"
+  ]
+ ],
+ "24": [
+  [
+   "salt",
+   "salt"
+  ]
+ ],
+ "25": [
+  [
+   "leave alone",
+   "lade være alene"
+  ]
+ ],
+ "26": [
+  [
+   "tonight",
+   "i aften"
+  ]
+ ],
+ "27": [
+  [
+   "mind",
+   "have noget imod"
+  ]
+ ],
+ "28": [
+  [
+   "before",
+   "før"
+  ]
+ ],
+ "29": [
+  [
+   "surprised",
+   "overrasket"
+  ]
+ ],
+ "30": [
+  [
+   "another",
+   "en ... til"
+  ]
+ ],
+ "31": [
+  [
+   "lecture",
+   "forelæsning"
+  ]
+ ],
+ "32": [
+  [
+   "car",
+   "bil"
+  ]
+ ],
+ "33": [
+  [
+   "prevent",
+   "forhindre"
+  ]
+ ],
+ "34": [
+  [
+   "any longer",
+   "længere"
+  ]
+ ],
+ "35": [
+  [
+   "mosquito",
+   "myg"
+  ]
+ ],
+ "36": [
+  [
+   "deliberately",
+   "med vilje"
+  ],
+  [
+   "start a fire",
+   "påsætte en brand"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "After a negative statement: vel? or the verb repeated: ..., er du?",
+        "An ordinary verb becomes gør/gjorde: Tom så hende ikke, gjorde han?",
+        "The tag is affirmative: no ikke."
+      ] : [
+        "Negative statement -> affirmative tag: auxiliary + pronoun.",
+        "No auxiliary in the statement: do/does/did.",
+        "this/that -> it; there stays there."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question tags</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Question tags</h1>
+<p class="sub">Bill doesn't know Ann, does he? Bill kender ikke Ann, gør han? / ..., vel?</p>
+
+<h2>1. English</h2>
+<div class="principle">
+  <div class="box t-box">
+    <h3>Negative statement</h3>
+    <p class="ex">Bill doesn't know Ann, <b>does he</b>?</p>
+  </div>
+  <div class="box z-box">
+    <h3>Affirmative tag</h3>
+    <p class="ex">auxiliary + pronoun, no "n't"</p>
+  </div>
+</div>
+<table>
+  <tr><th>Rule</th><th>Example</th></tr>
+  <tr><td>Repeat the auxiliary of the statement</td><td>Ann hasn't got a phone, <b>has she</b>?</td></tr>
+  <tr><td>No auxiliary: do/does/did</td><td>Tom doesn't have to go, <b>does he</b>?</td></tr>
+  <tr><td>Only the first auxiliary</td><td>Bill couldn't have prevented it, <b>could he</b>?</td></tr>
+  <tr><td>A pronoun as subject</td><td>Mary wasn't angry, was <b>she</b>?</td></tr>
+  <tr><td>this/that -> it</td><td>That isn't Tom, is <b>it</b>?</td></tr>
+  <tr><td>there stays</td><td>There won't be time, will <b>there</b>?</td></tr>
+</table>
+<div class="note"><b>Intonation.</b> Usually the tag falls (statement intonation): the speaker expects agreement. With a rising (question) intonation, it is a real question. An offer such as "You wouldn't like another drink, would you?" rises.</div>
+
+<h2>2. Danish</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>You aren't afraid of snakes, are you?</td><td>Du er ikke bange for slanger, <b>er du</b>? / <b>vel</b>?</td></tr>
+  <tr><td>Tom didn't see her, did he?</td><td>Tom så hende ikke, <b>gjorde han</b>? / <b>vel</b>?</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> Danish has an easy all-purpose tag after a negative statement: <b>vel?</b> English has none: the tag must match the auxiliary and the subject every time.</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+
+<h1>Spørgehaler</h1>
+<p class="sub">Bill doesn't know Ann, does he? Bill kender ikke Ann, gør han? / ..., vel?</p>
+
+<h2>1. Engelsk</h2>
+<div class="principle">
+  <div class="box t-box">
+    <h3>Nægtende udsagn</h3>
+    <p class="ex">Bill doesn't know Ann, <b>does he</b>?</p>
+  </div>
+  <div class="box z-box">
+    <h3>Bekræftende hale</h3>
+    <p class="ex">hjælpeudsagnsord + stedord, intet "n't"</p>
+  </div>
+</div>
+<table>
+  <tr><th>Regel</th><th>Eksempel</th></tr>
+  <tr><td>Gentag udsagnets hjælpeudsagnsord</td><td>Ann hasn't got a phone, <b>has she</b>?</td></tr>
+  <tr><td>Intet hjælpeudsagnsord: do/does/did</td><td>Tom doesn't have to go, <b>does he</b>?</td></tr>
+  <tr><td>Kun det første hjælpeudsagnsord</td><td>Bill couldn't have prevented it, <b>could he</b>?</td></tr>
+  <tr><td>Et stedord som grundled</td><td>Mary wasn't angry, was <b>she</b>?</td></tr>
+  <tr><td>this/that -> it</td><td>That isn't Tom, is <b>it</b>?</td></tr>
+  <tr><td>there bliver stående</td><td>There won't be time, will <b>there</b>?</td></tr>
+</table>
+<div class="note"><b>Intonation.</b> Som regel falder halen (som i et udsagn): den talende venter enighed. Med stigende intonation (som i et spørgsmål) er det et rigtigt spørgsmål. Et tilbud som "You wouldn't like another drink, would you?" stiger.</div>
+
+<h2>2. Dansk</h2>
+<table>
+  <tr><th>Engelsk</th><th>Dansk</th></tr>
+  <tr><td>You aren't afraid of snakes, are you?</td><td>Du er ikke bange for slanger, <b>er du</b>? / <b>vel</b>?</td></tr>
+  <tr><td>Tom didn't see her, did he?</td><td>Tom så hende ikke, <b>gjorde han</b>? / <b>vel</b>?</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Dansk har en nem hale, der passer til alt efter et nægtende udsagn: <b>vel?</b> Engelsk har ingen: halen skal hver gang passe til hjælpeudsagnsordet og grundleddet.</div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "You aren't afraid of snakes, ___?", "full": "You aren't afraid of snakes, are you?", "opts": [["are you", "aren't you", "do you"]], "ok": [[0]], "why": ["[[are you:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"aren't\", so the tag is \"are you\"."]}, "2": {"gap": "Ann isn't at home, ___?", "full": "Ann isn't at home, is she?", "opts": [["is she", "isn't she", "is Ann"]], "ok": [[0]], "why": ["[[is she:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"isn't\", so the tag is \"is she\"."]}, "3": {"gap": "You don't know French, ___?", "full": "You don't know French, do you?", "opts": [["do you", "don't you", "know you"]], "ok": [[0]], "why": ["[[do you:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"don't\", so the tag is \"do you\"."]}, "4": {"gap": "Tom didn't see her, ___?", "full": "Tom didn't see her, did he?", "opts": [["did he", "didn't he", "did Tom"]], "ok": [[0]], "why": ["[[did he:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"didn't\", so the tag is \"did he\"."]}, "5": {"gap": "This isn't yours, ___?", "full": "This isn't yours, is it?", "opts": [["is it", "isn't it", "is this"]], "ok": [[0]], "why": ["[[is it:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"isn't\", so the tag is \"is it\". \"this\" (subject) becomes \"it\" in the tag."]}, "6": {"gap": "Mary wasn't angry, ___?", "full": "Mary wasn't angry, was she?", "opts": [["was she", "wasn't she", "did she"]], "ok": [[0]], "why": ["[[was she:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"wasn't\", so the tag is \"was she\"."]}, "7": {"gap": "Bill hasn't had breakfast, ___?", "full": "Bill hasn't had breakfast, has he?", "opts": [["has he", "hasn't he", "did he"]], "ok": [[0]], "why": ["[[has he:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"hasn't\", so the tag is \"has he\". The auxiliary is \"has\" (has had): the tag is \"has he\"."]}, "8": {"gap": "You won't tell anyone, ___?", "full": "You won't tell anyone, will you?", "opts": [["will you", "won't you", "do you"]], "ok": [[0]], "why": ["[[will you:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"won't\", so the tag is \"will you\"."]}, "9": {"gap": "I didn't wake you up, ___?", "full": "I didn't wake you up, did I?", "opts": [["did I", "didn't I", "did you"]], "ok": [[0]], "why": ["[[did I:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"didn't\", so the tag is \"did I\"."]}, "10": {"gap": "Tom doesn't like oysters, ___?", "full": "Tom doesn't like oysters, does he?", "opts": [["does he", "doesn't he", "does Tom"]], "ok": [[0]], "why": ["[[does he:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"doesn't\", so the tag is \"does he\"."]}, "11": {"gap": "You don't want to sell the house, ___?", "full": "You don't want to sell the house, do you?", "opts": [["do you", "don't you", "want you"]], "ok": [[0]], "why": ["[[do you:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"don't\", so the tag is \"do you\"."]}, "12": {"gap": "It doesn't hurt, ___?", "full": "It doesn't hurt, does it?", "opts": [["does it", "doesn't it", "is it"]], "ok": [[0]], "why": ["[[does it:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"doesn't\", so the tag is \"does it\"."]}, "13": {"gap": "People shouldn't drink and drive, ___?", "full": "People shouldn't drink and drive, should they?", "opts": [["should they", "shouldn't they", "should people"]], "ok": [[0]], "why": ["[[should they:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"shouldn't\", so the tag is \"should they\". people -> they."]}, "14": {"gap": "You aren't going alone, ___?", "full": "You aren't going alone, are you?", "opts": [["are you", "aren't you", "do you"]], "ok": [[0]], "why": ["[[are you:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"aren't\", so the tag is \"are you\"."]}, "15": {"gap": "They couldn't pay the rent, ___?", "full": "They couldn't pay the rent, could they?", "opts": [["could they", "couldn't they", "did they"]], "ok": [[0]], "why": ["[[could they:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"couldn't\", so the tag is \"could they\"."]}, "16": {"gap": "You don't agree with Bill, ___?", "full": "You don't agree with Bill, do you?", "opts": [["do you", "don't you", "agree you"]], "ok": [[0]], "why": ["[[do you:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"don't\", so the tag is \"do you\"."]}, "17": {"gap": "There wasn't a lot to do, ___?", "full": "There wasn't a lot to do, was there?", "opts": [["was there", "wasn't there", "was it"]], "ok": [[0]], "why": ["[[was there:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"wasn't\", so the tag is \"was there\". \"there\" stays \"there\" in the tag."]}, "18": {"gap": "I needn't say anything, ___?", "full": "I needn't say anything, need I?", "opts": [["need I", "needn't I", "do I"]], "ok": [[0]], "why": ["[[need I:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"needn't\", so the tag is \"need I\"."]}, "19": {"gap": "That wasn't Ann on the phone, ___?", "full": "That wasn't Ann on the phone, was it?", "opts": [["was it", "wasn't it", "was that"]], "ok": [[0]], "why": ["[[was it:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"wasn't\", so the tag is \"was it\". \"that\" (subject) becomes \"it\" in the tag."]}, "20": {"gap": "You didn't do it on purpose, ___?", "full": "You didn't do it on purpose, did you?", "opts": [["did you", "didn't you", "do you"]], "ok": [[0]], "why": ["[[did you:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"didn't\", so the tag is \"did you\"."]}, "21": {"gap": "This won't take long, ___?", "full": "This won't take long, will it?", "opts": [["will it", "won't it", "will this"]], "ok": [[0]], "why": ["[[will it:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"won't\", so the tag is \"will it\". \"this\" (subject) becomes \"it\" in the tag."]}, "22": {"gap": "She doesn't believe you, ___?", "full": "She doesn't believe you, does she?", "opts": [["does she", "doesn't she", "believes she"]], "ok": [[0]], "why": ["[[does she:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"doesn't\", so the tag is \"does she\"."]}, "23": {"gap": "It didn't matter very much, ___?", "full": "It didn't matter very much, did it?", "opts": [["did it", "didn't it", "was it"]], "ok": [[0]], "why": ["[[did it:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"didn't\", so the tag is \"did it\"."]}, "24": {"gap": "He shouldn't put so much salt in it, ___?", "full": "He shouldn't put so much salt in it, should he?", "opts": [["should he", "shouldn't he", "does he"]], "ok": [[0]], "why": ["[[should he:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"shouldn't\", so the tag is \"should he\"."]}, "25": {"gap": "Mary couldn't leave the children alone, ___?", "full": "Mary couldn't leave the children alone, could she?", "opts": [["could she", "couldn't she", "could Mary"]], "ok": [[0]], "why": ["[[could she:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"couldn't\", so the tag is \"could she\"."]}, "26": {"gap": "You aren't doing anything tonight, ___?", "full": "You aren't doing anything tonight, are you?", "opts": [["are you", "aren't you", "do you"]], "ok": [[0]], "why": ["[[are you:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"aren't\", so the tag is \"are you\"."]}, "27": {"gap": "You wouldn't mind helping me with this, ___?", "full": "You wouldn't mind helping me with this, would you?", "opts": [["would you", "wouldn't you", "do you"]], "ok": [[0]], "why": ["[[would you:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"wouldn't\", so the tag is \"would you\"."]}, "28": {"gap": "George hadn't been there before, ___?", "full": "George hadn't been there before, had he?", "opts": [["had he", "hadn't he", "did he"]], "ok": [[0]], "why": ["[[had he:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"hadn't\", so the tag is \"had he\". The auxiliary is \"had\" (had been): the tag is \"had he\"."]}, "29": {"gap": "The children weren't surprised, ___?", "full": "The children weren't surprised, were they?", "opts": [["were they", "weren't they", "were the children"]], "ok": [[0]], "why": ["[[were they:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"weren't\", so the tag is \"were they\"."]}, "30": {"gap": "You wouldn't like another drink, ___?", "full": "You wouldn't like another drink, would you?", "opts": [["would you", "wouldn't you", "do you"]], "ok": [[0]], "why": ["[[would you:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"wouldn't\", so the tag is \"would you\". This is an offer, so the tag is spoken with a rising (question) intonation."]}, "31": {"gap": "Tom doesn't have to go to lectures, ___?", "full": "Tom doesn't have to go to lectures, does he?", "opts": [["does he", "doesn't he", "has he"]], "ok": [[0]], "why": ["[[does he:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"doesn't\", so the tag is \"does he\". \"have to\" is an ordinary verb, so the tag uses \"does\"."]}, "32": {"gap": "Bill hasn't got a car, ___?", "full": "Bill hasn't got a car, has he?", "opts": [["has he", "hasn't he", "does he"]], "ok": [[0]], "why": ["[[has he:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"hasn't\", so the tag is \"has he\". have got: the auxiliary is \"has\", so the tag is \"has he\"."]}, "33": {"gap": "Bill couldn't have prevented it, ___?", "full": "Bill couldn't have prevented it, could he?", "opts": [["could he", "couldn't he", "has he"]], "ok": [[0]], "why": ["[[could he:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"couldn't\", so the tag is \"could he\". Only the first auxiliary goes into the tag: could he."]}, "34": {"gap": "I needn't wait any longer, ___?", "full": "I needn't wait any longer, need I?", "opts": [["need I", "needn't I", "do I"]], "ok": [[0]], "why": ["[[need I:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"needn't\", so the tag is \"need I\"."]}, "35": {"gap": "There weren't any mosquitoes, ___?", "full": "There weren't any mosquitoes, were there?", "opts": [["were there", "weren't there", "were they"]], "ok": [[0]], "why": ["[[were there:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"weren't\", so the tag is \"were there\". \"there\" stays \"there\" in the tag."]}, "36": {"gap": "The fire wasn't started deliberately, ___?", "full": "The fire wasn't started deliberately, was it?", "opts": [["was it", "wasn't it", "was the fire"]], "ok": [[0]], "why": ["[[was it:]] Negative statement -> affirmative tag: auxiliary + pronoun. The statement has \"wasn't\", so the tag is \"was it\". The fire -> it."]}}, "da": {"1": {"gap": "Du er ikke bange for slanger, ___?", "full": "Du er ikke bange for slanger, er du?", "opts": [["er du", "vel", "er du ikke", "du er"]], "ok": [[0, 1]], "why": ["[[er du / vel:]] Danish can repeat the verb as English does (er du?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "2": {"gap": "Ann er ikke hjemme, ___?", "full": "Ann er ikke hjemme, er hun?", "opts": [["er hun", "vel", "er hun ikke", "hun er"]], "ok": [[0, 1]], "why": ["[[er hun / vel:]] Danish can repeat the verb as English does (er hun?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "3": {"gap": "Du kan ikke fransk, ___?", "full": "Du kan ikke fransk, kan du?", "opts": [["kan du", "vel", "kan du ikke", "du kan"]], "ok": [[0, 1]], "why": ["[[kan du / vel:]] Danish can repeat the verb as English does (kan du?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "4": {"gap": "Tom så hende ikke, ___?", "full": "Tom så hende ikke, gjorde han?", "opts": [["gjorde han", "vel", "gjorde han ikke", "han gjorde"]], "ok": [[0, 1]], "why": ["[[gjorde han / vel:]] Danish can repeat the verb as English does (gjorde han?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\". An ordinary verb is replaced by \"gøre/gjorde\", just as English uses \"do/did\"."]}, "5": {"gap": "Det her er ikke dit, ___?", "full": "Det her er ikke dit, er det?", "opts": [["er det", "vel", "er det ikke", "det er"]], "ok": [[0, 1]], "why": ["[[er det / vel:]] Danish can repeat the verb as English does (er det?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "6": {"gap": "Mary var ikke vred, ___?", "full": "Mary var ikke vred, var hun?", "opts": [["var hun", "vel", "var hun ikke", "hun var"]], "ok": [[0, 1]], "why": ["[[var hun / vel:]] Danish can repeat the verb as English does (var hun?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "7": {"gap": "Bill har ikke spist morgenmad, ___?", "full": "Bill har ikke spist morgenmad, har han?", "opts": [["har han", "vel", "har han ikke", "han har"]], "ok": [[0, 1]], "why": ["[[har han / vel:]] Danish can repeat the verb as English does (har han?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "8": {"gap": "Du siger det ikke til nogen, ___?", "full": "Du siger det ikke til nogen, gør du?", "opts": [["gør du", "vel", "gør du ikke", "du gør"]], "ok": [[0, 1]], "why": ["[[gør du / vel:]] Danish can repeat the verb as English does (gør du?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\". An ordinary verb is replaced by \"gøre/gjorde\", just as English uses \"do/did\"."]}, "9": {"gap": "Jeg vækkede dig ikke, ___?", "full": "Jeg vækkede dig ikke, gjorde jeg?", "opts": [["gjorde jeg", "vel", "gjorde jeg ikke", "jeg gjorde"]], "ok": [[0, 1]], "why": ["[[gjorde jeg / vel:]] Danish can repeat the verb as English does (gjorde jeg?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\". An ordinary verb is replaced by \"gøre/gjorde\", just as English uses \"do/did\"."]}, "10": {"gap": "Tom kan ikke lide østers, ___?", "full": "Tom kan ikke lide østers, kan han?", "opts": [["kan han", "vel", "kan han ikke", "han kan"]], "ok": [[0, 1]], "why": ["[[kan han / vel:]] Danish can repeat the verb as English does (kan han?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "11": {"gap": "Du vil ikke sælge huset, ___?", "full": "Du vil ikke sælge huset, vil du?", "opts": [["vil du", "vel", "vil du ikke", "du vil"]], "ok": [[0, 1]], "why": ["[[vil du / vel:]] Danish can repeat the verb as English does (vil du?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "12": {"gap": "Det gør ikke ondt, ___?", "full": "Det gør ikke ondt, gør det?", "opts": [["gør det", "vel", "gør det ikke", "det gør"]], "ok": [[0, 1]], "why": ["[[gør det / vel:]] Danish can repeat the verb as English does (gør det?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\". An ordinary verb is replaced by \"gøre/gjorde\", just as English uses \"do/did\"."]}, "13": {"gap": "Folk bør ikke drikke og køre, ___?", "full": "Folk bør ikke drikke og køre, bør de?", "opts": [["bør de", "vel", "bør de ikke", "de bør"]], "ok": [[0, 1]], "why": ["[[bør de / vel:]] Danish can repeat the verb as English does (bør de?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "14": {"gap": "Du tager ikke alene af sted, ___?", "full": "Du tager ikke alene af sted, gør du?", "opts": [["gør du", "vel", "gør du ikke", "du gør"]], "ok": [[0, 1]], "why": ["[[gør du / vel:]] Danish can repeat the verb as English does (gør du?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\". An ordinary verb is replaced by \"gøre/gjorde\", just as English uses \"do/did\"."]}, "15": {"gap": "De kunne ikke betale huslejen, ___?", "full": "De kunne ikke betale huslejen, kunne de?", "opts": [["kunne de", "vel", "kunne de ikke", "de kunne"]], "ok": [[0, 1]], "why": ["[[kunne de / vel:]] Danish can repeat the verb as English does (kunne de?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "16": {"gap": "Du er ikke enig med Bill, ___?", "full": "Du er ikke enig med Bill, er du?", "opts": [["er du", "vel", "er du ikke", "du er"]], "ok": [[0, 1]], "why": ["[[er du / vel:]] Danish can repeat the verb as English does (er du?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "17": {"gap": "Der var ikke meget at lave, ___?", "full": "Der var ikke meget at lave, var der?", "opts": [["var der", "vel", "var der ikke", "der var"]], "ok": [[0, 1]], "why": ["[[var der / vel:]] Danish can repeat the verb as English does (var der?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "18": {"gap": "Jeg behøver ikke sige noget, ___?", "full": "Jeg behøver ikke sige noget, behøver jeg?", "opts": [["behøver jeg", "vel", "behøver jeg ikke", "jeg behøver"]], "ok": [[0, 1]], "why": ["[[behøver jeg / vel:]] Danish can repeat the verb as English does (behøver jeg?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "19": {"gap": "Det var ikke Ann i telefonen, ___?", "full": "Det var ikke Ann i telefonen, var det?", "opts": [["var det", "vel", "var det ikke", "det var"]], "ok": [[0, 1]], "why": ["[[var det / vel:]] Danish can repeat the verb as English does (var det?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "20": {"gap": "Du gjorde det ikke med vilje, ___?", "full": "Du gjorde det ikke med vilje, gjorde du?", "opts": [["gjorde du", "vel", "gjorde du ikke", "du gjorde"]], "ok": [[0, 1]], "why": ["[[gjorde du / vel:]] Danish can repeat the verb as English does (gjorde du?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\". An ordinary verb is replaced by \"gøre/gjorde\", just as English uses \"do/did\"."]}, "21": {"gap": "Det her tager ikke lang tid, ___?", "full": "Det her tager ikke lang tid, gør det?", "opts": [["gør det", "vel", "gør det ikke", "det gør"]], "ok": [[0, 1]], "why": ["[[gør det / vel:]] Danish can repeat the verb as English does (gør det?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\". An ordinary verb is replaced by \"gøre/gjorde\", just as English uses \"do/did\"."]}, "22": {"gap": "Hun tror ikke på dig, ___?", "full": "Hun tror ikke på dig, gør hun?", "opts": [["gør hun", "vel", "gør hun ikke", "hun gør"]], "ok": [[0, 1]], "why": ["[[gør hun / vel:]] Danish can repeat the verb as English does (gør hun?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\". An ordinary verb is replaced by \"gøre/gjorde\", just as English uses \"do/did\"."]}, "23": {"gap": "Det betød ikke ret meget, ___?", "full": "Det betød ikke ret meget, gjorde det?", "opts": [["gjorde det", "vel", "gjorde det ikke", "det gjorde"]], "ok": [[0, 1]], "why": ["[[gjorde det / vel:]] Danish can repeat the verb as English does (gjorde det?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\". An ordinary verb is replaced by \"gøre/gjorde\", just as English uses \"do/did\"."]}, "24": {"gap": "Han burde ikke komme så meget salt i, ___?", "full": "Han burde ikke komme så meget salt i, burde han?", "opts": [["burde han", "vel", "burde han ikke", "han burde"]], "ok": [[0, 1]], "why": ["[[burde han / vel:]] Danish can repeat the verb as English does (burde han?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "25": {"gap": "Mary kunne ikke lade børnene være alene, ___?", "full": "Mary kunne ikke lade børnene være alene, kunne hun?", "opts": [["kunne hun", "vel", "kunne hun ikke", "hun kunne"]], "ok": [[0, 1]], "why": ["[[kunne hun / vel:]] Danish can repeat the verb as English does (kunne hun?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "26": {"gap": "Du skal ikke lave noget i aften, ___?", "full": "Du skal ikke lave noget i aften, skal du?", "opts": [["skal du", "vel", "skal du ikke", "du skal"]], "ok": [[0, 1]], "why": ["[[skal du / vel:]] Danish can repeat the verb as English does (skal du?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "27": {"gap": "Du ville ikke have noget imod at hjælpe mig med det her, ___?", "full": "Du ville ikke have noget imod at hjælpe mig med det her, ville du?", "opts": [["ville du", "vel", "ville du ikke", "du ville"]], "ok": [[0, 1]], "why": ["[[ville du / vel:]] Danish can repeat the verb as English does (ville du?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "28": {"gap": "George havde ikke været der før, ___?", "full": "George havde ikke været der før, havde han?", "opts": [["havde han", "vel", "havde han ikke", "han havde"]], "ok": [[0, 1]], "why": ["[[havde han / vel:]] Danish can repeat the verb as English does (havde han?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "29": {"gap": "Børnene var ikke overraskede, ___?", "full": "Børnene var ikke overraskede, var de?", "opts": [["var de", "vel", "var de ikke", "de var"]], "ok": [[0, 1]], "why": ["[[var de / vel:]] Danish can repeat the verb as English does (var de?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "30": {"gap": "Du kunne ikke tænke dig en drink til, ___?", "full": "Du kunne ikke tænke dig en drink til, kunne du?", "opts": [["kunne du", "vel", "kunne du ikke", "du kunne"]], "ok": [[0, 1]], "why": ["[[kunne du / vel:]] Danish can repeat the verb as English does (kunne du?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "31": {"gap": "Tom behøver ikke gå til forelæsninger, ___?", "full": "Tom behøver ikke gå til forelæsninger, behøver han?", "opts": [["behøver han", "vel", "behøver han ikke", "han behøver"]], "ok": [[0, 1]], "why": ["[[behøver han / vel:]] Danish can repeat the verb as English does (behøver han?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "32": {"gap": "Bill har ikke en bil, ___?", "full": "Bill har ikke en bil, har han?", "opts": [["har han", "vel", "har han ikke", "han har"]], "ok": [[0, 1]], "why": ["[[har han / vel:]] Danish can repeat the verb as English does (har han?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "33": {"gap": "Bill kunne ikke have forhindret det, ___?", "full": "Bill kunne ikke have forhindret det, kunne han?", "opts": [["kunne han", "vel", "kunne han ikke", "han kunne"]], "ok": [[0, 1]], "why": ["[[kunne han / vel:]] Danish can repeat the verb as English does (kunne han?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "34": {"gap": "Jeg behøver ikke vente længere, ___?", "full": "Jeg behøver ikke vente længere, behøver jeg?", "opts": [["behøver jeg", "vel", "behøver jeg ikke", "jeg behøver"]], "ok": [[0, 1]], "why": ["[[behøver jeg / vel:]] Danish can repeat the verb as English does (behøver jeg?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "35": {"gap": "Der var ikke nogen myg, ___?", "full": "Der var ikke nogen myg, var der?", "opts": [["var der", "vel", "var der ikke", "der var"]], "ok": [[0, 1]], "why": ["[[var der / vel:]] Danish can repeat the verb as English does (var der?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}, "36": {"gap": "Branden blev ikke påsat med vilje, ___?", "full": "Branden blev ikke påsat med vilje, blev den?", "opts": [["blev den", "vel", "blev den ikke", "den blev"]], "ok": [[0, 1]], "why": ["[[blev den / vel:]] Danish can repeat the verb as English does (blev den?), or use \"vel?\", the usual tag after a negative statement. Both are right. The tag is affirmative: no \"ikke\"."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdef'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdef'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">Ingen huller i denne sætning (se forklaringen).</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+</body>
+</html>

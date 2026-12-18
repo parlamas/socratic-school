@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple past</title>
+<meta property="og:title" content="Simple past">
+<meta property="og:description" content="The simple past. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose the simple past form for each gap. Tap a sentence to select it. Tap again to see the translation. Hover over a sentence number to see the sentence in the other language. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="The simple past" data-dk="Datid" data-gap="The simple past">Datid (simple past)</span></h1>
+  <div class="instrbox"><span class="s" data-da="Put the verbs in the following sentences into the simple past tense." data-dk="Vælg den rigtige datidsform af verbet." data-gap="Put the verbs in the following sentences into the simple past tense.">Sæt verberne i de følgende sætninger i simple past.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="I ___ to work by bus." data-da="I went to work by bus.">Jeg tog bussen på arbejde.</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="I ___ her on Tuesdays." data-da="I met her on Tuesdays.">Jeg mødte hende om tirsdagen.</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="He always ___ black." data-da="He always wore black.">Han gik altid i sort.</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="I ___ cakes every week." data-da="I made cakes every week.">Jeg bagte kager hver uge.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="She ___ up at 6.30." data-da="She got up at 6.30.">Hun stod op kl. 6.30.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="He ___ me." data-da="He understood me.">Han forstod mig.</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="He ___ the shop at 6.00." data-da="He shut the shop at 6.00.">Han lukkede butikken kl. 18.00.</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="She ___ slowly." data-da="She spoke slowly.">Hun talte langsomt.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="He ___ the house at 9.00." data-da="He left the house at 9.00.">Han gik hjemmefra kl. 9.00.</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="I ___ a chapter every night." data-da="I read a chapter every night.">Jeg læste et kapitel hver aften.</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="You ___ too much." data-da="You ate too much.">Du spiste for meget.</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="I ___ him every day." data-da="I saw him every day.">Jeg så ham hver dag.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="Tom ___ in the choir." data-da="Tom sang in the choir.">Tom sang i koret.</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="He ___ when he ___ hurt." data-da="He cried when he was hurt.">Han græd, når han kom til skade.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="Who ___ the answer?" data-da="Who knew the answer?">Hvem vidste svaret?</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="I ___ I ___ it." data-da="I thought I knew it.">Jeg troede, jeg vidste det.</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="The curtain ___ at 8.00." data-da="The curtain rose at 8.00.">Tæppet gik op kl. 20.00.</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="He ___ the dog out twice a day." data-da="He took the dog out twice a day.">Han gik tur med hunden to gange om dagen.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="We ___ them here." data-da="We bought them here.">Vi købte dem her.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="I ___ every night." data-da="I dreamt every night.">Jeg drømte hver nat.</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="Bluetits often ___ eggs in that nesting box." data-da="Bluetits often laid eggs in that nesting box.">Mejser lagde ofte æg i den redekasse.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="He often ___ ill." data-da="He often felt ill.">Han følte sig ofte syg.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="I ___ what he ___." data-da="I knew what he wanted.">Jeg vidste, hvad han ville.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="I usually ___ him £5." data-da="I usually paid him £5.">Jeg betalte ham som regel 5 pund.</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="His dog always ___ me." data-da="His dog always bit me.">Hans hund bed mig altid.</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="It ___ odd." data-da="It smelt odd.">Det lugtede mærkeligt.</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="It ___ 30p." data-da="It cost 30p.">Det kostede 30 pence.</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="My back ___." data-da="My back hurt.">Min ryg gjorde ondt.</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="I ___ down after lunch." data-da="I lay down after lunch.">Jeg lagde mig efter frokost.</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="We ___ water." data-da="We drank water.">Vi drak vand.</span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="His roses ___ well." data-da="His roses grew well.">Hans roser voksede godt.</span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="He ___ every day." data-da="He rode every day.">Han red hver dag.</span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="He often ___ off." data-da="He often fell off.">Han faldt ofte af.</span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="These dogs ___ whenever they ___." data-da="These dogs fought whenever they met.">De her hunde sloges, hver gang de mødtes.</span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="He ___ up his prices every year." data-da="He put up his prices every year.">Han satte sine priser op hvert år.</span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="He ___ badly." data-da="He slept badly.">Han sov dårligt.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1 (main):]] I went to work by bus — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I went to work by bus — [[passive (energy from outside changes the subject physically or in status): a vehicle moves the subject]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I went to work by bus — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I went to work by bus"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "went",
+    "verb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "work",
+    "noun"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "bus",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] went · [[Adverb:]] to work · [[Adverb:]] by bus"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1 (main):]] I met her on Tuesdays — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I met her on Tuesdays — [[middle (the energy leaves the subject and returns to it): meeting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I met her on Tuesdays — [[habitual past (on Tuesdays)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I met her on Tuesdays"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "met",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "Tuesdays",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] met · [[Direct object:]] her · [[Adverb:]] on Tuesdays"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1 (main):]] He always wore black — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He always wore black — [[middle (the energy leaves the subject and returns to it): wearing (the clothes return to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He always wore black — [[habitual past (always)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He always wore black"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "always",
+    "adverb"
+   ],
+   [
+    "wore",
+    "verb"
+   ],
+   [
+    "black",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Adverb:]] always · [[Verb:]] wore · [[Direct object:]] black"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1 (main):]] I made cakes every week — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I made cakes every week — [[active (the energy leaves the subject): making]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I made cakes every week — [[habitual past (every week)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I made cakes every week"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "made",
+    "verb"
+   ],
+   [
+    "cakes",
+    "noun"
+   ],
+   [
+    "every",
+    "determiner"
+   ],
+   [
+    "week",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] made · [[Direct object:]] cakes · [[Adverb:]] every week"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1 (main):]] She got up at 6.30 — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] She got up at 6.30 — [[internal (the energy never leaves the subject): a change of posture]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] She got up at 6.30 — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] She got up at 6.30"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "got",
+    "verb"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "6.30",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] She · [[Verb:]] got up · [[Adverb:]] at 6.30"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1 (main):]] He understood me — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He understood me — [[internal (the energy never leaves the subject): understanding]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He understood me — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He understood me"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "understood",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] understood · [[Direct object:]] me"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1 (main):]] He shut the shop at 6.00 — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He shut the shop at 6.00 — [[active (the energy leaves the subject): shutting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He shut the shop at 6.00 — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He shut the shop at 6.00"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "shut",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "shop",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "6.00",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] shut · [[Direct object:]] the shop · [[Adverb:]] at 6.00"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1 (main):]] She spoke slowly — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] She spoke slowly — [[active (the energy leaves the subject): speaking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] She spoke slowly — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] She spoke slowly"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "spoke",
+    "verb"
+   ],
+   [
+    "slowly",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] She · [[Verb:]] spoke · [[Adverb:]] slowly"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1 (main):]] He left the house at 9.00 — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He left the house at 9.00 — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He left the house at 9.00 — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He left the house at 9.00"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "left",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "house",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "9.00",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] left · [[Direct object:]] the house · [[Adverb:]] at 9.00"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1 (main):]] I read a chapter every night — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I read a chapter every night — [[active (the energy leaves the subject): reading]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I read a chapter every night — [[habitual past (every night)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I read a chapter every night"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "read",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "chapter",
+    "noun"
+   ],
+   [
+    "every",
+    "determiner"
+   ],
+   [
+    "night",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] read · [[Direct object:]] a chapter · [[Adverb:]] every night"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1 (main):]] You ate too much — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] You ate too much — [[middle (the energy leaves the subject and returns to it): eating (the food returns to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] You ate too much — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] You ate too much"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "ate",
+    "verb"
+   ],
+   [
+    "too",
+    "adverb"
+   ],
+   [
+    "much",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] You · [[Verb:]] ate · [[Adverb:]] too much"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1 (main):]] I saw him every day — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I saw him every day — [[receptive (energy from outside reaches the subject): seeing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I saw him every day — [[habitual past (every day)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I saw him every day"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "saw",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "every",
+    "determiner"
+   ],
+   [
+    "day",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] saw · [[Direct object:]] him · [[Adverb:]] every day"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1 (main):]] Tom sang in the choir — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Tom sang in the choir — [[active (the energy leaves the subject): singing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Tom sang in the choir — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Tom sang in the choir"
+  ],
+  "pos": [
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "sang",
+    "verb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "choir",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] Tom · [[Verb:]] sang · [[Adverb:]] in the choir"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1 (main):]] He cried — [[indicative]]",
+   "[[Clause 2 (adverbial (time: when = whenever)):]] when he was hurt — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He cried — [[internal (the energy never leaves the subject): a feeling shown]]",
+   "[[Clause 2 (adverbial (time: when = whenever)):]] when he was hurt — [[passive (energy from outside changes the subject physically or in status): a physical change from outside]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He cried — [[habitual past]]",
+   "[[Clause 2 (adverbial (time: when = whenever)):]] when he was hurt — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He cried",
+   "[[Clause 2 (adverbial (time: when = whenever)):]] when he was hurt"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "cried",
+    "verb"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "hurt",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] cried",
+   "[[Clause 2 (adverbial (time: when = whenever)):]] — [[Conjunction:]] when · [[Subject:]] he · [[Copular verb:]] was · [[Subject predicative:]] hurt"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1 (main, a question):]] Who knew the answer — [[indicative, inquisitive (a question)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a question):]] Who knew the answer — [[internal (the energy never leaves the subject): knowledge]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a question):]] Who knew the answer — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a question):]] Who knew the answer"
+  ],
+  "pos": [
+   [
+    "Who",
+    "pronoun"
+   ],
+   [
+    "knew",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "answer",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a question):]] — [[Subject:]] Who · [[Verb:]] knew · [[Direct object:]] the answer"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1 (main):]] I thought — [[indicative]]",
+   "[[Clause 2 (nominal (that omitted)):]] I knew it — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I thought — [[internal (the energy never leaves the subject): an opinion]]",
+   "[[Clause 2 (nominal (that omitted)):]] I knew it — [[internal (the energy never leaves the subject): knowledge]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I thought — [[synoptic past]]",
+   "[[Clause 2 (nominal (that omitted)):]] I knew it — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I thought",
+   "[[Clause 2 (nominal (that omitted)):]] I knew it"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "thought",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "knew",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] thought",
+   "[[Clause 2 (nominal (that omitted)):]] — [[Subject:]] I · [[Verb:]] knew · [[Direct object:]] it"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1 (main):]] The curtain rose at 8.00 — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The curtain rose at 8.00 — [[passive (energy from outside changes the subject physically or in status): a mechanism moves the curtain]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The curtain rose at 8.00 — [[habitual past, scheduled]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The curtain rose at 8.00"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "curtain",
+    "noun"
+   ],
+   [
+    "rose",
+    "verb"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "8.00",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] The curtain · [[Verb:]] rose · [[Adverb:]] at 8.00"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1 (main):]] He took the dog out twice a day — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He took the dog out twice a day — [[active (the energy leaves the subject): taking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He took the dog out twice a day — [[habitual past (twice a day)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He took the dog out twice a day"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "took",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "dog",
+    "noun"
+   ],
+   [
+    "out",
+    "adverb"
+   ],
+   [
+    "twice",
+    "adverb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "day",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] took · [[Direct object:]] the dog · [[Adverb:]] out · [[Adverb:]] twice a day"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1 (main):]] We bought them here — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] We bought them here — [[middle (the energy leaves the subject and returns to it): buying (the goods return to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] We bought them here — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] We bought them here"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "bought",
+    "verb"
+   ],
+   [
+    "them",
+    "pronoun"
+   ],
+   [
+    "here",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] We · [[Verb:]] bought · [[Direct object:]] them · [[Adverb:]] here"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1 (main):]] I dreamt every night — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I dreamt every night — [[internal (the energy never leaves the subject): dreaming]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I dreamt every night — [[habitual past (every night)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I dreamt every night"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "dreamt",
+    "verb"
+   ],
+   [
+    "every",
+    "determiner"
+   ],
+   [
+    "night",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] dreamt · [[Adverb:]] every night"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1 (main):]] Bluetits often laid eggs in that nesting box — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Bluetits often laid eggs in that nesting box — [[active (the energy leaves the subject): laying]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Bluetits often laid eggs in that nesting box — [[habitual past (often)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Bluetits often laid eggs in that nesting box"
+  ],
+  "pos": [
+   [
+    "Bluetits",
+    "noun"
+   ],
+   [
+    "often",
+    "adverb"
+   ],
+   [
+    "laid",
+    "verb"
+   ],
+   [
+    "eggs",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "nesting",
+    "noun (gerund)"
+   ],
+   [
+    "box",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] Bluetits · [[Adverb:]] often · [[Verb:]] laid · [[Direct object:]] eggs · [[Adverb:]] in that nesting box"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1 (main):]] He often felt ill — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He often felt ill — [[internal (the energy never leaves the subject): a feeling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He often felt ill — [[habitual past (often)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He often felt ill"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "often",
+    "adverb"
+   ],
+   [
+    "felt",
+    "verb"
+   ],
+   [
+    "ill",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Adverb:]] often · [[Copular verb:]] felt · [[Subject predicative:]] ill"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1 (main):]] I knew — [[indicative]]",
+   "[[Clause 2 (nominal (object of knew)):]] what he wanted — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I knew — [[internal (the energy never leaves the subject): knowledge]]",
+   "[[Clause 2 (nominal (object of knew)):]] what he wanted — [[internal (the energy never leaves the subject): a wish]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I knew — [[synoptic past]]",
+   "[[Clause 2 (nominal (object of knew)):]] what he wanted — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I knew",
+   "[[Clause 2 (nominal (object of knew)):]] what he wanted"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "knew",
+    "verb"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "wanted",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] knew",
+   "[[Clause 2 (nominal (object of knew)):]] — [[Direct object:]] what · [[Subject:]] he · [[Verb:]] wanted"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1 (main):]] I usually paid him £5 — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I usually paid him £5 — [[active (the energy leaves the subject): paying]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I usually paid him £5 — [[habitual past (usually)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I usually paid him £5"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "usually",
+    "adverb"
+   ],
+   [
+    "paid",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "£5",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Adverb:]] usually · [[Verb:]] paid · [[Indirect object:]] him · [[Direct object:]] £5"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1 (main):]] His dog always bit me — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] His dog always bit me — [[active (the energy leaves the subject): biting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] His dog always bit me — [[habitual past (always)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] His dog always bit me"
+  ],
+  "pos": [
+   [
+    "His",
+    "pronoun"
+   ],
+   [
+    "dog",
+    "noun"
+   ],
+   [
+    "always",
+    "adverb"
+   ],
+   [
+    "bit",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] His dog · [[Adverb:]] always · [[Verb:]] bit · [[Direct object:]] me"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1 (main):]] It smelt odd — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] It smelt odd — [[internal (the energy never leaves the subject): a quality]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] It smelt odd — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] It smelt odd"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "smelt",
+    "verb"
+   ],
+   [
+    "odd",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] It · [[Copular verb:]] smelt · [[Subject predicative:]] odd"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1 (main):]] It cost 30p — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] It cost 30p — [[internal (the energy never leaves the subject): a price]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] It cost 30p — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] It cost 30p"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "cost",
+    "verb"
+   ],
+   [
+    "30",
+    "adjective (numerical)"
+   ],
+   [
+    "p",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] It · [[Verb:]] cost · [[Direct object:]] 30p"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1 (main):]] My back hurt — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] My back hurt — [[internal (the energy never leaves the subject): a pain]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] My back hurt — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] My back hurt"
+  ],
+  "pos": [
+   [
+    "My",
+    "pronoun"
+   ],
+   [
+    "back",
+    "noun"
+   ],
+   [
+    "hurt",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] My back · [[Verb:]] hurt"
+  ]
+ },
+ "29": {
+  "mood": [
+   "[[Clause 1 (main):]] I lay down after lunch — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I lay down after lunch — [[internal (the energy never leaves the subject): a change of posture]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I lay down after lunch — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I lay down after lunch"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "lay",
+    "verb"
+   ],
+   [
+    "down",
+    "adverb"
+   ],
+   [
+    "after",
+    "preposition"
+   ],
+   [
+    "lunch",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] lay down · [[Adverb:]] after lunch"
+  ]
+ },
+ "30": {
+  "mood": [
+   "[[Clause 1 (main):]] We drank water — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] We drank water — [[middle (the energy leaves the subject and returns to it): drinking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] We drank water — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] We drank water"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "drank",
+    "verb"
+   ],
+   [
+    "water",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] We · [[Verb:]] drank · [[Direct object:]] water"
+  ]
+ },
+ "31": {
+  "mood": [
+   "[[Clause 1 (main):]] His roses grew well — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] His roses grew well — [[internal (the energy never leaves the subject): growth (from within the plant)]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] His roses grew well — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] His roses grew well"
+  ],
+  "pos": [
+   [
+    "His",
+    "pronoun"
+   ],
+   [
+    "roses",
+    "noun"
+   ],
+   [
+    "grew",
+    "verb"
+   ],
+   [
+    "well",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] His roses · [[Verb:]] grew · [[Adverb:]] well"
+  ]
+ },
+ "32": {
+  "mood": [
+   "[[Clause 1 (main):]] He rode every day — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He rode every day — [[passive (energy from outside changes the subject physically or in status): a horse moves the subject]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He rode every day — [[habitual past (every day)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He rode every day"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "rode",
+    "verb"
+   ],
+   [
+    "every",
+    "determiner"
+   ],
+   [
+    "day",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] rode · [[Adverb:]] every day"
+  ]
+ },
+ "33": {
+  "mood": [
+   "[[Clause 1 (main):]] He often fell off — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He often fell off — [[passive (energy from outside changes the subject physically or in status): gravity moves the subject]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He often fell off — [[habitual past (often)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He often fell off"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "often",
+    "adverb"
+   ],
+   [
+    "fell",
+    "verb"
+   ],
+   [
+    "off",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Adverb:]] often · [[Verb:]] fell · [[Adverb:]] off"
+  ]
+ },
+ "34": {
+  "mood": [
+   "[[Clause 1 (main):]] These dogs fought — [[indicative]]",
+   "[[Clause 2 (adverbial (time: whenever)):]] whenever they met — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] These dogs fought — [[active (the energy leaves the subject): fighting]]",
+   "[[Clause 2 (adverbial (time: whenever)):]] whenever they met — [[middle (the energy leaves the subject and returns to it): meeting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] These dogs fought — [[habitual past]]",
+   "[[Clause 2 (adverbial (time: whenever)):]] whenever they met — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] These dogs fought",
+   "[[Clause 2 (adverbial (time: whenever)):]] whenever they met"
+  ],
+  "pos": [
+   [
+    "These",
+    "determiner"
+   ],
+   [
+    "dogs",
+    "noun"
+   ],
+   [
+    "fought",
+    "verb"
+   ],
+   [
+    "whenever",
+    "conjunction"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "met",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] These dogs · [[Verb:]] fought",
+   "[[Clause 2 (adverbial (time: whenever)):]] — [[Conjunction:]] whenever · [[Subject:]] they · [[Verb:]] met"
+  ]
+ },
+ "35": {
+  "mood": [
+   "[[Clause 1 (main):]] He put up his prices every year — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He put up his prices every year — [[active (the energy leaves the subject): raising prices]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He put up his prices every year — [[habitual past (every year)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He put up his prices every year"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "put",
+    "verb"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "prices",
+    "noun"
+   ],
+   [
+    "every",
+    "determiner"
+   ],
+   [
+    "year",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] put up · [[Direct object:]] his prices · [[Adverb:]] every year"
+  ]
+ },
+ "36": {
+  "mood": [
+   "[[Clause 1 (main):]] He slept badly — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He slept badly — [[internal (the energy never leaves the subject): sleeping]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He slept badly — [[habitual past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He slept badly"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "slept",
+    "verb"
+   ],
+   [
+    "badly",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] slept · [[Adverb:]] badly"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "go – went",
+   "tage, gå"
+  ],
+  [
+   "work",
+   "arbejde"
+  ],
+  [
+   "by bus",
+   "med bus"
+  ]
+ ],
+ "2": [
+  [
+   "meet – met",
+   "møde"
+  ],
+  [
+   "on Tuesdays",
+   "om tirsdagen"
+  ]
+ ],
+ "3": [
+  [
+   "always",
+   "altid"
+  ],
+  [
+   "wear – wore",
+   "gå med, have på"
+  ],
+  [
+   "black",
+   "sort"
+  ]
+ ],
+ "4": [
+  [
+   "make – made",
+   "lave, bage"
+  ],
+  [
+   "cake",
+   "kage"
+  ],
+  [
+   "every week",
+   "hver uge"
+  ]
+ ],
+ "5": [
+  [
+   "get up – got up",
+   "stå op"
+  ],
+  [
+   "at 6.30",
+   "kl. 6.30"
+  ]
+ ],
+ "6": [
+  [
+   "understand – understood",
+   "forstå"
+  ]
+ ],
+ "7": [
+  [
+   "shut – shut",
+   "lukke"
+  ],
+  [
+   "shop",
+   "butik"
+  ],
+  [
+   "at 6.00",
+   "kl. 18.00"
+  ]
+ ],
+ "8": [
+  [
+   "speak – spoke",
+   "tale"
+  ],
+  [
+   "slowly",
+   "langsomt"
+  ]
+ ],
+ "9": [
+  [
+   "leave the house – left",
+   "gå hjemmefra"
+  ],
+  [
+   "house",
+   "hus"
+  ]
+ ],
+ "10": [
+  [
+   "read – read",
+   "læse"
+  ],
+  [
+   "chapter",
+   "kapitel"
+  ],
+  [
+   "every night",
+   "hver aften"
+  ]
+ ],
+ "11": [
+  [
+   "eat – ate",
+   "spise"
+  ],
+  [
+   "too much",
+   "for meget"
+  ]
+ ],
+ "12": [
+  [
+   "see – saw",
+   "se"
+  ],
+  [
+   "every day",
+   "hver dag"
+  ]
+ ],
+ "13": [
+  [
+   "sing – sang",
+   "synge"
+  ],
+  [
+   "choir",
+   "kor"
+  ]
+ ],
+ "14": [
+  [
+   "cry – cried",
+   "græde"
+  ],
+  [
+   "when",
+   "når, da"
+  ],
+  [
+   "be hurt – was hurt",
+   "komme til skade"
+  ]
+ ],
+ "15": [
+  [
+   "who",
+   "hvem"
+  ],
+  [
+   "know – knew",
+   "vide"
+  ],
+  [
+   "answer",
+   "svar"
+  ]
+ ],
+ "16": [
+  [
+   "think – thought",
+   "tro"
+  ],
+  [
+   "know – knew",
+   "vide"
+  ]
+ ],
+ "17": [
+  [
+   "curtain",
+   "tæppe (i teatret)"
+  ],
+  [
+   "rise – rose",
+   "gå op"
+  ],
+  [
+   "at 8.00",
+   "kl. 20.00"
+  ]
+ ],
+ "18": [
+  [
+   "take the dog out – took",
+   "gå tur med hunden"
+  ],
+  [
+   "dog",
+   "hund"
+  ],
+  [
+   "twice a day",
+   "to gange om dagen"
+  ]
+ ],
+ "19": [
+  [
+   "buy – bought",
+   "købe"
+  ],
+  [
+   "here",
+   "her"
+  ]
+ ],
+ "20": [
+  [
+   "dream – dreamt / dreamed",
+   "drømme"
+  ],
+  [
+   "every night",
+   "hver nat"
+  ]
+ ],
+ "21": [
+  [
+   "bluetit",
+   "blåmejse"
+  ],
+  [
+   "often",
+   "ofte"
+  ],
+  [
+   "lay eggs – laid",
+   "lægge æg"
+  ],
+  [
+   "egg",
+   "æg"
+  ],
+  [
+   "nesting box",
+   "redekasse"
+  ]
+ ],
+ "22": [
+  [
+   "often",
+   "ofte"
+  ],
+  [
+   "feel ill – felt",
+   "føle sig syg"
+  ],
+  [
+   "ill",
+   "syg"
+  ]
+ ],
+ "23": [
+  [
+   "know – knew",
+   "vide"
+  ],
+  [
+   "what",
+   "hvad"
+  ],
+  [
+   "want – wanted",
+   "ville have"
+  ]
+ ],
+ "24": [
+  [
+   "usually",
+   "som regel"
+  ],
+  [
+   "pay – paid",
+   "betale"
+  ],
+  [
+   "£5",
+   "5 pund"
+  ]
+ ],
+ "25": [
+  [
+   "dog",
+   "hund"
+  ],
+  [
+   "always",
+   "altid"
+  ],
+  [
+   "bite – bit",
+   "bide"
+  ]
+ ],
+ "26": [
+  [
+   "smell – smelt / smelled",
+   "lugte"
+  ],
+  [
+   "odd",
+   "mærkelig"
+  ]
+ ],
+ "27": [
+  [
+   "cost – cost",
+   "koste"
+  ],
+  [
+   "30p",
+   "30 pence"
+  ]
+ ],
+ "28": [
+  [
+   "back",
+   "ryg"
+  ],
+  [
+   "hurt – hurt",
+   "gøre ondt"
+  ]
+ ],
+ "29": [
+  [
+   "lie down – lay down",
+   "lægge sig"
+  ],
+  [
+   "after lunch",
+   "efter frokost"
+  ],
+  [
+   "lunch",
+   "frokost"
+  ]
+ ],
+ "30": [
+  [
+   "drink – drank",
+   "drikke"
+  ],
+  [
+   "water",
+   "vand"
+  ]
+ ],
+ "31": [
+  [
+   "rose",
+   "rose"
+  ],
+  [
+   "grow – grew",
+   "vokse"
+  ],
+  [
+   "well",
+   "godt"
+  ]
+ ],
+ "32": [
+  [
+   "ride – rode",
+   "ride"
+  ],
+  [
+   "every day",
+   "hver dag"
+  ]
+ ],
+ "33": [
+  [
+   "often",
+   "ofte"
+  ],
+  [
+   "fall off – fell off",
+   "falde af"
+  ]
+ ],
+ "34": [
+  [
+   "these",
+   "de her"
+  ],
+  [
+   "fight – fought",
+   "slås"
+  ],
+  [
+   "whenever",
+   "hver gang"
+  ],
+  [
+   "meet – met",
+   "mødes"
+  ]
+ ],
+ "35": [
+  [
+   "put up – put up",
+   "sætte op"
+  ],
+  [
+   "price",
+   "pris"
+  ],
+  [
+   "every year",
+   "hvert år"
+  ]
+ ],
+ "36": [
+  [
+   "sleep – slept",
+   "sove"
+  ],
+  [
+   "badly",
+   "dårligt"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Danish weak verbs: -ede (lukkede, lugtede) or -te (købte, læste). Strong verbs change the vowel and have no ending (gik, sang, drak).",
+        "Same form for all persons in Danish too: jeg gik, han gik.",
+        "ligge – lå (lie) and lægge – lagde (lay) work like English lie – lay and lay – laid."
+      ] : [
+        "Simple past: a finished action, or a habit in the past (He always wore black. I met her on Tuesdays).",
+        "Regular verbs: + -ed (wanted). Consonant + y: -ied (cried). Irregular verbs have their own past form (go – went, think – thought).",
+        "Same form for all persons: I went, he went. Only be has two forms: was / were."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple past</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>The simple past</h1>
+<p class="sub">I go / I went, in English and in Danish</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Regular verbs</span></h3>
+    <p class="ex">+ -ed: want – wanted, smell – smelled</p>
+    <p class="ex">consonant + y: cry – cried</p>
+    <p class="ex">ay: pay – paid, lay – laid, say – said</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Irregular verbs</span></h3>
+    <p class="ex">a new form: go – went, think – thought, eat – ate</p>
+    <p class="ex">one form: shut, put, cost, hurt, read (said "red")</p>
+    <p class="ex">two forms: dreamt / dreamed, smelt / smelled</p>
+  </div>
+</div>
+
+<h2>Form</h2>
+<table>
+  <tr><th></th><th>Simple past</th></tr>
+  <tr><td>positive</td><td>I went, he went (same form for all persons)</td></tr>
+  <tr><td>negative</td><td>I didn't go, he didn't go</td></tr>
+  <tr><td>question</td><td>Did you go? Who went? (who as subject: no did)</td></tr>
+  <tr><td>be</td><td>I / he / she / it was; you / we / they were</td></tr>
+</table>
+
+<h2>Use</h2>
+<p>A finished action in the past, or a habit in the past: I went to work by bus. He always wore black. I met her on Tuesdays.</p>
+
+<h2>The verbs in this exercise</h2>
+<table>
+  <tr><th>present</th><th>past</th><th>present</th><th>past</th></tr>
+  <tr><td>go</td><td>went</td><td>meet</td><td>met</td></tr>
+  <tr><td>wear</td><td>wore</td><td>make</td><td>made</td></tr>
+  <tr><td>get</td><td>got</td><td>understand</td><td>understood</td></tr>
+  <tr><td>speak</td><td>spoke</td><td>leave</td><td>left</td></tr>
+  <tr><td>eat</td><td>ate</td><td>see</td><td>saw</td></tr>
+  <tr><td>sing</td><td>sang</td><td>know</td><td>knew</td></tr>
+  <tr><td>think</td><td>thought</td><td>rise</td><td>rose</td></tr>
+  <tr><td>take</td><td>took</td><td>buy</td><td>bought</td></tr>
+  <tr><td>feel</td><td>felt</td><td>bite</td><td>bit</td></tr>
+  <tr><td>drink</td><td>drank</td><td>grow</td><td>grew</td></tr>
+  <tr><td>ride</td><td>rode</td><td>fall</td><td>fell</td></tr>
+  <tr><td>fight</td><td>fought</td><td>sleep</td><td>slept</td></tr>
+</table>
+
+<h2>lie and lay</h2>
+<p>lie (= be lying, put oneself lying down) – lay – lain: I lay down after lunch. lay (= put down) – laid – laid: Bluetits laid eggs.</p>
+
+<h2>Danish</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>regular: wanted, smelled</td><td>weak: -ede (lukkede, lugtede) or -te (købte, læste)</td></tr>
+  <tr><td>irregular: went, sang, drank</td><td>strong: gik, sang, drak (a new vowel, no ending)</td></tr>
+  <tr><td>I lay down. Birds laid eggs.</td><td>Jeg lagde mig. Fuglene lagde æg. (ligge – lå = be lying)</td></tr>
+  <tr><td>He cried when he was hurt.</td><td>Han græd, når han kom til skade.</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> Both languages have the same past form for all persons: jeg gik, han gik / I went, he went. Danish strong verbs and English irregular verbs often change the vowel in the same way: synge – sang / sing – sang, drikke – drak / drink – drank. When an action happened again and again in the past, Danish uses når (= whenever); for one time, da.</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+
+<h1>Datid (simple past)</h1>
+<p class="sub">I go / I went, på engelsk og på dansk</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Regelmæssige verber</span></h3>
+    <p class="ex">+ -ed: want – wanted, smell – smelled</p>
+    <p class="ex">konsonant + y: cry – cried</p>
+    <p class="ex">ay: pay – paid, lay – laid, say – said</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Uregelmæssige verber</span></h3>
+    <p class="ex">en ny form: go – went, think – thought, eat – ate</p>
+    <p class="ex">én form: shut, put, cost, hurt, read (udtales "red")</p>
+    <p class="ex">to former: dreamt / dreamed, smelt / smelled</p>
+  </div>
+</div>
+
+<h2>Form</h2>
+<table>
+  <tr><th></th><th>Simple past</th></tr>
+  <tr><td>bekræftende</td><td>I went, he went (samme form i alle personer)</td></tr>
+  <tr><td>nægtende</td><td>I didn't go, he didn't go</td></tr>
+  <tr><td>spørgende</td><td>Did you go? Who went? (who som grundled: ingen did)</td></tr>
+  <tr><td>be</td><td>I / he / she / it was; you / we / they were</td></tr>
+</table>
+
+<h2>Brug</h2>
+<p>En afsluttet handling i fortiden eller en vane i fortiden: I went to work by bus. He always wore black. I met her on Tuesdays.</p>
+
+<h2>Verberne i denne øvelse</h2>
+<table>
+  <tr><th>nutid</th><th>datid</th><th>nutid</th><th>datid</th></tr>
+  <tr><td>go</td><td>went</td><td>meet</td><td>met</td></tr>
+  <tr><td>wear</td><td>wore</td><td>make</td><td>made</td></tr>
+  <tr><td>get</td><td>got</td><td>understand</td><td>understood</td></tr>
+  <tr><td>speak</td><td>spoke</td><td>leave</td><td>left</td></tr>
+  <tr><td>eat</td><td>ate</td><td>see</td><td>saw</td></tr>
+  <tr><td>sing</td><td>sang</td><td>know</td><td>knew</td></tr>
+  <tr><td>think</td><td>thought</td><td>rise</td><td>rose</td></tr>
+  <tr><td>take</td><td>took</td><td>buy</td><td>bought</td></tr>
+  <tr><td>feel</td><td>felt</td><td>bite</td><td>bit</td></tr>
+  <tr><td>drink</td><td>drank</td><td>grow</td><td>grew</td></tr>
+  <tr><td>ride</td><td>rode</td><td>fall</td><td>fell</td></tr>
+  <tr><td>fight</td><td>fought</td><td>sleep</td><td>slept</td></tr>
+</table>
+
+<h2>lie og lay</h2>
+<p>lie (= ligge, lægge sig) – lay – lain: I lay down after lunch. lay (= lægge noget) – laid – laid: Bluetits laid eggs.</p>
+
+<h2>Dansk</h2>
+<table>
+  <tr><th>Engelsk</th><th>Dansk</th></tr>
+  <tr><td>regelmæssige: wanted, smelled</td><td>svage: -ede (lukkede, lugtede) eller -te (købte, læste)</td></tr>
+  <tr><td>uregelmæssige: went, sang, drank</td><td>stærke: gik, sang, drak (ny vokal, ingen endelse)</td></tr>
+  <tr><td>I lay down. Birds laid eggs.</td><td>Jeg lagde mig. Fuglene lagde æg. (ligge – lå = ligge)</td></tr>
+  <tr><td>He cried when he was hurt.</td><td>Han græd, når han kom til skade.</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Begge sprog har samme datidsform i alle personer: jeg gik, han gik / I went, he went. Danske stærke verber og engelske uregelmæssige verber skifter ofte vokal på samme måde: synge – sang / sing – sang, drikke – drak / drink – drank. Når en handling skete igen og igen i fortiden, bruger dansk når (= whenever); én gang: da.</div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "I ___ to work by bus.", "full": "I went to work by bus.", "opts": [["went", "goed", "go"]], "ok": [[0]], "why": ["[[(a) went:]] Irregular verb: go – went – gone. The past is went, not \"goed\". Same form for all persons."]}, "2": {"gap": "I ___ her on Tuesdays.", "full": "I met her on Tuesdays.", "opts": [["met", "meeted", "meet"]], "ok": [[0]], "why": ["[[(a) met:]] Irregular verb: meet – met – met. The past is met, not \"meeted\". Same form for all persons."]}, "3": {"gap": "He always ___ black.", "full": "He always wore black.", "opts": [["wore", "weared", "wears"]], "ok": [[0]], "why": ["[[(a) wore:]] Irregular verb: wear – wore – worn. The past is wore, not \"weared\". Same form for all persons."]}, "4": {"gap": "I ___ cakes every week.", "full": "I made cakes every week.", "opts": [["made", "maked", "make"]], "ok": [[0]], "why": ["[[(a) made:]] Irregular verb: make – made – made. The past is made, not \"makeed\". Same form for all persons."]}, "5": {"gap": "She ___ up at 6.30.", "full": "She got up at 6.30.", "opts": [["got", "getted", "gets"]], "ok": [[0]], "why": ["[[(a) got:]] Irregular verb: get – got – got. The past is got, not \"geted\". Same form for all persons."]}, "6": {"gap": "He ___ me.", "full": "He understood me.", "opts": [["understood", "understanded", "understands"]], "ok": [[0]], "why": ["[[(a) understood:]] Irregular verb: understand – understood – understood. The past is understood, not \"understanded\". Same form for all persons."]}, "7": {"gap": "He ___ the shop at 6.00.", "full": "He shut the shop at 6.00.", "opts": [["shut", "shutted", "shuts"]], "ok": [[0]], "why": ["[[(a) shut:]] Irregular verb with one form: shut – shut – shut. The past looks like the present, but not with -s: he shut, not he shuts."]}, "8": {"gap": "She ___ slowly.", "full": "She spoke slowly.", "opts": [["spoke", "speaked", "speaks"]], "ok": [[0]], "why": ["[[(a) spoke:]] Irregular verb: speak – spoke – spoken. The past is spoke, not \"speaked\". Same form for all persons."]}, "9": {"gap": "He ___ the house at 9.00.", "full": "He left the house at 9.00.", "opts": [["left", "leaved", "leaves"]], "ok": [[0]], "why": ["[[(a) left:]] Irregular verb: leave – left – left. The past is left, not \"leaveed\". Same form for all persons."]}, "10": {"gap": "I ___ a chapter every night.", "full": "I read a chapter every night.", "opts": [["read", "readed", "reads"]], "ok": [[0]], "why": ["[[(a) read:]] read – read – read: same spelling, but the past is pronounced \"red\". Not \"readed\", and not \"reads\" (present)."]}, "11": {"gap": "You ___ too much.", "full": "You ate too much.", "opts": [["ate", "eated", "eat"]], "ok": [[0]], "why": ["[[(a) ate:]] Irregular verb: eat – ate – eaten. The past is ate, not \"eated\". Same form for all persons."]}, "12": {"gap": "I ___ him every day.", "full": "I saw him every day.", "opts": [["saw", "seed", "see"]], "ok": [[0]], "why": ["[[(a) saw:]] Irregular verb: see – saw – seen. The past is saw, not \"seeed\". Same form for all persons."]}, "13": {"gap": "Tom ___ in the choir.", "full": "Tom sang in the choir.", "opts": [["sang", "singed", "sings"]], "ok": [[0]], "why": ["[[(a) sang:]] Irregular verb: sing – sang – sung. The past is sang, not \"singed\". Same form for all persons."]}, "14": {"gap": "He ___ when he ___ hurt.", "full": "He cried when he was hurt.", "opts": [["cried", "cryed", "cries"], ["was", "were", "is"]], "ok": [[0], [0]], "why": ["[[(a) cried:]] Consonant + y: y becomes i + -ed: cry – cried.", "[[(b) was:]] be: the past is was (I / he / she / it) and were (you / we / they). he was, not he were."]}, "15": {"gap": "Who ___ the answer?", "full": "Who knew the answer?", "opts": [["knew", "knowed", "knows"]], "ok": [[0]], "why": ["[[(a) knew:]] Irregular verb: know – knew – known. The past is knew, not \"knowed\". Same form for all persons."]}, "16": {"gap": "I ___ I ___ it.", "full": "I thought I knew it.", "opts": [["thought", "thinked", "think"], ["knew", "knowed", "know"]], "ok": [[0], [0]], "why": ["[[(a) thought:]] Irregular verb: think – thought – thought. The past is thought, not \"thinked\". Same form for all persons.", "[[(b) knew:]] Irregular verb: know – knew – known. The past is knew, not \"knowed\". Same form for all persons."]}, "17": {"gap": "The curtain ___ at 8.00.", "full": "The curtain rose at 8.00.", "opts": [["rose", "rised", "rises"]], "ok": [[0]], "why": ["[[(a) rose:]] Irregular verb: rise – rose – risen. The past is rose, not \"riseed\". Same form for all persons."]}, "18": {"gap": "He ___ the dog out twice a day.", "full": "He took the dog out twice a day.", "opts": [["took", "taked", "takes"]], "ok": [[0]], "why": ["[[(a) took:]] Irregular verb: take – took – taken. The past is took, not \"takeed\". Same form for all persons."]}, "19": {"gap": "We ___ them here.", "full": "We bought them here.", "opts": [["bought", "buyed", "buy"]], "ok": [[0]], "why": ["[[(a) bought:]] Irregular verb: buy – bought – bought. The past is bought, not \"buyed\". Same form for all persons."]}, "20": {"gap": "I ___ every night.", "full": "I dreamt every night.", "opts": [["dreamt", "dreamed", "dreamd", "dream"]], "ok": [[0, 1]], "why": ["[[(a) dreamt / dreamed:]] dream – dreamt / dreamed: both forms are right (dreamt is more British)."]}, "21": {"gap": "Bluetits often ___ eggs in that nesting box.", "full": "Bluetits often laid eggs in that nesting box.", "opts": [["laid", "lay", "layed"]], "ok": [[0]], "why": ["[[(a) laid:]] lay (= put down) – laid – laid. Birds lay eggs, so the past is laid. \"lay\" is the past of lie (= be lying down)."]}, "22": {"gap": "He often ___ ill.", "full": "He often felt ill.", "opts": [["felt", "feeled", "feels"]], "ok": [[0]], "why": ["[[(a) felt:]] Irregular verb: feel – felt – felt. The past is felt, not \"feeled\". Same form for all persons."]}, "23": {"gap": "I ___ what he ___.", "full": "I knew what he wanted.", "opts": [["knew", "knowed", "know"], ["wanted", "wont", "wants"]], "ok": [[0], [0]], "why": ["[[(a) knew:]] Irregular verb: know – knew – known. The past is knew, not \"knowed\". Same form for all persons.", "[[(b) wanted:]] Regular verb: want + -ed = wanted."]}, "24": {"gap": "I usually ___ him £5.", "full": "I usually paid him £5.", "opts": [["paid", "payed", "pay"]], "ok": [[0]], "why": ["[[(a) paid:]] pay – paid – paid. Not \"payed\": ay + -ed is spelt aid (pay – paid, lay – laid, say – said)."]}, "25": {"gap": "His dog always ___ me.", "full": "His dog always bit me.", "opts": [["bit", "bited", "bites"]], "ok": [[0]], "why": ["[[(a) bit:]] Irregular verb: bite – bit – bitten. The past is bit, not \"biteed\". Same form for all persons."]}, "26": {"gap": "It ___ odd.", "full": "It smelt odd.", "opts": [["smelt", "smelled", "smellt", "smells"]], "ok": [[0, 1]], "why": ["[[(a) smelt / smelled:]] smell – smelt / smelled: both forms are right (smelt is more British)."]}, "27": {"gap": "It ___ 30p.", "full": "It cost 30p.", "opts": [["cost", "costed", "costs"]], "ok": [[0]], "why": ["[[(a) cost:]] Irregular verb with one form: cost – cost – cost. The past looks like the present, but not with -s: he cost, not he costs."]}, "28": {"gap": "My back ___.", "full": "My back hurt.", "opts": [["hurt", "hurted", "hurts"]], "ok": [[0]], "why": ["[[(a) hurt:]] Irregular verb with one form: hurt – hurt – hurt. The past looks like the present, but not with -s: he hurt, not he hurts."]}, "29": {"gap": "I ___ down after lunch.", "full": "I lay down after lunch.", "opts": [["lay", "laid", "lie"]], "ok": [[0]], "why": ["[[(a) lay:]] lie (= be or put oneself lying down) – lay – lain. So: I lay down. \"laid\" is the past of lay (= put something down)."]}, "30": {"gap": "We ___ water.", "full": "We drank water.", "opts": [["drank", "drinked", "drink"]], "ok": [[0]], "why": ["[[(a) drank:]] Irregular verb: drink – drank – drunk. The past is drank, not \"drinked\". Same form for all persons."]}, "31": {"gap": "His roses ___ well.", "full": "His roses grew well.", "opts": [["grew", "growed", "grow"]], "ok": [[0]], "why": ["[[(a) grew:]] Irregular verb: grow – grew – grown. The past is grew, not \"growed\". Same form for all persons."]}, "32": {"gap": "He ___ every day.", "full": "He rode every day.", "opts": [["rode", "rided", "rides"]], "ok": [[0]], "why": ["[[(a) rode:]] Irregular verb: ride – rode – ridden. The past is rode, not \"rideed\". Same form for all persons."]}, "33": {"gap": "He often ___ off.", "full": "He often fell off.", "opts": [["fell", "falled", "falls"]], "ok": [[0]], "why": ["[[(a) fell:]] Irregular verb: fall – fell – fallen. The past is fell, not \"falled\". Same form for all persons."]}, "34": {"gap": "These dogs ___ whenever they ___.", "full": "These dogs fought whenever they met.", "opts": [["fought", "fighted", "fight"], ["met", "meeted", "meet"]], "ok": [[0], [0]], "why": ["[[(a) fought:]] Irregular verb: fight – fought – fought. The past is fought, not \"fighted\". Same form for all persons.", "[[(b) met:]] Irregular verb: meet – met – met. The past is met, not \"meeted\". Same form for all persons."]}, "35": {"gap": "He ___ up his prices every year.", "full": "He put up his prices every year.", "opts": [["put", "putted", "puts"]], "ok": [[0]], "why": ["[[(a) put:]] Irregular verb with one form: put – put – put. The past looks like the present, but not with -s: he put, not he puts."]}, "36": {"gap": "He ___ badly.", "full": "He slept badly.", "opts": [["slept", "sleeped", "sleeps"]], "ok": [[0]], "why": ["[[(a) slept:]] Irregular verb: sleep – slept – slept. The past is slept, not \"sleeped\". Same form for all persons."]}}, "da": {"1": {"gap": "Jeg ___ bussen på arbejde.", "full": "Jeg tog bussen på arbejde.", "opts": [["tog", "tagede", "tager"]], "ok": [[0]], "why": ["[[(a) tog:]] Strong verb: the vowel changes and there is no ending: tage – tog – taget. Not \"tagede\"."]}, "2": {"gap": "Jeg ___ hende om tirsdagen.", "full": "Jeg mødte hende om tirsdagen.", "opts": [["mødte", "mødtede", "møder"]], "ok": [[0]], "why": ["[[(a) mødte:]] Weak verb with -te: møde – mødte."]}, "3": {"gap": "Han ___ altid i sort.", "full": "Han gik altid i sort.", "opts": [["gik", "gåede", "går"]], "ok": [[0]], "why": ["[[(a) gik:]] Strong verb: the vowel changes and there is no ending: gå – gik – gået. Not \"gåde\"."]}, "4": {"gap": "Jeg ___ kager hver uge.", "full": "Jeg bagte kager hver uge.", "opts": [["bagte", "bog", "bager"]], "ok": [[0]], "why": ["[[(a) bagte:]] Weak verb with -te: bage – bagte."]}, "5": {"gap": "Hun ___ op kl. 6.30.", "full": "Hun stod op kl. 6.30.", "opts": [["stod", "stode", "står"]], "ok": [[0]], "why": ["[[(a) stod:]] Strong verb: the vowel changes and there is no ending: stå – stod – stået. Not \"ståde\"."]}, "6": {"gap": "Han ___ mig.", "full": "Han forstod mig.", "opts": [["forstod", "forstode", "forstår"]], "ok": [[0]], "why": ["[[(a) forstod:]] Strong verb: the vowel changes and there is no ending: forstå – forstod – forstået. Not \"forståde\"."]}, "7": {"gap": "Han ___ butikken kl. 18.00.", "full": "Han lukkede butikken kl. 18.00.", "opts": [["lukkede", "lukte", "lukker"]], "ok": [[0]], "why": ["[[(a) lukkede:]] Weak verb with -ede: lukke – lukkede."]}, "8": {"gap": "Hun ___ langsomt.", "full": "Hun talte langsomt.", "opts": [["talte", "tal", "taler"]], "ok": [[0]], "why": ["[[(a) talte:]] Weak verb with -te: tale – talte."]}, "9": {"gap": "Han ___ hjemmefra kl. 9.00.", "full": "Han gik hjemmefra kl. 9.00.", "opts": [["gik", "gåede", "går"]], "ok": [[0]], "why": ["[[(a) gik:]] Strong verb: the vowel changes and there is no ending: gå – gik – gået. Not \"gåde\"."]}, "10": {"gap": "Jeg ___ et kapitel hver aften.", "full": "Jeg læste et kapitel hver aften.", "opts": [["læste", "læsede", "læser"]], "ok": [[0]], "why": ["[[(a) læste:]] Weak verb with -te: læse – læste."]}, "11": {"gap": "Du ___ for meget.", "full": "Du spiste for meget.", "opts": [["spiste", "spis", "spiser"]], "ok": [[0]], "why": ["[[(a) spiste:]] Weak verb with -te: spise – spiste."]}, "12": {"gap": "Jeg ___ ham hver dag.", "full": "Jeg så ham hver dag.", "opts": [["så", "sede", "ser"]], "ok": [[0]], "why": ["[[(a) så:]] Strong verb: the vowel changes and there is no ending: se – så – set. Not \"sede\"."]}, "13": {"gap": "Tom ___ i koret.", "full": "Tom sang i koret.", "opts": [["sang", "syngede", "synger"]], "ok": [[0]], "why": ["[[(a) sang:]] Strong verb: the vowel changes and there is no ending: synge – sang – sunget. Not \"syngede\"."]}, "14": {"gap": "Han ___, når han ___ til skade.", "full": "Han græd, når han kom til skade.", "opts": [["græd", "grædte", "græder"], ["kom", "kommede", "kommer"]], "ok": [[0], [0]], "why": ["[[(a) græd:]] Strong verb: the vowel changes and there is no ending: græde – græd – grædt. Not \"grædede\".", "[[(b) kom:]] komme til skade (= be hurt): komme – kom – kommet. Repeated in the past: når (= whenever). Once: da."]}, "15": {"gap": "Hvem ___ svaret?", "full": "Hvem vidste svaret?", "opts": [["vidste", "videde", "ved"]], "ok": [[0]], "why": ["[[(a) vidste:]] Irregular verb: vide – vidste – vidst."]}, "16": {"gap": "Jeg ___, jeg ___ det.", "full": "Jeg troede, jeg vidste det.", "opts": [["troede", "trode", "tror"], ["vidste", "videde", "ved"]], "ok": [[0], [0]], "why": ["[[(a) troede:]] Weak verb with -ede: tro – troede.", "[[(b) vidste:]] Irregular verb: vide – vidste – vidst."]}, "17": {"gap": "Tæppet ___ op kl. 20.00.", "full": "Tæppet gik op kl. 20.00.", "opts": [["gik", "gåede", "går"]], "ok": [[0]], "why": ["[[(a) gik:]] Strong verb: the vowel changes and there is no ending: gå – gik – gået. Not \"gåde\"."]}, "18": {"gap": "Han ___ tur med hunden to gange om dagen.", "full": "Han gik tur med hunden to gange om dagen.", "opts": [["gik", "gåede", "går"]], "ok": [[0]], "why": ["[[(a) gik:]] Strong verb: the vowel changes and there is no ending: gå – gik – gået. Not \"gåde\"."]}, "19": {"gap": "Vi ___ dem her.", "full": "Vi købte dem her.", "opts": [["købte", "købede", "køber"]], "ok": [[0]], "why": ["[[(a) købte:]] Weak verb with -te: købe – købte."]}, "20": {"gap": "Jeg ___ hver nat.", "full": "Jeg drømte hver nat.", "opts": [["drømte", "drøm", "drømmer"]], "ok": [[0]], "why": ["[[(a) drømte:]] Weak verb with -te: drømme – drømte."]}, "21": {"gap": "Mejser ___ ofte æg i den redekasse.", "full": "Mejser lagde ofte æg i den redekasse.", "opts": [["lagde", "lå", "lægger"]], "ok": [[0]], "why": ["[[(a) lagde:]] lægge (= lay, put down) – lagde – lagt. Birds lay eggs: lagde. \"lå\" is the past of ligge (= lie), as in English lay / laid."]}, "22": {"gap": "Han ___ sig ofte syg.", "full": "Han følte sig ofte syg.", "opts": [["følte", "følede", "føler"]], "ok": [[0]], "why": ["[[(a) følte:]] Weak verb with -te: føle – følte."]}, "23": {"gap": "Jeg ___, hvad han ___.", "full": "Jeg vidste, hvad han ville.", "opts": [["vidste", "videde", "ved"], ["ville", "villede", "vil"]], "ok": [[0], [0]], "why": ["[[(a) vidste:]] Irregular verb: vide – vidste – vidst.", "[[(b) ville:]] Irregular verb: ville – ville – villet."]}, "24": {"gap": "Jeg ___ ham som regel 5 pund.", "full": "Jeg betalte ham som regel 5 pund.", "opts": [["betalte", "betalede", "betaler"]], "ok": [[0]], "why": ["[[(a) betalte:]] Weak verb with -te: betale – betalte."]}, "25": {"gap": "Hans hund ___ mig altid.", "full": "Hans hund bed mig altid.", "opts": [["bed", "bidte", "bider"]], "ok": [[0]], "why": ["[[(a) bed:]] Strong verb: the vowel changes and there is no ending: bide – bed – bidt. Not \"bidede\"."]}, "26": {"gap": "Det ___ mærkeligt.", "full": "Det lugtede mærkeligt.", "opts": [["lugtede", "lugte", "lugter"]], "ok": [[0]], "why": ["[[(a) lugtede:]] Weak verb with -ede: lugte – lugtede."]}, "27": {"gap": "Det ___ 30 pence.", "full": "Det kostede 30 pence.", "opts": [["kostede", "koste", "koster"]], "ok": [[0]], "why": ["[[(a) kostede:]] Weak verb with -ede: koste – kostede."]}, "28": {"gap": "Min ryg ___ ondt.", "full": "Min ryg gjorde ondt.", "opts": [["gjorde", "gørede", "gør"]], "ok": [[0]], "why": ["[[(a) gjorde:]] Irregular verb: gøre – gjorde – gjort."]}, "29": {"gap": "Jeg ___ mig efter frokost.", "full": "Jeg lagde mig efter frokost.", "opts": [["lagde", "lå", "lægger"]], "ok": [[0]], "why": ["[[(a) lagde:]] lægge sig (= lie down) – lagde sig. \"lå\" is the past of ligge (= be lying). English: I lay down."]}, "30": {"gap": "Vi ___ vand.", "full": "Vi drak vand.", "opts": [["drak", "drikkede", "drikker"]], "ok": [[0]], "why": ["[[(a) drak:]] Strong verb: the vowel changes and there is no ending: drikke – drak – drukket. Not \"drikkede\"."]}, "31": {"gap": "Hans roser ___ godt.", "full": "Hans roser voksede godt.", "opts": [["voksede", "voks", "vokser"]], "ok": [[0]], "why": ["[[(a) voksede:]] Weak verb with -ede: vokse – voksede."]}, "32": {"gap": "Han ___ hver dag.", "full": "Han red hver dag.", "opts": [["red", "ridede", "rider"]], "ok": [[0]], "why": ["[[(a) red:]] Strong verb: the vowel changes and there is no ending: ride – red – redet. Not \"ridede\"."]}, "33": {"gap": "Han ___ ofte af.", "full": "Han faldt ofte af.", "opts": [["faldt", "faldede", "falder"]], "ok": [[0]], "why": ["[[(a) faldt:]] Strong verb: the vowel changes and there is no ending: falde – faldt – faldet. Not \"faldede\"."]}, "34": {"gap": "De her hunde ___, hver gang de ___.", "full": "De her hunde sloges, hver gang de mødtes.", "opts": [["sloges", "slåede", "slås"], ["mødtes", "mødte", "mødes"]], "ok": [[0], [0]], "why": ["[[(a) sloges:]] s-verb (the s is part of the verb): slås – sloges – sloges. The s stays in the past.", "[[(b) mødtes:]] s-verb (the s is part of the verb): mødes – mødtes – mødtes. The s stays in the past."]}, "35": {"gap": "Han ___ sine priser op hvert år.", "full": "Han satte sine priser op hvert år.", "opts": [["satte", "sættede", "sætter"]], "ok": [[0]], "why": ["[[(a) satte:]] Irregular verb: sætte – satte – sat."]}, "36": {"gap": "Han ___ dårligt.", "full": "Han sov dårligt.", "opts": [["sov", "sovede", "sover"]], "ok": [[0]], "why": ["[[(a) sov:]] Strong verb: the vowel changes and there is no ending: sove – sov – sovet. Not \"sovede\"."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdef'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdef'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,4687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>must have, can't have, needn't have</title>
+<meta property="og:title" content="must have, can&#39;t have, needn&#39;t have">
+<meta property="og:description" content="Deductions about the past. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose the right form for each gap. Tap a sentence to select it. Tap again to see the translation. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="must have, can&#x27;t have, needn&#x27;t have" data-dk="må have, kan ikke have, behøvede ikke" data-gap="must have, can&#x27;t have, needn&#x27;t have">must have, can&#x27;t have, needn&#x27;t have</span></h1>
+  <div class="instrbox"><span class="s" data-da="must + perfect infinitive: affirmative deductions. can&#x27;t/couldn&#x27;t + perfect infinitive: negative deductions. needn&#x27;t + perfect infinitive: a past action which was unnecessary but was performed." data-dk="må have + kort tillægsform: sikker på, at det skete. kan ikke have + kort tillægsform: sikker på, at det ikke skete. behøvede ikke at: det skete, men var unødvendigt." data-gap="must + perfect infinitive: affirmative deductions. can&#x27;t/couldn&#x27;t + perfect infinitive: negative deductions. needn&#x27;t + perfect infinitive: a past action which was unnecessary but was performed.">must + perfektum infinitiv: bekræftende slutning. can&#x27;t/couldn&#x27;t + perfektum infinitiv: nægtende slutning. needn&#x27;t + perfektum infinitiv: en unødvendig handling, som blev udført.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="Did you hear me come in last night? - No, I ___ asleep." data-da="Did you hear me come in last night? - No, I must have been asleep.">Hørte du mig komme ind i nat? - Nej, jeg må være faldet i søvn.</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="I wonder who broke the wineglass; it ___ the cat for she was out all day." data-da="I wonder who broke the wineglass; it can&#x27;t have been the cat for she was out all day.">Gad vide, hvem der knuste vinglasset; det kan ikke have været katten, for hun var ude hele dagen.</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="You ___ him. (You helped him but he didn&#x27;t need help.)" data-da="You needn&#x27;t have helped him.">Du behøvede ikke at hjælpe ham.</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="I had my umbrella when I came out but I haven&#x27;t got it now. - You ___ it on the bus." data-da="I had my umbrella when I came out but I haven&#x27;t got it now. - You must have left it on the bus.">Jeg havde min paraply, da jeg gik ud, men jeg har den ikke nu. - Du må have glemt den i bussen.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="He ___ by this window because it is barred." data-da="He can&#x27;t have escaped by this window because it is barred.">Han kan ikke være flygtet ud ad dette vindue, for der er tremmer for det.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="I ___ £10. £5 would have been enough." data-da="I needn&#x27;t have given £10. £5 would have been enough.">Jeg behøvede ikke at give 10 pund. 5 pund ville have været nok.</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="I saw a rattlesnake near the river yesterday. - You ___ a rattlesnake. There aren&#x27;t any rattlesnakes in this country." data-da="I saw a rattlesnake near the river yesterday. - You can&#x27;t have seen a rattlesnake. There aren&#x27;t any rattlesnakes in this country.">Jeg så en klapperslange ved floden i går. - Du kan ikke have set en klapperslange. Der er ingen klapperslanger i dette land.</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="He is back already. - He ___ very early." data-da="He is back already. - He must have started very early.">Han er allerede tilbage. - Han må være taget af sted meget tidligt.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="He returned home with a tiger cub. - His wife ___ very pleased about that." data-da="He returned home with a tiger cub. - His wife can&#x27;t have been very pleased about that.">Han kom hjem med en tigerunge. - Hans kone kan ikke have været særlig glad for det.</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="I bought two bottles of milk. - You ___ milk; we have heaps in the house." data-da="I bought two bottles of milk. - You needn&#x27;t have bought milk; we have heaps in the house.">Jeg købte to flasker mælk. - Du behøvede ikke at købe mælk; vi har masser i huset.</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="I phoned you at nine this morning but got no answer. - I&#x27;m sorry. I ___ in the garden." data-da="I phoned you at nine this morning but got no answer. - I&#x27;m sorry. I must have been in the garden.">Jeg ringede til dig klokken ni i morges, men fik intet svar. - Undskyld. Jeg må have været i haven.</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="I left my bicycle here and now it&#x27;s gone. - Someone ___ it." data-da="I left my bicycle here and now it&#x27;s gone. - Someone must have borrowed it.">Jeg stillede min cykel her, og nu er den væk. - Nogen må have lånt den.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="When she woke up her watch had vanished. - Someone ___ it while she slept." data-da="When she woke up her watch had vanished. - Someone must have stolen it while she slept.">Da hun vågnede, var hendes ur forsvundet. - Nogen må have stjålet det, mens hun sov.</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="I&#x27;ve opened another bottle. - You ___ that. We&#x27;ve only just started this one." data-da="I&#x27;ve opened another bottle. - You needn&#x27;t have done that. We&#x27;ve only just started this one.">Jeg har åbnet en flaske til. - Du behøvede ikke at gøre det. Vi er lige begyndt på den her.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="The machine said, &#x27;You weigh 65 kilos,&#x27; and I said, &#x27;Thank you.&#x27; - You ___ anything." data-da="The machine said, &#x27;You weigh 65 kilos,&#x27; and I said, &#x27;Thank you.&#x27; - You needn&#x27;t have said anything.">Maskinen sagde: &quot;Du vejer 65 kilo,&quot; og jeg sagde: &quot;Tak.&quot; - Du behøvede ikke at sige noget.</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="I told him to turn left and he immediately turned right! - He ___ you." data-da="I told him to turn left and he immediately turned right! - He can&#x27;t have understood you.">Jeg sagde, at han skulle dreje til venstre, og han drejede straks til højre! - Han kan ikke have forstået dig.</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="Perhaps he swam across. - No, he ___ that; he can&#x27;t swim." data-da="Perhaps he swam across. - No, he can&#x27;t have done that; he can&#x27;t swim.">Måske svømmede han over. - Nej, han kan ikke have gjort det; han kan ikke svømme.</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="Do you remember reading about it in the newspapers? - No, I ___ abroad at the time." data-da="Do you remember reading about it in the newspapers? - No, I must have been abroad at the time.">Kan du huske, at du læste om det i aviserne? - Nej, jeg må have været i udlandet på det tidspunkt.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="He ___ from here to London in two hours. It isn&#x27;t possible." data-da="He can&#x27;t have walked from here to London in two hours. It isn&#x27;t possible.">Han kan ikke være gået herfra til London på to timer. Det er ikke muligt.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="He was very sick last night. - The meat we had for supper ___ good." data-da="He was very sick last night. - The meat we had for supper can&#x27;t have been good.">Han kastede meget op i nat. - Det kød, vi fik til aftensmad, kan ikke have været godt.</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="There was a dock strike and the liner couldn&#x27;t leave port. - The passengers ___ furious." data-da="There was a dock strike and the liner couldn&#x27;t leave port. - The passengers must have been furious.">Der var havnestrejke, og linjeskibet kunne ikke forlade havnen. - Passagererne må have været rasende.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="We went to a restaurant and had a very good dinner for £3. - You ___ a very good dinner if you only paid £3." data-da="We went to a restaurant and had a very good dinner for £3. - You can&#x27;t have had a very good dinner if you only paid £3.">Vi gik på restaurant og fik en meget god middag for 3 pund. - I kan ikke have fået en meget god middag, hvis I kun betalte 3 pund.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="I have just watered the roses. - You ___ them. Look, it&#x27;s raining now!" data-da="I have just watered the roses. - You needn&#x27;t have watered them. Look, it&#x27;s raining now!">Jeg har lige vandet roserne. - Du behøvede ikke at vande dem. Se, nu regner det!</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="That carpet was made entirely by hand. - It ___ a long time." data-da="That carpet was made entirely by hand. - It must have taken a long time.">Det tæppe er lavet helt i hånden. - Det må have taget lang tid.</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="The door was open. - It ___ open. I had locked it myself and the key was in my pocket." data-da="The door was open. - It can&#x27;t have been open. I had locked it myself and the key was in my pocket.">Døren var åben. - Den kan ikke have været åben. Jeg havde selv låst den, og nøglen var i min lomme.</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="He said that he watered the plants every day. - He ___ them. If he had they wouldn&#x27;t have died." data-da="He said that he watered the plants every day. - He can&#x27;t have watered them. If he had they wouldn&#x27;t have died.">Han sagde, at han vandede planterne hver dag. - Han kan ikke have vandet dem. Hvis han havde, var de ikke døde.</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="He came out of the water with little red spots all over his back. - He ___ stung by a jelly-fish." data-da="He came out of the water with little red spots all over his back. - He must have been stung by a jelly-fish.">Han kom op af vandet med små røde pletter over hele ryggen. - Han må være blevet brændt af en vandmand.</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="We&#x27;ve sent for a doctor. - You ___ for him. I am perfectly well." data-da="We&#x27;ve sent for a doctor. - You needn&#x27;t have sent for him. I am perfectly well.">Vi har sendt bud efter en læge. - I behøvede ikke at sende bud efter ham. Jeg har det helt fint.</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="I&#x27;ve made two copies. - You ___ two. One would have been enough." data-da="I&#x27;ve made two copies. - You needn&#x27;t have made two. One would have been enough.">Jeg har lavet to kopier. - Du behøvede ikke at lave to. Én ville have været nok.</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="There was a terrible crash at 3 a.m. - That ___ Tom coming in from his party." data-da="There was a terrible crash at 3 a.m. - That must have been Tom coming in from his party.">Der var et frygteligt brag klokken tre om natten. - Det må have været Tom, der kom hjem fra sin fest.</span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="I had to get down the mountain in a thick fog. - That ___ very difficult." data-da="I had to get down the mountain in a thick fog. - That must have been very difficult.">Jeg måtte komme ned ad bjerget i tæt tåge. - Det må have været meget svært.</span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="I saw Ann in the library yesterday. - You ___ her; she is still abroad." data-da="I saw Ann in the library yesterday. - You can&#x27;t have seen her; she is still abroad.">Jeg så Ann på biblioteket i går. - Du kan ikke have set hende; hun er stadig i udlandet.</span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="How did he get out of the house? He ___ down the stairs for they were blazing." data-da="How did he get out of the house? He can&#x27;t have come down the stairs for they were blazing.">Hvordan kom han ud af huset? Han kan ikke være kommet ned ad trappen, for den stod i flammer.</span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="You ___ him your map. He has one of his own." data-da="You needn&#x27;t have lent him your map. He has one of his own.">Du behøvede ikke at låne ham dit kort. Han har sit eget.</span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="I spoke in English, very slowly. - You ___ slowly. He speaks English very fluently." data-da="I spoke in English, very slowly. - You needn&#x27;t have spoken slowly. He speaks English very fluently.">Jeg talte engelsk, meget langsomt. - Du behøvede ikke at tale langsomt. Han taler meget flydende engelsk.</span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="He was found unconscious at the foot of the cliff. He ___ 200 metres." data-da="He was found unconscious at the foot of the cliff. He must have fallen 200 metres.">Han blev fundet bevidstløs ved foden af klippen. Han må være faldet 200 meter.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1:]] Did you hear me come in last night? - No, I must have been asleep — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Did you hear me come in last night? - No, I must have been asleep — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Did you hear me come in last night? - No, I must have been asleep — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Did you hear me come in last night? - No, I must have been asleep"
+  ],
+  "pos": [
+   [
+    "Did",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "hear",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "come",
+    "verb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "last",
+    "adjective"
+   ],
+   [
+    "night",
+    "noun"
+   ],
+   [
+    "No",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "asleep",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] must have been"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1:]] I wonder who broke the wineglass; it can't have been the cat for she was out all day — [[subjunctive (unverified: a deduction), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I wonder who broke the wineglass; it can't have been the cat for she was out all day — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I wonder who broke the wineglass; it can't have been the cat for she was out all day — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I wonder who broke the wineglass; it can't have been the cat for she was out all day"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "wonder",
+    "noun"
+   ],
+   [
+    "who",
+    "pronoun"
+   ],
+   [
+    "broke",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "wineglass",
+    "noun"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "cat",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "out",
+    "adverb"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "day",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] can't have been"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1:]] You needn't have helped him — [[indicative (the action happened), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You needn't have helped him — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You needn't have helped him — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You needn't have helped him"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "helped",
+    "participle"
+   ],
+   [
+    "him",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] needn't have helped"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1:]] I had my umbrella when I came out but I haven't got it now. - You must have left it on the bus — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I had my umbrella when I came out but I haven't got it now. - You must have left it on the bus — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I had my umbrella when I came out but I haven't got it now. - You must have left it on the bus — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I had my umbrella when I came out but I haven't got it now. - You must have left it on the bus"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "umbrella",
+    "noun"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "came",
+    "verb"
+   ],
+   [
+    "out",
+    "adverb"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "got",
+    "participle"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "now",
+    "adverb"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "left",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "bus",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] must have left"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1:]] He can't have escaped by this window because it is barred — [[subjunctive (unverified: a deduction), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He can't have escaped by this window because it is barred — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He can't have escaped by this window because it is barred — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He can't have escaped by this window because it is barred"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "escaped",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "this",
+    "pronoun"
+   ],
+   [
+    "window",
+    "noun"
+   ],
+   [
+    "because",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "barred",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] can't have escaped"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1:]] I needn't have given £10. £5 would have been enough — [[indicative (the action happened), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I needn't have given £10. £5 would have been enough — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I needn't have given £10. £5 would have been enough — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I needn't have given £10. £5 would have been enough"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "given",
+    "noun"
+   ],
+   [
+    "10",
+    "adjective (numerical)"
+   ],
+   [
+    "5",
+    "adjective (numerical)"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "enough",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] needn't have given"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1:]] I saw a rattlesnake near the river yesterday. - You can't have seen a rattlesnake. There aren't any rattlesnakes in this country — [[subjunctive (unverified: a deduction), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I saw a rattlesnake near the river yesterday. - You can't have seen a rattlesnake. There aren't any rattlesnakes in this country — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I saw a rattlesnake near the river yesterday. - You can't have seen a rattlesnake. There aren't any rattlesnakes in this country — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I saw a rattlesnake near the river yesterday. - You can't have seen a rattlesnake. There aren't any rattlesnakes in this country"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "saw",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "rattlesnake",
+    "noun"
+   ],
+   [
+    "near",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "river",
+    "noun"
+   ],
+   [
+    "yesterday",
+    "adverb"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "seen",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "rattlesnake",
+    "noun"
+   ],
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "rattlesnakes",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "this",
+    "pronoun"
+   ],
+   [
+    "country",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] can't have seen"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1:]] He is back already. - He must have started very early — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He is back already. - He must have started very early — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He is back already. - He must have started very early — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He is back already. - He must have started very early"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "back",
+    "noun"
+   ],
+   [
+    "already",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "started",
+    "participle"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "early",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] must have started"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1:]] He returned home with a tiger cub. - His wife can't have been very pleased about that — [[subjunctive (unverified: a deduction), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He returned home with a tiger cub. - His wife can't have been very pleased about that — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He returned home with a tiger cub. - His wife can't have been very pleased about that — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He returned home with a tiger cub. - His wife can't have been very pleased about that"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "returned",
+    "verb"
+   ],
+   [
+    "home",
+    "noun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "tiger",
+    "noun"
+   ],
+   [
+    "cub",
+    "noun"
+   ],
+   [
+    "His",
+    "pronoun"
+   ],
+   [
+    "wife",
+    "noun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "pleased",
+    "participle"
+   ],
+   [
+    "about",
+    "preposition"
+   ],
+   [
+    "that",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] can't have been"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1:]] I bought two bottles of milk. - You needn't have bought milk; we have heaps in the house — [[indicative (the action happened), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I bought two bottles of milk. - You needn't have bought milk; we have heaps in the house — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I bought two bottles of milk. - You needn't have bought milk; we have heaps in the house — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I bought two bottles of milk. - You needn't have bought milk; we have heaps in the house"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "bought",
+    "noun"
+   ],
+   [
+    "two",
+    "adjective (numerical)"
+   ],
+   [
+    "bottles",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "milk",
+    "noun"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "bought",
+    "noun"
+   ],
+   [
+    "milk",
+    "noun"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "heaps",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "house",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] needn't have bought"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1:]] I phoned you at nine this morning but got no answer. - I'm sorry. I must have been in the garden — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I phoned you at nine this morning but got no answer. - I'm sorry. I must have been in the garden — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I phoned you at nine this morning but got no answer. - I'm sorry. I must have been in the garden — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I phoned you at nine this morning but got no answer. - I'm sorry. I must have been in the garden"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "phoned",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "nine",
+    "adjective (numerical)"
+   ],
+   [
+    "this",
+    "pronoun"
+   ],
+   [
+    "morning",
+    "noun"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "got",
+    "participle"
+   ],
+   [
+    "no",
+    "adverb"
+   ],
+   [
+    "answer",
+    "noun"
+   ],
+   [
+    "I'm",
+    "pronoun"
+   ],
+   [
+    "sorry",
+    "adjective"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "garden",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] must have been"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1:]] I left my bicycle here and now it's gone. - Someone must have borrowed it — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I left my bicycle here and now it's gone. - Someone must have borrowed it — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I left my bicycle here and now it's gone. - Someone must have borrowed it — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I left my bicycle here and now it's gone. - Someone must have borrowed it"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "left",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "bicycle",
+    "noun"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "now",
+    "adverb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "gone",
+    "noun"
+   ],
+   [
+    "Someone",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "borrowed",
+    "participle"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] must have borrowed"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1:]] When she woke up her watch had vanished. - Someone must have stolen it while she slept — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] When she woke up her watch had vanished. - Someone must have stolen it while she slept — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] When she woke up her watch had vanished. - Someone must have stolen it while she slept — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] When she woke up her watch had vanished. - Someone must have stolen it while she slept"
+  ],
+  "pos": [
+   [
+    "When",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "woke",
+    "noun"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "watch",
+    "noun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "vanished",
+    "participle"
+   ],
+   [
+    "Someone",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "stolen",
+    "noun"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "while",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "slept",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] must have stolen"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1:]] I've opened another bottle. - You needn't have done that. We've only just started this one — [[indicative (the action happened), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I've opened another bottle. - You needn't have done that. We've only just started this one — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I've opened another bottle. - You needn't have done that. We've only just started this one — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I've opened another bottle. - You needn't have done that. We've only just started this one"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "opened",
+    "participle"
+   ],
+   [
+    "another",
+    "pronoun"
+   ],
+   [
+    "bottle",
+    "noun"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "done",
+    "noun"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "only",
+    "adverb"
+   ],
+   [
+    "just",
+    "adverb"
+   ],
+   [
+    "started",
+    "participle"
+   ],
+   [
+    "this",
+    "pronoun"
+   ],
+   [
+    "one",
+    "adjective (numerical)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] needn't have done"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1:]] The machine said, 'You weigh 65 kilos,' and I said, 'Thank you.' - You needn't have said anything — [[indicative (the action happened), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The machine said, 'You weigh 65 kilos,' and I said, 'Thank you.' - You needn't have said anything — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The machine said, 'You weigh 65 kilos,' and I said, 'Thank you.' - You needn't have said anything — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The machine said, 'You weigh 65 kilos,' and I said, 'Thank you.' - You needn't have said anything"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "machine",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "weigh",
+    "noun"
+   ],
+   [
+    "65",
+    "adjective (numerical)"
+   ],
+   [
+    "kilos",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "Thank",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "anything",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] needn't have said"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1:]] I told him to turn left and he immediately turned right! - He can't have understood you — [[subjunctive (unverified: a deduction), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I told him to turn left and he immediately turned right! - He can't have understood you — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I told him to turn left and he immediately turned right! - He can't have understood you — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I told him to turn left and he immediately turned right! - He can't have understood you"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "turn",
+    "noun"
+   ],
+   [
+    "left",
+    "verb"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "immediately",
+    "noun"
+   ],
+   [
+    "turned",
+    "verb"
+   ],
+   [
+    "right",
+    "adjective"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "understood",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] can't have understood"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1:]] Perhaps he swam across. - No, he can't have done that; he can't swim — [[subjunctive (unverified: a deduction), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Perhaps he swam across. - No, he can't have done that; he can't swim — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Perhaps he swam across. - No, he can't have done that; he can't swim — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Perhaps he swam across. - No, he can't have done that; he can't swim"
+  ],
+  "pos": [
+   [
+    "Perhaps",
+    "noun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "swam",
+    "noun"
+   ],
+   [
+    "across",
+    "noun"
+   ],
+   [
+    "No",
+    "adverb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "done",
+    "noun"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "swim",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] can't have done"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1:]] Do you remember reading about it in the newspapers? - No, I must have been abroad at the time — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Do you remember reading about it in the newspapers? - No, I must have been abroad at the time — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Do you remember reading about it in the newspapers? - No, I must have been abroad at the time — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Do you remember reading about it in the newspapers? - No, I must have been abroad at the time"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "remember",
+    "noun (infinitive)"
+   ],
+   [
+    "reading",
+    "participle"
+   ],
+   [
+    "about",
+    "preposition"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "newspapers",
+    "noun"
+   ],
+   [
+    "No",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "abroad",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "time",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] must have been"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1:]] He can't have walked from here to London in two hours. It isn't possible — [[subjunctive (unverified: a deduction), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He can't have walked from here to London in two hours. It isn't possible — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He can't have walked from here to London in two hours. It isn't possible — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He can't have walked from here to London in two hours. It isn't possible"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "walked",
+    "participle"
+   ],
+   [
+    "from",
+    "preposition"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "London",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "two",
+    "adjective (numerical)"
+   ],
+   [
+    "hours",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "possible",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] can't have walked"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1:]] He was very sick last night. - The meat we had for supper can't have been good — [[subjunctive (unverified: a deduction), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He was very sick last night. - The meat we had for supper can't have been good — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He was very sick last night. - The meat we had for supper can't have been good — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He was very sick last night. - The meat we had for supper can't have been good"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "sick",
+    "adjective"
+   ],
+   [
+    "last",
+    "adjective"
+   ],
+   [
+    "night",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "meat",
+    "noun"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "supper",
+    "noun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "good",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] can't have been"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1:]] There was a dock strike and the liner couldn't leave port. - The passengers must have been furious — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There was a dock strike and the liner couldn't leave port. - The passengers must have been furious — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There was a dock strike and the liner couldn't leave port. - The passengers must have been furious — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There was a dock strike and the liner couldn't leave port. - The passengers must have been furious"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "dock",
+    "noun"
+   ],
+   [
+    "strike",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "liner",
+    "noun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "leave",
+    "noun (infinitive)"
+   ],
+   [
+    "port",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "passengers",
+    "noun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "furious",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] must have been"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1:]] We went to a restaurant and had a very good dinner for £3. - You can't have had a very good dinner if you only paid £3 — [[subjunctive (unverified: a deduction), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We went to a restaurant and had a very good dinner for £3. - You can't have had a very good dinner if you only paid £3 — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We went to a restaurant and had a very good dinner for £3. - You can't have had a very good dinner if you only paid £3 — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We went to a restaurant and had a very good dinner for £3. - You can't have had a very good dinner if you only paid £3"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "went",
+    "verb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "restaurant",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "good",
+    "adjective"
+   ],
+   [
+    "dinner",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "3",
+    "adjective (numerical)"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "good",
+    "adjective"
+   ],
+   [
+    "dinner",
+    "noun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "only",
+    "adverb"
+   ],
+   [
+    "paid",
+    "noun"
+   ],
+   [
+    "3",
+    "adjective (numerical)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] can't have had"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1:]] I have just watered the roses. - You needn't have watered them. Look, it's raining now — [[indicative (the action happened), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I have just watered the roses. - You needn't have watered them. Look, it's raining now — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I have just watered the roses. - You needn't have watered them. Look, it's raining now — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I have just watered the roses. - You needn't have watered them. Look, it's raining now"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "just",
+    "adverb"
+   ],
+   [
+    "watered",
+    "participle"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "roses",
+    "noun"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "watered",
+    "participle"
+   ],
+   [
+    "them",
+    "pronoun"
+   ],
+   [
+    "Look",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "'s",
+    "verb"
+   ],
+   [
+    "raining",
+    "participle"
+   ],
+   [
+    "now",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] needn't have watered"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1:]] That carpet was made entirely by hand. - It must have taken a long time — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] That carpet was made entirely by hand. - It must have taken a long time — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] That carpet was made entirely by hand. - It must have taken a long time — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] That carpet was made entirely by hand. - It must have taken a long time"
+  ],
+  "pos": [
+   [
+    "That",
+    "pronoun"
+   ],
+   [
+    "carpet",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "made",
+    "noun"
+   ],
+   [
+    "entirely",
+    "noun"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "hand",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "taken",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "long",
+    "adjective"
+   ],
+   [
+    "time",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] must have taken"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1:]] The door was open. - It can't have been open. I had locked it myself and the key was in my pocket — [[subjunctive (unverified: a deduction), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] The door was open. - It can't have been open. I had locked it myself and the key was in my pocket — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] The door was open. - It can't have been open. I had locked it myself and the key was in my pocket — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] The door was open. - It can't have been open. I had locked it myself and the key was in my pocket"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "door",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "open",
+    "adjective"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "open",
+    "adjective"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "locked",
+    "participle"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "myself",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "key",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "pocket",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] can't have been"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1:]] He said that he watered the plants every day. - He can't have watered them. If he had they wouldn't have died — [[subjunctive (unverified: a deduction), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He said that he watered the plants every day. - He can't have watered them. If he had they wouldn't have died — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He said that he watered the plants every day. - He can't have watered them. If he had they wouldn't have died — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He said that he watered the plants every day. - He can't have watered them. If he had they wouldn't have died"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "watered",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "plants",
+    "noun"
+   ],
+   [
+    "every",
+    "determiner"
+   ],
+   [
+    "day",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "watered",
+    "participle"
+   ],
+   [
+    "them",
+    "pronoun"
+   ],
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "died",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] can't have watered"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1:]] He came out of the water with little red spots all over his back. - He must have been stung by a jelly-fish — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He came out of the water with little red spots all over his back. - He must have been stung by a jelly-fish — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He came out of the water with little red spots all over his back. - He must have been stung by a jelly-fish — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He came out of the water with little red spots all over his back. - He must have been stung by a jelly-fish"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "came",
+    "verb"
+   ],
+   [
+    "out",
+    "adverb"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "water",
+    "noun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "little",
+    "adjective"
+   ],
+   [
+    "red",
+    "participle"
+   ],
+   [
+    "spots",
+    "noun"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "over",
+    "adverb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "back",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "stung",
+    "noun"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "jelly-fish",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] must have been"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1:]] We've sent for a doctor. - You needn't have sent for him. I am perfectly well — [[indicative (the action happened), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We've sent for a doctor. - You needn't have sent for him. I am perfectly well — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We've sent for a doctor. - You needn't have sent for him. I am perfectly well — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We've sent for a doctor. - You needn't have sent for him. I am perfectly well"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "sent",
+    "participle"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "doctor",
+    "noun"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "sent",
+    "participle"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "perfectly",
+    "noun"
+   ],
+   [
+    "well",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] needn't have sent"
+  ]
+ },
+ "29": {
+  "mood": [
+   "[[Clause 1:]] I've made two copies. - You needn't have made two. One would have been enough — [[indicative (the action happened), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I've made two copies. - You needn't have made two. One would have been enough — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I've made two copies. - You needn't have made two. One would have been enough — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I've made two copies. - You needn't have made two. One would have been enough"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "made",
+    "noun"
+   ],
+   [
+    "two",
+    "adjective (numerical)"
+   ],
+   [
+    "copies",
+    "noun"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "made",
+    "participle"
+   ],
+   [
+    "two",
+    "adjective (numerical)"
+   ],
+   [
+    "One",
+    "adjective (numerical)"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "enough",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] needn't have made"
+  ]
+ },
+ "30": {
+  "mood": [
+   "[[Clause 1:]] There was a terrible crash at 3 a.m. - That must have been Tom coming in from his party — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There was a terrible crash at 3 a.m. - That must have been Tom coming in from his party — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There was a terrible crash at 3 a.m. - That must have been Tom coming in from his party — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There was a terrible crash at 3 a.m. - That must have been Tom coming in from his party"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "terrible",
+    "noun"
+   ],
+   [
+    "crash",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "3",
+    "adjective (numerical)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "m",
+    "noun"
+   ],
+   [
+    "That",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "coming",
+    "participle"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "from",
+    "preposition"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "party",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] must have been"
+  ]
+ },
+ "31": {
+  "mood": [
+   "[[Clause 1:]] I had to get down the mountain in a thick fog. - That must have been very difficult — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I had to get down the mountain in a thick fog. - That must have been very difficult — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I had to get down the mountain in a thick fog. - That must have been very difficult — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I had to get down the mountain in a thick fog. - That must have been very difficult"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "down",
+    "adverb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "mountain",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "thick",
+    "adjective"
+   ],
+   [
+    "fog",
+    "noun"
+   ],
+   [
+    "That",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "difficult",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] must have been"
+  ]
+ },
+ "32": {
+  "mood": [
+   "[[Clause 1:]] I saw Ann in the library yesterday. - You can't have seen her; she is still abroad — [[subjunctive (unverified: a deduction), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I saw Ann in the library yesterday. - You can't have seen her; she is still abroad — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I saw Ann in the library yesterday. - You can't have seen her; she is still abroad — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I saw Ann in the library yesterday. - You can't have seen her; she is still abroad"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "saw",
+    "verb"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "library",
+    "noun"
+   ],
+   [
+    "yesterday",
+    "adverb"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "seen",
+    "participle"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "still",
+    "noun"
+   ],
+   [
+    "abroad",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] can't have seen"
+  ]
+ },
+ "33": {
+  "mood": [
+   "[[Clause 1:]] How did he get out of the house? He can't have come down the stairs for they were blazing — [[subjunctive (unverified: a deduction), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] How did he get out of the house? He can't have come down the stairs for they were blazing — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] How did he get out of the house? He can't have come down the stairs for they were blazing — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] How did he get out of the house? He can't have come down the stairs for they were blazing"
+  ],
+  "pos": [
+   [
+    "How",
+    "adverb"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "out",
+    "adverb"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "house",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "come",
+    "verb"
+   ],
+   [
+    "down",
+    "adverb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "stairs",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "blazing",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] can't have come"
+  ]
+ },
+ "34": {
+  "mood": [
+   "[[Clause 1:]] You needn't have lent him your map. He has one of his own — [[indicative (the action happened), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] You needn't have lent him your map. He has one of his own — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] You needn't have lent him your map. He has one of his own — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] You needn't have lent him your map. He has one of his own"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "lent",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "map",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "one",
+    "adjective (numerical)"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "own",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] needn't have lent"
+  ]
+ },
+ "35": {
+  "mood": [
+   "[[Clause 1:]] I spoke in English, very slowly. - You needn't have spoken slowly. He speaks English very fluently — [[indicative (the action happened), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I spoke in English, very slowly. - You needn't have spoken slowly. He speaks English very fluently — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I spoke in English, very slowly. - You needn't have spoken slowly. He speaks English very fluently — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I spoke in English, very slowly. - You needn't have spoken slowly. He speaks English very fluently"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "spoke",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "English",
+    "noun"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "slowly",
+    "noun"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "spoken",
+    "noun"
+   ],
+   [
+    "slowly",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "speaks",
+    "noun"
+   ],
+   [
+    "English",
+    "noun"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "fluently",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] needn't have spoken"
+  ]
+ },
+ "36": {
+  "mood": [
+   "[[Clause 1:]] He was found unconscious at the foot of the cliff. He must have fallen 200 metres — [[subjunctive (unverified: a deduction)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He was found unconscious at the foot of the cliff. He must have fallen 200 metres — [[active (the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He was found unconscious at the foot of the cliff. He must have fallen 200 metres — [[retrospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He was found unconscious at the foot of the cliff. He must have fallen 200 metres"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "found",
+    "verb"
+   ],
+   [
+    "unconscious",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "foot",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "cliff",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "fallen",
+    "participle"
+   ],
+   [
+    "200",
+    "adjective (numerical)"
+   ],
+   [
+    "metres",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Construction:]] must have fallen"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "hear",
+   "høre"
+  ],
+  [
+   "come in",
+   "komme ind"
+  ],
+  [
+   "last night",
+   "i nat"
+  ],
+  [
+   "asleep",
+   "i søvn, sovende"
+  ]
+ ],
+ "2": [
+  [
+   "I wonder",
+   "gad vide"
+  ],
+  [
+   "break",
+   "knuse"
+  ],
+  [
+   "wineglass",
+   "vinglas"
+  ],
+  [
+   "cat",
+   "kat"
+  ],
+  [
+   "out",
+   "ude"
+  ],
+  [
+   "all day",
+   "hele dagen"
+  ]
+ ],
+ "3": [
+  [
+   "help",
+   "hjælpe"
+  ],
+  [
+   "need",
+   "have brug for"
+  ]
+ ],
+ "4": [
+  [
+   "umbrella",
+   "paraply"
+  ],
+  [
+   "come out",
+   "gå ud"
+  ],
+  [
+   "leave",
+   "glemme, efterlade"
+  ],
+  [
+   "bus",
+   "bus"
+  ]
+ ],
+ "5": [
+  [
+   "escape",
+   "flygte, slippe ud"
+  ],
+  [
+   "window",
+   "vindue"
+  ],
+  [
+   "barred",
+   "med tremmer for"
+  ]
+ ],
+ "6": [
+  [
+   "give",
+   "give"
+  ],
+  [
+   "enough",
+   "nok"
+  ]
+ ],
+ "7": [
+  [
+   "rattlesnake",
+   "klapperslange"
+  ],
+  [
+   "near",
+   "ved, nær"
+  ],
+  [
+   "river",
+   "flod"
+  ],
+  [
+   "yesterday",
+   "i går"
+  ],
+  [
+   "country",
+   "land"
+  ]
+ ],
+ "8": [
+  [
+   "back",
+   "tilbage"
+  ],
+  [
+   "already",
+   "allerede"
+  ],
+  [
+   "start",
+   "tage af sted"
+  ],
+  [
+   "early",
+   "tidligt"
+  ]
+ ],
+ "9": [
+  [
+   "return home",
+   "komme hjem"
+  ],
+  [
+   "tiger cub",
+   "tigerunge"
+  ],
+  [
+   "wife",
+   "kone"
+  ],
+  [
+   "pleased about",
+   "glad for"
+  ]
+ ],
+ "10": [
+  [
+   "buy",
+   "købe"
+  ],
+  [
+   "bottle",
+   "flaske"
+  ],
+  [
+   "milk",
+   "mælk"
+  ],
+  [
+   "heaps",
+   "masser"
+  ]
+ ],
+ "11": [
+  [
+   "phone",
+   "ringe til"
+  ],
+  [
+   "this morning",
+   "i morges"
+  ],
+  [
+   "answer",
+   "svar"
+  ],
+  [
+   "I'm sorry",
+   "undskyld"
+  ],
+  [
+   "garden",
+   "have"
+  ]
+ ],
+ "12": [
+  [
+   "leave",
+   "stille, efterlade"
+  ],
+  [
+   "bicycle",
+   "cykel"
+  ],
+  [
+   "gone",
+   "væk"
+  ],
+  [
+   "someone",
+   "nogen"
+  ],
+  [
+   "borrow",
+   "låne"
+  ]
+ ],
+ "13": [
+  [
+   "wake up",
+   "vågne"
+  ],
+  [
+   "watch",
+   "ur"
+  ],
+  [
+   "vanish",
+   "forsvinde"
+  ],
+  [
+   "steal",
+   "stjæle"
+  ],
+  [
+   "while",
+   "mens"
+  ],
+  [
+   "sleep",
+   "sove"
+  ]
+ ],
+ "14": [
+  [
+   "open",
+   "åbne"
+  ],
+  [
+   "another",
+   "en ... til"
+  ],
+  [
+   "bottle",
+   "flaske"
+  ],
+  [
+   "only just",
+   "lige"
+  ],
+  [
+   "start",
+   "begynde på"
+  ]
+ ],
+ "15": [
+  [
+   "machine",
+   "maskine"
+  ],
+  [
+   "weigh",
+   "veje"
+  ],
+  [
+   "say",
+   "sige"
+  ],
+  [
+   "thank you",
+   "tak"
+  ],
+  [
+   "anything",
+   "noget"
+  ]
+ ],
+ "16": [
+  [
+   "tell",
+   "sige til"
+  ],
+  [
+   "turn left",
+   "dreje til venstre"
+  ],
+  [
+   "immediately",
+   "straks"
+  ],
+  [
+   "turn right",
+   "dreje til højre"
+  ],
+  [
+   "understand",
+   "forstå"
+  ]
+ ],
+ "17": [
+  [
+   "perhaps",
+   "måske"
+  ],
+  [
+   "swim across",
+   "svømme over"
+  ],
+  [
+   "do",
+   "gøre"
+  ],
+  [
+   "swim",
+   "svømme"
+  ]
+ ],
+ "18": [
+  [
+   "remember",
+   "huske"
+  ],
+  [
+   "read about",
+   "læse om"
+  ],
+  [
+   "newspaper",
+   "avis"
+  ],
+  [
+   "abroad",
+   "i udlandet"
+  ],
+  [
+   "at the time",
+   "på det tidspunkt"
+  ]
+ ],
+ "19": [
+  [
+   "walk",
+   "gå"
+  ],
+  [
+   "from here",
+   "herfra"
+  ],
+  [
+   "in two hours",
+   "på to timer"
+  ],
+  [
+   "possible",
+   "muligt"
+  ]
+ ],
+ "20": [
+  [
+   "be sick",
+   "kaste op"
+  ],
+  [
+   "last night",
+   "i nat"
+  ],
+  [
+   "meat",
+   "kød"
+  ],
+  [
+   "supper",
+   "aftensmad"
+  ],
+  [
+   "good",
+   "god"
+  ]
+ ],
+ "21": [
+  [
+   "dock strike",
+   "havnestrejke"
+  ],
+  [
+   "liner",
+   "linjeskib"
+  ],
+  [
+   "leave port",
+   "forlade havnen"
+  ],
+  [
+   "passenger",
+   "passager"
+  ],
+  [
+   "furious",
+   "rasende"
+  ]
+ ],
+ "22": [
+  [
+   "restaurant",
+   "restaurant"
+  ],
+  [
+   "have dinner",
+   "spise middag, få middag"
+  ],
+  [
+   "only",
+   "kun"
+  ],
+  [
+   "pay",
+   "betale"
+  ]
+ ],
+ "23": [
+  [
+   "just",
+   "lige"
+  ],
+  [
+   "water",
+   "vande"
+  ],
+  [
+   "rose",
+   "rose"
+  ],
+  [
+   "look",
+   "se"
+  ],
+  [
+   "rain",
+   "regne"
+  ]
+ ],
+ "24": [
+  [
+   "carpet",
+   "tæppe"
+  ],
+  [
+   "make",
+   "lave"
+  ],
+  [
+   "entirely",
+   "helt"
+  ],
+  [
+   "by hand",
+   "i hånden"
+  ],
+  [
+   "take a long time",
+   "tage lang tid"
+  ]
+ ],
+ "25": [
+  [
+   "door",
+   "dør"
+  ],
+  [
+   "open",
+   "åben"
+  ],
+  [
+   "lock",
+   "låse"
+  ],
+  [
+   "myself",
+   "selv"
+  ],
+  [
+   "key",
+   "nøgle"
+  ],
+  [
+   "pocket",
+   "lomme"
+  ]
+ ],
+ "26": [
+  [
+   "say",
+   "sige"
+  ],
+  [
+   "water",
+   "vande"
+  ],
+  [
+   "plant",
+   "plante"
+  ],
+  [
+   "every day",
+   "hver dag"
+  ],
+  [
+   "die",
+   "dø"
+  ]
+ ],
+ "27": [
+  [
+   "come out of",
+   "komme op af"
+  ],
+  [
+   "water",
+   "vand"
+  ],
+  [
+   "little",
+   "lille"
+  ],
+  [
+   "red",
+   "rød"
+  ],
+  [
+   "spot",
+   "plet"
+  ],
+  [
+   "all over",
+   "over hele"
+  ],
+  [
+   "back",
+   "ryg"
+  ],
+  [
+   "be stung",
+   "blive brændt, blive stukket"
+  ],
+  [
+   "jellyfish",
+   "vandmand"
+  ]
+ ],
+ "28": [
+  [
+   "send for",
+   "sende bud efter"
+  ],
+  [
+   "doctor",
+   "læge"
+  ],
+  [
+   "perfectly well",
+   "helt rask, helt fint"
+  ]
+ ],
+ "29": [
+  [
+   "make",
+   "lave"
+  ],
+  [
+   "copy",
+   "kopi"
+  ],
+  [
+   "enough",
+   "nok"
+  ]
+ ],
+ "30": [
+  [
+   "terrible",
+   "frygtelig"
+  ],
+  [
+   "crash",
+   "brag"
+  ],
+  [
+   "3 a.m.",
+   "klokken tre om natten"
+  ],
+  [
+   "come in",
+   "komme hjem"
+  ],
+  [
+   "party",
+   "fest"
+  ]
+ ],
+ "31": [
+  [
+   "get down",
+   "komme ned ad"
+  ],
+  [
+   "mountain",
+   "bjerg"
+  ],
+  [
+   "thick",
+   "tæt"
+  ],
+  [
+   "fog",
+   "tåge"
+  ],
+  [
+   "difficult",
+   "svær"
+  ]
+ ],
+ "32": [
+  [
+   "library",
+   "bibliotek"
+  ],
+  [
+   "yesterday",
+   "i går"
+  ],
+  [
+   "still",
+   "stadig"
+  ],
+  [
+   "abroad",
+   "i udlandet"
+  ]
+ ],
+ "33": [
+  [
+   "get out of",
+   "komme ud af"
+  ],
+  [
+   "come down",
+   "komme ned ad"
+  ],
+  [
+   "stairs",
+   "trappe"
+  ],
+  [
+   "blaze",
+   "stå i flammer"
+  ]
+ ],
+ "34": [
+  [
+   "lend",
+   "låne ud"
+  ],
+  [
+   "map",
+   "kort"
+  ],
+  [
+   "of his own",
+   "sit eget"
+  ]
+ ],
+ "35": [
+  [
+   "speak",
+   "tale"
+  ],
+  [
+   "slowly",
+   "langsomt"
+  ],
+  [
+   "fluently",
+   "flydende"
+  ]
+ ],
+ "36": [
+  [
+   "find",
+   "finde"
+  ],
+  [
+   "unconscious",
+   "bevidstløs"
+  ],
+  [
+   "at the foot of",
+   "ved foden af"
+  ],
+  [
+   "cliff",
+   "klippe"
+  ],
+  [
+   "fall",
+   "falde"
+  ],
+  [
+   "metre",
+   "meter"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Sure it happened: må have + participle (må være + participle with movement).",
+        "Sure it did not happen: kan ikke have + participle.",
+        "Done but unnecessary: behøvede ikke at + infinitive."
+      ] : [
+        "Sure it happened: must have + past participle.",
+        "Sure it did not happen: can't have / couldn't have + past participle.",
+        "Done but unnecessary: needn't have + past participle."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>must have, can't have, needn't have</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>must have, can't have, needn't have</h1>
+<p class="sub">Deductions about the past, and actions that were not necessary</p>
+
+<table>
+  <tr><th>Form</th><th>Meaning</th><th>English</th><th>Danish</th></tr>
+  <tr><td>must have + pp</td><td>I am sure it happened.</td><td>You must have left it on the bus.</td><td>Du må have glemt den i bussen.</td></tr>
+  <tr><td>can't / couldn't have + pp</td><td>I am sure it did not happen.</td><td>You can't have seen her; she is abroad.</td><td>Du kan ikke have set hende.</td></tr>
+  <tr><td>needn't have + pp</td><td>It happened, but it was not necessary.</td><td>You needn't have bought milk; we have heaps.</td><td>Du behøvede ikke at købe mælk.</td></tr>
+</table>
+
+<h2>needn't have done or didn't need to do?</h2>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">needn't have watered</span></h3>
+    <p class="ex">I watered the roses, and it was unnecessary (it rained).</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">didn't need to water</span></h3>
+    <p class="ex">It was not necessary, and usually I did not water them.</p>
+  </div>
+</div>
+
+<div class="note"><b>For Danish speakers.</b> Danish "må have" and "kan ikke have" work exactly like "must have" and "can't have". For "needn't have done" Danish usually says "behøvede ikke at gøre" (or "skulle ikke have gjort"). The Danish form does not show whether the action was done; the English form shows that it was.</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+
+<h1>must have, can't have, needn't have</h1>
+<p class="sub">Slutninger om fortiden, og handlinger, der ikke var nødvendige</p>
+
+<table>
+  <tr><th>Form</th><th>Betydning</th><th>Engelsk</th><th>Dansk</th></tr>
+  <tr><td>must have + kort tillægsform</td><td>Jeg er sikker på, at det skete.</td><td>You must have left it on the bus.</td><td>Du må have glemt den i bussen.</td></tr>
+  <tr><td>can't / couldn't have + kort tillægsform</td><td>Jeg er sikker på, at det ikke skete.</td><td>You can't have seen her; she is abroad.</td><td>Du kan ikke have set hende.</td></tr>
+  <tr><td>needn't have + kort tillægsform</td><td>Det skete, men det var ikke nødvendigt.</td><td>You needn't have bought milk; we have heaps.</td><td>Du behøvede ikke at købe mælk.</td></tr>
+</table>
+
+<h2>needn't have done eller didn't need to do?</h2>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">needn't have watered</span></h3>
+    <p class="ex">Jeg vandede roserne, og det var unødvendigt (det regnede).</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">didn't need to water</span></h3>
+    <p class="ex">Det var ikke nødvendigt, og som regel vandede jeg dem ikke.</p>
+  </div>
+</div>
+
+<div class="note"><b>For dansktalende.</b> Dansk "må have" og "kan ikke have" fungerer præcis som "must have" og "can't have". For "needn't have done" siger dansk som regel "behøvede ikke at gøre" (eller "skulle ikke have gjort"). Den danske form viser ikke, om handlingen blev udført; den engelske form viser, at den blev.</div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "Did you hear me come in last night? - No, I ___ asleep.", "full": "Did you hear me come in last night? - No, I must have been asleep.", "opts": [["must have been", "can't have been", "needn't have been"]], "ok": [[0]], "why": ["[[(a) must have been:]] An affirmative deduction (I am sure that ...): must have + past participle."]}, "2": {"gap": "I wonder who broke the wineglass; it ___ the cat for she was out all day.", "full": "I wonder who broke the wineglass; it can't have been the cat for she was out all day.", "opts": [["must have been", "can't have been", "couldn't have been", "needn't have been"]], "ok": [[1, 2]], "why": ["[[(a) can't have been / couldn't have been:]] A negative deduction (I am sure that ... not): can't have or couldn't have + past participle. Both are right."]}, "3": {"gap": "You ___ him. (You helped him but he didn't need help.)", "full": "You needn't have helped him.", "opts": [["must have helped", "can't have helped", "needn't have helped"]], "ok": [[2]], "why": ["[[(a) needn't have helped:]] The action was done, but it was not necessary: needn't have + past participle."]}, "4": {"gap": "I had my umbrella when I came out but I haven't got it now. - You ___ it on the bus.", "full": "I had my umbrella when I came out but I haven't got it now. - You must have left it on the bus.", "opts": [["must have left", "can't have left", "needn't have left"]], "ok": [[0]], "why": ["[[(a) must have left:]] An affirmative deduction (I am sure that ...): must have + past participle."]}, "5": {"gap": "He ___ by this window because it is barred.", "full": "He can't have escaped by this window because it is barred.", "opts": [["must have escaped", "can't have escaped", "couldn't have escaped", "needn't have escaped"]], "ok": [[1, 2]], "why": ["[[(a) can't have escaped / couldn't have escaped:]] A negative deduction (I am sure that ... not): can't have or couldn't have + past participle. Both are right."]}, "6": {"gap": "I ___ £10. £5 would have been enough.", "full": "I needn't have given £10. £5 would have been enough.", "opts": [["must have given", "can't have given", "needn't have given"]], "ok": [[2]], "why": ["[[(a) needn't have given:]] The action was done, but it was not necessary: needn't have + past participle."]}, "7": {"gap": "I saw a rattlesnake near the river yesterday. - You ___ a rattlesnake. There aren't any rattlesnakes in this country.", "full": "I saw a rattlesnake near the river yesterday. - You can't have seen a rattlesnake. There aren't any rattlesnakes in this country.", "opts": [["must have seen", "can't have seen", "couldn't have seen", "needn't have seen"]], "ok": [[1, 2]], "why": ["[[(a) can't have seen / couldn't have seen:]] A negative deduction (I am sure that ... not): can't have or couldn't have + past participle. Both are right."]}, "8": {"gap": "He is back already. - He ___ very early.", "full": "He is back already. - He must have started very early.", "opts": [["must have started", "can't have started", "needn't have started"]], "ok": [[0]], "why": ["[[(a) must have started:]] An affirmative deduction (I am sure that ...): must have + past participle."]}, "9": {"gap": "He returned home with a tiger cub. - His wife ___ very pleased about that.", "full": "He returned home with a tiger cub. - His wife can't have been very pleased about that.", "opts": [["must have been", "can't have been", "couldn't have been", "needn't have been"]], "ok": [[1, 2]], "why": ["[[(a) can't have been / couldn't have been:]] A negative deduction (I am sure that ... not): can't have or couldn't have + past participle. Both are right."]}, "10": {"gap": "I bought two bottles of milk. - You ___ milk; we have heaps in the house.", "full": "I bought two bottles of milk. - You needn't have bought milk; we have heaps in the house.", "opts": [["must have bought", "can't have bought", "needn't have bought"]], "ok": [[2]], "why": ["[[(a) needn't have bought:]] The action was done, but it was not necessary: needn't have + past participle."]}, "11": {"gap": "I phoned you at nine this morning but got no answer. - I'm sorry. I ___ in the garden.", "full": "I phoned you at nine this morning but got no answer. - I'm sorry. I must have been in the garden.", "opts": [["must have been", "can't have been", "needn't have been"]], "ok": [[0]], "why": ["[[(a) must have been:]] An affirmative deduction (I am sure that ...): must have + past participle."]}, "12": {"gap": "I left my bicycle here and now it's gone. - Someone ___ it.", "full": "I left my bicycle here and now it's gone. - Someone must have borrowed it.", "opts": [["must have borrowed", "can't have borrowed", "needn't have borrowed"]], "ok": [[0]], "why": ["[[(a) must have borrowed:]] An affirmative deduction (I am sure that ...): must have + past participle."]}, "13": {"gap": "When she woke up her watch had vanished. - Someone ___ it while she slept.", "full": "When she woke up her watch had vanished. - Someone must have stolen it while she slept.", "opts": [["must have stolen", "can't have stolen", "needn't have stolen"]], "ok": [[0]], "why": ["[[(a) must have stolen:]] An affirmative deduction (I am sure that ...): must have + past participle."]}, "14": {"gap": "I've opened another bottle. - You ___ that. We've only just started this one.", "full": "I've opened another bottle. - You needn't have done that. We've only just started this one.", "opts": [["must have done", "can't have done", "needn't have done"]], "ok": [[2]], "why": ["[[(a) needn't have done:]] The action was done, but it was not necessary: needn't have + past participle."]}, "15": {"gap": "The machine said, 'You weigh 65 kilos,' and I said, 'Thank you.' - You ___ anything.", "full": "The machine said, 'You weigh 65 kilos,' and I said, 'Thank you.' - You needn't have said anything.", "opts": [["must have said", "can't have said", "needn't have said"]], "ok": [[2]], "why": ["[[(a) needn't have said:]] The action was done, but it was not necessary: needn't have + past participle."]}, "16": {"gap": "I told him to turn left and he immediately turned right! - He ___ you.", "full": "I told him to turn left and he immediately turned right! - He can't have understood you.", "opts": [["must have understood", "can't have understood", "couldn't have understood", "needn't have understood"]], "ok": [[1, 2]], "why": ["[[(a) can't have understood / couldn't have understood:]] A negative deduction (I am sure that ... not): can't have or couldn't have + past participle. Both are right."]}, "17": {"gap": "Perhaps he swam across. - No, he ___ that; he can't swim.", "full": "Perhaps he swam across. - No, he can't have done that; he can't swim.", "opts": [["must have done", "can't have done", "couldn't have done", "needn't have done"]], "ok": [[1, 2]], "why": ["[[(a) can't have done / couldn't have done:]] A negative deduction (I am sure that ... not): can't have or couldn't have + past participle. Both are right."]}, "18": {"gap": "Do you remember reading about it in the newspapers? - No, I ___ abroad at the time.", "full": "Do you remember reading about it in the newspapers? - No, I must have been abroad at the time.", "opts": [["must have been", "can't have been", "needn't have been"]], "ok": [[0]], "why": ["[[(a) must have been:]] An affirmative deduction (I am sure that ...): must have + past participle."]}, "19": {"gap": "He ___ from here to London in two hours. It isn't possible.", "full": "He can't have walked from here to London in two hours. It isn't possible.", "opts": [["must have walked", "can't have walked", "couldn't have walked", "needn't have walked"]], "ok": [[1, 2]], "why": ["[[(a) can't have walked / couldn't have walked:]] A negative deduction (I am sure that ... not): can't have or couldn't have + past participle. Both are right."]}, "20": {"gap": "He was very sick last night. - The meat we had for supper ___ good.", "full": "He was very sick last night. - The meat we had for supper can't have been good.", "opts": [["must have been", "can't have been", "couldn't have been", "needn't have been"]], "ok": [[1, 2]], "why": ["[[(a) can't have been / couldn't have been:]] A negative deduction (I am sure that ... not): can't have or couldn't have + past participle. Both are right."]}, "21": {"gap": "There was a dock strike and the liner couldn't leave port. - The passengers ___ furious.", "full": "There was a dock strike and the liner couldn't leave port. - The passengers must have been furious.", "opts": [["must have been", "can't have been", "needn't have been"]], "ok": [[0]], "why": ["[[(a) must have been:]] An affirmative deduction (I am sure that ...): must have + past participle."]}, "22": {"gap": "We went to a restaurant and had a very good dinner for £3. - You ___ a very good dinner if you only paid £3.", "full": "We went to a restaurant and had a very good dinner for £3. - You can't have had a very good dinner if you only paid £3.", "opts": [["must have had", "can't have had", "couldn't have had", "needn't have had"]], "ok": [[1, 2]], "why": ["[[(a) can't have had / couldn't have had:]] A negative deduction (I am sure that ... not): can't have or couldn't have + past participle. Both are right."]}, "23": {"gap": "I have just watered the roses. - You ___ them. Look, it's raining now!", "full": "I have just watered the roses. - You needn't have watered them. Look, it's raining now!", "opts": [["must have watered", "can't have watered", "needn't have watered"]], "ok": [[2]], "why": ["[[(a) needn't have watered:]] The action was done, but it was not necessary: needn't have + past participle."]}, "24": {"gap": "That carpet was made entirely by hand. - It ___ a long time.", "full": "That carpet was made entirely by hand. - It must have taken a long time.", "opts": [["must have taken", "can't have taken", "needn't have taken"]], "ok": [[0]], "why": ["[[(a) must have taken:]] An affirmative deduction (I am sure that ...): must have + past participle."]}, "25": {"gap": "The door was open. - It ___ open. I had locked it myself and the key was in my pocket.", "full": "The door was open. - It can't have been open. I had locked it myself and the key was in my pocket.", "opts": [["must have been", "can't have been", "couldn't have been", "needn't have been"]], "ok": [[1, 2]], "why": ["[[(a) can't have been / couldn't have been:]] A negative deduction (I am sure that ... not): can't have or couldn't have + past participle. Both are right."]}, "26": {"gap": "He said that he watered the plants every day. - He ___ them. If he had they wouldn't have died.", "full": "He said that he watered the plants every day. - He can't have watered them. If he had they wouldn't have died.", "opts": [["must have watered", "can't have watered", "couldn't have watered", "needn't have watered"]], "ok": [[1, 2]], "why": ["[[(a) can't have watered / couldn't have watered:]] A negative deduction (I am sure that ... not): can't have or couldn't have + past participle. Both are right."]}, "27": {"gap": "He came out of the water with little red spots all over his back. - He ___ stung by a jelly-fish.", "full": "He came out of the water with little red spots all over his back. - He must have been stung by a jelly-fish.", "opts": [["must have been", "can't have been", "needn't have been"]], "ok": [[0]], "why": ["[[(a) must have been:]] An affirmative deduction (I am sure that ...): must have + past participle."]}, "28": {"gap": "We've sent for a doctor. - You ___ for him. I am perfectly well.", "full": "We've sent for a doctor. - You needn't have sent for him. I am perfectly well.", "opts": [["must have sent", "can't have sent", "needn't have sent"]], "ok": [[2]], "why": ["[[(a) needn't have sent:]] The action was done, but it was not necessary: needn't have + past participle."]}, "29": {"gap": "I've made two copies. - You ___ two. One would have been enough.", "full": "I've made two copies. - You needn't have made two. One would have been enough.", "opts": [["must have made", "can't have made", "needn't have made"]], "ok": [[2]], "why": ["[[(a) needn't have made:]] The action was done, but it was not necessary: needn't have + past participle."]}, "30": {"gap": "There was a terrible crash at 3 a.m. - That ___ Tom coming in from his party.", "full": "There was a terrible crash at 3 a.m. - That must have been Tom coming in from his party.", "opts": [["must have been", "can't have been", "needn't have been"]], "ok": [[0]], "why": ["[[(a) must have been:]] An affirmative deduction (I am sure that ...): must have + past participle."]}, "31": {"gap": "I had to get down the mountain in a thick fog. - That ___ very difficult.", "full": "I had to get down the mountain in a thick fog. - That must have been very difficult.", "opts": [["must have been", "can't have been", "needn't have been"]], "ok": [[0]], "why": ["[[(a) must have been:]] An affirmative deduction (I am sure that ...): must have + past participle."]}, "32": {"gap": "I saw Ann in the library yesterday. - You ___ her; she is still abroad.", "full": "I saw Ann in the library yesterday. - You can't have seen her; she is still abroad.", "opts": [["must have seen", "can't have seen", "couldn't have seen", "needn't have seen"]], "ok": [[1, 2]], "why": ["[[(a) can't have seen / couldn't have seen:]] A negative deduction (I am sure that ... not): can't have or couldn't have + past participle. Both are right."]}, "33": {"gap": "How did he get out of the house? He ___ down the stairs for they were blazing.", "full": "How did he get out of the house? He can't have come down the stairs for they were blazing.", "opts": [["must have come", "can't have come", "couldn't have come", "needn't have come"]], "ok": [[1, 2]], "why": ["[[(a) can't have come / couldn't have come:]] A negative deduction (I am sure that ... not): can't have or couldn't have + past participle. Both are right."]}, "34": {"gap": "You ___ him your map. He has one of his own.", "full": "You needn't have lent him your map. He has one of his own.", "opts": [["must have lent", "can't have lent", "needn't have lent"]], "ok": [[2]], "why": ["[[(a) needn't have lent:]] The action was done, but it was not necessary: needn't have + past participle."]}, "35": {"gap": "I spoke in English, very slowly. - You ___ slowly. He speaks English very fluently.", "full": "I spoke in English, very slowly. - You needn't have spoken slowly. He speaks English very fluently.", "opts": [["must have spoken", "can't have spoken", "needn't have spoken"]], "ok": [[2]], "why": ["[[(a) needn't have spoken:]] The action was done, but it was not necessary: needn't have + past participle."]}, "36": {"gap": "He was found unconscious at the foot of the cliff. He ___ 200 metres.", "full": "He was found unconscious at the foot of the cliff. He must have fallen 200 metres.", "opts": [["must have fallen", "can't have fallen", "needn't have fallen"]], "ok": [[0]], "why": ["[[(a) must have fallen:]] An affirmative deduction (I am sure that ...): must have + past participle."]}}, "da": {"1": {"gap": "Hørte du mig komme ind i nat? - Nej, jeg ___ faldet i søvn.", "full": "Hørte du mig komme ind i nat? - Nej, jeg må være faldet i søvn.", "opts": [["må være", "kan ikke være", "behøvede ikke at være"]], "ok": [[0]], "why": ["[[(a) må være:]] Sure that it happened: må have + past participle (må være + participle with verbs of movement)."]}, "2": {"gap": "Gad vide, hvem der knuste vinglasset; det ___ katten, for hun var ude hele dagen.", "full": "Gad vide, hvem der knuste vinglasset; det kan ikke have været katten, for hun var ude hele dagen.", "opts": [["må have været", "kan ikke have været", "behøvede ikke at være"]], "ok": [[1]], "why": ["[[(a) kan ikke have været:]] Sure that it did not happen: kan ikke have + past participle."]}, "3": {"gap": "Du ___ ham. (Du hjalp ham, men han havde ikke brug for hjælp.)", "full": "Du behøvede ikke at hjælpe ham.", "opts": [["må have hjulpet", "kan ikke have hjulpet", "behøvede ikke at hjælpe"]], "ok": [[2]], "why": ["[[(a) behøvede ikke at hjælpe:]] It was done, but it was not necessary: behøvede ikke at + infinitive."]}, "4": {"gap": "Jeg havde min paraply, da jeg gik ud, men jeg har den ikke nu. - Du ___ den i bussen.", "full": "Jeg havde min paraply, da jeg gik ud, men jeg har den ikke nu. - Du må have glemt den i bussen.", "opts": [["må have glemt", "kan ikke have glemt", "behøvede ikke at glemme"]], "ok": [[0]], "why": ["[[(a) må have glemt:]] Sure that it happened: må have + past participle (må være + participle with verbs of movement)."]}, "5": {"gap": "Han ___ ud ad dette vindue, for der er tremmer for det.", "full": "Han kan ikke være flygtet ud ad dette vindue, for der er tremmer for det.", "opts": [["må være flygtet", "kan ikke være flygtet", "behøvede ikke at flygte"]], "ok": [[1]], "why": ["[[(a) kan ikke være flygtet:]] Sure that it did not happen: kan ikke have + past participle."]}, "6": {"gap": "Jeg ___ 10 pund. 5 pund ville have været nok.", "full": "Jeg behøvede ikke at give 10 pund. 5 pund ville have været nok.", "opts": [["må have givet", "kan ikke have givet", "behøvede ikke at give"]], "ok": [[2]], "why": ["[[(a) behøvede ikke at give:]] It was done, but it was not necessary: behøvede ikke at + infinitive."]}, "7": {"gap": "Jeg så en klapperslange ved floden i går. - Du ___ en klapperslange. Der er ingen klapperslanger i dette land.", "full": "Jeg så en klapperslange ved floden i går. - Du kan ikke have set en klapperslange. Der er ingen klapperslanger i dette land.", "opts": [["må have set", "kan ikke have set", "behøvede ikke at se"]], "ok": [[1]], "why": ["[[(a) kan ikke have set:]] Sure that it did not happen: kan ikke have + past participle."]}, "8": {"gap": "Han er allerede tilbage. - Han ___ af sted meget tidligt.", "full": "Han er allerede tilbage. - Han må være taget af sted meget tidligt.", "opts": [["må være taget", "kan ikke være taget", "behøvede ikke at tage"]], "ok": [[0]], "why": ["[[(a) må være taget:]] Sure that it happened: må have + past participle (må være + participle with verbs of movement)."]}, "9": {"gap": "Han kom hjem med en tigerunge. - Hans kone ___ særlig glad for det.", "full": "Han kom hjem med en tigerunge. - Hans kone kan ikke have været særlig glad for det.", "opts": [["må have været", "kan ikke have været", "behøvede ikke at være"]], "ok": [[1]], "why": ["[[(a) kan ikke have været:]] Sure that it did not happen: kan ikke have + past participle."]}, "10": {"gap": "Jeg købte to flasker mælk. - Du ___ mælk; vi har masser i huset.", "full": "Jeg købte to flasker mælk. - Du behøvede ikke at købe mælk; vi har masser i huset.", "opts": [["må have købt", "kan ikke have købt", "behøvede ikke at købe"]], "ok": [[2]], "why": ["[[(a) behøvede ikke at købe:]] It was done, but it was not necessary: behøvede ikke at + infinitive."]}, "11": {"gap": "Jeg ringede til dig klokken ni i morges, men fik intet svar. - Undskyld. Jeg ___ i haven.", "full": "Jeg ringede til dig klokken ni i morges, men fik intet svar. - Undskyld. Jeg må have været i haven.", "opts": [["må have været", "kan ikke have været", "behøvede ikke at være"]], "ok": [[0]], "why": ["[[(a) må have været:]] Sure that it happened: må have + past participle (må være + participle with verbs of movement)."]}, "12": {"gap": "Jeg stillede min cykel her, og nu er den væk. - Nogen ___ den.", "full": "Jeg stillede min cykel her, og nu er den væk. - Nogen må have lånt den.", "opts": [["må have lånt", "kan ikke have lånt", "behøvede ikke at låne"]], "ok": [[0]], "why": ["[[(a) må have lånt:]] Sure that it happened: må have + past participle (må være + participle with verbs of movement)."]}, "13": {"gap": "Da hun vågnede, var hendes ur forsvundet. - Nogen ___ det, mens hun sov.", "full": "Da hun vågnede, var hendes ur forsvundet. - Nogen må have stjålet det, mens hun sov.", "opts": [["må have stjålet", "kan ikke have stjålet", "behøvede ikke at stjæle"]], "ok": [[0]], "why": ["[[(a) må have stjålet:]] Sure that it happened: må have + past participle (må være + participle with verbs of movement)."]}, "14": {"gap": "Jeg har åbnet en flaske til. - Du ___ det. Vi er lige begyndt på den her.", "full": "Jeg har åbnet en flaske til. - Du behøvede ikke at gøre det. Vi er lige begyndt på den her.", "opts": [["må have gjort", "kan ikke have gjort", "behøvede ikke at gøre"]], "ok": [[2]], "why": ["[[(a) behøvede ikke at gøre:]] It was done, but it was not necessary: behøvede ikke at + infinitive."]}, "15": {"gap": "Maskinen sagde: \"Du vejer 65 kilo,\" og jeg sagde: \"Tak.\" - Du ___ noget.", "full": "Maskinen sagde: \"Du vejer 65 kilo,\" og jeg sagde: \"Tak.\" - Du behøvede ikke at sige noget.", "opts": [["må have sagt", "kan ikke have sagt", "behøvede ikke at sige"]], "ok": [[2]], "why": ["[[(a) behøvede ikke at sige:]] It was done, but it was not necessary: behøvede ikke at + infinitive."]}, "16": {"gap": "Jeg sagde, at han skulle dreje til venstre, og han drejede straks til højre! - Han ___ dig.", "full": "Jeg sagde, at han skulle dreje til venstre, og han drejede straks til højre! - Han kan ikke have forstået dig.", "opts": [["må have forstået", "kan ikke have forstået", "behøvede ikke at forstå"]], "ok": [[1]], "why": ["[[(a) kan ikke have forstået:]] Sure that it did not happen: kan ikke have + past participle."]}, "17": {"gap": "Måske svømmede han over. - Nej, han ___ det; han kan ikke svømme.", "full": "Måske svømmede han over. - Nej, han kan ikke have gjort det; han kan ikke svømme.", "opts": [["må have gjort", "kan ikke have gjort", "behøvede ikke at gøre"]], "ok": [[1]], "why": ["[[(a) kan ikke have gjort:]] Sure that it did not happen: kan ikke have + past participle."]}, "18": {"gap": "Kan du huske, at du læste om det i aviserne? - Nej, jeg ___ i udlandet på det tidspunkt.", "full": "Kan du huske, at du læste om det i aviserne? - Nej, jeg må have været i udlandet på det tidspunkt.", "opts": [["må have været", "kan ikke have været", "behøvede ikke at være"]], "ok": [[0]], "why": ["[[(a) må have været:]] Sure that it happened: må have + past participle (må være + participle with verbs of movement)."]}, "19": {"gap": "Han ___ herfra til London på to timer. Det er ikke muligt.", "full": "Han kan ikke være gået herfra til London på to timer. Det er ikke muligt.", "opts": [["må være gået", "kan ikke være gået", "behøvede ikke at gå"]], "ok": [[1]], "why": ["[[(a) kan ikke være gået:]] Sure that it did not happen: kan ikke have + past participle."]}, "20": {"gap": "Han kastede meget op i nat. - Det kød, vi fik til aftensmad, ___ godt.", "full": "Han kastede meget op i nat. - Det kød, vi fik til aftensmad, kan ikke have været godt.", "opts": [["må have været", "kan ikke have været", "behøvede ikke at være"]], "ok": [[1]], "why": ["[[(a) kan ikke have været:]] Sure that it did not happen: kan ikke have + past participle."]}, "21": {"gap": "Der var havnestrejke, og linjeskibet kunne ikke forlade havnen. - Passagererne ___ rasende.", "full": "Der var havnestrejke, og linjeskibet kunne ikke forlade havnen. - Passagererne må have været rasende.", "opts": [["må have været", "kan ikke have været", "behøvede ikke at være"]], "ok": [[0]], "why": ["[[(a) må have været:]] Sure that it happened: må have + past participle (må være + participle with verbs of movement)."]}, "22": {"gap": "Vi gik på restaurant og fik en meget god middag for 3 pund. - I ___ en meget god middag, hvis I kun betalte 3 pund.", "full": "Vi gik på restaurant og fik en meget god middag for 3 pund. - I kan ikke have fået en meget god middag, hvis I kun betalte 3 pund.", "opts": [["må have fået", "kan ikke have fået", "behøvede ikke at få"]], "ok": [[1]], "why": ["[[(a) kan ikke have fået:]] Sure that it did not happen: kan ikke have + past participle."]}, "23": {"gap": "Jeg har lige vandet roserne. - Du ___ dem. Se, nu regner det!", "full": "Jeg har lige vandet roserne. - Du behøvede ikke at vande dem. Se, nu regner det!", "opts": [["må have vandet", "kan ikke have vandet", "behøvede ikke at vande"]], "ok": [[2]], "why": ["[[(a) behøvede ikke at vande:]] It was done, but it was not necessary: behøvede ikke at + infinitive."]}, "24": {"gap": "Det tæppe er lavet helt i hånden. - Det ___ lang tid.", "full": "Det tæppe er lavet helt i hånden. - Det må have taget lang tid.", "opts": [["må have taget", "kan ikke have taget", "behøvede ikke at tage"]], "ok": [[0]], "why": ["[[(a) må have taget:]] Sure that it happened: må have + past participle (må være + participle with verbs of movement)."]}, "25": {"gap": "Døren var åben. - Den ___ åben. Jeg havde selv låst den, og nøglen var i min lomme.", "full": "Døren var åben. - Den kan ikke have været åben. Jeg havde selv låst den, og nøglen var i min lomme.", "opts": [["må have været", "kan ikke have været", "behøvede ikke at være"]], "ok": [[1]], "why": ["[[(a) kan ikke have været:]] Sure that it did not happen: kan ikke have + past participle."]}, "26": {"gap": "Han sagde, at han vandede planterne hver dag. - Han ___ dem. Hvis han havde, var de ikke døde.", "full": "Han sagde, at han vandede planterne hver dag. - Han kan ikke have vandet dem. Hvis han havde, var de ikke døde.", "opts": [["må have vandet", "kan ikke have vandet", "behøvede ikke at vande"]], "ok": [[1]], "why": ["[[(a) kan ikke have vandet:]] Sure that it did not happen: kan ikke have + past participle."]}, "27": {"gap": "Han kom op af vandet med små røde pletter over hele ryggen. - Han ___ blevet brændt af en vandmand.", "full": "Han kom op af vandet med små røde pletter over hele ryggen. - Han må være blevet brændt af en vandmand.", "opts": [["må være", "kan ikke være", "behøvede ikke at være"]], "ok": [[0]], "why": ["[[(a) må være:]] Sure that it happened: må have + past participle (må være + participle with verbs of movement)."]}, "28": {"gap": "Vi har sendt bud efter en læge. - I ___ bud efter ham. Jeg har det helt fint.", "full": "Vi har sendt bud efter en læge. - I behøvede ikke at sende bud efter ham. Jeg har det helt fint.", "opts": [["må have sendt", "kan ikke have sendt", "behøvede ikke at sende"]], "ok": [[2]], "why": ["[[(a) behøvede ikke at sende:]] It was done, but it was not necessary: behøvede ikke at + infinitive."]}, "29": {"gap": "Jeg har lavet to kopier. - Du ___ to. Én ville have været nok.", "full": "Jeg har lavet to kopier. - Du behøvede ikke at lave to. Én ville have været nok.", "opts": [["må have lavet", "kan ikke have lavet", "behøvede ikke at lave"]], "ok": [[2]], "why": ["[[(a) behøvede ikke at lave:]] It was done, but it was not necessary: behøvede ikke at + infinitive."]}, "30": {"gap": "Der var et frygteligt brag klokken tre om natten. - Det ___ Tom, der kom hjem fra sin fest.", "full": "Der var et frygteligt brag klokken tre om natten. - Det må have været Tom, der kom hjem fra sin fest.", "opts": [["må have været", "kan ikke have været", "behøvede ikke at være"]], "ok": [[0]], "why": ["[[(a) må have været:]] Sure that it happened: må have + past participle (må være + participle with verbs of movement)."]}, "31": {"gap": "Jeg måtte komme ned ad bjerget i tæt tåge. - Det ___ meget svært.", "full": "Jeg måtte komme ned ad bjerget i tæt tåge. - Det må have været meget svært.", "opts": [["må have været", "kan ikke have været", "behøvede ikke at være"]], "ok": [[0]], "why": ["[[(a) må have været:]] Sure that it happened: må have + past participle (må være + participle with verbs of movement)."]}, "32": {"gap": "Jeg så Ann på biblioteket i går. - Du ___ hende; hun er stadig i udlandet.", "full": "Jeg så Ann på biblioteket i går. - Du kan ikke have set hende; hun er stadig i udlandet.", "opts": [["må have set", "kan ikke have set", "behøvede ikke at se"]], "ok": [[1]], "why": ["[[(a) kan ikke have set:]] Sure that it did not happen: kan ikke have + past participle."]}, "33": {"gap": "Hvordan kom han ud af huset? Han ___ ned ad trappen, for den stod i flammer.", "full": "Hvordan kom han ud af huset? Han kan ikke være kommet ned ad trappen, for den stod i flammer.", "opts": [["må være kommet", "kan ikke være kommet", "behøvede ikke at komme"]], "ok": [[1]], "why": ["[[(a) kan ikke være kommet:]] Sure that it did not happen: kan ikke have + past participle."]}, "34": {"gap": "Du ___ ham dit kort. Han har sit eget.", "full": "Du behøvede ikke at låne ham dit kort. Han har sit eget.", "opts": [["må have lånt", "kan ikke have lånt", "behøvede ikke at låne"]], "ok": [[2]], "why": ["[[(a) behøvede ikke at låne:]] It was done, but it was not necessary: behøvede ikke at + infinitive."]}, "35": {"gap": "Jeg talte engelsk, meget langsomt. - Du ___ langsomt. Han taler meget flydende engelsk.", "full": "Jeg talte engelsk, meget langsomt. - Du behøvede ikke at tale langsomt. Han taler meget flydende engelsk.", "opts": [["må have talt", "kan ikke have talt", "behøvede ikke at tale"]], "ok": [[2]], "why": ["[[(a) behøvede ikke at tale:]] It was done, but it was not necessary: behøvede ikke at + infinitive."]}, "36": {"gap": "Han blev fundet bevidstløs ved foden af klippen. Han ___ 200 meter.", "full": "Han blev fundet bevidstløs ved foden af klippen. Han må være faldet 200 meter.", "opts": [["må være faldet", "kan ikke være faldet", "behøvede ikke at falde"]], "ok": [[0]], "why": ["[[(a) må være faldet:]] Sure that it happened: må have + past participle (må være + participle with verbs of movement)."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdef'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdef'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+</body>
+</html>
