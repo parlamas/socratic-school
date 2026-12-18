@@ -1,0 +1,4311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will you or are you going to</title>
+<meta property="og:title" content="Will you or are you going to">
+<meta property="og:description" content="Will you or are you going to. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose will you or are you going to for each gap. Tap a sentence to select it. Tap again to see the translation. Hover over a sentence number to see the sentence in the other language. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="Will you or are you going to" data-dk="Fremtid: spørgsmål" data-gap="Will you or are you going to">Will you eller are you going to</span></h1>
+  <div class="instrbox"><span class="s" data-da="Put the verbs in brackets into will you or are you going to. The exercise contains requests, invitations and questions about intentions." data-dk="Vælg den rigtige form af verbet." data-gap="Put the verbs in brackets into will you or are you going to. The exercise contains requests, invitations and questions about intentions.">Sæt verberne i parentes i will you eller are you going to. Øvelsen indeholder anmodninger, invitationer og spørgsmål om hensigter.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="___ the door for me, please?
+— Yes, certainly." data-da="Will you open the door for me, please?
+— Yes, certainly.">Vil du åbne døren for mig?
+— Ja, selvfølgelig.</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="___ the washing-up tonight?
+— No, I think it can wait till tomorrow." data-da="Are you going to do the washing-up tonight?
+— No, I think it can wait till tomorrow.">Skal du tage opvasken i aften?
+— Nej, jeg tror, den kan vente til i morgen.</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="I&#x27;m looking for my easel.
+— ___ someone&#x27;s portrait?" data-da="I&#x27;m looking for my easel.
+— Are you going to paint someone&#x27;s portrait?">Jeg leder efter mit staffeli.
+— Skal du male et portræt af nogen?</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="&quot;___ this passage aloud, please,&quot; said the examiner." data-da="&quot;Will you read this passage aloud, please,&quot; said the examiner.">&quot;Vil du læse dette stykke højt?&quot; sagde eksaminatoren.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="___ any more of this, or shall I tell the waiter to take it away?" data-da="Are you going to eat any more of this, or shall I tell the waiter to take it away?">Skal du spise mere af det her, eller skal jeg bede tjeneren tage det ud?</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="You aren&#x27;t wearing your climbing boots. ___ the mountain with the others?" data-da="You aren&#x27;t wearing your climbing boots. Aren&#x27;t you going to climb the mountain with the others?">Du har ikke dine klatrestøvler på. Skal du ikke bestige bjerget med de andre?</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="&quot;You ___ to me!&quot; said his mother angrily." data-da="&quot;You will listen to me!&quot; said his mother angrily.">&quot;Du skal høre efter, hvad jeg siger!&quot; sagde hans mor vredt.</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="___ my car away for me, please?
+— Yes, certainly." data-da="Will you put my car away for me, please?
+— Yes, certainly.">Vil du sætte min bil ind for mig?
+— Ja, selvfølgelig.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="___ another cup of coffee?
+— No, thank you." data-da="Will you have another cup of coffee?
+— No, thank you.">Vil du have en kop kaffe mere?
+— Nej tak.</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="Why did you buy all these eggs? ___ an enormous omelette?" data-da="Why did you buy all these eggs? Are you going to make an enormous omelette?">Hvorfor købte du alle de æg? Skal du lave en kæmpe omelet?</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="There&#x27;s the phone again. Take no notice.
+— ___ it?" data-da="There&#x27;s the phone again. Take no notice.
+— Aren&#x27;t you going to answer it?">Der ringer telefonen igen. Lad være med at tage dig af det.
+— Skal du ikke tage den?</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="___ and see me after the class? I want to discuss your work with you." data-da="Will you come and see me after the class? I want to discuss your work with you.">Vil du komme hen til mig efter timen? Jeg vil gerne tale dit arbejde igennem med dig.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="I see that you have ordered the Guardian. ___ it?" data-da="I see that you have ordered the Guardian. Are you really going to read it?">Jeg kan se, at du har bestilt the Guardian. Skal du virkelig læse den?</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="___ stamps?
+— Yes, I am.
+— Then ___ some for me, please?" data-da="Are you going to buy stamps?
+— Yes, I am.
+— Then will you buy some for me, please?">Skal du købe frimærker?
+— Ja, det skal jeg.
+— Vil du så købe nogle til mig?</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="___ me your fishing rod?
+— Yes, of course. Where ___?" data-da="Will you lend me your fishing rod?
+— Yes, of course. Where are you going to fish?">Vil du låne mig din fiskestang?
+— Ja, selvfølgelig. Hvor skal du fiske?</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="___ this book or shall I take it back to the library?" data-da="Are you going to finish this book or shall I take it back to the library?">Skal du læse denne bog færdig, eller skal jeg aflevere den på biblioteket?</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="___ me 10p, please?
+— Yes, here you are. ___ a telephone call?" data-da="Will you give me 10p, please?
+— Yes, here you are. Are you going to make a telephone call?">Vil du give mig 10 pence?
+— Ja, værsgo. Skal du ringe?</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="___ that coil of barbed wire in the hall? Someone will fall over it if you do." data-da="Are you going to leave that coil of barbed wire in the hall? Someone will fall over it if you do.">Skal du lade den rulle pigtråd ligge i entréen? Nogen falder over den, hvis du gør.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="___ your dog?
+— Yes, ___ me?" data-da="Are you going to bath your dog?
+— Yes, will you help me?">Skal du vaske din hund?
+— Ja, vil du hjælpe mig?</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="___, please? I don&#x27;t like driving at night." data-da="Will you drive, please? I don&#x27;t like driving at night.">Vil du køre? Jeg kan ikke lide at køre om natten.</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="___ that horse? He looks very bad-tempered to me." data-da="Are you going to ride that horse? He looks very bad-tempered to me.">Skal du ride på den hest? Den ser meget arrig ud, synes jeg.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="___ it raw? You will be ill if you do." data-da="Are you going to eat it raw? You will be ill if you do.">Skal du spise den rå? Du bliver syg, hvis du gør.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="___ some of this cake? I made it myself." data-da="Will you have some of this cake? I made it myself.">Vil du have noget af denne kage? Jeg har selv bagt den.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="___ the fire brigade? I don&#x27;t think it is at all necessary." data-da="Are you really going to call the fire brigade? I don&#x27;t think it is at all necessary.">Skal du virkelig ringe efter brandvæsenet? Jeg synes slet ikke, det er nødvendigt.</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="___ the whole room by yourself? It will take you ages." data-da="Are you going to paint the whole room by yourself? It will take you ages.">Skal du male hele værelset selv? Det kommer til at tage dig evigheder.</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="___ ready in five minutes?" data-da="Will you be ready in five minutes?">Er du klar om fem minutter?</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="Hostess: John, ___ here at the end of the table?" data-da="Hostess: John, will you sit here at the end of the table?">Værtinde: John, vil du sidde her for enden af bordet?</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="___ something for me?
+— Yes, of course; what is it?" data-da="Will you do something for me?
+— Yes, of course; what is it?">Vil du gøre noget for mig?
+— Ja, selvfølgelig; hvad er det?</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="___ angry if he refuses to help you?" data-da="Will you be angry if he refuses to help you?">Bliver du vred, hvis han nægter at hjælpe dig?</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="Why have you brought your typewriter? ___ this weekend?" data-da="Why have you brought your typewriter? Are you going to work this weekend?">Hvorfor har du taget din skrivemaskine med? Skal du arbejde i weekenden?</span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="___ me at six? I have to catch an early train." data-da="Will you call me at six? I have to catch an early train.">Vil du ringe til mig klokken seks? Jeg skal nå et tidligt tog.</span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="___ there in this rain? You&#x27;ll get awfully wet." data-da="Are you going to walk there in this rain? You&#x27;ll get awfully wet.">Skal du gå derhen i denne regn? Du bliver frygtelig våd.</span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="___ here, please?" data-da="Will you sign here, please?">Vil du skrive under her?</span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="What are all those notes for? ___ a lecture?" data-da="What are all those notes for? Are you going to give a lecture?">Hvad skal alle de noter bruges til? Skal du holde et foredrag?</span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="Why do you want a candle? ___ the caves?" data-da="Why do you want a candle? Are you going to explore the caves?">Hvorfor vil du have et stearinlys? Skal du udforske hulerne?</span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="If I catch some fish, ___ them for me?" data-da="If I catch some fish, will you cook them for me?">Hvis jeg fanger nogle fisk, vil du så tilberede dem for mig?</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1 (main):]] Will you open the door for me, please — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] Yes, certainly — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will you open the door for me, please — [[receptive (energy from outside reaches the subject): a request to you]]",
+   "[[Clause 2 (main):]] Yes, certainly — [[internal (the energy never leaves the subject): an answer]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will you open the door for me, please — [[prospective]]",
+   "[[Clause 2 (main):]] Yes, certainly — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will you open the door for me, please",
+   "[[Clause 2 (main):]] Yes, certainly"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "open",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "door",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "please",
+    "adverb"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "certainly",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … open · [[Subject:]] you · [[Direct object:]] the door · [[Adverb:]] for me · [[Adverb:]] please",
+   "[[Clause 2 (main):]] — [[Adverb:]] Yes · [[Adverb:]] certainly"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1 (main):]] Are you going to do the washing-up tonight — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (main):]] No, I think — [[indicative]]",
+   "[[Clause 3 (object clause (that omitted)):]] it can wait till tomorrow — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Are you going to do the washing-up tonight — [[active (the energy leaves the subject): washing up]]",
+   "[[Clause 2 (main):]] No, I think — [[internal (the energy never leaves the subject): an opinion]]",
+   "[[Clause 3 (object clause (that omitted)):]] it can wait till tomorrow — [[internal (the energy never leaves the subject): waiting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Are you going to do the washing-up tonight — [[prospective, intentional (a plan)]]",
+   "[[Clause 2 (main):]] No, I think — [[situational]]",
+   "[[Clause 3 (object clause (that omitted)):]] it can wait till tomorrow — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Are you going to do the washing-up tonight",
+   "[[Clause 2 (main):]] No, I think",
+   "[[Clause 3 (object clause (that omitted)):]] it can wait till tomorrow"
+  ],
+  "pos": [
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "washing-up",
+    "noun"
+   ],
+   [
+    "tonight",
+    "adverb"
+   ],
+   [
+    "No",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "think",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "can",
+    "verb"
+   ],
+   [
+    "wait",
+    "noun (infinitive)"
+   ],
+   [
+    "till",
+    "preposition"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Are … going to do · [[Subject:]] you · [[Direct object:]] the washing-up · [[Adverb:]] tonight",
+   "[[Clause 2 (main):]] — [[Adverb:]] No · [[Subject:]] I · [[Verb:]] think",
+   "[[Clause 3 (object clause (that omitted)):]] — [[Subject:]] it · [[Verb:]] can wait · [[Adverb:]] till tomorrow"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1 (main):]] I'm looking for my easel — [[indicative]]",
+   "[[Clause 2 (main):]] Are you going to paint someone's portrait — [[subjunctive (unverified: the future), a question]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I'm looking for my easel — [[active (the energy leaves the subject): looking]]",
+   "[[Clause 2 (main):]] Are you going to paint someone's portrait — [[active (the energy leaves the subject): painting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I'm looking for my easel — [[progressive (now)]]",
+   "[[Clause 2 (main):]] Are you going to paint someone's portrait — [[prospective, intentional (a plan)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I'm looking for my easel",
+   "[[Clause 2 (main):]] Are you going to paint someone's portrait"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'m",
+    "verb"
+   ],
+   [
+    "looking",
+    "participle"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "easel",
+    "noun"
+   ],
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "paint",
+    "noun (infinitive)"
+   ],
+   [
+    "someone's",
+    "noun"
+   ],
+   [
+    "portrait",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] 'm looking for · [[Direct object:]] my easel",
+   "[[Clause 2 (main):]] — [[Verb:]] Are … going to paint · [[Subject:]] you · [[Direct object:]] someone's portrait"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1 (main):]] Will you read this passage aloud, please — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] said the examiner — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will you read this passage aloud, please — [[receptive (energy from outside reaches the subject): a request to you]]",
+   "[[Clause 2 (main):]] said the examiner — [[active (the energy leaves the subject): saying]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will you read this passage aloud, please — [[prospective]]",
+   "[[Clause 2 (main):]] said the examiner — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will you read this passage aloud, please",
+   "[[Clause 2 (main):]] said the examiner"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "read",
+    "noun (infinitive)"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "passage",
+    "noun"
+   ],
+   [
+    "aloud",
+    "adverb"
+   ],
+   [
+    "please",
+    "adverb"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "examiner",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … read · [[Subject:]] you · [[Direct object:]] this passage · [[Adverb:]] aloud · [[Adverb:]] please",
+   "[[Clause 2 (main):]] — [[Verb:]] said · [[Subject:]] the examiner"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1 (main):]] Are you going to eat any more of this — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (main, alternative (or)):]] or shall I tell the waiter to take it away — [[subjunctive (unverified: a suggestion)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Are you going to eat any more of this — [[middle (the energy leaves the subject and returns to it): eating]]",
+   "[[Clause 2 (main, alternative (or)):]] or shall I tell the waiter to take it away — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Are you going to eat any more of this — [[prospective, intentional (a plan)]]",
+   "[[Clause 2 (main, alternative (or)):]] or shall I tell the waiter to take it away — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Are you going to eat any more of this",
+   "[[Clause 2 (main, alternative (or)):]] or shall I tell the waiter to take it away"
+  ],
+  "pos": [
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "eat",
+    "noun (infinitive)"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "more",
+    "pronoun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "or",
+    "conjunction"
+   ],
+   [
+    "shall",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "tell",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "waiter",
+    "noun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "take",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "away",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Are … going to eat · [[Subject:]] you · [[Direct object:]] any more of this",
+   "[[Clause 2 (main, alternative (or)):]] — [[Conjunction:]] or · [[Verb:]] shall … tell · [[Subject:]] I · [[Indirect object:]] the waiter · [[Direct object:]] to take it away"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1 (main):]] You aren't wearing your climbing boots — [[indicative, here negated]]",
+   "[[Clause 2 (main):]] Aren't you going to climb the mountain with the others — [[subjunctive (unverified: the future), a question, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] You aren't wearing your climbing boots — [[middle (the energy leaves the subject and returns to it): wearing]]",
+   "[[Clause 2 (main):]] Aren't you going to climb the mountain with the others — [[active (the energy leaves the subject): climbing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] You aren't wearing your climbing boots — [[progressive (now)]]",
+   "[[Clause 2 (main):]] Aren't you going to climb the mountain with the others — [[prospective, intentional (a plan)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] You aren't wearing your climbing boots",
+   "[[Clause 2 (main):]] Aren't you going to climb the mountain with the others"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "wearing",
+    "participle"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "climbing",
+    "noun (gerund)"
+   ],
+   [
+    "boots",
+    "noun"
+   ],
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "climb",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "mountain",
+    "noun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "others",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] You · [[Verb:]] are … wearing · [[Adverb:]] n't · [[Direct object:]] your climbing boots",
+   "[[Clause 2 (main):]] — [[Verb:]] Are … going to climb · [[Adverb:]] n't · [[Subject:]] you · [[Direct object:]] the mountain · [[Adverb:]] with the others"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1 (main, an order):]] You will listen to me — [[imperative]]",
+   "[[Clause 2 (main):]] said his mother angrily — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, an order):]] You will listen to me — [[receptive (energy from outside reaches the subject): an order to you]]",
+   "[[Clause 2 (main):]] said his mother angrily — [[active (the energy leaves the subject): saying]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, an order):]] You will listen to me — [[prospective]]",
+   "[[Clause 2 (main):]] said his mother angrily — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, an order):]] You will listen to me",
+   "[[Clause 2 (main):]] said his mother angrily"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "listen",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "mother",
+    "noun"
+   ],
+   [
+    "angrily",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, an order):]] — [[Subject:]] You · [[Verb:]] will listen to · [[Direct object:]] me",
+   "[[Clause 2 (main):]] — [[Verb:]] said · [[Subject:]] his mother · [[Adverb:]] angrily"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1 (main):]] Will you put my car away for me, please — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] Yes, certainly — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will you put my car away for me, please — [[receptive (energy from outside reaches the subject): a request to you]]",
+   "[[Clause 2 (main):]] Yes, certainly — [[internal (the energy never leaves the subject): an answer]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will you put my car away for me, please — [[prospective]]",
+   "[[Clause 2 (main):]] Yes, certainly — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will you put my car away for me, please",
+   "[[Clause 2 (main):]] Yes, certainly"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "put",
+    "noun (infinitive)"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "car",
+    "noun"
+   ],
+   [
+    "away",
+    "adverb"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "please",
+    "adverb"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "certainly",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … put away · [[Subject:]] you · [[Direct object:]] my car · [[Adverb:]] for me · [[Adverb:]] please",
+   "[[Clause 2 (main):]] — [[Adverb:]] Yes · [[Adverb:]] certainly"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1 (main):]] Will you have another cup of coffee — [[optative (an invitation)]]",
+   "[[Clause 2 (main):]] No, thank you — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will you have another cup of coffee — [[receptive (energy from outside reaches the subject): an invitation to you]]",
+   "[[Clause 2 (main):]] No, thank you — [[internal (the energy never leaves the subject): an answer]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will you have another cup of coffee — [[prospective]]",
+   "[[Clause 2 (main):]] No, thank you — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will you have another cup of coffee",
+   "[[Clause 2 (main):]] No, thank you"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "another",
+    "determiner"
+   ],
+   [
+    "cup",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "coffee",
+    "noun"
+   ],
+   [
+    "No",
+    "adverb"
+   ],
+   [
+    "thank",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … have · [[Subject:]] you · [[Direct object:]] another cup of coffee",
+   "[[Clause 2 (main):]] — [[Adverb:]] No · [[Adverb:]] thank you"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1 (main):]] Why did you buy all these eggs — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (main):]] Are you going to make an enormous omelette — [[subjunctive (unverified: the future), a question]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Why did you buy all these eggs — [[middle (the energy leaves the subject and returns to it): buying]]",
+   "[[Clause 2 (main):]] Are you going to make an enormous omelette — [[active (the energy leaves the subject): making]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Why did you buy all these eggs — [[synoptic past]]",
+   "[[Clause 2 (main):]] Are you going to make an enormous omelette — [[prospective, intentional (a plan)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Why did you buy all these eggs",
+   "[[Clause 2 (main):]] Are you going to make an enormous omelette"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "buy",
+    "noun (infinitive)"
+   ],
+   [
+    "all",
+    "determiner"
+   ],
+   [
+    "these",
+    "determiner"
+   ],
+   [
+    "eggs",
+    "noun"
+   ],
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "make",
+    "noun (infinitive)"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "enormous",
+    "adjective"
+   ],
+   [
+    "omelette",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Adverb:]] Why · [[Verb:]] did … buy · [[Subject:]] you · [[Direct object:]] all these eggs",
+   "[[Clause 2 (main):]] — [[Verb:]] Are … going to make · [[Subject:]] you · [[Direct object:]] an enormous omelette"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1 (main):]] There's the phone again — [[indicative]]",
+   "[[Clause 2 (main):]] Take no notice — [[imperative, here negated]]",
+   "[[Clause 3 (main):]] Aren't you going to answer it — [[subjunctive (unverified: the future), a question, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] There's the phone again — [[internal (the energy never leaves the subject): ringing]]",
+   "[[Clause 2 (main):]] Take no notice — [[receptive (energy from outside reaches the subject): an instruction to you]]",
+   "[[Clause 3 (main):]] Aren't you going to answer it — [[active (the energy leaves the subject): answering]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] There's the phone again — [[situational]]",
+   "[[Clause 2 (main):]] Take no notice — [[prospective]]",
+   "[[Clause 3 (main):]] Aren't you going to answer it — [[prospective, intentional (a plan)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] There's the phone again",
+   "[[Clause 2 (main):]] Take no notice",
+   "[[Clause 3 (main):]] Aren't you going to answer it"
+  ],
+  "pos": [
+   [
+    "There's",
+    "adverb + verb (there is)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "phone",
+    "noun"
+   ],
+   [
+    "again",
+    "adverb"
+   ],
+   [
+    "Take",
+    "verb"
+   ],
+   [
+    "no",
+    "determiner"
+   ],
+   [
+    "notice",
+    "noun"
+   ],
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "answer",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Adverb:]] There · [[Verb:]] 's · [[Subject:]] the phone · [[Adverb:]] again",
+   "[[Clause 2 (main):]] — [[Verb:]] Take · [[Direct object:]] no notice",
+   "[[Clause 3 (main):]] — [[Verb:]] Are … going to answer · [[Adverb:]] n't · [[Subject:]] you · [[Direct object:]] it"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1 (main):]] Will you come and see me after the class — [[optative (an invitation)]]",
+   "[[Clause 2 (main):]] I want — [[indicative]]",
+   "[[Clause 3 (object (infinitive phrase)):]] to discuss your work with you — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will you come and see me after the class — [[receptive (energy from outside reaches the subject): an invitation to you]]",
+   "[[Clause 2 (main):]] I want — [[internal (the energy never leaves the subject): a wish]]",
+   "[[Clause 3 (object (infinitive phrase)):]] to discuss your work with you — [[active (the energy leaves the subject): discussing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will you come and see me after the class — [[prospective]]",
+   "[[Clause 2 (main):]] I want — [[situational]]",
+   "[[Clause 3 (object (infinitive phrase)):]] to discuss your work with you — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will you come and see me after the class",
+   "[[Clause 2 (main):]] I want",
+   "[[Clause 3 (object (infinitive phrase)):]] to discuss your work with you"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "see",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "after",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "class",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "want",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "discuss",
+    "noun (infinitive)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "work",
+    "noun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "you",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … come · [[Subject:]] you · [[Conjunction:]] and · [[Verb:]] see · [[Direct object:]] me · [[Adverb:]] after the class",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] want",
+   "[[Clause 3 (object (infinitive phrase)):]] — [[Direct object:]] to discuss your work with you"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1 (main):]] I see — [[indicative]]",
+   "[[Clause 2 (object clause):]] that you have ordered the Guardian — [[indicative]]",
+   "[[Clause 3 (main):]] Are you really going to read it — [[subjunctive (unverified: the future), a question]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I see — [[receptive (energy from outside reaches the subject): seeing]]",
+   "[[Clause 2 (object clause):]] that you have ordered the Guardian — [[active (the energy leaves the subject): ordering]]",
+   "[[Clause 3 (main):]] Are you really going to read it — [[receptive (energy from outside reaches the subject): reading]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I see — [[situational]]",
+   "[[Clause 2 (object clause):]] that you have ordered the Guardian — [[perfect (a result now)]]",
+   "[[Clause 3 (main):]] Are you really going to read it — [[prospective, intentional (a plan)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I see",
+   "[[Clause 2 (object clause):]] that you have ordered the Guardian",
+   "[[Clause 3 (main):]] Are you really going to read it"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "see",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "ordered",
+    "participle"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "Guardian",
+    "noun"
+   ],
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "really",
+    "adverb"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "read",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] see",
+   "[[Clause 2 (object clause):]] — [[Conjunction:]] that · [[Subject:]] you · [[Verb:]] have ordered · [[Direct object:]] the Guardian",
+   "[[Clause 3 (main):]] — [[Verb:]] Are … going to read · [[Subject:]] you · [[Adverb:]] really · [[Direct object:]] it"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1 (main):]] Are you going to buy stamps — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (main):]] Yes, I am — [[subjunctive (unverified: the future)]]",
+   "[[Clause 3 (main):]] Then will you buy some for me, please — [[optative (a polite request)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Are you going to buy stamps — [[middle (the energy leaves the subject and returns to it): buying]]",
+   "[[Clause 2 (main):]] Yes, I am — [[middle (the energy leaves the subject and returns to it): buying]]",
+   "[[Clause 3 (main):]] Then will you buy some for me, please — [[receptive (energy from outside reaches the subject): a request to you]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Are you going to buy stamps — [[prospective, intentional (a plan)]]",
+   "[[Clause 2 (main):]] Yes, I am — [[prospective, intentional (a plan)]]",
+   "[[Clause 3 (main):]] Then will you buy some for me, please — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Are you going to buy stamps",
+   "[[Clause 2 (main):]] Yes, I am",
+   "[[Clause 3 (main):]] Then will you buy some for me, please"
+  ],
+  "pos": [
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "buy",
+    "noun (infinitive)"
+   ],
+   [
+    "stamps",
+    "noun"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "Then",
+    "conjunction"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "buy",
+    "noun (infinitive)"
+   ],
+   [
+    "some",
+    "determiner"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "please",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Are … going to buy · [[Subject:]] you · [[Direct object:]] stamps",
+   "[[Clause 2 (main):]] — [[Adverb:]] Yes · [[Subject:]] I · [[Verb:]] am",
+   "[[Clause 3 (main):]] — [[Conjunction:]] Then · [[Verb:]] will … buy · [[Subject:]] you · [[Direct object:]] some · [[Adverb:]] for me · [[Adverb:]] please"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1 (main):]] Will you lend me your fishing rod — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] Yes, of course — [[indicative]]",
+   "[[Clause 3 (main):]] Where are you going to fish — [[subjunctive (unverified: the future), a question]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will you lend me your fishing rod — [[receptive (energy from outside reaches the subject): a request to you]]",
+   "[[Clause 2 (main):]] Yes, of course — [[internal (the energy never leaves the subject): an answer]]",
+   "[[Clause 3 (main):]] Where are you going to fish — [[active (the energy leaves the subject): fishing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will you lend me your fishing rod — [[prospective]]",
+   "[[Clause 2 (main):]] Yes, of course — [[prospective]]",
+   "[[Clause 3 (main):]] Where are you going to fish — [[prospective, intentional (a plan)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will you lend me your fishing rod",
+   "[[Clause 2 (main):]] Yes, of course",
+   "[[Clause 3 (main):]] Where are you going to fish"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "lend",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "fishing",
+    "participle"
+   ],
+   [
+    "rod",
+    "noun"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "course",
+    "noun"
+   ],
+   [
+    "Where",
+    "adverb"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "fish",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … lend · [[Subject:]] you · [[Indirect object:]] me · [[Direct object:]] your fishing rod",
+   "[[Clause 2 (main):]] — [[Adverb:]] Yes · [[Adverb:]] of course",
+   "[[Clause 3 (main):]] — [[Adverb:]] Where · [[Verb:]] are … going to fish · [[Subject:]] you"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1 (main):]] Are you going to finish this book — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (main, alternative (or)):]] or shall I take it back to the library — [[subjunctive (unverified: a suggestion)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Are you going to finish this book — [[receptive (energy from outside reaches the subject): reading]]",
+   "[[Clause 2 (main, alternative (or)):]] or shall I take it back to the library — [[active (the energy leaves the subject): taking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Are you going to finish this book — [[prospective, intentional (a plan)]]",
+   "[[Clause 2 (main, alternative (or)):]] or shall I take it back to the library — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Are you going to finish this book",
+   "[[Clause 2 (main, alternative (or)):]] or shall I take it back to the library"
+  ],
+  "pos": [
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "finish",
+    "noun (infinitive)"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "book",
+    "noun"
+   ],
+   [
+    "or",
+    "conjunction"
+   ],
+   [
+    "shall",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "take",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "back",
+    "adverb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "library",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Are … going to finish · [[Subject:]] you · [[Direct object:]] this book",
+   "[[Clause 2 (main, alternative (or)):]] — [[Conjunction:]] or · [[Verb:]] shall … take back · [[Subject:]] I · [[Direct object:]] it · [[Adverb:]] to the library"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1 (main):]] Will you give me 10p, please — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] Yes, here you are — [[indicative]]",
+   "[[Clause 3 (main):]] Are you going to make a telephone call — [[subjunctive (unverified: the future), a question]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will you give me 10p, please — [[receptive (energy from outside reaches the subject): a request to you]]",
+   "[[Clause 2 (main):]] Yes, here you are — [[internal (the energy never leaves the subject): an answer]]",
+   "[[Clause 3 (main):]] Are you going to make a telephone call — [[active (the energy leaves the subject): telephoning]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will you give me 10p, please — [[prospective]]",
+   "[[Clause 2 (main):]] Yes, here you are — [[situational]]",
+   "[[Clause 3 (main):]] Are you going to make a telephone call — [[prospective, intentional (a plan)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will you give me 10p, please",
+   "[[Clause 2 (main):]] Yes, here you are",
+   "[[Clause 3 (main):]] Are you going to make a telephone call"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "give",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "10",
+    "adjective"
+   ],
+   [
+    "p",
+    "noun"
+   ],
+   [
+    "please",
+    "adverb"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "make",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "telephone",
+    "noun"
+   ],
+   [
+    "call",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … give · [[Subject:]] you · [[Indirect object:]] me · [[Direct object:]] 10p · [[Adverb:]] please",
+   "[[Clause 2 (main):]] — [[Adverb:]] Yes · [[Adverb:]] here · [[Subject:]] you · [[Verb:]] are",
+   "[[Clause 3 (main):]] — [[Verb:]] Are … going to make · [[Subject:]] you · [[Direct object:]] a telephone call"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1 (main):]] Are you going to leave that coil of barbed wire in the hall — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (apodosis of a 1st conditional):]] Someone will fall over it — [[subjunctive (unverified: the future)]]",
+   "[[Clause 3 (protasis of a 1st conditional: if):]] if you do — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Are you going to leave that coil of barbed wire in the hall — [[active (the energy leaves the subject): leaving]]",
+   "[[Clause 2 (apodosis of a 1st conditional):]] Someone will fall over it — [[internal (the energy never leaves the subject): falling]]",
+   "[[Clause 3 (protasis of a 1st conditional: if):]] if you do — [[active (the energy leaves the subject): leaving]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Are you going to leave that coil of barbed wire in the hall — [[prospective, intentional (a plan)]]",
+   "[[Clause 2 (apodosis of a 1st conditional):]] Someone will fall over it — [[prospective]]",
+   "[[Clause 3 (protasis of a 1st conditional: if):]] if you do — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Are you going to leave that coil of barbed wire in the hall",
+   "[[Clause 2 (apodosis of a 1st conditional):]] Someone will fall over it",
+   "[[Clause 3 (protasis of a 1st conditional: if):]] if you do"
+  ],
+  "pos": [
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "leave",
+    "noun (infinitive)"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "coil",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "barbed",
+    "participle"
+   ],
+   [
+    "wire",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "hall",
+    "noun"
+   ],
+   [
+    "Someone",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "fall",
+    "noun (infinitive)"
+   ],
+   [
+    "over",
+    "preposition"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Are … going to leave · [[Subject:]] you · [[Direct object:]] that coil of barbed wire · [[Adverb:]] in the hall",
+   "[[Clause 2 (apodosis of a 1st conditional):]] — [[Subject:]] Someone · [[Verb:]] will fall over · [[Direct object:]] it",
+   "[[Clause 3 (protasis of a 1st conditional: if):]] — [[Conjunction:]] if · [[Subject:]] you · [[Verb:]] do"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1 (main):]] Are you going to bath your dog — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (main):]] Yes, will you help me — [[optative (a polite request)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Are you going to bath your dog — [[active (the energy leaves the subject): bathing]]",
+   "[[Clause 2 (main):]] Yes, will you help me — [[receptive (energy from outside reaches the subject): a request to you]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Are you going to bath your dog — [[prospective, intentional (a plan)]]",
+   "[[Clause 2 (main):]] Yes, will you help me — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Are you going to bath your dog",
+   "[[Clause 2 (main):]] Yes, will you help me"
+  ],
+  "pos": [
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "bath",
+    "noun (infinitive)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "dog",
+    "noun"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "help",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Are … going to bath · [[Subject:]] you · [[Direct object:]] your dog",
+   "[[Clause 2 (main):]] — [[Adverb:]] Yes · [[Verb:]] will … help · [[Subject:]] you · [[Direct object:]] me"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1 (main):]] Will you drive, please — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] I don't like driving at night — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will you drive, please — [[receptive (energy from outside reaches the subject): a request to you]]",
+   "[[Clause 2 (main):]] I don't like driving at night — [[internal (the energy never leaves the subject): a dislike]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will you drive, please — [[prospective]]",
+   "[[Clause 2 (main):]] I don't like driving at night — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will you drive, please",
+   "[[Clause 2 (main):]] I don't like driving at night"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "drive",
+    "noun (infinitive)"
+   ],
+   [
+    "please",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "like",
+    "verb"
+   ],
+   [
+    "driving",
+    "noun (gerund)"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "night",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … drive · [[Subject:]] you · [[Adverb:]] please",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] do … like · [[Adverb:]] n't · [[Direct object:]] driving at night"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1 (main):]] Are you going to ride that horse — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (main):]] He looks very bad-tempered to me — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Are you going to ride that horse — [[active (the energy leaves the subject): riding]]",
+   "[[Clause 2 (main):]] He looks very bad-tempered to me — [[internal (the energy never leaves the subject): a look]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Are you going to ride that horse — [[prospective, intentional (a plan)]]",
+   "[[Clause 2 (main):]] He looks very bad-tempered to me — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Are you going to ride that horse",
+   "[[Clause 2 (main):]] He looks very bad-tempered to me"
+  ],
+  "pos": [
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "ride",
+    "noun (infinitive)"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "horse",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "looks",
+    "verb"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "bad-tempered",
+    "adjective"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Are … going to ride · [[Subject:]] you · [[Direct object:]] that horse",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Copular verb:]] looks · [[Subject predicative:]] very bad-tempered · [[Adverb:]] to me"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1 (main):]] Are you going to eat it raw — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (apodosis of a 1st conditional):]] You will be ill — [[subjunctive (unverified: the future)]]",
+   "[[Clause 3 (protasis of a 1st conditional: if):]] if you do — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Are you going to eat it raw — [[middle (the energy leaves the subject and returns to it): eating]]",
+   "[[Clause 2 (apodosis of a 1st conditional):]] You will be ill — [[internal (the energy never leaves the subject): illness]]",
+   "[[Clause 3 (protasis of a 1st conditional: if):]] if you do — [[middle (the energy leaves the subject and returns to it): eating]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Are you going to eat it raw — [[prospective, intentional (a plan)]]",
+   "[[Clause 2 (apodosis of a 1st conditional):]] You will be ill — [[prospective]]",
+   "[[Clause 3 (protasis of a 1st conditional: if):]] if you do — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Are you going to eat it raw",
+   "[[Clause 2 (apodosis of a 1st conditional):]] You will be ill",
+   "[[Clause 3 (protasis of a 1st conditional: if):]] if you do"
+  ],
+  "pos": [
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "eat",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "raw",
+    "adjective"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "ill",
+    "adjective"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Are … going to eat · [[Subject:]] you · [[Direct object:]] it · [[Object predicative:]] raw",
+   "[[Clause 2 (apodosis of a 1st conditional):]] — [[Subject:]] You · [[Copular verb:]] will be · [[Subject predicative:]] ill",
+   "[[Clause 3 (protasis of a 1st conditional: if):]] — [[Conjunction:]] if · [[Subject:]] you · [[Verb:]] do"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1 (main):]] Will you have some of this cake — [[optative (an invitation)]]",
+   "[[Clause 2 (main):]] I made it myself — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will you have some of this cake — [[receptive (energy from outside reaches the subject): an invitation to you]]",
+   "[[Clause 2 (main):]] I made it myself — [[active (the energy leaves the subject): making]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will you have some of this cake — [[prospective]]",
+   "[[Clause 2 (main):]] I made it myself — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will you have some of this cake",
+   "[[Clause 2 (main):]] I made it myself"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "some",
+    "determiner"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "cake",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "made",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "myself",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … have · [[Subject:]] you · [[Direct object:]] some of this cake",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] made · [[Direct object:]] it · [[Adverb:]] myself"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1 (main):]] Are you really going to call the fire brigade — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (main):]] I don't think — [[indicative, here negated]]",
+   "[[Clause 3 (object clause (that omitted)):]] it is at all necessary — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Are you really going to call the fire brigade — [[active (the energy leaves the subject): calling]]",
+   "[[Clause 2 (main):]] I don't think — [[internal (the energy never leaves the subject): an opinion]]",
+   "[[Clause 3 (object clause (that omitted)):]] it is at all necessary — [[internal (the energy never leaves the subject): a quality]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Are you really going to call the fire brigade — [[prospective, intentional (a plan)]]",
+   "[[Clause 2 (main):]] I don't think — [[situational]]",
+   "[[Clause 3 (object clause (that omitted)):]] it is at all necessary — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Are you really going to call the fire brigade",
+   "[[Clause 2 (main):]] I don't think",
+   "[[Clause 3 (object clause (that omitted)):]] it is at all necessary"
+  ],
+  "pos": [
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "really",
+    "adverb"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "call",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "fire",
+    "noun"
+   ],
+   [
+    "brigade",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "think",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "all",
+    "adverb"
+   ],
+   [
+    "necessary",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Are … going to call · [[Subject:]] you · [[Adverb:]] really · [[Direct object:]] the fire brigade",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] do … think · [[Adverb:]] n't",
+   "[[Clause 3 (object clause (that omitted)):]] — [[Subject:]] it · [[Copular verb:]] is · [[Adverb:]] at all · [[Subject predicative:]] necessary"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1 (main):]] Are you going to paint the whole room by yourself — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (main):]] It will take you ages — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Are you going to paint the whole room by yourself — [[active (the energy leaves the subject): painting]]",
+   "[[Clause 2 (main):]] It will take you ages — [[internal (the energy never leaves the subject): time]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Are you going to paint the whole room by yourself — [[prospective, intentional (a plan)]]",
+   "[[Clause 2 (main):]] It will take you ages — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Are you going to paint the whole room by yourself",
+   "[[Clause 2 (main):]] It will take you ages"
+  ],
+  "pos": [
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "paint",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "whole",
+    "adjective"
+   ],
+   [
+    "room",
+    "noun"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "yourself",
+    "pronoun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "take",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "ages",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Are … going to paint · [[Subject:]] you · [[Direct object:]] the whole room · [[Adverb:]] by yourself",
+   "[[Clause 2 (main):]] — [[Subject:]] It · [[Verb:]] will take · [[Indirect object:]] you · [[Direct object:]] ages"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1 (main):]] Will you be ready in five minutes — [[subjunctive (unverified: the future), a question]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will you be ready in five minutes — [[internal (the energy never leaves the subject): a state]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will you be ready in five minutes — [[prospective, intentional (a plan)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will you be ready in five minutes"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "ready",
+    "adjective"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "five",
+    "adjective (numerical)"
+   ],
+   [
+    "minutes",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … be · [[Subject:]] you · [[Subject predicative:]] ready · [[Adverb:]] in five minutes"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1 (main):]] John, will you sit here at the end of the table — [[optative (an invitation)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] John, will you sit here at the end of the table — [[receptive (energy from outside reaches the subject): an invitation to you]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] John, will you sit here at the end of the table — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] John, will you sit here at the end of the table"
+  ],
+  "pos": [
+   [
+    "Hostess",
+    "noun"
+   ],
+   [
+    "John",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "sit",
+    "noun (infinitive)"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "end",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "table",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Adverb:]] John · [[Verb:]] will … sit · [[Subject:]] you · [[Adverb:]] here · [[Adverb:]] at the end of the table"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1 (main):]] Will you do something for me — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] Yes, of course — [[indicative]]",
+   "[[Clause 3 (main):]] what is it — [[indicative, inquisitive (a question)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will you do something for me — [[receptive (energy from outside reaches the subject): a request to you]]",
+   "[[Clause 2 (main):]] Yes, of course — [[internal (the energy never leaves the subject): an answer]]",
+   "[[Clause 3 (main):]] what is it — [[internal (the energy never leaves the subject): being]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will you do something for me — [[prospective]]",
+   "[[Clause 2 (main):]] Yes, of course — [[prospective]]",
+   "[[Clause 3 (main):]] what is it — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will you do something for me",
+   "[[Clause 2 (main):]] Yes, of course",
+   "[[Clause 3 (main):]] what is it"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "something",
+    "pronoun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "course",
+    "noun"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … do · [[Subject:]] you · [[Direct object:]] something · [[Adverb:]] for me",
+   "[[Clause 2 (main):]] — [[Adverb:]] Yes · [[Adverb:]] of course",
+   "[[Clause 3 (main):]] — [[Subject predicative:]] what · [[Copular verb:]] is · [[Subject:]] it"
+  ]
+ },
+ "29": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st conditional; a question):]] Will you be angry — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (protasis of a 1st conditional: if):]] if he refuses to help you — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st conditional; a question):]] Will you be angry — [[internal (the energy never leaves the subject): a feeling]]",
+   "[[Clause 2 (protasis of a 1st conditional: if):]] if he refuses to help you — [[middle (the energy leaves the subject and returns to it): refusing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st conditional; a question):]] Will you be angry — [[prospective]]",
+   "[[Clause 2 (protasis of a 1st conditional: if):]] if he refuses to help you — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st conditional; a question):]] Will you be angry",
+   "[[Clause 2 (protasis of a 1st conditional: if):]] if he refuses to help you"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "angry",
+    "adjective"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "refuses",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "help",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st conditional; a question):]] — [[Copular verb:]] Will … be · [[Subject:]] you · [[Subject predicative:]] angry",
+   "[[Clause 2 (protasis of a 1st conditional: if):]] — [[Conjunction:]] if · [[Subject:]] he · [[Verb:]] refuses · [[Direct object:]] to help you"
+  ]
+ },
+ "30": {
+  "mood": [
+   "[[Clause 1 (main):]] Why have you brought your typewriter — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (main):]] Are you going to work this weekend — [[subjunctive (unverified: the future), a question]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Why have you brought your typewriter — [[active (the energy leaves the subject): bringing]]",
+   "[[Clause 2 (main):]] Are you going to work this weekend — [[active (the energy leaves the subject): working]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Why have you brought your typewriter — [[perfect (a result now)]]",
+   "[[Clause 2 (main):]] Are you going to work this weekend — [[prospective, intentional (a plan)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Why have you brought your typewriter",
+   "[[Clause 2 (main):]] Are you going to work this weekend"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "brought",
+    "participle"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "typewriter",
+    "noun"
+   ],
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "work",
+    "noun (infinitive)"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "weekend",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Adverb:]] Why · [[Verb:]] have … brought · [[Subject:]] you · [[Direct object:]] your typewriter",
+   "[[Clause 2 (main):]] — [[Verb:]] Are … going to work · [[Subject:]] you · [[Adverb:]] this weekend"
+  ]
+ },
+ "31": {
+  "mood": [
+   "[[Clause 1 (main):]] Will you call me at six — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] I have to catch an early train — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will you call me at six — [[receptive (energy from outside reaches the subject): a request to you]]",
+   "[[Clause 2 (main):]] I have to catch an early train — [[passive (energy from outside changes the subject physically or in status): a train moves the subject]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will you call me at six — [[prospective]]",
+   "[[Clause 2 (main):]] I have to catch an early train — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will you call me at six",
+   "[[Clause 2 (main):]] I have to catch an early train"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "call",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "six",
+    "adjective (numerical)"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "catch",
+    "noun (infinitive)"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "early",
+    "adjective"
+   ],
+   [
+    "train",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … call · [[Subject:]] you · [[Direct object:]] me · [[Adverb:]] at six",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] have to catch · [[Direct object:]] an early train"
+  ]
+ },
+ "32": {
+  "mood": [
+   "[[Clause 1 (main):]] Are you going to walk there in this rain — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (main):]] You'll get awfully wet — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Are you going to walk there in this rain — [[active (the energy leaves the subject): the subject's own movement]]",
+   "[[Clause 2 (main):]] You'll get awfully wet — [[internal (the energy never leaves the subject): getting wet]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Are you going to walk there in this rain — [[prospective, intentional (a plan)]]",
+   "[[Clause 2 (main):]] You'll get awfully wet — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Are you going to walk there in this rain",
+   "[[Clause 2 (main):]] You'll get awfully wet"
+  ],
+  "pos": [
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "walk",
+    "noun (infinitive)"
+   ],
+   [
+    "there",
+    "adverb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "rain",
+    "noun"
+   ],
+   [
+    "You'll",
+    "pronoun + verb (you will)"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "awfully",
+    "adverb"
+   ],
+   [
+    "wet",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Are … going to walk · [[Subject:]] you · [[Adverb:]] there · [[Adverb:]] in this rain",
+   "[[Clause 2 (main):]] — [[Subject:]] You · [[Copular verb:]] 'll get · [[Adverb:]] awfully · [[Subject predicative:]] wet"
+  ]
+ },
+ "33": {
+  "mood": [
+   "[[Clause 1 (main):]] Will you sign here, please — [[optative (a polite request)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will you sign here, please — [[receptive (energy from outside reaches the subject): a request to you]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will you sign here, please — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will you sign here, please"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "sign",
+    "noun (infinitive)"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "please",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … sign · [[Subject:]] you · [[Adverb:]] here · [[Adverb:]] please"
+  ]
+ },
+ "34": {
+  "mood": [
+   "[[Clause 1 (main):]] What are all those notes for — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (main):]] Are you going to give a lecture — [[subjunctive (unverified: the future), a question]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] What are all those notes for — [[internal (the energy never leaves the subject): a purpose]]",
+   "[[Clause 2 (main):]] Are you going to give a lecture — [[active (the energy leaves the subject): lecturing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] What are all those notes for — [[situational]]",
+   "[[Clause 2 (main):]] Are you going to give a lecture — [[prospective, intentional (a plan)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] What are all those notes for",
+   "[[Clause 2 (main):]] Are you going to give a lecture"
+  ],
+  "pos": [
+   [
+    "What",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "all",
+    "pronoun"
+   ],
+   [
+    "those",
+    "determiner"
+   ],
+   [
+    "notes",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "give",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "lecture",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Direct object:]] What · [[Verb:]] are · [[Subject:]] all those notes · [[Adverb:]] for",
+   "[[Clause 2 (main):]] — [[Verb:]] Are … going to give · [[Subject:]] you · [[Direct object:]] a lecture"
+  ]
+ },
+ "35": {
+  "mood": [
+   "[[Clause 1 (main):]] Why do you want a candle — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (main):]] Are you going to explore the caves — [[subjunctive (unverified: the future), a question]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Why do you want a candle — [[internal (the energy never leaves the subject): a wish]]",
+   "[[Clause 2 (main):]] Are you going to explore the caves — [[active (the energy leaves the subject): exploring]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Why do you want a candle — [[situational]]",
+   "[[Clause 2 (main):]] Are you going to explore the caves — [[prospective, intentional (a plan)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Why do you want a candle",
+   "[[Clause 2 (main):]] Are you going to explore the caves"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "want",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "candle",
+    "noun"
+   ],
+   [
+    "Are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "explore",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "caves",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Adverb:]] Why · [[Verb:]] do … want · [[Subject:]] you · [[Direct object:]] a candle",
+   "[[Clause 2 (main):]] — [[Verb:]] Are … going to explore · [[Subject:]] you · [[Direct object:]] the caves"
+  ]
+ },
+ "36": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] If I catch some fish — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st conditional; a request):]] will you cook them for me — [[optative (a polite request)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] If I catch some fish — [[active (the energy leaves the subject): catching]]",
+   "[[Clause 2 (apodosis of a 1st conditional; a request):]] will you cook them for me — [[receptive (energy from outside reaches the subject): a request to you]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] If I catch some fish — [[prospective]]",
+   "[[Clause 2 (apodosis of a 1st conditional; a request):]] will you cook them for me — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] If I catch some fish",
+   "[[Clause 2 (apodosis of a 1st conditional; a request):]] will you cook them for me"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "catch",
+    "verb"
+   ],
+   [
+    "some",
+    "determiner"
+   ],
+   [
+    "fish",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "cook",
+    "noun (infinitive)"
+   ],
+   [
+    "them",
+    "pronoun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] — [[Conjunction:]] If · [[Subject:]] I · [[Verb:]] catch · [[Direct object:]] some fish",
+   "[[Clause 2 (apodosis of a 1st conditional; a request):]] — [[Verb:]] will … cook · [[Subject:]] you · [[Direct object:]] them · [[Adverb:]] for me"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "open",
+   "åbne"
+  ],
+  [
+   "door",
+   "dør"
+  ],
+  [
+   "certainly",
+   "selvfølgelig"
+  ]
+ ],
+ "2": [
+  [
+   "do the washing-up",
+   "tage opvasken"
+  ],
+  [
+   "tonight",
+   "i aften"
+  ],
+  [
+   "think",
+   "tro"
+  ],
+  [
+   "wait",
+   "vente"
+  ],
+  [
+   "till tomorrow",
+   "til i morgen"
+  ]
+ ],
+ "3": [
+  [
+   "look for",
+   "lede efter"
+  ],
+  [
+   "easel",
+   "staffeli"
+  ],
+  [
+   "paint",
+   "male"
+  ],
+  [
+   "portrait",
+   "portræt"
+  ]
+ ],
+ "4": [
+  [
+   "read aloud",
+   "læse højt"
+  ],
+  [
+   "passage",
+   "stykke"
+  ],
+  [
+   "examiner",
+   "eksaminator"
+  ]
+ ],
+ "5": [
+  [
+   "eat",
+   "spise"
+  ],
+  [
+   "any more",
+   "mere"
+  ],
+  [
+   "shall I",
+   "skal jeg"
+  ],
+  [
+   "tell",
+   "bede"
+  ],
+  [
+   "waiter",
+   "tjener"
+  ],
+  [
+   "take away",
+   "tage ud"
+  ]
+ ],
+ "6": [
+  [
+   "wear",
+   "have på"
+  ],
+  [
+   "climbing boots",
+   "klatrestøvler"
+  ],
+  [
+   "climb",
+   "bestige"
+  ],
+  [
+   "mountain",
+   "bjerg"
+  ],
+  [
+   "the others",
+   "de andre"
+  ]
+ ],
+ "7": [
+  [
+   "listen to",
+   "høre efter"
+  ],
+  [
+   "mother",
+   "mor"
+  ],
+  [
+   "angrily",
+   "vredt"
+  ]
+ ],
+ "8": [
+  [
+   "put away",
+   "sætte ind"
+  ],
+  [
+   "car",
+   "bil"
+  ]
+ ],
+ "9": [
+  [
+   "have",
+   "have, drikke"
+  ],
+  [
+   "another cup of coffee",
+   "en kop kaffe mere"
+  ],
+  [
+   "thank you",
+   "tak"
+  ]
+ ],
+ "10": [
+  [
+   "buy",
+   "købe"
+  ],
+  [
+   "eggs",
+   "æg"
+  ],
+  [
+   "make",
+   "lave"
+  ],
+  [
+   "enormous",
+   "kæmpe"
+  ],
+  [
+   "omelette",
+   "omelet"
+  ]
+ ],
+ "11": [
+  [
+   "phone",
+   "telefon"
+  ],
+  [
+   "again",
+   "igen"
+  ],
+  [
+   "take no notice",
+   "lade være med at tage sig af det"
+  ],
+  [
+   "answer",
+   "tage (telefonen)"
+  ]
+ ],
+ "12": [
+  [
+   "come and see",
+   "komme hen til"
+  ],
+  [
+   "after the class",
+   "efter timen"
+  ],
+  [
+   "want",
+   "ville gerne"
+  ],
+  [
+   "discuss",
+   "tale igennem"
+  ],
+  [
+   "work",
+   "arbejde"
+  ]
+ ],
+ "13": [
+  [
+   "see",
+   "se"
+  ],
+  [
+   "order",
+   "bestille"
+  ],
+  [
+   "really",
+   "virkelig"
+  ],
+  [
+   "read",
+   "læse"
+  ]
+ ],
+ "14": [
+  [
+   "stamps",
+   "frimærker"
+  ],
+  [
+   "then",
+   "så"
+  ]
+ ],
+ "15": [
+  [
+   "lend",
+   "låne"
+  ],
+  [
+   "fishing rod",
+   "fiskestang"
+  ],
+  [
+   "of course",
+   "selvfølgelig"
+  ],
+  [
+   "fish",
+   "fiske"
+  ]
+ ],
+ "16": [
+  [
+   "finish",
+   "læse færdig"
+  ],
+  [
+   "book",
+   "bog"
+  ],
+  [
+   "take back",
+   "aflevere"
+  ],
+  [
+   "library",
+   "bibliotek"
+  ]
+ ],
+ "17": [
+  [
+   "give",
+   "give"
+  ],
+  [
+   "10p (ten pence)",
+   "10 pence"
+  ],
+  [
+   "here you are",
+   "værsgo"
+  ],
+  [
+   "make a telephone call",
+   "ringe"
+  ]
+ ],
+ "18": [
+  [
+   "leave",
+   "lade ligge"
+  ],
+  [
+   "coil",
+   "rulle"
+  ],
+  [
+   "barbed wire",
+   "pigtråd"
+  ],
+  [
+   "hall",
+   "entré"
+  ],
+  [
+   "someone",
+   "nogen"
+  ],
+  [
+   "fall over",
+   "falde over"
+  ]
+ ],
+ "19": [
+  [
+   "bath",
+   "vaske, bade"
+  ],
+  [
+   "dog",
+   "hund"
+  ],
+  [
+   "help",
+   "hjælpe"
+  ]
+ ],
+ "20": [
+  [
+   "drive",
+   "køre"
+  ],
+  [
+   "like",
+   "kunne lide"
+  ],
+  [
+   "at night",
+   "om natten"
+  ]
+ ],
+ "21": [
+  [
+   "ride",
+   "ride på"
+  ],
+  [
+   "horse",
+   "hest"
+  ],
+  [
+   "look",
+   "se ud"
+  ],
+  [
+   "bad-tempered",
+   "arrig"
+  ]
+ ],
+ "22": [
+  [
+   "raw",
+   "rå"
+  ],
+  [
+   "ill",
+   "syg"
+  ]
+ ],
+ "23": [
+  [
+   "cake",
+   "kage"
+  ],
+  [
+   "make",
+   "bage, lave"
+  ],
+  [
+   "myself",
+   "selv"
+  ]
+ ],
+ "24": [
+  [
+   "call",
+   "ringe efter"
+  ],
+  [
+   "fire brigade",
+   "brandvæsen"
+  ],
+  [
+   "not at all",
+   "slet ikke"
+  ],
+  [
+   "necessary",
+   "nødvendig"
+  ]
+ ],
+ "25": [
+  [
+   "paint",
+   "male"
+  ],
+  [
+   "whole",
+   "hele"
+  ],
+  [
+   "room",
+   "værelse"
+  ],
+  [
+   "by yourself",
+   "selv"
+  ],
+  [
+   "take ages",
+   "tage evigheder"
+  ]
+ ],
+ "26": [
+  [
+   "ready",
+   "klar"
+  ],
+  [
+   "in five minutes",
+   "om fem minutter"
+  ]
+ ],
+ "27": [
+  [
+   "hostess",
+   "værtinde"
+  ],
+  [
+   "sit",
+   "sidde"
+  ],
+  [
+   "at the end of the table",
+   "for enden af bordet"
+  ]
+ ],
+ "28": [
+  [
+   "do something for",
+   "gøre noget for"
+  ]
+ ],
+ "29": [
+  [
+   "angry",
+   "vred"
+  ],
+  [
+   "refuse",
+   "nægte"
+  ],
+  [
+   "help",
+   "hjælpe"
+  ]
+ ],
+ "30": [
+  [
+   "bring (brought, brought)",
+   "tage med"
+  ],
+  [
+   "typewriter",
+   "skrivemaskine"
+  ],
+  [
+   "work",
+   "arbejde"
+  ],
+  [
+   "this weekend",
+   "i weekenden"
+  ]
+ ],
+ "31": [
+  [
+   "call",
+   "ringe til"
+  ],
+  [
+   "at six",
+   "klokken seks"
+  ],
+  [
+   "have to",
+   "skulle"
+  ],
+  [
+   "catch a train",
+   "nå et tog"
+  ],
+  [
+   "early",
+   "tidlig"
+  ]
+ ],
+ "32": [
+  [
+   "walk",
+   "gå"
+  ],
+  [
+   "there",
+   "derhen"
+  ],
+  [
+   "rain",
+   "regn"
+  ],
+  [
+   "awfully",
+   "frygtelig"
+  ],
+  [
+   "wet",
+   "våd"
+  ]
+ ],
+ "33": [
+  [
+   "sign",
+   "skrive under"
+  ],
+  [
+   "here",
+   "her"
+  ]
+ ],
+ "34": [
+  [
+   "notes",
+   "noter"
+  ],
+  [
+   "what ... for",
+   "hvad ... til"
+  ],
+  [
+   "give a lecture",
+   "holde et foredrag"
+  ]
+ ],
+ "35": [
+  [
+   "want",
+   "ville have"
+  ],
+  [
+   "candle",
+   "stearinlys"
+  ],
+  [
+   "explore",
+   "udforske"
+  ],
+  [
+   "caves",
+   "huler"
+  ]
+ ],
+ "36": [
+  [
+   "if",
+   "hvis"
+  ],
+  [
+   "catch",
+   "fange"
+  ],
+  [
+   "fish",
+   "fisk"
+  ],
+  [
+   "cook",
+   "tilberede"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Danish: a request or an invitation is Vil du ...?; a question about a plan is Skal du ...?",
+        "\"går til at\" is not Danish.",
+        "After vil / skal the verb is an infinitive: vil du åbne, skal du købe."
+      ] : [
+        "Will you ...? very often introduces a request or an invitation: Will you open the door? Will you have some cake?",
+        "Are you going to ...? is the usual question about an intention, and it must be used when the intention is clearly premeditated.",
+        "Aren't you going to ...? is a surprised question about an intention; Won't you ...? is usually an invitation."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will you or are you going to</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Will you ...? or Are you going to ...?</h1>
+<p class="sub">requests, invitations and questions about intentions, in English and in Danish</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Will you ...?: a request or an invitation</span></h3>
+    <p class="ex">Will you open the door for me, please?</p>
+    <p class="ex">Will you have another cup of coffee?</p>
+    <p class="ex">also a plain future question: Will you be ready in five minutes?</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Are you going to ...?: a question about an intention</span></h3>
+    <p class="ex">Are you going to do the washing-up tonight?</p>
+    <p class="ex">Why did you buy all these eggs? Are you going to make an omelette?</p>
+    <p class="ex">must be used when the intention is clearly premeditated</p>
+  </div>
+</div>
+
+<h2>Why the difference matters</h2>
+<p>Will you ...? very often introduces a request or an invitation, so it is not the usual way to ask about someone's plans. "Will you paint someone's portrait?" sounds like a request. "Are you going to paint someone's portrait?" asks about an intention. In some sentences the present continuous could be used instead: Are you working this weekend?</p>
+
+<h2>Negative questions</h2>
+<table>
+  <tr><th>form</th><th>meaning</th></tr>
+  <tr><td>Aren't you going to answer it?</td><td>a surprised question about an intention</td></tr>
+  <tr><td>Won't you sit down?</td><td>usually an invitation</td></tr>
+</table>
+
+<h2>You will ...!</h2>
+<p>Said firmly, You will + infinitive is an order: "You will listen to me!" said his mother angrily.</p>
+
+<h2>Danish</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>Will you open the door for me?</td><td>Vil du åbne døren for mig?</td></tr>
+  <tr><td>Will you have another cup of coffee?</td><td>Vil du have en kop kaffe mere?</td></tr>
+  <tr><td>Are you going to paint a portrait?</td><td>Skal du male et portræt?</td></tr>
+  <tr><td>Aren't you going to answer it?</td><td>Skal du ikke tage den?</td></tr>
+  <tr><td>Will you be ready in five minutes?</td><td>Er du klar om fem minutter?</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> Danish also separates the two: Vil du ...? for a request or an invitation, Skal du ...? for a plan. A plain future question is often the simple present in Danish (Er du klar?), but English needs Will you be ready? "går til at" is not Danish.</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+
+<h1>Will you ...? eller Are you going to ...?</h1>
+<p class="sub">anmodninger, invitationer og spørgsmål om hensigter, på engelsk og på dansk</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Will you ...?: en anmodning eller en invitation</span></h3>
+    <p class="ex">Will you open the door for me, please?</p>
+    <p class="ex">Will you have another cup of coffee?</p>
+    <p class="ex">også et almindeligt spørgsmål om fremtiden: Will you be ready in five minutes?</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Are you going to ...?: et spørgsmål om en hensigt</span></h3>
+    <p class="ex">Are you going to do the washing-up tonight?</p>
+    <p class="ex">Why did you buy all these eggs? Are you going to make an omelette?</p>
+    <p class="ex">skal bruges, når hensigten tydeligt er planlagt</p>
+  </div>
+</div>
+
+<h2>Hvorfor forskellen betyder noget</h2>
+<p>Will you ...? indleder meget ofte en anmodning eller en invitation, så det er ikke den almindelige måde at spørge om nogens planer på. "Will you paint someone's portrait?" lyder som en anmodning. "Are you going to paint someone's portrait?" spørger om en hensigt. I nogle sætninger kunne present continuous bruges i stedet: Are you working this weekend?</p>
+
+<h2>Nægtende spørgsmål</h2>
+<table>
+  <tr><th>form</th><th>betydning</th></tr>
+  <tr><td>Aren't you going to answer it?</td><td>et overrasket spørgsmål om en hensigt</td></tr>
+  <tr><td>Won't you sit down?</td><td>som regel en invitation</td></tr>
+</table>
+
+<h2>You will ...!</h2>
+<p>Sagt bestemt er You will + navnemåde en ordre: "You will listen to me!" said his mother angrily.</p>
+
+<h2>Dansk</h2>
+<table>
+  <tr><th>Engelsk</th><th>Dansk</th></tr>
+  <tr><td>Will you open the door for me?</td><td>Vil du åbne døren for mig?</td></tr>
+  <tr><td>Will you have another cup of coffee?</td><td>Vil du have en kop kaffe mere?</td></tr>
+  <tr><td>Are you going to paint a portrait?</td><td>Skal du male et portræt?</td></tr>
+  <tr><td>Aren't you going to answer it?</td><td>Skal du ikke tage den?</td></tr>
+  <tr><td>Will you be ready in five minutes?</td><td>Er du klar om fem minutter?</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Dansk skelner også: Vil du ...? for en anmodning eller en invitation, Skal du ...? for en plan. Et almindeligt spørgsmål om fremtiden står ofte i simpel nutid på dansk (Er du klar?), men engelsk skal bruge Will you be ready? "går til at" er ikke dansk.</div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "___ the door for me, please?\n— Yes, certainly.", "full": "Will you open the door for me, please?\n— Yes, certainly.", "opts": [["Will you open", "Are you going to open", "Do you open"]], "ok": [[0]], "why": ["[[(a) Will you open:]] Will you + infinitive: a request. \"Are you going to\" would only ask about a plan, and \"Do you\" asks about a habit."]}, "2": {"gap": "___ the washing-up tonight?\n— No, I think it can wait till tomorrow.", "full": "Are you going to do the washing-up tonight?\n— No, I think it can wait till tomorrow.", "opts": [["Are you going to do", "Will you do", "Do you going to do"]], "ok": [[0]], "why": ["[[(a) Are you going to do:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "3": {"gap": "I'm looking for my easel.\n— ___ someone's portrait?", "full": "I'm looking for my easel.\n— Are you going to paint someone's portrait?", "opts": [["Are you going to paint", "Will you paint", "Do you going to paint"]], "ok": [[0]], "why": ["[[(a) Are you going to paint:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "4": {"gap": "\"___ this passage aloud, please,\" said the examiner.", "full": "\"Will you read this passage aloud, please,\" said the examiner.", "opts": [["Will you read", "Are you going to read", "Do you read"]], "ok": [[0]], "why": ["[[(a) Will you read:]] Will you + infinitive: a request. \"Are you going to\" would only ask about a plan, and \"Do you\" asks about a habit."]}, "5": {"gap": "___ any more of this, or shall I tell the waiter to take it away?", "full": "Are you going to eat any more of this, or shall I tell the waiter to take it away?", "opts": [["Are you going to eat", "Will you eat", "Do you going to eat"]], "ok": [[0]], "why": ["[[(a) Are you going to eat:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "6": {"gap": "You aren't wearing your climbing boots. ___ the mountain with the others?", "full": "You aren't wearing your climbing boots. Aren't you going to climb the mountain with the others?", "opts": [["Aren't you going to climb", "Won't you climb", "Don't you going to climb"]], "ok": [[0]], "why": ["[[(a) Aren't you going to climb:]] Aren't you going to + infinitive: a negative question about an intention; the speaker is surprised. \"Won't you\" would sound like an invitation."]}, "7": {"gap": "\"You ___ to me!\" said his mother angrily.", "full": "\"You will listen to me!\" said his mother angrily.", "opts": [["will listen", "are going to listen", "listen"]], "ok": [[0]], "why": ["[[(a) will listen:]] You will + infinitive, said firmly: an order. The mother is not asking about a plan."]}, "8": {"gap": "___ my car away for me, please?\n— Yes, certainly.", "full": "Will you put my car away for me, please?\n— Yes, certainly.", "opts": [["Will you put", "Are you going to put", "Do you put"]], "ok": [[0]], "why": ["[[(a) Will you put:]] Will you + infinitive: a request. \"Are you going to\" would only ask about a plan, and \"Do you\" asks about a habit."]}, "9": {"gap": "___ another cup of coffee?\n— No, thank you.", "full": "Will you have another cup of coffee?\n— No, thank you.", "opts": [["Will you have", "Are you going to have", "Do you have"]], "ok": [[0]], "why": ["[[(a) Will you have:]] Will you + infinitive: an invitation (Will you have another cup of coffee? Will you sit here?)."]}, "10": {"gap": "Why did you buy all these eggs? ___ an enormous omelette?", "full": "Why did you buy all these eggs? Are you going to make an enormous omelette?", "opts": [["Are you going to make", "Will you make", "Do you going to make"]], "ok": [[0]], "why": ["[[(a) Are you going to make:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "11": {"gap": "There's the phone again. Take no notice.\n— ___ it?", "full": "There's the phone again. Take no notice.\n— Aren't you going to answer it?", "opts": [["Aren't you going to answer", "Won't you answer", "Don't you going to answer"]], "ok": [[0]], "why": ["[[(a) Aren't you going to answer:]] Aren't you going to + infinitive: a negative question about an intention; the speaker is surprised. \"Won't you\" would sound like an invitation."]}, "12": {"gap": "___ and see me after the class? I want to discuss your work with you.", "full": "Will you come and see me after the class? I want to discuss your work with you.", "opts": [["Will you come", "Are you going to come", "Do you come"]], "ok": [[0]], "why": ["[[(a) Will you come:]] Will you + infinitive: an invitation (Will you have another cup of coffee? Will you sit here?)."]}, "13": {"gap": "I see that you have ordered the Guardian. ___ it?", "full": "I see that you have ordered the Guardian. Are you really going to read it?", "opts": [["Are you really going to read", "Will you really read", "Do you really going to read"]], "ok": [[0]], "why": ["[[(a) Are you really going to read:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "14": {"gap": "___ stamps?\n— Yes, I am.\n— Then ___ some for me, please?", "full": "Are you going to buy stamps?\n— Yes, I am.\n— Then will you buy some for me, please?", "opts": [["Are you going to buy", "Will you buy", "Do you going to buy"], ["will you buy", "are you going to buy", "do you buy"]], "ok": [[0], [0]], "why": ["[[(a) Are you going to buy:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\".", "[[(b) will you buy:]] Will you + infinitive: a request. \"Are you going to\" would only ask about a plan, and \"Do you\" asks about a habit."]}, "15": {"gap": "___ me your fishing rod?\n— Yes, of course. Where ___?", "full": "Will you lend me your fishing rod?\n— Yes, of course. Where are you going to fish?", "opts": [["Will you lend", "Are you going to lend", "Do you lend"], ["are you going to fish", "will you fish", "do you going to fish"]], "ok": [[0], [0]], "why": ["[[(a) Will you lend:]] Will you + infinitive: a request. \"Are you going to\" would only ask about a plan, and \"Do you\" asks about a habit.", "[[(b) are you going to fish:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "16": {"gap": "___ this book or shall I take it back to the library?", "full": "Are you going to finish this book or shall I take it back to the library?", "opts": [["Are you going to finish", "Will you finish", "Do you going to finish"]], "ok": [[0]], "why": ["[[(a) Are you going to finish:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "17": {"gap": "___ me 10p, please?\n— Yes, here you are. ___ a telephone call?", "full": "Will you give me 10p, please?\n— Yes, here you are. Are you going to make a telephone call?", "opts": [["Will you give", "Are you going to give", "Do you give"], ["Are you going to make", "Will you make", "Do you going to make"]], "ok": [[0], [0]], "why": ["[[(a) Will you give:]] Will you + infinitive: a request. \"Are you going to\" would only ask about a plan, and \"Do you\" asks about a habit.", "[[(b) Are you going to make:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "18": {"gap": "___ that coil of barbed wire in the hall? Someone will fall over it if you do.", "full": "Are you going to leave that coil of barbed wire in the hall? Someone will fall over it if you do.", "opts": [["Are you going to leave", "Will you leave", "Do you going to leave"]], "ok": [[0]], "why": ["[[(a) Are you going to leave:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "19": {"gap": "___ your dog?\n— Yes, ___ me?", "full": "Are you going to bath your dog?\n— Yes, will you help me?", "opts": [["Are you going to bath", "Will you bath", "Do you going to bath"], ["will you help", "are you going to help", "do you help"]], "ok": [[0], [0]], "why": ["[[(a) Are you going to bath:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\".", "[[(b) will you help:]] Will you + infinitive: a request. \"Are you going to\" would only ask about a plan, and \"Do you\" asks about a habit."]}, "20": {"gap": "___, please? I don't like driving at night.", "full": "Will you drive, please? I don't like driving at night.", "opts": [["Will you drive", "Are you going to drive", "Do you drive"]], "ok": [[0]], "why": ["[[(a) Will you drive:]] Will you + infinitive: a request. \"Are you going to\" would only ask about a plan, and \"Do you\" asks about a habit."]}, "21": {"gap": "___ that horse? He looks very bad-tempered to me.", "full": "Are you going to ride that horse? He looks very bad-tempered to me.", "opts": [["Are you going to ride", "Will you ride", "Do you going to ride"]], "ok": [[0]], "why": ["[[(a) Are you going to ride:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "22": {"gap": "___ it raw? You will be ill if you do.", "full": "Are you going to eat it raw? You will be ill if you do.", "opts": [["Are you going to eat", "Will you eat", "Do you going to eat"]], "ok": [[0]], "why": ["[[(a) Are you going to eat:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "23": {"gap": "___ some of this cake? I made it myself.", "full": "Will you have some of this cake? I made it myself.", "opts": [["Will you have", "Are you going to have", "Do you have"]], "ok": [[0]], "why": ["[[(a) Will you have:]] Will you + infinitive: an invitation (Will you have another cup of coffee? Will you sit here?)."]}, "24": {"gap": "___ the fire brigade? I don't think it is at all necessary.", "full": "Are you really going to call the fire brigade? I don't think it is at all necessary.", "opts": [["Are you really going to call", "Will you really call", "Do you really going to call"]], "ok": [[0]], "why": ["[[(a) Are you really going to call:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "25": {"gap": "___ the whole room by yourself? It will take you ages.", "full": "Are you going to paint the whole room by yourself? It will take you ages.", "opts": [["Are you going to paint", "Will you paint", "Do you going to paint"]], "ok": [[0]], "why": ["[[(a) Are you going to paint:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "26": {"gap": "___ ready in five minutes?", "full": "Will you be ready in five minutes?", "opts": [["Will you be", "Are you be", "Do you be"]], "ok": [[0]], "why": ["[[(a) Will you be:]] Will you + infinitive: a plain question about the future, not about an intention (Will you be ready in five minutes?). \"Are you be\" is not English."]}, "27": {"gap": "Hostess: John, ___ here at the end of the table?", "full": "Hostess: John, will you sit here at the end of the table?", "opts": [["will you sit", "are you going to sit", "do you sit"]], "ok": [[0]], "why": ["[[(a) will you sit:]] Will you + infinitive: an invitation (Will you have another cup of coffee? Will you sit here?)."]}, "28": {"gap": "___ something for me?\n— Yes, of course; what is it?", "full": "Will you do something for me?\n— Yes, of course; what is it?", "opts": [["Will you do", "Are you going to do", "Do you do"]], "ok": [[0]], "why": ["[[(a) Will you do:]] Will you + infinitive: a request. \"Are you going to\" would only ask about a plan, and \"Do you\" asks about a habit."]}, "29": {"gap": "___ angry if he refuses to help you?", "full": "Will you be angry if he refuses to help you?", "opts": [["Will you be", "Are you be", "Do you be"]], "ok": [[0]], "why": ["[[(a) Will you be:]] Will you + infinitive: a plain question about the future, not about an intention (Will you be ready in five minutes?). \"Are you be\" is not English."]}, "30": {"gap": "Why have you brought your typewriter? ___ this weekend?", "full": "Why have you brought your typewriter? Are you going to work this weekend?", "opts": [["Are you going to work", "Will you work", "Do you going to work"]], "ok": [[0]], "why": ["[[(a) Are you going to work:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "31": {"gap": "___ me at six? I have to catch an early train.", "full": "Will you call me at six? I have to catch an early train.", "opts": [["Will you call", "Are you going to call", "Do you call"]], "ok": [[0]], "why": ["[[(a) Will you call:]] Will you + infinitive: a request. \"Are you going to\" would only ask about a plan, and \"Do you\" asks about a habit."]}, "32": {"gap": "___ there in this rain? You'll get awfully wet.", "full": "Are you going to walk there in this rain? You'll get awfully wet.", "opts": [["Are you going to walk", "Will you walk", "Do you going to walk"]], "ok": [[0]], "why": ["[[(a) Are you going to walk:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "33": {"gap": "___ here, please?", "full": "Will you sign here, please?", "opts": [["Will you sign", "Are you going to sign", "Do you sign"]], "ok": [[0]], "why": ["[[(a) Will you sign:]] Will you + infinitive: a request. \"Are you going to\" would only ask about a plan, and \"Do you\" asks about a habit."]}, "34": {"gap": "What are all those notes for? ___ a lecture?", "full": "What are all those notes for? Are you going to give a lecture?", "opts": [["Are you going to give", "Will you give", "Do you going to give"]], "ok": [[0]], "why": ["[[(a) Are you going to give:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "35": {"gap": "Why do you want a candle? ___ the caves?", "full": "Why do you want a candle? Are you going to explore the caves?", "opts": [["Are you going to explore", "Will you explore", "Do you going to explore"]], "ok": [[0]], "why": ["[[(a) Are you going to explore:]] Are you going to + infinitive: a question about an intention, often premeditated (he bought eggs, has his easel, brought his typewriter). \"Will you\" here would sound like a request. Not \"Do you going to\"."]}, "36": {"gap": "If I catch some fish, ___ them for me?", "full": "If I catch some fish, will you cook them for me?", "opts": [["will you cook", "are you going to cook", "do you cook"]], "ok": [[0]], "why": ["[[(a) will you cook:]] Will you + infinitive: a request. \"Are you going to\" would only ask about a plan, and \"Do you\" asks about a habit."]}}, "da": {"1": {"gap": "___ døren for mig?\n— Ja, selvfølgelig.", "full": "Vil du åbne døren for mig?\n— Ja, selvfølgelig.", "opts": [["Vil du åbne", "Skal du åbne", "Vil du åbner"]], "ok": [[0]], "why": ["[[(a) Vil du åbne:]] A request: Vil du + infinitive (Vil du åbne døren?). \"Skal du\" would ask about a plan. After vil the verb is an infinitive: not \"vil du åbner\"."]}, "2": {"gap": "___ opvasken i aften?\n— Nej, jeg tror, den kan vente til i morgen.", "full": "Skal du tage opvasken i aften?\n— Nej, jeg tror, den kan vente til i morgen.", "opts": [["Skal du tage", "Går du til at tage", "Skal du tager"]], "ok": [[0]], "why": ["[[(a) Skal du tage:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "3": {"gap": "Jeg leder efter mit staffeli.\n— ___ et portræt af nogen?", "full": "Jeg leder efter mit staffeli.\n— Skal du male et portræt af nogen?", "opts": [["Skal du male", "Går du til at male", "Skal du maler"]], "ok": [[0]], "why": ["[[(a) Skal du male:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "4": {"gap": "\"___ dette stykke højt?\" sagde eksaminatoren.", "full": "\"Vil du læse dette stykke højt?\" sagde eksaminatoren.", "opts": [["Vil du læse", "Skal du læse", "Vil du læser"]], "ok": [[0]], "why": ["[[(a) Vil du læse:]] A request: Vil du + infinitive (Vil du åbne døren?). \"Skal du\" would ask about a plan. After vil the verb is an infinitive: not \"vil du åbner\"."]}, "5": {"gap": "___ mere af det her, eller skal jeg bede tjeneren tage det ud?", "full": "Skal du spise mere af det her, eller skal jeg bede tjeneren tage det ud?", "opts": [["Skal du spise", "Går du til at spise", "Skal du spiser"]], "ok": [[0]], "why": ["[[(a) Skal du spise:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "6": {"gap": "Du har ikke dine klatrestøvler på. ___ bjerget med de andre?", "full": "Du har ikke dine klatrestøvler på. Skal du ikke bestige bjerget med de andre?", "opts": [["Skal du ikke bestige", "Skal du bestige ikke", "Går du ikke til at bestige"]], "ok": [[0]], "why": ["[[(a) Skal du ikke bestige:]] Negative question: Skal du ikke + infinitive; ikke comes after the subject."]}, "7": {"gap": "\"Du ___ efter, hvad jeg siger!\" sagde hans mor vredt.", "full": "\"Du skal høre efter, hvad jeg siger!\" sagde hans mor vredt.", "opts": [["skal høre", "går til at høre", "skal hører"]], "ok": [[0]], "why": ["[[(a) skal høre:]] An order: Du skal + infinitive (Du skal høre efter!)."]}, "8": {"gap": "___ min bil ind for mig?\n— Ja, selvfølgelig.", "full": "Vil du sætte min bil ind for mig?\n— Ja, selvfølgelig.", "opts": [["Vil du sætte", "Skal du sætte", "Vil du sætter"]], "ok": [[0]], "why": ["[[(a) Vil du sætte:]] A request: Vil du + infinitive (Vil du åbne døren?). \"Skal du\" would ask about a plan. After vil the verb is an infinitive: not \"vil du åbner\"."]}, "9": {"gap": "___ en kop kaffe mere?\n— Nej tak.", "full": "Vil du have en kop kaffe mere?\n— Nej tak.", "opts": [["Vil du have", "Skal du have", "Vil du har"]], "ok": [[0]], "why": ["[[(a) Vil du have:]] An invitation: Vil du + infinitive (Vil du have en kop kaffe mere?)."]}, "10": {"gap": "Hvorfor købte du alle de æg? ___ en kæmpe omelet?", "full": "Hvorfor købte du alle de æg? Skal du lave en kæmpe omelet?", "opts": [["Skal du lave", "Går du til at lave", "Skal du laver"]], "ok": [[0]], "why": ["[[(a) Skal du lave:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "11": {"gap": "Der ringer telefonen igen. Lad være med at tage dig af det.\n— ___ den?", "full": "Der ringer telefonen igen. Lad være med at tage dig af det.\n— Skal du ikke tage den?", "opts": [["Skal du ikke tage", "Skal du tage ikke", "Går du ikke til at tage"]], "ok": [[0]], "why": ["[[(a) Skal du ikke tage:]] Negative question: Skal du ikke + infinitive; ikke comes after the subject."]}, "12": {"gap": "___ hen til mig efter timen? Jeg vil gerne tale dit arbejde igennem med dig.", "full": "Vil du komme hen til mig efter timen? Jeg vil gerne tale dit arbejde igennem med dig.", "opts": [["Vil du komme", "Skal du komme", "Vil du kommer"]], "ok": [[0]], "why": ["[[(a) Vil du komme:]] An invitation: Vil du + infinitive (Vil du have en kop kaffe mere?)."]}, "13": {"gap": "Jeg kan se, at du har bestilt the Guardian. ___ den?", "full": "Jeg kan se, at du har bestilt the Guardian. Skal du virkelig læse den?", "opts": [["Skal du virkelig læse", "Går du virkelig til at læse", "Skal du virkelig læser"]], "ok": [[0]], "why": ["[[(a) Skal du virkelig læse:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "14": {"gap": "___ frimærker?\n— Ja, det skal jeg.\n— ___ nogle til mig?", "full": "Skal du købe frimærker?\n— Ja, det skal jeg.\n— Vil du så købe nogle til mig?", "opts": [["Skal du købe", "Går du til at købe", "Skal du køber"], ["Vil du så købe", "Skal du så købe", "Vil du så køber"]], "ok": [[0], [0]], "why": ["[[(a) Skal du købe:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive.", "[[(b) Vil du så købe:]] A request: Vil du + infinitive (Vil du åbne døren?). \"Skal du\" would ask about a plan. After vil the verb is an infinitive: not \"vil du åbner\"."]}, "15": {"gap": "___ mig din fiskestang?\n— Ja, selvfølgelig. Hvor ___?", "full": "Vil du låne mig din fiskestang?\n— Ja, selvfølgelig. Hvor skal du fiske?", "opts": [["Vil du låne", "Skal du låne", "Vil du låner"], ["skal du fiske", "går du til at fiske", "skal du fisker"]], "ok": [[0], [0]], "why": ["[[(a) Vil du låne:]] A request: Vil du + infinitive (Vil du åbne døren?). \"Skal du\" would ask about a plan. After vil the verb is an infinitive: not \"vil du åbner\".", "[[(b) skal du fiske:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "16": {"gap": "___ denne bog færdig, eller skal jeg aflevere den på biblioteket?", "full": "Skal du læse denne bog færdig, eller skal jeg aflevere den på biblioteket?", "opts": [["Skal du læse", "Går du til at læse", "Skal du læser"]], "ok": [[0]], "why": ["[[(a) Skal du læse:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "17": {"gap": "___ mig 10 pence?\n— Ja, værsgo. ___?", "full": "Vil du give mig 10 pence?\n— Ja, værsgo. Skal du ringe?", "opts": [["Vil du give", "Skal du give", "Vil du giver"], ["Skal du ringe", "Går du til at ringe", "Skal du ringer"]], "ok": [[0], [0]], "why": ["[[(a) Vil du give:]] A request: Vil du + infinitive (Vil du åbne døren?). \"Skal du\" would ask about a plan. After vil the verb is an infinitive: not \"vil du åbner\".", "[[(b) Skal du ringe:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "18": {"gap": "___ den rulle pigtråd ligge i entréen? Nogen falder over den, hvis du gør.", "full": "Skal du lade den rulle pigtråd ligge i entréen? Nogen falder over den, hvis du gør.", "opts": [["Skal du lade", "Går du til at lade", "Skal du lader"]], "ok": [[0]], "why": ["[[(a) Skal du lade:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "19": {"gap": "___ din hund?\n— Ja, ___ mig?", "full": "Skal du vaske din hund?\n— Ja, vil du hjælpe mig?", "opts": [["Skal du vaske", "Går du til at vaske", "Skal du vasker"], ["vil du hjælpe", "skal du hjælpe", "vil du hjælper"]], "ok": [[0], [0]], "why": ["[[(a) Skal du vaske:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive.", "[[(b) vil du hjælpe:]] A request: Vil du + infinitive (Vil du åbne døren?). \"Skal du\" would ask about a plan. After vil the verb is an infinitive: not \"vil du åbner\"."]}, "20": {"gap": "___? Jeg kan ikke lide at køre om natten.", "full": "Vil du køre? Jeg kan ikke lide at køre om natten.", "opts": [["Vil du køre", "Skal du køre", "Vil du kører"]], "ok": [[0]], "why": ["[[(a) Vil du køre:]] A request: Vil du + infinitive (Vil du åbne døren?). \"Skal du\" would ask about a plan. After vil the verb is an infinitive: not \"vil du åbner\"."]}, "21": {"gap": "___ på den hest? Den ser meget arrig ud, synes jeg.", "full": "Skal du ride på den hest? Den ser meget arrig ud, synes jeg.", "opts": [["Skal du ride", "Går du til at ride", "Skal du rider"]], "ok": [[0]], "why": ["[[(a) Skal du ride:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "22": {"gap": "___ den rå? Du bliver syg, hvis du gør.", "full": "Skal du spise den rå? Du bliver syg, hvis du gør.", "opts": [["Skal du spise", "Går du til at spise", "Skal du spiser"]], "ok": [[0]], "why": ["[[(a) Skal du spise:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "23": {"gap": "___ noget af denne kage? Jeg har selv bagt den.", "full": "Vil du have noget af denne kage? Jeg har selv bagt den.", "opts": [["Vil du have", "Skal du have", "Vil du har"]], "ok": [[0]], "why": ["[[(a) Vil du have:]] An invitation: Vil du + infinitive (Vil du have en kop kaffe mere?)."]}, "24": {"gap": "___ efter brandvæsenet? Jeg synes slet ikke, det er nødvendigt.", "full": "Skal du virkelig ringe efter brandvæsenet? Jeg synes slet ikke, det er nødvendigt.", "opts": [["Skal du virkelig ringe", "Går du virkelig til at ringe", "Skal du virkelig ringer"]], "ok": [[0]], "why": ["[[(a) Skal du virkelig ringe:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "25": {"gap": "___ hele værelset selv? Det kommer til at tage dig evigheder.", "full": "Skal du male hele værelset selv? Det kommer til at tage dig evigheder.", "opts": [["Skal du male", "Går du til at male", "Skal du maler"]], "ok": [[0]], "why": ["[[(a) Skal du male:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "26": {"gap": "___ klar om fem minutter?", "full": "Er du klar om fem minutter?", "opts": [["Er du", "Går du til at være", "Var du"]], "ok": [[0]], "why": ["[[(a) Er du:]] Danish uses the simple present for the plain future: Er du klar om fem minutter? Bliver du vred, hvis ...?"]}, "27": {"gap": "Værtinde: John, ___ her for enden af bordet?", "full": "Værtinde: John, vil du sidde her for enden af bordet?", "opts": [["vil du sidde", "skal du sidde", "vil du sidder"]], "ok": [[0]], "why": ["[[(a) vil du sidde:]] An invitation: Vil du + infinitive (Vil du have en kop kaffe mere?)."]}, "28": {"gap": "___ noget for mig?\n— Ja, selvfølgelig; hvad er det?", "full": "Vil du gøre noget for mig?\n— Ja, selvfølgelig; hvad er det?", "opts": [["Vil du gøre", "Skal du gøre", "Vil du gør"]], "ok": [[0]], "why": ["[[(a) Vil du gøre:]] A request: Vil du + infinitive (Vil du åbne døren?). \"Skal du\" would ask about a plan. After vil the verb is an infinitive: not \"vil du åbner\"."]}, "29": {"gap": "___ vred, hvis han nægter at hjælpe dig?", "full": "Bliver du vred, hvis han nægter at hjælpe dig?", "opts": [["Bliver du", "Går du til at blive", "Blev du"]], "ok": [[0]], "why": ["[[(a) Bliver du:]] Danish uses the simple present for the plain future: Er du klar om fem minutter? Bliver du vred, hvis ...?"]}, "30": {"gap": "Hvorfor har du taget din skrivemaskine med? ___ i weekenden?", "full": "Hvorfor har du taget din skrivemaskine med? Skal du arbejde i weekenden?", "opts": [["Skal du arbejde", "Går du til at arbejde", "Skal du arbejder"]], "ok": [[0]], "why": ["[[(a) Skal du arbejde:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "31": {"gap": "___ til mig klokken seks? Jeg skal nå et tidligt tog.", "full": "Vil du ringe til mig klokken seks? Jeg skal nå et tidligt tog.", "opts": [["Vil du ringe", "Skal du ringe", "Vil du ringer"]], "ok": [[0]], "why": ["[[(a) Vil du ringe:]] A request: Vil du + infinitive (Vil du åbne døren?). \"Skal du\" would ask about a plan. After vil the verb is an infinitive: not \"vil du åbner\"."]}, "32": {"gap": "___ derhen i denne regn? Du bliver frygtelig våd.", "full": "Skal du gå derhen i denne regn? Du bliver frygtelig våd.", "opts": [["Skal du gå", "Går du til at gå", "Skal du går"]], "ok": [[0]], "why": ["[[(a) Skal du gå:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "33": {"gap": "___ under her?", "full": "Vil du skrive under her?", "opts": [["Vil du skrive", "Skal du skrive", "Vil du skriver"]], "ok": [[0]], "why": ["[[(a) Vil du skrive:]] A request: Vil du + infinitive (Vil du åbne døren?). \"Skal du\" would ask about a plan. After vil the verb is an infinitive: not \"vil du åbner\"."]}, "34": {"gap": "Hvad skal alle de noter bruges til? ___ et foredrag?", "full": "Hvad skal alle de noter bruges til? Skal du holde et foredrag?", "opts": [["Skal du holde", "Går du til at holde", "Skal du holder"]], "ok": [[0]], "why": ["[[(a) Skal du holde:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "35": {"gap": "Hvorfor vil du have et stearinlys? ___ hulerne?", "full": "Hvorfor vil du have et stearinlys? Skal du udforske hulerne?", "opts": [["Skal du udforske", "Går du til at udforske", "Skal du udforsker"]], "ok": [[0]], "why": ["[[(a) Skal du udforske:]] A question about a plan: Skal du + infinitive (Skal du male et portræt?). \"går til at\" is not Danish; after skal the verb is an infinitive."]}, "36": {"gap": "Hvis jeg fanger nogle fisk, ___ dem for mig?", "full": "Hvis jeg fanger nogle fisk, vil du så tilberede dem for mig?", "opts": [["vil du så tilberede", "skal du så tilberede", "vil du så tilbereder"]], "ok": [[0]], "why": ["[[(a) vil du så tilberede:]] A request: Vil du + infinitive (Vil du åbne døren?). \"Skal du\" would ask about a plan. After vil the verb is an infinitive: not \"vil du åbner\"."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdefghijklmnop'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdefghijklmnop'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,3737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time clauses: present or future</title>
+<meta property="og:title" content="Time clauses: present or future">
+<meta property="og:description" content="Time clauses: present or future. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose the present or the future for each gap. Tap a sentence to select it. Tap again to see the translation. Hover over a sentence number to see the sentence in the other language. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="Time clauses: present or future" data-dk="Tidsbisætninger" data-gap="Time clauses: present or future">Tidsbisætninger: nutid eller fremtid</span></h1>
+  <div class="instrbox"><span class="s" data-da="Put the verbs in brackets into the correct tense (present or future)." data-dk="Vælg den rigtige form af verbet." data-gap="Put the verbs in brackets into the correct tense (present or future).">Sæt verberne i parentes i den rigtige tid (nutid eller fremtid).</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="When he ___ I&#x27;ll give him the key." data-da="When he returns I&#x27;ll give him the key.">Når han kommer tilbage, giver jeg ham nøglen.</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="He&#x27;ll be ready as soon as you ___." data-da="He&#x27;ll be ready as soon as you are.">Han er klar, så snart du er.</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="I&#x27;ll stay in bed till the clock ___ seven." data-da="I&#x27;ll stay in bed till the clock strikes seven.">Jeg bliver i sengen, til klokken slår syv.</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="She will be delighted when she ___ this." data-da="She will be delighted when she hears this.">Hun bliver henrykt, når hun hører det her.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="When the laundry comes I ___ some clean handkerchiefs." data-da="When the laundry comes I will have some clean handkerchiefs.">Når vasketøjet kommer, har jeg nogle rene lommetørklæder.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="I shan&#x27;t buy tomatoes till the price ___ down." data-da="I shan&#x27;t buy tomatoes till the price comes down.">Jeg køber ikke tomater, før prisen falder.</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="Stay here till the lights ___ green." data-da="Stay here till the lights turn green.">Bliv her, til lyset skifter til grønt.</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="When it ___ cold I&#x27;ll light the fire." data-da="When it gets cold I&#x27;ll light the fire.">Når det bliver koldt, tænder jeg op.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="The lift ___ until you press that button." data-da="The lift won&#x27;t start until you press that button.">Elevatoren starter ikke, før du trykker på den knap.</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="She&#x27;ll have to behave better when she ___ to school." data-da="She&#x27;ll have to behave better when she goes to school.">Hun bliver nødt til at opføre sig pænere, når hun kommer i skole.</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="When you look at yourself in the glass you ___ what I mean." data-da="When you look at yourself in the glass you will see what I mean.">Når du ser dig selv i spejlet, kan du se, hvad jeg mener.</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="He ___ here before you go." data-da="He will be here before you go.">Han er her, før du går.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="I ___ you my cassette recorder whenever you want it." data-da="I will lend you my cassette recorder whenever you want it.">Jeg låner dig min båndoptager, når du vil.</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="He ___ up when we turn the lights on." data-da="He will wake up when we turn the lights on.">Han vågner, når vi tænder lyset.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="___ us up when he arrives in England?" data-da="Will he ring us up when he arrives in England?">Ringer han til os, når han kommer til England?</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="He will wash up before he ___ to bed." data-da="He will wash up before he goes to bed.">Han vasker op, før han går i seng.</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="I won&#x27;t come to London till the bus strike ___ over." data-da="I won&#x27;t come to London till the bus strike is over.">Jeg kommer ikke til London, før busstrejken er forbi.</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="I ___ the children their dinner before he ___ home." data-da="I will give the children their dinner before he comes home.">Jeg giver børnene deres middag, før han kommer hjem.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="They will be astonished when they ___ how slowly he works." data-da="They will be astonished when they see how slowly he works.">De bliver forbløffede, når de ser, hvor langsomt han arbejder.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="I&#x27;ll pay you when I ___ my cheque." data-da="I&#x27;ll pay you when I get my cheque.">Jeg betaler dig, når jeg får min check.</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="I ___ on doing it until he tells me to stop." data-da="I will go on doing it until he tells me to stop.">Jeg bliver ved med at gøre det, indtil han siger, jeg skal holde op.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="I&#x27;ll buy that house when I ___ enough money." data-da="I&#x27;ll buy that house when I have enough money.">Jeg køber det hus, når jeg har penge nok.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="You ___ rapidly through the air till your parachute opens." data-da="You will fall rapidly through the air till your parachute opens.">Du falder hurtigt gennem luften, indtil din faldskærm folder sig ud.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="We&#x27;ll have to stay here till the tide ___ out." data-da="We&#x27;ll have to stay here till the tide goes out.">Vi bliver nødt til at blive her, til tidevandet går ud.</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="When the Queen ___ the audience will stand up." data-da="When the Queen arrives the audience will stand up.">Når dronningen kommer, rejser publikum sig.</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="When the fog ___ we&#x27;ll be able to see where we are." data-da="When the fog lifts we&#x27;ll be able to see where we are.">Når tågen letter, kan vi se, hvor vi er.</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="The refrigerator ___ on making that noise till we have it repaired." data-da="The refrigerator will go on making that noise till we have it repaired.">Køleskabet bliver ved med at larme sådan, til vi får det repareret.</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="As soon as the holidays begin this beach ___ very crowded." data-da="As soon as the holidays begin this beach will become very crowded.">Så snart ferien begynder, bliver denne strand meget overfyldt.</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="The car ___ till you take the brake off." data-da="The car won&#x27;t move till you take the brake off.">Bilen kører ikke, før du slipper håndbremsen.</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="The alarm bell ___ on ringing till you press this button." data-da="The alarm bell will go on ringing till you press this button.">Alarmklokken bliver ved med at ringe, til du trykker på denne knap.</span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="As soon as she ___ to type I&#x27;ll get her a job." data-da="As soon as she learns to type I&#x27;ll get her a job.">Så snart hun lærer at skrive på maskine, skaffer jeg hende et job.</span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="Look before you ___. (proverb)" data-da="Look before you leap. (proverb)">Se dig for, før du springer. (ordsprog)</span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="We ___ to stay on this desert island till we can repair our boat." data-da="We will have to stay on this desert island till we can repair our boat.">Vi må blive på denne øde ø, til vi kan reparere vores båd.</span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="Don&#x27;t count on a salary increase before you actually ___ it." data-da="Don&#x27;t count on a salary increase before you actually get it.">Regn ikke med en lønforhøjelse, før du faktisk får den.</span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="When winter ___ the swallows will fly away to a warmer country." data-da="When winter begins the swallows will fly away to a warmer country.">Når vinteren begynder, flyver svalerne væk til et varmere land.</span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="We can&#x27;t make any decision till he ___ here." data-da="We can&#x27;t make any decision till he arrives here.">Vi kan ikke træffe nogen beslutning, før han kommer her.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1 (adverbial (time: when)):]] When he returns — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (main):]] I'll give him the key — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (adverbial (time: when)):]] When he returns — [[active (the energy leaves the subject): the subject's own movement]]",
+   "[[Clause 2 (main):]] I'll give him the key — [[active (the energy leaves the subject): giving]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (adverbial (time: when)):]] When he returns — [[prospective]]",
+   "[[Clause 2 (main):]] I'll give him the key — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (adverbial (time: when)):]] When he returns",
+   "[[Clause 2 (main):]] I'll give him the key"
+  ],
+  "pos": [
+   [
+    "When",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "returns",
+    "verb"
+   ],
+   [
+    "I'll",
+    "pronoun + verb (I will)"
+   ],
+   [
+    "give",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "key",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (adverbial (time: when)):]] — [[Conjunction:]] When · [[Subject:]] he · [[Verb:]] returns",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] 'll give · [[Indirect object:]] him · [[Direct object:]] the key"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1 (main):]] He'll be ready — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: as soon as)):]] as soon as you are — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He'll be ready — [[internal (the energy never leaves the subject): a state]]",
+   "[[Clause 2 (adverbial (time: as soon as)):]] as soon as you are — [[internal (the energy never leaves the subject): a state]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He'll be ready — [[prospective]]",
+   "[[Clause 2 (adverbial (time: as soon as)):]] as soon as you are — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He'll be ready",
+   "[[Clause 2 (adverbial (time: as soon as)):]] as soon as you are"
+  ],
+  "pos": [
+   [
+    "He'll",
+    "pronoun + verb (he will)"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "ready",
+    "adjective"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "soon",
+    "adverb"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Copular verb:]] 'll be · [[Subject predicative:]] ready",
+   "[[Clause 2 (adverbial (time: as soon as)):]] — [[Conjunction:]] as soon as · [[Subject:]] you · [[Copular verb:]] are"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1 (main):]] I'll stay in bed — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the clock strikes seven — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I'll stay in bed — [[internal (the energy never leaves the subject): lying]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the clock strikes seven — [[active (the energy leaves the subject): striking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I'll stay in bed — [[prospective]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the clock strikes seven — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I'll stay in bed",
+   "[[Clause 2 (adverbial (time: till)):]] till the clock strikes seven"
+  ],
+  "pos": [
+   [
+    "I'll",
+    "pronoun + verb (I will)"
+   ],
+   [
+    "stay",
+    "noun (infinitive)"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "bed",
+    "noun"
+   ],
+   [
+    "till",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "clock",
+    "noun"
+   ],
+   [
+    "strikes",
+    "verb"
+   ],
+   [
+    "seven",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] 'll stay · [[Adverb:]] in bed",
+   "[[Clause 2 (adverbial (time: till)):]] — [[Conjunction:]] till · [[Subject:]] the clock · [[Verb:]] strikes · [[Direct object:]] seven"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1 (main):]] She will be delighted — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: when)):]] when she hears this — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] She will be delighted — [[internal (the energy never leaves the subject): a feeling]]",
+   "[[Clause 2 (adverbial (time: when)):]] when she hears this — [[receptive (energy from outside reaches the subject): hearing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] She will be delighted — [[prospective]]",
+   "[[Clause 2 (adverbial (time: when)):]] when she hears this — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] She will be delighted",
+   "[[Clause 2 (adverbial (time: when)):]] when she hears this"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "delighted",
+    "participle"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "hears",
+    "verb"
+   ],
+   [
+    "this",
+    "determiner"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] She · [[Copular verb:]] will be · [[Subject predicative:]] delighted",
+   "[[Clause 2 (adverbial (time: when)):]] — [[Conjunction:]] when · [[Subject:]] she · [[Verb:]] hears · [[Direct object:]] this"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1 (adverbial (time: when)):]] When the laundry comes — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (main):]] I will have some clean handkerchiefs — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (adverbial (time: when)):]] When the laundry comes — [[active (the energy leaves the subject): the subject's own movement]]",
+   "[[Clause 2 (main):]] I will have some clean handkerchiefs — [[middle (the energy leaves the subject and returns to it): having]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (adverbial (time: when)):]] When the laundry comes — [[prospective]]",
+   "[[Clause 2 (main):]] I will have some clean handkerchiefs — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (adverbial (time: when)):]] When the laundry comes",
+   "[[Clause 2 (main):]] I will have some clean handkerchiefs"
+  ],
+  "pos": [
+   [
+    "When",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "laundry",
+    "noun"
+   ],
+   [
+    "comes",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "some",
+    "determiner"
+   ],
+   [
+    "clean",
+    "adjective"
+   ],
+   [
+    "handkerchiefs",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (adverbial (time: when)):]] — [[Conjunction:]] When · [[Subject:]] the laundry · [[Verb:]] comes",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] will have · [[Direct object:]] some clean handkerchiefs"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1 (main):]] I shan't buy tomatoes — [[subjunctive (unverified: the future), here negated]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the price comes down — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I shan't buy tomatoes — [[middle (the energy leaves the subject and returns to it): buying]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the price comes down — [[internal (the energy never leaves the subject): falling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I shan't buy tomatoes — [[prospective]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the price comes down — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I shan't buy tomatoes",
+   "[[Clause 2 (adverbial (time: till)):]] till the price comes down"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "sha",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "buy",
+    "noun (infinitive)"
+   ],
+   [
+    "tomatoes",
+    "noun"
+   ],
+   [
+    "till",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "price",
+    "noun"
+   ],
+   [
+    "comes",
+    "verb"
+   ],
+   [
+    "down",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] sha … buy · [[Adverb:]] n't · [[Direct object:]] tomatoes",
+   "[[Clause 2 (adverbial (time: till)):]] — [[Conjunction:]] till · [[Subject:]] the price · [[Verb:]] comes down"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1 (main):]] Stay here — [[imperative]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the lights turn green — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Stay here — [[receptive (energy from outside reaches the subject): an instruction to you]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the lights turn green — [[internal (the energy never leaves the subject): a change]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Stay here — [[prospective]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the lights turn green — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Stay here",
+   "[[Clause 2 (adverbial (time: till)):]] till the lights turn green"
+  ],
+  "pos": [
+   [
+    "Stay",
+    "verb"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "till",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "lights",
+    "noun"
+   ],
+   [
+    "turn",
+    "verb"
+   ],
+   [
+    "green",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Stay · [[Adverb:]] here",
+   "[[Clause 2 (adverbial (time: till)):]] — [[Conjunction:]] till · [[Subject:]] the lights · [[Verb:]] turn · [[Subject predicative:]] green"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1 (adverbial (time: when)):]] When it gets cold — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (main):]] I'll light the fire — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (adverbial (time: when)):]] When it gets cold — [[internal (the energy never leaves the subject): the weather]]",
+   "[[Clause 2 (main):]] I'll light the fire — [[active (the energy leaves the subject): lighting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (adverbial (time: when)):]] When it gets cold — [[prospective]]",
+   "[[Clause 2 (main):]] I'll light the fire — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (adverbial (time: when)):]] When it gets cold",
+   "[[Clause 2 (main):]] I'll light the fire"
+  ],
+  "pos": [
+   [
+    "When",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "gets",
+    "verb"
+   ],
+   [
+    "cold",
+    "adjective"
+   ],
+   [
+    "I'll",
+    "pronoun + verb (I will)"
+   ],
+   [
+    "light",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "fire",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (adverbial (time: when)):]] — [[Conjunction:]] When · [[Subject:]] it · [[Copular verb:]] gets · [[Subject predicative:]] cold",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] 'll light · [[Direct object:]] the fire"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1 (main):]] The lift won't start — [[subjunctive (unverified: the future), here negated]]",
+   "[[Clause 2 (adverbial (time: until)):]] until you press that button — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The lift won't start — [[internal (the energy never leaves the subject): starting]]",
+   "[[Clause 2 (adverbial (time: until)):]] until you press that button — [[active (the energy leaves the subject): pressing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The lift won't start — [[prospective]]",
+   "[[Clause 2 (adverbial (time: until)):]] until you press that button — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The lift won't start",
+   "[[Clause 2 (adverbial (time: until)):]] until you press that button"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "lift",
+    "noun"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "start",
+    "noun (infinitive)"
+   ],
+   [
+    "until",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "press",
+    "verb"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "button",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] The lift · [[Verb:]] wo … start · [[Adverb:]] n't",
+   "[[Clause 2 (adverbial (time: until)):]] — [[Conjunction:]] until · [[Subject:]] you · [[Verb:]] press · [[Direct object:]] that button"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1 (main):]] She'll have to behave better — [[subjunctive (unverified: an obligation)]]",
+   "[[Clause 2 (adverbial (time: when)):]] when she goes to school — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] She'll have to behave better — [[internal (the energy never leaves the subject): behaviour]]",
+   "[[Clause 2 (adverbial (time: when)):]] when she goes to school — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] She'll have to behave better — [[prospective]]",
+   "[[Clause 2 (adverbial (time: when)):]] when she goes to school — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] She'll have to behave better",
+   "[[Clause 2 (adverbial (time: when)):]] when she goes to school"
+  ],
+  "pos": [
+   [
+    "She'll",
+    "pronoun + verb (she will)"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "behave",
+    "noun (infinitive)"
+   ],
+   [
+    "better",
+    "adverb"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "goes",
+    "verb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "school",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] She · [[Verb:]] 'll have to behave · [[Adverb:]] better",
+   "[[Clause 2 (adverbial (time: when)):]] — [[Conjunction:]] when · [[Subject:]] she · [[Verb:]] goes · [[Adverb:]] to school"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1 (adverbial (time: when)):]] When you look at yourself in the glass — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (main):]] you will see — [[subjunctive (unverified: the future)]]",
+   "[[Clause 3 (object clause (what)):]] what I mean — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (adverbial (time: when)):]] When you look at yourself in the glass — [[receptive (energy from outside reaches the subject): looking]]",
+   "[[Clause 2 (main):]] you will see — [[receptive (energy from outside reaches the subject): seeing]]",
+   "[[Clause 3 (object clause (what)):]] what I mean — [[internal (the energy never leaves the subject): a meaning]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (adverbial (time: when)):]] When you look at yourself in the glass — [[prospective]]",
+   "[[Clause 2 (main):]] you will see — [[prospective]]",
+   "[[Clause 3 (object clause (what)):]] what I mean — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (adverbial (time: when)):]] When you look at yourself in the glass",
+   "[[Clause 2 (main):]] you will see",
+   "[[Clause 3 (object clause (what)):]] what I mean"
+  ],
+  "pos": [
+   [
+    "When",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "look",
+    "verb"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "yourself",
+    "pronoun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "glass",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "see",
+    "noun (infinitive)"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "mean",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (adverbial (time: when)):]] — [[Conjunction:]] When · [[Subject:]] you · [[Verb:]] look at · [[Direct object:]] yourself · [[Adverb:]] in the glass",
+   "[[Clause 2 (main):]] — [[Subject:]] you · [[Verb:]] will see",
+   "[[Clause 3 (object clause (what)):]] — [[Direct object:]] what · [[Subject:]] I · [[Verb:]] mean"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1 (main):]] He will be here — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: before)):]] before you go — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He will be here — [[internal (the energy never leaves the subject): being]]",
+   "[[Clause 2 (adverbial (time: before)):]] before you go — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He will be here — [[prospective]]",
+   "[[Clause 2 (adverbial (time: before)):]] before you go — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He will be here",
+   "[[Clause 2 (adverbial (time: before)):]] before you go"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "before",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "go",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] will be · [[Adverb:]] here",
+   "[[Clause 2 (adverbial (time: before)):]] — [[Conjunction:]] before · [[Subject:]] you · [[Verb:]] go"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1 (main, an offer):]] I will lend you my cassette recorder — [[optative (an offer)]]",
+   "[[Clause 2 (adverbial (time: whenever)):]] whenever you want it — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, an offer):]] I will lend you my cassette recorder — [[active (the energy leaves the subject): lending]]",
+   "[[Clause 2 (adverbial (time: whenever)):]] whenever you want it — [[internal (the energy never leaves the subject): a wish]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, an offer):]] I will lend you my cassette recorder — [[prospective]]",
+   "[[Clause 2 (adverbial (time: whenever)):]] whenever you want it — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, an offer):]] I will lend you my cassette recorder",
+   "[[Clause 2 (adverbial (time: whenever)):]] whenever you want it"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "lend",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "cassette",
+    "noun"
+   ],
+   [
+    "recorder",
+    "noun"
+   ],
+   [
+    "whenever",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "want",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, an offer):]] — [[Subject:]] I · [[Verb:]] will lend · [[Indirect object:]] you · [[Direct object:]] my cassette recorder",
+   "[[Clause 2 (adverbial (time: whenever)):]] — [[Conjunction:]] whenever · [[Subject:]] you · [[Verb:]] want · [[Direct object:]] it"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1 (main):]] He will wake up — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: when)):]] when we turn the lights on — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He will wake up — [[internal (the energy never leaves the subject): waking]]",
+   "[[Clause 2 (adverbial (time: when)):]] when we turn the lights on — [[active (the energy leaves the subject): turning on]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He will wake up — [[prospective]]",
+   "[[Clause 2 (adverbial (time: when)):]] when we turn the lights on — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He will wake up",
+   "[[Clause 2 (adverbial (time: when)):]] when we turn the lights on"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "wake",
+    "noun (infinitive)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "turn",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "lights",
+    "noun"
+   ],
+   [
+    "on",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] will wake up",
+   "[[Clause 2 (adverbial (time: when)):]] — [[Conjunction:]] when · [[Subject:]] we · [[Verb:]] turn on · [[Direct object:]] the lights"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1 (main):]] Will he ring us up — [[subjunctive (unverified: the future), a question]]",
+   "[[Clause 2 (adverbial (time: when)):]] when he arrives in England — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Will he ring us up — [[active (the energy leaves the subject): telephoning]]",
+   "[[Clause 2 (adverbial (time: when)):]] when he arrives in England — [[passive (energy from outside changes the subject physically or in status): a vehicle moves the subject]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Will he ring us up — [[prospective]]",
+   "[[Clause 2 (adverbial (time: when)):]] when he arrives in England — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Will he ring us up",
+   "[[Clause 2 (adverbial (time: when)):]] when he arrives in England"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "ring",
+    "noun (infinitive)"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "arrives",
+    "verb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "England",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Will … ring up · [[Subject:]] he · [[Direct object:]] us",
+   "[[Clause 2 (adverbial (time: when)):]] — [[Conjunction:]] when · [[Subject:]] he · [[Verb:]] arrives · [[Adverb:]] in England"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1 (main):]] He will wash up — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: before)):]] before he goes to bed — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He will wash up — [[active (the energy leaves the subject): washing up]]",
+   "[[Clause 2 (adverbial (time: before)):]] before he goes to bed — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He will wash up — [[prospective]]",
+   "[[Clause 2 (adverbial (time: before)):]] before he goes to bed — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He will wash up",
+   "[[Clause 2 (adverbial (time: before)):]] before he goes to bed"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "wash",
+    "noun (infinitive)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "before",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "goes",
+    "verb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "bed",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] will wash up",
+   "[[Clause 2 (adverbial (time: before)):]] — [[Conjunction:]] before · [[Subject:]] he · [[Verb:]] goes · [[Adverb:]] to bed"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1 (main):]] I won't come to London — [[subjunctive (unverified: the future), here negated]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the bus strike is over — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I won't come to London — [[active (the energy leaves the subject): the subject's own movement]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the bus strike is over — [[internal (the energy never leaves the subject): an end]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I won't come to London — [[prospective]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the bus strike is over — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I won't come to London",
+   "[[Clause 2 (adverbial (time: till)):]] till the bus strike is over"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "London",
+    "noun"
+   ],
+   [
+    "till",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "bus",
+    "noun"
+   ],
+   [
+    "strike",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "over",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] wo … come · [[Adverb:]] n't · [[Adverb:]] to London",
+   "[[Clause 2 (adverbial (time: till)):]] — [[Conjunction:]] till · [[Subject:]] the bus strike · [[Copular verb:]] is · [[Subject predicative:]] over"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1 (main):]] I will give the children their dinner — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: before)):]] before he comes home — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I will give the children their dinner — [[active (the energy leaves the subject): giving]]",
+   "[[Clause 2 (adverbial (time: before)):]] before he comes home — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I will give the children their dinner — [[prospective]]",
+   "[[Clause 2 (adverbial (time: before)):]] before he comes home — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I will give the children their dinner",
+   "[[Clause 2 (adverbial (time: before)):]] before he comes home"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "give",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "their",
+    "pronoun"
+   ],
+   [
+    "dinner",
+    "noun"
+   ],
+   [
+    "before",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "comes",
+    "verb"
+   ],
+   [
+    "home",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] will give · [[Indirect object:]] the children · [[Direct object:]] their dinner",
+   "[[Clause 2 (adverbial (time: before)):]] — [[Conjunction:]] before · [[Subject:]] he · [[Verb:]] comes · [[Adverb:]] home"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1 (main):]] They will be astonished — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: when)):]] when they see — [[subjunctive (unverified: the future)]]",
+   "[[Clause 3 (object clause (how)):]] how slowly he works — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] They will be astonished — [[internal (the energy never leaves the subject): a feeling]]",
+   "[[Clause 2 (adverbial (time: when)):]] when they see — [[receptive (energy from outside reaches the subject): seeing]]",
+   "[[Clause 3 (object clause (how)):]] how slowly he works — [[active (the energy leaves the subject): working]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] They will be astonished — [[prospective]]",
+   "[[Clause 2 (adverbial (time: when)):]] when they see — [[prospective]]",
+   "[[Clause 3 (object clause (how)):]] how slowly he works — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] They will be astonished",
+   "[[Clause 2 (adverbial (time: when)):]] when they see",
+   "[[Clause 3 (object clause (how)):]] how slowly he works"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "astonished",
+    "participle"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "see",
+    "verb"
+   ],
+   [
+    "how",
+    "adverb"
+   ],
+   [
+    "slowly",
+    "adverb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "works",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] They · [[Copular verb:]] will be · [[Subject predicative:]] astonished",
+   "[[Clause 2 (adverbial (time: when)):]] — [[Conjunction:]] when · [[Subject:]] they · [[Verb:]] see",
+   "[[Clause 3 (object clause (how)):]] — [[Adverb:]] how slowly · [[Subject:]] he · [[Verb:]] works"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1 (main):]] I'll pay you — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: when)):]] when I get my cheque — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I'll pay you — [[active (the energy leaves the subject): paying]]",
+   "[[Clause 2 (adverbial (time: when)):]] when I get my cheque — [[receptive (energy from outside reaches the subject): getting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I'll pay you — [[prospective]]",
+   "[[Clause 2 (adverbial (time: when)):]] when I get my cheque — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I'll pay you",
+   "[[Clause 2 (adverbial (time: when)):]] when I get my cheque"
+  ],
+  "pos": [
+   [
+    "I'll",
+    "pronoun + verb (I will)"
+   ],
+   [
+    "pay",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "get",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "cheque",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] 'll pay · [[Direct object:]] you",
+   "[[Clause 2 (adverbial (time: when)):]] — [[Conjunction:]] when · [[Subject:]] I · [[Verb:]] get · [[Direct object:]] my cheque"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1 (main):]] I will go on doing it — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: until)):]] until he tells me to stop — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I will go on doing it — [[active (the energy leaves the subject): doing]]",
+   "[[Clause 2 (adverbial (time: until)):]] until he tells me to stop — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I will go on doing it — [[prospective]]",
+   "[[Clause 2 (adverbial (time: until)):]] until he tells me to stop — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I will go on doing it",
+   "[[Clause 2 (adverbial (time: until)):]] until he tells me to stop"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "go",
+    "noun (infinitive)"
+   ],
+   [
+    "on",
+    "adverb"
+   ],
+   [
+    "doing",
+    "noun (gerund)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "until",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "tells",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "stop",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] will go on · [[Direct object:]] doing it",
+   "[[Clause 2 (adverbial (time: until)):]] — [[Conjunction:]] until · [[Subject:]] he · [[Verb:]] tells · [[Direct object:]] me · [[Object predicative:]] to stop"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1 (main):]] I'll buy that house — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: when)):]] when I have enough money — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I'll buy that house — [[middle (the energy leaves the subject and returns to it): buying]]",
+   "[[Clause 2 (adverbial (time: when)):]] when I have enough money — [[middle (the energy leaves the subject and returns to it): having]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I'll buy that house — [[prospective]]",
+   "[[Clause 2 (adverbial (time: when)):]] when I have enough money — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I'll buy that house",
+   "[[Clause 2 (adverbial (time: when)):]] when I have enough money"
+  ],
+  "pos": [
+   [
+    "I'll",
+    "pronoun + verb (I will)"
+   ],
+   [
+    "buy",
+    "noun (infinitive)"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "house",
+    "noun"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "enough",
+    "determiner"
+   ],
+   [
+    "money",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] 'll buy · [[Direct object:]] that house",
+   "[[Clause 2 (adverbial (time: when)):]] — [[Conjunction:]] when · [[Subject:]] I · [[Verb:]] have · [[Direct object:]] enough money"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1 (main):]] You will fall rapidly through the air — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: till)):]] till your parachute opens — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] You will fall rapidly through the air — [[passive (energy from outside changes the subject physically or in status): gravity moves the subject]]",
+   "[[Clause 2 (adverbial (time: till)):]] till your parachute opens — [[internal (the energy never leaves the subject): opening]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] You will fall rapidly through the air — [[prospective]]",
+   "[[Clause 2 (adverbial (time: till)):]] till your parachute opens — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] You will fall rapidly through the air",
+   "[[Clause 2 (adverbial (time: till)):]] till your parachute opens"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "fall",
+    "noun (infinitive)"
+   ],
+   [
+    "rapidly",
+    "adverb"
+   ],
+   [
+    "through",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "air",
+    "noun"
+   ],
+   [
+    "till",
+    "conjunction"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "parachute",
+    "noun"
+   ],
+   [
+    "opens",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] You · [[Verb:]] will fall · [[Adverb:]] rapidly · [[Adverb:]] through the air",
+   "[[Clause 2 (adverbial (time: till)):]] — [[Conjunction:]] till · [[Subject:]] your parachute · [[Verb:]] opens"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1 (main):]] We'll have to stay here — [[subjunctive (unverified: an obligation)]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the tide goes out — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] We'll have to stay here — [[internal (the energy never leaves the subject): staying]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the tide goes out — [[internal (the energy never leaves the subject): the tide's own course]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] We'll have to stay here — [[prospective]]",
+   "[[Clause 2 (adverbial (time: till)):]] till the tide goes out — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] We'll have to stay here",
+   "[[Clause 2 (adverbial (time: till)):]] till the tide goes out"
+  ],
+  "pos": [
+   [
+    "We'll",
+    "pronoun + verb (we will)"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "stay",
+    "noun (infinitive)"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "till",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "tide",
+    "noun"
+   ],
+   [
+    "goes",
+    "verb"
+   ],
+   [
+    "out",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] We · [[Verb:]] 'll have to stay · [[Adverb:]] here",
+   "[[Clause 2 (adverbial (time: till)):]] — [[Conjunction:]] till · [[Subject:]] the tide · [[Verb:]] goes out"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1 (adverbial (time: when)):]] When the Queen arrives — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (main):]] the audience will stand up — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (adverbial (time: when)):]] When the Queen arrives — [[active (the energy leaves the subject): the subject's own movement]]",
+   "[[Clause 2 (main):]] the audience will stand up — [[internal (the energy never leaves the subject): a change of posture]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (adverbial (time: when)):]] When the Queen arrives — [[prospective]]",
+   "[[Clause 2 (main):]] the audience will stand up — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (adverbial (time: when)):]] When the Queen arrives",
+   "[[Clause 2 (main):]] the audience will stand up"
+  ],
+  "pos": [
+   [
+    "When",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "Queen",
+    "noun"
+   ],
+   [
+    "arrives",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "audience",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "stand",
+    "noun (infinitive)"
+   ],
+   [
+    "up",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (adverbial (time: when)):]] — [[Conjunction:]] When · [[Subject:]] the Queen · [[Verb:]] arrives",
+   "[[Clause 2 (main):]] — [[Subject:]] the audience · [[Verb:]] will stand up"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1 (adverbial (time: when)):]] When the fog lifts — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (main):]] we'll be able to see — [[subjunctive (unverified: the future)]]",
+   "[[Clause 3 (object clause (where)):]] where we are — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (adverbial (time: when)):]] When the fog lifts — [[internal (the energy never leaves the subject): the weather]]",
+   "[[Clause 2 (main):]] we'll be able to see — [[receptive (energy from outside reaches the subject): seeing]]",
+   "[[Clause 3 (object clause (where)):]] where we are — [[internal (the energy never leaves the subject): being]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (adverbial (time: when)):]] When the fog lifts — [[prospective]]",
+   "[[Clause 2 (main):]] we'll be able to see — [[prospective]]",
+   "[[Clause 3 (object clause (where)):]] where we are — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (adverbial (time: when)):]] When the fog lifts",
+   "[[Clause 2 (main):]] we'll be able to see",
+   "[[Clause 3 (object clause (where)):]] where we are"
+  ],
+  "pos": [
+   [
+    "When",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "fog",
+    "noun"
+   ],
+   [
+    "lifts",
+    "verb"
+   ],
+   [
+    "we'll",
+    "pronoun + verb (we will)"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "able",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "see",
+    "noun (infinitive)"
+   ],
+   [
+    "where",
+    "adverb"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (adverbial (time: when)):]] — [[Conjunction:]] When · [[Subject:]] the fog · [[Verb:]] lifts",
+   "[[Clause 2 (main):]] — [[Subject:]] we · [[Verb:]] 'll be able to see",
+   "[[Clause 3 (object clause (where)):]] — [[Adverb:]] where · [[Subject:]] we · [[Verb:]] are"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1 (main):]] The refrigerator will go on making that noise — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: till)):]] till we have it repaired — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The refrigerator will go on making that noise — [[internal (the energy never leaves the subject): making a noise]]",
+   "[[Clause 2 (adverbial (time: till)):]] till we have it repaired — [[active (the energy leaves the subject): having something done]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The refrigerator will go on making that noise — [[prospective]]",
+   "[[Clause 2 (adverbial (time: till)):]] till we have it repaired — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The refrigerator will go on making that noise",
+   "[[Clause 2 (adverbial (time: till)):]] till we have it repaired"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "refrigerator",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "go",
+    "noun (infinitive)"
+   ],
+   [
+    "on",
+    "adverb"
+   ],
+   [
+    "making",
+    "noun (gerund)"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "noise",
+    "noun"
+   ],
+   [
+    "till",
+    "conjunction"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "repaired",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] The refrigerator · [[Verb:]] will go on · [[Direct object:]] making that noise",
+   "[[Clause 2 (adverbial (time: till)):]] — [[Conjunction:]] till · [[Subject:]] we · [[Verb:]] have · [[Direct object:]] it · [[Object predicative:]] repaired"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1 (adverbial (time: as soon as)):]] As soon as the holidays begin — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (main):]] this beach will become very crowded — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (adverbial (time: as soon as)):]] As soon as the holidays begin — [[internal (the energy never leaves the subject): beginning]]",
+   "[[Clause 2 (main):]] this beach will become very crowded — [[internal (the energy never leaves the subject): a change]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (adverbial (time: as soon as)):]] As soon as the holidays begin — [[prospective]]",
+   "[[Clause 2 (main):]] this beach will become very crowded — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (adverbial (time: as soon as)):]] As soon as the holidays begin",
+   "[[Clause 2 (main):]] this beach will become very crowded"
+  ],
+  "pos": [
+   [
+    "As",
+    "conjunction"
+   ],
+   [
+    "soon",
+    "adverb"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "holidays",
+    "noun"
+   ],
+   [
+    "begin",
+    "verb"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "beach",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "become",
+    "noun (infinitive)"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "crowded",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (adverbial (time: as soon as)):]] — [[Conjunction:]] As soon as · [[Subject:]] the holidays · [[Verb:]] begin",
+   "[[Clause 2 (main):]] — [[Subject:]] this beach · [[Copular verb:]] will become · [[Subject predicative:]] very crowded"
+  ]
+ },
+ "29": {
+  "mood": [
+   "[[Clause 1 (main):]] The car won't move — [[subjunctive (unverified: the future), here negated]]",
+   "[[Clause 2 (adverbial (time: till)):]] till you take the brake off — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The car won't move — [[internal (the energy never leaves the subject): moving]]",
+   "[[Clause 2 (adverbial (time: till)):]] till you take the brake off — [[active (the energy leaves the subject): taking off]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The car won't move — [[prospective]]",
+   "[[Clause 2 (adverbial (time: till)):]] till you take the brake off — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The car won't move",
+   "[[Clause 2 (adverbial (time: till)):]] till you take the brake off"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "car",
+    "noun"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "move",
+    "noun (infinitive)"
+   ],
+   [
+    "till",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "take",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "brake",
+    "noun"
+   ],
+   [
+    "off",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] The car · [[Verb:]] wo … move · [[Adverb:]] n't",
+   "[[Clause 2 (adverbial (time: till)):]] — [[Conjunction:]] till · [[Subject:]] you · [[Verb:]] take off · [[Direct object:]] the brake"
+  ]
+ },
+ "30": {
+  "mood": [
+   "[[Clause 1 (main):]] The alarm bell will go on ringing — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (adverbial (time: till)):]] till you press this button — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The alarm bell will go on ringing — [[internal (the energy never leaves the subject): ringing]]",
+   "[[Clause 2 (adverbial (time: till)):]] till you press this button — [[active (the energy leaves the subject): pressing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The alarm bell will go on ringing — [[prospective]]",
+   "[[Clause 2 (adverbial (time: till)):]] till you press this button — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The alarm bell will go on ringing",
+   "[[Clause 2 (adverbial (time: till)):]] till you press this button"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "alarm",
+    "noun"
+   ],
+   [
+    "bell",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "go",
+    "noun (infinitive)"
+   ],
+   [
+    "on",
+    "adverb"
+   ],
+   [
+    "ringing",
+    "noun (gerund)"
+   ],
+   [
+    "till",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "press",
+    "verb"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "button",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] The alarm bell · [[Verb:]] will go on · [[Direct object:]] ringing",
+   "[[Clause 2 (adverbial (time: till)):]] — [[Conjunction:]] till · [[Subject:]] you · [[Verb:]] press · [[Direct object:]] this button"
+  ]
+ },
+ "31": {
+  "mood": [
+   "[[Clause 1 (adverbial (time: as soon as)):]] As soon as she learns to type — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (main):]] I'll get her a job — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (adverbial (time: as soon as)):]] As soon as she learns to type — [[middle (the energy leaves the subject and returns to it): learning]]",
+   "[[Clause 2 (main):]] I'll get her a job — [[active (the energy leaves the subject): getting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (adverbial (time: as soon as)):]] As soon as she learns to type — [[prospective]]",
+   "[[Clause 2 (main):]] I'll get her a job — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (adverbial (time: as soon as)):]] As soon as she learns to type",
+   "[[Clause 2 (main):]] I'll get her a job"
+  ],
+  "pos": [
+   [
+    "As",
+    "conjunction"
+   ],
+   [
+    "soon",
+    "adverb"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "learns",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "type",
+    "noun (infinitive)"
+   ],
+   [
+    "I'll",
+    "pronoun + verb (I will)"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "job",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (adverbial (time: as soon as)):]] — [[Conjunction:]] As soon as · [[Subject:]] she · [[Verb:]] learns · [[Direct object:]] to type",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] 'll get · [[Indirect object:]] her · [[Direct object:]] a job"
+  ]
+ },
+ "32": {
+  "mood": [
+   "[[Clause 1 (main):]] Look — [[imperative]]",
+   "[[Clause 2 (adverbial (time: before)):]] before you leap — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Look — [[receptive (energy from outside reaches the subject): an instruction to you]]",
+   "[[Clause 2 (adverbial (time: before)):]] before you leap — [[active (the energy leaves the subject): leaping]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Look — [[prospective]]",
+   "[[Clause 2 (adverbial (time: before)):]] before you leap — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Look",
+   "[[Clause 2 (adverbial (time: before)):]] before you leap"
+  ],
+  "pos": [
+   [
+    "Look",
+    "verb"
+   ],
+   [
+    "before",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "leap",
+    "verb"
+   ],
+   [
+    "proverb",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Look",
+   "[[Clause 2 (adverbial (time: before)):]] — [[Conjunction:]] before · [[Subject:]] you · [[Verb:]] leap"
+  ]
+ },
+ "33": {
+  "mood": [
+   "[[Clause 1 (main):]] We will have to stay on this desert island — [[subjunctive (unverified: an obligation)]]",
+   "[[Clause 2 (adverbial (time: till)):]] till we can repair our boat — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] We will have to stay on this desert island — [[internal (the energy never leaves the subject): staying]]",
+   "[[Clause 2 (adverbial (time: till)):]] till we can repair our boat — [[active (the energy leaves the subject): repairing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] We will have to stay on this desert island — [[prospective]]",
+   "[[Clause 2 (adverbial (time: till)):]] till we can repair our boat — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] We will have to stay on this desert island",
+   "[[Clause 2 (adverbial (time: till)):]] till we can repair our boat"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "stay",
+    "noun (infinitive)"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "desert",
+    "adjective"
+   ],
+   [
+    "island",
+    "noun"
+   ],
+   [
+    "till",
+    "conjunction"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "can",
+    "verb"
+   ],
+   [
+    "repair",
+    "noun (infinitive)"
+   ],
+   [
+    "our",
+    "pronoun"
+   ],
+   [
+    "boat",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] We · [[Verb:]] will have to stay · [[Adverb:]] on this desert island",
+   "[[Clause 2 (adverbial (time: till)):]] — [[Conjunction:]] till · [[Subject:]] we · [[Verb:]] can repair · [[Direct object:]] our boat"
+  ]
+ },
+ "34": {
+  "mood": [
+   "[[Clause 1 (main):]] Don't count on a salary increase — [[imperative, here negated]]",
+   "[[Clause 2 (adverbial (time: before)):]] before you actually get it — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Don't count on a salary increase — [[receptive (energy from outside reaches the subject): an instruction to you]]",
+   "[[Clause 2 (adverbial (time: before)):]] before you actually get it — [[receptive (energy from outside reaches the subject): getting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Don't count on a salary increase — [[prospective]]",
+   "[[Clause 2 (adverbial (time: before)):]] before you actually get it — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Don't count on a salary increase",
+   "[[Clause 2 (adverbial (time: before)):]] before you actually get it"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "count",
+    "noun (infinitive)"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "salary",
+    "noun"
+   ],
+   [
+    "increase",
+    "noun"
+   ],
+   [
+    "before",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "actually",
+    "adverb"
+   ],
+   [
+    "get",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Do … count on · [[Adverb:]] n't · [[Direct object:]] a salary increase",
+   "[[Clause 2 (adverbial (time: before)):]] — [[Conjunction:]] before · [[Subject:]] you · [[Adverb:]] actually · [[Verb:]] get · [[Direct object:]] it"
+  ]
+ },
+ "35": {
+  "mood": [
+   "[[Clause 1 (adverbial (time: when)):]] When winter begins — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (main):]] the swallows will fly away to a warmer country — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (adverbial (time: when)):]] When winter begins — [[internal (the energy never leaves the subject): beginning]]",
+   "[[Clause 2 (main):]] the swallows will fly away to a warmer country — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (adverbial (time: when)):]] When winter begins — [[prospective]]",
+   "[[Clause 2 (main):]] the swallows will fly away to a warmer country — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (adverbial (time: when)):]] When winter begins",
+   "[[Clause 2 (main):]] the swallows will fly away to a warmer country"
+  ],
+  "pos": [
+   [
+    "When",
+    "conjunction"
+   ],
+   [
+    "winter",
+    "noun"
+   ],
+   [
+    "begins",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "swallows",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "fly",
+    "noun (infinitive)"
+   ],
+   [
+    "away",
+    "adverb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "warmer",
+    "adjective"
+   ],
+   [
+    "country",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (adverbial (time: when)):]] — [[Conjunction:]] When · [[Subject:]] winter · [[Verb:]] begins",
+   "[[Clause 2 (main):]] — [[Subject:]] the swallows · [[Verb:]] will fly away · [[Adverb:]] to a warmer country"
+  ]
+ },
+ "36": {
+  "mood": [
+   "[[Clause 1 (main):]] We can't make any decision — [[subjunctive (unverified: the future), here negated]]",
+   "[[Clause 2 (adverbial (time: till)):]] till he arrives here — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] We can't make any decision — [[active (the energy leaves the subject): deciding]]",
+   "[[Clause 2 (adverbial (time: till)):]] till he arrives here — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] We can't make any decision — [[prospective]]",
+   "[[Clause 2 (adverbial (time: till)):]] till he arrives here — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] We can't make any decision",
+   "[[Clause 2 (adverbial (time: till)):]] till he arrives here"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "make",
+    "noun (infinitive)"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "decision",
+    "noun"
+   ],
+   [
+    "till",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "arrives",
+    "verb"
+   ],
+   [
+    "here",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] We · [[Verb:]] ca … make · [[Adverb:]] n't · [[Direct object:]] any decision",
+   "[[Clause 2 (adverbial (time: till)):]] — [[Conjunction:]] till · [[Subject:]] he · [[Verb:]] arrives · [[Adverb:]] here"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "when",
+   "når"
+  ],
+  [
+   "return",
+   "komme tilbage"
+  ],
+  [
+   "give",
+   "give"
+  ],
+  [
+   "key",
+   "nøgle"
+  ]
+ ],
+ "2": [
+  [
+   "ready",
+   "klar"
+  ],
+  [
+   "as soon as",
+   "så snart"
+  ]
+ ],
+ "3": [
+  [
+   "stay in bed",
+   "blive i sengen"
+  ],
+  [
+   "till",
+   "til"
+  ],
+  [
+   "clock",
+   "klokke, ur"
+  ],
+  [
+   "strike",
+   "slå"
+  ]
+ ],
+ "4": [
+  [
+   "delighted",
+   "henrykt"
+  ],
+  [
+   "hear",
+   "høre"
+  ]
+ ],
+ "5": [
+  [
+   "laundry",
+   "vasketøj"
+  ],
+  [
+   "come",
+   "komme"
+  ],
+  [
+   "clean",
+   "ren"
+  ],
+  [
+   "handkerchiefs",
+   "lommetørklæder"
+  ]
+ ],
+ "6": [
+  [
+   "buy",
+   "købe"
+  ],
+  [
+   "tomatoes",
+   "tomater"
+  ],
+  [
+   "price",
+   "pris"
+  ],
+  [
+   "come down",
+   "falde"
+  ]
+ ],
+ "7": [
+  [
+   "stay",
+   "blive"
+  ],
+  [
+   "lights",
+   "lys"
+  ],
+  [
+   "turn green",
+   "skifte til grønt"
+  ]
+ ],
+ "8": [
+  [
+   "get cold",
+   "blive koldt"
+  ],
+  [
+   "light the fire",
+   "tænde op"
+  ]
+ ],
+ "9": [
+  [
+   "lift",
+   "elevator"
+  ],
+  [
+   "start",
+   "starte"
+  ],
+  [
+   "until",
+   "før, indtil"
+  ],
+  [
+   "press",
+   "trykke på"
+  ],
+  [
+   "button",
+   "knap"
+  ]
+ ],
+ "10": [
+  [
+   "have to",
+   "blive nødt til"
+  ],
+  [
+   "behave",
+   "opføre sig"
+  ],
+  [
+   "better",
+   "pænere"
+  ],
+  [
+   "go to school",
+   "komme i skole"
+  ]
+ ],
+ "11": [
+  [
+   "look at yourself",
+   "se dig selv"
+  ],
+  [
+   "glass",
+   "spejl"
+  ],
+  [
+   "see",
+   "se"
+  ],
+  [
+   "mean",
+   "mene"
+  ]
+ ],
+ "12": [
+  [
+   "be here",
+   "være her"
+  ],
+  [
+   "before",
+   "før"
+  ],
+  [
+   "go",
+   "gå"
+  ]
+ ],
+ "13": [
+  [
+   "lend",
+   "låne"
+  ],
+  [
+   "cassette recorder",
+   "båndoptager"
+  ],
+  [
+   "whenever",
+   "når"
+  ]
+ ],
+ "14": [
+  [
+   "wake up",
+   "vågne"
+  ],
+  [
+   "turn on",
+   "tænde"
+  ]
+ ],
+ "15": [
+  [
+   "ring up",
+   "ringe til"
+  ],
+  [
+   "arrive",
+   "komme"
+  ]
+ ],
+ "16": [
+  [
+   "wash up",
+   "vaske op"
+  ],
+  [
+   "go to bed",
+   "gå i seng"
+  ]
+ ],
+ "17": [
+  [
+   "come to",
+   "komme til"
+  ],
+  [
+   "bus strike",
+   "busstrejke"
+  ],
+  [
+   "be over",
+   "være forbi"
+  ]
+ ],
+ "18": [
+  [
+   "give dinner",
+   "give middag"
+  ],
+  [
+   "children",
+   "børn"
+  ],
+  [
+   "come home",
+   "komme hjem"
+  ]
+ ],
+ "19": [
+  [
+   "astonished",
+   "forbløffet"
+  ],
+  [
+   "slowly",
+   "langsomt"
+  ],
+  [
+   "work",
+   "arbejde"
+  ]
+ ],
+ "20": [
+  [
+   "pay",
+   "betale"
+  ],
+  [
+   "get",
+   "få"
+  ],
+  [
+   "cheque",
+   "check"
+  ]
+ ],
+ "21": [
+  [
+   "go on",
+   "blive ved"
+  ],
+  [
+   "do",
+   "gøre"
+  ],
+  [
+   "tell",
+   "sige"
+  ],
+  [
+   "stop",
+   "holde op"
+  ]
+ ],
+ "22": [
+  [
+   "buy",
+   "købe"
+  ],
+  [
+   "house",
+   "hus"
+  ],
+  [
+   "enough money",
+   "penge nok"
+  ]
+ ],
+ "23": [
+  [
+   "fall",
+   "falde"
+  ],
+  [
+   "rapidly",
+   "hurtigt"
+  ],
+  [
+   "through the air",
+   "gennem luften"
+  ],
+  [
+   "parachute",
+   "faldskærm"
+  ],
+  [
+   "open",
+   "folde sig ud"
+  ]
+ ],
+ "24": [
+  [
+   "have to",
+   "blive nødt til"
+  ],
+  [
+   "stay",
+   "blive"
+  ],
+  [
+   "tide",
+   "tidevand"
+  ],
+  [
+   "go out",
+   "gå ud"
+  ]
+ ],
+ "25": [
+  [
+   "Queen",
+   "dronning"
+  ],
+  [
+   "arrive",
+   "komme"
+  ],
+  [
+   "audience",
+   "publikum"
+  ],
+  [
+   "stand up",
+   "rejse sig"
+  ]
+ ],
+ "26": [
+  [
+   "fog",
+   "tåge"
+  ],
+  [
+   "lift",
+   "lette"
+  ],
+  [
+   "be able to",
+   "kunne"
+  ],
+  [
+   "see",
+   "se"
+  ]
+ ],
+ "27": [
+  [
+   "refrigerator",
+   "køleskab"
+  ],
+  [
+   "make a noise",
+   "larme"
+  ],
+  [
+   "have repaired",
+   "få repareret"
+  ]
+ ],
+ "28": [
+  [
+   "holidays",
+   "ferie"
+  ],
+  [
+   "begin",
+   "begynde"
+  ],
+  [
+   "beach",
+   "strand"
+  ],
+  [
+   "become",
+   "blive"
+  ],
+  [
+   "crowded",
+   "overfyldt"
+  ]
+ ],
+ "29": [
+  [
+   "car",
+   "bil"
+  ],
+  [
+   "move",
+   "køre"
+  ],
+  [
+   "take off",
+   "slippe"
+  ],
+  [
+   "brake",
+   "håndbremse"
+  ]
+ ],
+ "30": [
+  [
+   "alarm bell",
+   "alarmklokke"
+  ],
+  [
+   "ring",
+   "ringe"
+  ]
+ ],
+ "31": [
+  [
+   "learn",
+   "lære"
+  ],
+  [
+   "type",
+   "skrive på maskine"
+  ],
+  [
+   "get a job",
+   "skaffe et job"
+  ]
+ ],
+ "32": [
+  [
+   "look",
+   "se sig for"
+  ],
+  [
+   "leap",
+   "springe"
+  ],
+  [
+   "proverb",
+   "ordsprog"
+  ]
+ ],
+ "33": [
+  [
+   "desert island",
+   "øde ø"
+  ],
+  [
+   "repair",
+   "reparere"
+  ],
+  [
+   "boat",
+   "båd"
+  ]
+ ],
+ "34": [
+  [
+   "count on",
+   "regne med"
+  ],
+  [
+   "salary increase",
+   "lønforhøjelse"
+  ],
+  [
+   "actually",
+   "faktisk"
+  ],
+  [
+   "get",
+   "få"
+  ]
+ ],
+ "35": [
+  [
+   "winter",
+   "vinter"
+  ],
+  [
+   "swallows",
+   "svaler"
+  ],
+  [
+   "fly away",
+   "flyve væk"
+  ],
+  [
+   "warmer",
+   "varmere"
+  ],
+  [
+   "country",
+   "land"
+  ]
+ ],
+ "36": [
+  [
+   "make a decision",
+   "træffe en beslutning"
+  ],
+  [
+   "arrive",
+   "komme"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Danish uses the simple present in both clauses: Når han kommer tilbage, giver jeg ham nøglen."
+      ] : [
+        "The future simple is not used in time clauses; the simple present tense is used instead: When he returns I'll give him the key.",
+        "The main clause keeps the future: I'll give him the key; will he ring us?"
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time clauses: present or future</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Time clauses: present, not future</h1>
+<p class="sub">When he returns I'll give him the key, in English and in Danish</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Time clause: simple present</span></h3>
+    <p class="ex">When he returns ...</p>
+    <p class="ex">... as soon as you are (ready).</p>
+    <p class="ex">... till the clock strikes seven.</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Main clause: future simple</span></h3>
+    <p class="ex">I'll give him the key.</p>
+    <p class="ex">He'll be ready ...</p>
+    <p class="ex">I'll stay in bed ...</p>
+  </div>
+</div>
+
+<h2>The rule</h2>
+<p>The future simple is not used in time clauses; the simple present tense is used instead, even though the meaning is future. The main clause keeps the future: will + infinitive (or an imperative: Stay here till the lights turn green).</p>
+
+<h2>Time conjunctions</h2>
+<table>
+  <tr><th>conjunction</th><th>example</th></tr>
+  <tr><td>when</td><td>When it gets cold I'll light the fire.</td></tr>
+  <tr><td>as soon as</td><td>As soon as she learns to type I'll get her a job.</td></tr>
+  <tr><td>till / until</td><td>The lift won't start until you press that button.</td></tr>
+  <tr><td>before</td><td>He will wash up before he goes to bed.</td></tr>
+  <tr><td>whenever</td><td>I will lend it to you whenever you want it.</td></tr>
+</table>
+
+<h2>Danish</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>When he returns I'll give him the key.</td><td>Når han kommer tilbage, giver jeg ham nøglen.</td></tr>
+  <tr><td>The lift won't start until you press that button.</td><td>Elevatoren starter ikke, før du trykker på den knap.</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> The time clause is the same in both languages: the simple present. The difference is in the main clause: Danish usually keeps the simple present (giver jeg), but English needs will (I'll give).</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+
+<h1>Tidsbisætninger: nutid, ikke fremtid</h1>
+<p class="sub">When he returns I'll give him the key, på engelsk og på dansk</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Tidsbisætning: simpel nutid</span></h3>
+    <p class="ex">When he returns ...</p>
+    <p class="ex">... as soon as you are (ready).</p>
+    <p class="ex">... till the clock strikes seven.</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Hovedsætning: future simple</span></h3>
+    <p class="ex">I'll give him the key.</p>
+    <p class="ex">He'll be ready ...</p>
+    <p class="ex">I'll stay in bed ...</p>
+  </div>
+</div>
+
+<h2>Reglen</h2>
+<p>Future simple bruges ikke i tidsbisætninger; i stedet bruges simpel nutid, selv om betydningen er fremtid. Hovedsætningen beholder fremtid: will + navnemåde (eller en bydeform: Stay here till the lights turn green).</p>
+
+<h2>Tidskonjunktioner</h2>
+<table>
+  <tr><th>konjunktion</th><th>eksempel</th></tr>
+  <tr><td>when</td><td>When it gets cold I'll light the fire.</td></tr>
+  <tr><td>as soon as</td><td>As soon as she learns to type I'll get her a job.</td></tr>
+  <tr><td>till / until</td><td>The lift won't start until you press that button.</td></tr>
+  <tr><td>before</td><td>He will wash up before he goes to bed.</td></tr>
+  <tr><td>whenever</td><td>I will lend it to you whenever you want it.</td></tr>
+</table>
+
+<h2>Dansk</h2>
+<table>
+  <tr><th>Engelsk</th><th>Dansk</th></tr>
+  <tr><td>When he returns I'll give him the key.</td><td>Når han kommer tilbage, giver jeg ham nøglen.</td></tr>
+  <tr><td>The lift won't start until you press that button.</td><td>Elevatoren starter ikke, før du trykker på den knap.</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Tidsbisætningen er den samme på begge sprog: simpel nutid. Forskellen ligger i hovedsætningen: dansk beholder som regel simpel nutid (giver jeg), men engelsk skal bruge will (I'll give).</div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "When he ___ I'll give him the key.", "full": "When he returns I'll give him the key.", "opts": [["returns", "will return", "returned"]], "ok": [[0]], "why": ["[[(a) returns:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "2": {"gap": "He'll be ready as soon as you ___.", "full": "He'll be ready as soon as you are.", "opts": [["are", "will be", "were"]], "ok": [[0]], "why": ["[[(a) are:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "3": {"gap": "I'll stay in bed till the clock ___ seven.", "full": "I'll stay in bed till the clock strikes seven.", "opts": [["strikes", "will strike", "struck"]], "ok": [[0]], "why": ["[[(a) strikes:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "4": {"gap": "She will be delighted when she ___ this.", "full": "She will be delighted when she hears this.", "opts": [["hears", "will hear", "heard"]], "ok": [[0]], "why": ["[[(a) hears:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "5": {"gap": "When the laundry comes I ___ some clean handkerchiefs.", "full": "When the laundry comes I will have some clean handkerchiefs.", "opts": [["will have", "have", "will having"]], "ok": [[0]], "why": ["[[(a) will have:]] Main clause about the future: will + infinitive (the future simple). Only the time clause takes the present."]}, "6": {"gap": "I shan't buy tomatoes till the price ___ down.", "full": "I shan't buy tomatoes till the price comes down.", "opts": [["comes", "will come", "came"]], "ok": [[0]], "why": ["[[(a) comes:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "7": {"gap": "Stay here till the lights ___ green.", "full": "Stay here till the lights turn green.", "opts": [["turn", "will turn", "turned"]], "ok": [[0]], "why": ["[[(a) turn:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "8": {"gap": "When it ___ cold I'll light the fire.", "full": "When it gets cold I'll light the fire.", "opts": [["gets", "will get", "got"]], "ok": [[0]], "why": ["[[(a) gets:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "9": {"gap": "The lift ___ until you press that button.", "full": "The lift won't start until you press that button.", "opts": [["won't start", "doesn't start", "won't starts"]], "ok": [[0]], "why": ["[[(a) won't start:]] Main clause about the future, negative: won't (will not) + infinitive."]}, "10": {"gap": "She'll have to behave better when she ___ to school.", "full": "She'll have to behave better when she goes to school.", "opts": [["goes", "will go", "went"]], "ok": [[0]], "why": ["[[(a) goes:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "11": {"gap": "When you look at yourself in the glass you ___ what I mean.", "full": "When you look at yourself in the glass you will see what I mean.", "opts": [["will see", "see", "will seeing"]], "ok": [[0]], "why": ["[[(a) will see:]] Main clause about the future: will + infinitive (the future simple). Only the time clause takes the present."]}, "12": {"gap": "He ___ here before you go.", "full": "He will be here before you go.", "opts": [["will be", "is", "will being"]], "ok": [[0]], "why": ["[[(a) will be:]] Main clause about the future: will + infinitive (the future simple). Only the time clause takes the present."]}, "13": {"gap": "I ___ you my cassette recorder whenever you want it.", "full": "I will lend you my cassette recorder whenever you want it.", "opts": [["will lend", "lend", "will lending"]], "ok": [[0]], "why": ["[[(a) will lend:]] Main clause about the future: will + infinitive (the future simple). Only the time clause takes the present."]}, "14": {"gap": "He ___ up when we turn the lights on.", "full": "He will wake up when we turn the lights on.", "opts": [["will wake", "wakes", "will wakes"]], "ok": [[0]], "why": ["[[(a) will wake:]] Main clause about the future: will + infinitive (the future simple). Only the time clause takes the present."]}, "15": {"gap": "___ us up when he arrives in England?", "full": "Will he ring us up when he arrives in England?", "opts": [["Will he ring", "Does he ring", "Will he rings"]], "ok": [[0]], "why": ["[[(a) Will he ring:]] Main clause question about the future: Will + subject + infinitive?"]}, "16": {"gap": "He will wash up before he ___ to bed.", "full": "He will wash up before he goes to bed.", "opts": [["goes", "will go", "went"]], "ok": [[0]], "why": ["[[(a) goes:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "17": {"gap": "I won't come to London till the bus strike ___ over.", "full": "I won't come to London till the bus strike is over.", "opts": [["is", "will be", "was"]], "ok": [[0]], "why": ["[[(a) is:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "18": {"gap": "I ___ the children their dinner before he ___ home.", "full": "I will give the children their dinner before he comes home.", "opts": [["will give", "give", "will gave"], ["comes", "will come", "came"]], "ok": [[0], [0]], "why": ["[[(a) will give:]] Main clause about the future: will + infinitive (the future simple). Only the time clause takes the present.", "[[(b) comes:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "19": {"gap": "They will be astonished when they ___ how slowly he works.", "full": "They will be astonished when they see how slowly he works.", "opts": [["see", "will see", "saw"]], "ok": [[0]], "why": ["[[(a) see:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "20": {"gap": "I'll pay you when I ___ my cheque.", "full": "I'll pay you when I get my cheque.", "opts": [["get", "will get", "got"]], "ok": [[0]], "why": ["[[(a) get:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "21": {"gap": "I ___ on doing it until he tells me to stop.", "full": "I will go on doing it until he tells me to stop.", "opts": [["will go", "go", "will going"]], "ok": [[0]], "why": ["[[(a) will go:]] Main clause about the future: will + infinitive (the future simple). Only the time clause takes the present."]}, "22": {"gap": "I'll buy that house when I ___ enough money.", "full": "I'll buy that house when I have enough money.", "opts": [["have", "will have", "had"]], "ok": [[0]], "why": ["[[(a) have:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "23": {"gap": "You ___ rapidly through the air till your parachute opens.", "full": "You will fall rapidly through the air till your parachute opens.", "opts": [["will fall", "fall", "will falling"]], "ok": [[0]], "why": ["[[(a) will fall:]] Main clause about the future: will + infinitive (the future simple). Only the time clause takes the present."]}, "24": {"gap": "We'll have to stay here till the tide ___ out.", "full": "We'll have to stay here till the tide goes out.", "opts": [["goes", "will go", "went"]], "ok": [[0]], "why": ["[[(a) goes:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "25": {"gap": "When the Queen ___ the audience will stand up.", "full": "When the Queen arrives the audience will stand up.", "opts": [["arrives", "will arrive", "arrived"]], "ok": [[0]], "why": ["[[(a) arrives:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "26": {"gap": "When the fog ___ we'll be able to see where we are.", "full": "When the fog lifts we'll be able to see where we are.", "opts": [["lifts", "will lift", "lifted"]], "ok": [[0]], "why": ["[[(a) lifts:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "27": {"gap": "The refrigerator ___ on making that noise till we have it repaired.", "full": "The refrigerator will go on making that noise till we have it repaired.", "opts": [["will go", "goes", "will goes"]], "ok": [[0]], "why": ["[[(a) will go:]] Main clause about the future: will + infinitive (the future simple). Only the time clause takes the present."]}, "28": {"gap": "As soon as the holidays begin this beach ___ very crowded.", "full": "As soon as the holidays begin this beach will become very crowded.", "opts": [["will become", "becomes", "will becomes"]], "ok": [[0]], "why": ["[[(a) will become:]] Main clause about the future: will + infinitive (the future simple). Only the time clause takes the present."]}, "29": {"gap": "The car ___ till you take the brake off.", "full": "The car won't move till you take the brake off.", "opts": [["won't move", "doesn't move", "won't moves"]], "ok": [[0]], "why": ["[[(a) won't move:]] Main clause about the future, negative: won't (will not) + infinitive."]}, "30": {"gap": "The alarm bell ___ on ringing till you press this button.", "full": "The alarm bell will go on ringing till you press this button.", "opts": [["will go", "goes", "will goes"]], "ok": [[0]], "why": ["[[(a) will go:]] Main clause about the future: will + infinitive (the future simple). Only the time clause takes the present."]}, "31": {"gap": "As soon as she ___ to type I'll get her a job.", "full": "As soon as she learns to type I'll get her a job.", "opts": [["learns", "will learn", "learnt"]], "ok": [[0]], "why": ["[[(a) learns:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "32": {"gap": "Look before you ___. (proverb)", "full": "Look before you leap. (proverb)", "opts": [["leap", "will leap", "leapt"]], "ok": [[0]], "why": ["[[(a) leap:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "33": {"gap": "We ___ to stay on this desert island till we can repair our boat.", "full": "We will have to stay on this desert island till we can repair our boat.", "opts": [["will have", "have", "will having"]], "ok": [[0]], "why": ["[[(a) will have:]] Main clause about the future: will + infinitive (the future simple). Only the time clause takes the present."]}, "34": {"gap": "Don't count on a salary increase before you actually ___ it.", "full": "Don't count on a salary increase before you actually get it.", "opts": [["get", "will get", "got"]], "ok": [[0]], "why": ["[[(a) get:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "35": {"gap": "When winter ___ the swallows will fly away to a warmer country.", "full": "When winter begins the swallows will fly away to a warmer country.", "opts": [["begins", "will begin", "began"]], "ok": [[0]], "why": ["[[(a) begins:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}, "36": {"gap": "We can't make any decision till he ___ here.", "full": "We can't make any decision till he arrives here.", "opts": [["arrives", "will arrive", "arrived"]], "ok": [[0]], "why": ["[[(a) arrives:]] Time clause (when, as soon as, till, until, before, whenever): the simple present, not the future simple, even though the meaning is future."]}}, "da": {"1": {"gap": "Når han ___, giver jeg ham nøglen.", "full": "Når han kommer tilbage, giver jeg ham nøglen.", "opts": [["kommer tilbage", "vil komme tilbage", "kom tilbage"]], "ok": [[0]], "why": ["[[(a) kommer tilbage:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "2": {"gap": "Han er klar, så snart du ___.", "full": "Han er klar, så snart du er.", "opts": [["er", "vil være", "var"]], "ok": [[0]], "why": ["[[(a) er:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "3": {"gap": "Jeg bliver i sengen, til klokken ___ syv.", "full": "Jeg bliver i sengen, til klokken slår syv.", "opts": [["slår", "vil slå", "slog"]], "ok": [[0]], "why": ["[[(a) slår:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "4": {"gap": "Hun bliver henrykt, når hun ___ det her.", "full": "Hun bliver henrykt, når hun hører det her.", "opts": [["hører", "vil høre", "hørte"]], "ok": [[0]], "why": ["[[(a) hører:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "5": {"gap": "Når vasketøjet kommer, ___ nogle rene lommetørklæder.", "full": "Når vasketøjet kommer, har jeg nogle rene lommetørklæder.", "opts": [["har jeg", "jeg har", "havde jeg"]], "ok": [[0]], "why": ["[[(a) har jeg:]] The time clause comes first, so the verb comes before the subject in the main clause: har jeg; bliver denne strand."]}, "6": {"gap": "Jeg køber ikke tomater, før prisen ___.", "full": "Jeg køber ikke tomater, før prisen falder.", "opts": [["falder", "vil falde", "faldt"]], "ok": [[0]], "why": ["[[(a) falder:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "7": {"gap": "Bliv her, til lyset ___ til grønt.", "full": "Bliv her, til lyset skifter til grønt.", "opts": [["skifter", "vil skifte", "skiftede"]], "ok": [[0]], "why": ["[[(a) skifter:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "8": {"gap": "Når det ___ koldt, tænder jeg op.", "full": "Når det bliver koldt, tænder jeg op.", "opts": [["bliver", "vil blive", "blev"]], "ok": [[0]], "why": ["[[(a) bliver:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "9": {"gap": "Elevatoren ___, før du trykker på den knap.", "full": "Elevatoren starter ikke, før du trykker på den knap.", "opts": [["starter ikke", "ikke starter", "startede ikke"]], "ok": [[0]], "why": ["[[(a) starter ikke:]] Main clause: ikke comes after the verb."]}, "10": {"gap": "Hun bliver nødt til at opføre sig pænere, når hun ___ i skole.", "full": "Hun bliver nødt til at opføre sig pænere, når hun kommer i skole.", "opts": [["kommer", "vil komme", "kom"]], "ok": [[0]], "why": ["[[(a) kommer:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "11": {"gap": "Når du ser dig selv i spejlet, ___, hvad jeg mener.", "full": "Når du ser dig selv i spejlet, kan du se, hvad jeg mener.", "opts": [["kan du se", "du kan se", "kunne du se"]], "ok": [[0]], "why": ["[[(a) kan du se:]] The time clause comes first, so the verb comes before the subject in the main clause: har jeg; bliver denne strand."]}, "12": {"gap": "Han ___ her, før du går.", "full": "Han er her, før du går.", "opts": [["er", "vil være", "var"]], "ok": [[0]], "why": ["[[(a) er:]] Danish main clause: the simple present for the future as well. \"vil + -er\" is not Danish."]}, "13": {"gap": "Jeg ___ dig min båndoptager, når du vil.", "full": "Jeg låner dig min båndoptager, når du vil.", "opts": [["låner", "vil låner", "lånte"]], "ok": [[0]], "why": ["[[(a) låner:]] Danish main clause: the simple present for the future as well. \"vil + -er\" is not Danish."]}, "14": {"gap": "Han ___, når vi tænder lyset.", "full": "Han vågner, når vi tænder lyset.", "opts": [["vågner", "vil vågner", "vågnede"]], "ok": [[0]], "why": ["[[(a) vågner:]] Danish main clause: the simple present for the future as well. \"vil + -er\" is not Danish."]}, "15": {"gap": "___ til os, når han kommer til England?", "full": "Ringer han til os, når han kommer til England?", "opts": [["Ringer han", "Han ringer", "Ringede han"]], "ok": [[0]], "why": ["[[(a) Ringer han:]] Question: the verb comes before the subject."]}, "16": {"gap": "Han vasker op, før han ___ i seng.", "full": "Han vasker op, før han går i seng.", "opts": [["går", "vil gå", "gik"]], "ok": [[0]], "why": ["[[(a) går:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "17": {"gap": "Jeg kommer ikke til London, før busstrejken ___ forbi.", "full": "Jeg kommer ikke til London, før busstrejken er forbi.", "opts": [["er", "vil være", "var"]], "ok": [[0]], "why": ["[[(a) er:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "18": {"gap": "Jeg ___ børnene deres middag, før han ___ hjem.", "full": "Jeg giver børnene deres middag, før han kommer hjem.", "opts": [["giver", "vil giver", "gav"], ["kommer", "vil komme", "kom"]], "ok": [[0], [0]], "why": ["[[(a) giver:]] Danish main clause: the simple present for the future as well. \"vil + -er\" is not Danish.", "[[(b) kommer:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "19": {"gap": "De bliver forbløffede, når de ___, hvor langsomt han arbejder.", "full": "De bliver forbløffede, når de ser, hvor langsomt han arbejder.", "opts": [["ser", "vil se", "så"]], "ok": [[0]], "why": ["[[(a) ser:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "20": {"gap": "Jeg betaler dig, når jeg ___ min check.", "full": "Jeg betaler dig, når jeg får min check.", "opts": [["får", "vil få", "fik"]], "ok": [[0]], "why": ["[[(a) får:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "21": {"gap": "Jeg ___ med at gøre det, indtil han siger, jeg skal holde op.", "full": "Jeg bliver ved med at gøre det, indtil han siger, jeg skal holde op.", "opts": [["bliver ved", "vil bliver ved", "blev ved"]], "ok": [[0]], "why": ["[[(a) bliver ved:]] Danish main clause: the simple present for the future as well. \"vil + -er\" is not Danish."]}, "22": {"gap": "Jeg køber det hus, når jeg ___ penge nok.", "full": "Jeg køber det hus, når jeg har penge nok.", "opts": [["har", "vil have", "havde"]], "ok": [[0]], "why": ["[[(a) har:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "23": {"gap": "Du ___ hurtigt gennem luften, indtil din faldskærm folder sig ud.", "full": "Du falder hurtigt gennem luften, indtil din faldskærm folder sig ud.", "opts": [["falder", "vil falder", "faldt"]], "ok": [[0]], "why": ["[[(a) falder:]] Danish main clause: the simple present for the future as well. \"vil + -er\" is not Danish."]}, "24": {"gap": "Vi bliver nødt til at blive her, til tidevandet ___ ud.", "full": "Vi bliver nødt til at blive her, til tidevandet går ud.", "opts": [["går", "vil gå", "gik"]], "ok": [[0]], "why": ["[[(a) går:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "25": {"gap": "Når dronningen ___, rejser publikum sig.", "full": "Når dronningen kommer, rejser publikum sig.", "opts": [["kommer", "vil komme", "kom"]], "ok": [[0]], "why": ["[[(a) kommer:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "26": {"gap": "Når tågen ___, kan vi se, hvor vi er.", "full": "Når tågen letter, kan vi se, hvor vi er.", "opts": [["letter", "vil lette", "lettede"]], "ok": [[0]], "why": ["[[(a) letter:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "27": {"gap": "Køleskabet ___ med at larme sådan, til vi får det repareret.", "full": "Køleskabet bliver ved med at larme sådan, til vi får det repareret.", "opts": [["bliver ved", "vil bliver ved", "blev ved"]], "ok": [[0]], "why": ["[[(a) bliver ved:]] Danish main clause: the simple present for the future as well. \"vil + -er\" is not Danish."]}, "28": {"gap": "Så snart ferien begynder, ___ meget overfyldt.", "full": "Så snart ferien begynder, bliver denne strand meget overfyldt.", "opts": [["bliver denne strand", "denne strand bliver", "blev denne strand"]], "ok": [[0]], "why": ["[[(a) bliver denne strand:]] The time clause comes first, so the verb comes before the subject in the main clause: har jeg; bliver denne strand."]}, "29": {"gap": "Bilen ___, før du slipper håndbremsen.", "full": "Bilen kører ikke, før du slipper håndbremsen.", "opts": [["kører ikke", "ikke kører", "kørte ikke"]], "ok": [[0]], "why": ["[[(a) kører ikke:]] Main clause: ikke comes after the verb."]}, "30": {"gap": "Alarmklokken ___ med at ringe, til du trykker på denne knap.", "full": "Alarmklokken bliver ved med at ringe, til du trykker på denne knap.", "opts": [["bliver ved", "vil bliver ved", "blev ved"]], "ok": [[0]], "why": ["[[(a) bliver ved:]] Danish main clause: the simple present for the future as well. \"vil + -er\" is not Danish."]}, "31": {"gap": "Så snart hun ___ at skrive på maskine, skaffer jeg hende et job.", "full": "Så snart hun lærer at skrive på maskine, skaffer jeg hende et job.", "opts": [["lærer", "vil lære", "lærte"]], "ok": [[0]], "why": ["[[(a) lærer:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "32": {"gap": "Se dig for, før du ___. (ordsprog)", "full": "Se dig for, før du springer. (ordsprog)", "opts": [["springer", "vil springe", "sprang"]], "ok": [[0]], "why": ["[[(a) springer:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "33": {"gap": "Vi ___ blive på denne øde ø, til vi kan reparere vores båd.", "full": "Vi må blive på denne øde ø, til vi kan reparere vores båd.", "opts": [["må", "vil må", "måtte"]], "ok": [[0]], "why": ["[[(a) må:]] Danish main clause: the simple present for the future as well. \"vil + -er\" is not Danish."]}, "34": {"gap": "Regn ikke med en lønforhøjelse, før du faktisk ___ den.", "full": "Regn ikke med en lønforhøjelse, før du faktisk får den.", "opts": [["får", "vil få", "fik"]], "ok": [[0]], "why": ["[[(a) får:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "35": {"gap": "Når vinteren ___, flyver svalerne væk til et varmere land.", "full": "Når vinteren begynder, flyver svalerne væk til et varmere land.", "opts": [["begynder", "vil begynde", "begyndte"]], "ok": [[0]], "why": ["[[(a) begynder:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}, "36": {"gap": "Vi kan ikke træffe nogen beslutning, før han ___ her.", "full": "Vi kan ikke træffe nogen beslutning, før han kommer her.", "opts": [["kommer", "vil komme", "kom"]], "ok": [[0]], "why": ["[[(a) kommer:]] Time clause (når, så snart, til, før, indtil): the simple present, as in English."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdefghijklmnop'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdefghijklmnop'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+</body>
+</html>

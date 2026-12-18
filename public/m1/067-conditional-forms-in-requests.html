@@ -1,0 +1,2955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditional forms in requests</title>
+<meta property="og:title" content="Conditional forms in requests">
+<meta property="og:description" content="Conditional forms in requests. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose a suitable verb form for each gap in the dialogue. Tap a sentence to select it. Tap again to see the translation. Hover over a sentence number to see the sentence in the other language. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="Conditional forms in requests" data-dk="Anmodninger" data-gap="Conditional forms in requests">Betingede former i anmodninger</span></h1>
+  <div class="instrbox"><span class="s" data-da="Fill the gaps in the following dialogue with a suitable verb form. Telephone conversation." data-dk="Vælg den rigtige form af verbet." data-gap="Fill the gaps in the following dialogue with a suitable verb form. Telephone conversation.">Udfyld hullerne i følgende dialog med en passende verbalform. Telefonsamtale.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="Ann: ___ to Mr Wash, please?" data-da="Ann: Could I speak to Mr Wash, please?">Ann: Kunne jeg tale med hr. Wash?</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="Wash: Wash ___." data-da="Wash: Wash speaking.">Wash: Det er Wash.</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="Ann: Good morning, Mr Wash. This is Ann Jones of 10 Cyprus Road. ___ you come and ___ my windows one Saturday this month?" data-da="Ann: Good morning, Mr Wash. This is Ann Jones of 10 Cyprus Road. Could you come and clean my windows one Saturday this month?">Ann: Godmorgen, hr. Wash. Det er Ann Jones fra Cyprus Road 10. Kunne De komme og pudse mine vinduer en lørdag i denne måned?</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="Wash: I&#x27;m afraid I ___. The next six Saturdays are already booked." data-da="Wash: I&#x27;m afraid I can&#x27;t. The next six Saturdays are already booked.">Wash: Jeg er bange for, at det kan jeg ikke. De næste seks lørdage er allerede optaget.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="But I ___ on Wednesday morning." data-da="But I could come on Wednesday morning.">Men jeg kunne komme onsdag formiddag.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="Ann: ___ you ___ very early on Wednesday? I leave at 8.15 on weekdays." data-da="Ann: Could you come very early on Wednesday? I leave at 8.15 on weekdays.">Ann: Kunne De komme meget tidligt om onsdagen? Jeg tager af sted klokken 8.15 på hverdage.</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="Wash: I ___ to you by 8.30. ___ that be early enough?" data-da="Wash: I could get to you by 8.30. Would that be early enough?">Wash: Jeg kunne være hos Dem klokken 8.30. Ville det være tidligt nok?</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="Ann: No, it ___! There ___ be nobody to let you in. I ___ the flat at 8.15." data-da="Ann: No, it wouldn&#x27;t! There would be nobody to let you in. I leave the flat at 8.15.">Ann: Nej, det ville det ikke! Der ville ikke være nogen til at lukke Dem ind. Jeg går hjemmefra klokken 8.15.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="Wash: Oh, 8.15! I ___ you ___ 8.30!" data-da="Wash: Oh, 8.15! I thought you said 8.30!">Wash: Nå, 8.15! Jeg troede, De sagde 8.30!</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="Well, I suppose I ___ to you by 8.00 as you&#x27;re an old customer. But I ___ ___ a habit of it." data-da="Well, I suppose I could get to you by 8.00 as you&#x27;re an old customer. But I couldn&#x27;t make a habit of it.">Nå, jeg kunne vel være hos Dem klokken 8.00, da De er en gammel kunde. Men det kan jeg ikke gøre til en vane.</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="It means ___ breakfast at 6 and my wife ___ that." data-da="It means having breakfast at 6 and my wife doesn&#x27;t like that.">Det betyder, at jeg skal spise morgenmad klokken 6, og det bryder min kone sig ikke om.</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="She ___ always ___ to persuade me to give up window-___ as it ___. She ___ it&#x27;s dangerous." data-da="She is always trying to persuade me to give up window-cleaning as it is. She says it&#x27;s dangerous.">Hun prøver hele tiden at overtale mig til at holde op med vinduespudsning, som det er. Hun siger, at det er farligt.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="Ann: What ___ she ___ you ___ instead?" data-da="Ann: What would she like you to do instead?">Ann: Hvad ville hun gerne have, at De lavede i stedet?</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="Wash: Her father has a shop and she ___ me ___ in it." data-da="Wash: Her father has a shop and she would like me to work in it.">Wash: Hendes far har en butik, og hun ville gerne have, at jeg arbejdede i den.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="She ___ it ___ be a nice steady job with regular hours." data-da="She says it would be a nice steady job with regular hours.">Hun siger, at det ville være et godt, fast job med faste arbejdstider.</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="And if I ___ in a shop she ___ where I was." data-da="And if I worked in a shop she would know where I was.">Og hvis jeg arbejdede i en butik, ville hun vide, hvor jeg var.</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="Ann: And ___ you really ___ of giving it up?" data-da="Ann: And are you really thinking of giving it up?">Ann: Og tænker De virkelig på at holde op?</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="Wash: No, I ___ the life. At least, I ___ it in summer." data-da="Wash: No, I like the life. At least, I like it in summer.">Wash: Nej, jeg kan lide livet. I hvert fald kan jeg lide det om sommeren.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="Besides, I ___ bored working in a shop." data-da="Besides, I would get bored working in a shop.">Desuden ville jeg kede mig med at arbejde i en butik.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="Well, ___ Wednesday at 8.00 ___ you then, Miss Jones?" data-da="Well, will Wednesday at 8.00 suit you then, Miss Jones?">Nå, passer onsdag klokken 8.00 Dem så, frøken Jones?</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="Ann: Yes, it ___ be splendid. It&#x27;s very good of you ___ so early." data-da="Ann: Yes, it would be splendid. It&#x27;s very good of you to come so early.">Ann: Ja, det ville være fint. Det er meget venligt af Dem at komme så tidligt.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="I ___ let you in and you can ___ yourself out." data-da="I will let you in and you can let yourself out.">Jeg lukker Dem ind, og De kan lukke Dem selv ud.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="You ___ shut the door carefully after you, ___ you?" data-da="You will shut the door carefully after you, won&#x27;t you?">De lukker døren omhyggeligt efter Dem, ikke?</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="Wash: Yes, of course I ___. I always ___. Goodbye, Miss Jones." data-da="Wash: Yes, of course I will. I always do. Goodbye, Miss Jones.">Wash: Ja, selvfølgelig gør jeg det. Det gør jeg altid. Farvel, frøken Jones.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1 (main, a polite request):]] Could I speak to Mr Wash, please — [[optative (a polite request)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a polite request):]] Could I speak to Mr Wash, please — [[receptive (energy from outside reaches the subject): permission asked]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a polite request):]] Could I speak to Mr Wash, please — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a polite request):]] Could I speak to Mr Wash, please"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "Could",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "speak",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "Mr",
+    "noun"
+   ],
+   [
+    "Wash",
+    "noun"
+   ],
+   [
+    "please",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a polite request):]] — [[Verb:]] Could … speak · [[Subject:]] I · [[Indirect object:]] to Mr Wash · [[Adverb:]] please"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1 (main):]] Wash speaking — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Wash speaking — [[active (the energy leaves the subject): speaking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Wash speaking — [[progressive (now)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Wash speaking"
+  ],
+  "pos": [
+   [
+    "Wash",
+    "noun"
+   ],
+   [
+    "Wash",
+    "noun"
+   ],
+   [
+    "speaking",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] Wash · [[Verb:]] speaking"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1 (main):]] Good morning, Mr Wash — [[indicative]]",
+   "[[Clause 2 (main):]] This is Ann Jones of 10 Cyprus Road — [[indicative]]",
+   "[[Clause 3 (main, a polite request):]] Could you come and clean my windows one Saturday this month — [[optative (a polite request)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Good morning, Mr Wash — [[internal (the energy never leaves the subject): a greeting]]",
+   "[[Clause 2 (main):]] This is Ann Jones of 10 Cyprus Road — [[internal (the energy never leaves the subject): being]]",
+   "[[Clause 3 (main, a polite request):]] Could you come and clean my windows one Saturday this month — [[receptive (energy from outside reaches the subject): a request to you]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Good morning, Mr Wash — [[situational]]",
+   "[[Clause 2 (main):]] This is Ann Jones of 10 Cyprus Road — [[situational]]",
+   "[[Clause 3 (main, a polite request):]] Could you come and clean my windows one Saturday this month — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Good morning, Mr Wash",
+   "[[Clause 2 (main):]] This is Ann Jones of 10 Cyprus Road",
+   "[[Clause 3 (main, a polite request):]] Could you come and clean my windows one Saturday this month"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "Good",
+    "adjective"
+   ],
+   [
+    "morning",
+    "noun"
+   ],
+   [
+    "Mr",
+    "noun"
+   ],
+   [
+    "Wash",
+    "noun"
+   ],
+   [
+    "This",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "Jones",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "10",
+    "adjective"
+   ],
+   [
+    "Cyprus",
+    "noun"
+   ],
+   [
+    "Road",
+    "noun"
+   ],
+   [
+    "Could",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "clean",
+    "noun (infinitive)"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "windows",
+    "noun"
+   ],
+   [
+    "one",
+    "adjective"
+   ],
+   [
+    "Saturday",
+    "noun"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "month",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Adverb:]] Good morning · [[Adverb:]] Mr Wash",
+   "[[Clause 2 (main):]] — [[Subject:]] This · [[Copular verb:]] is · [[Subject predicative:]] Ann Jones of 10 Cyprus Road",
+   "[[Clause 3 (main, a polite request):]] — [[Verb:]] Could … come · [[Subject:]] you · [[Conjunction:]] and · [[Verb:]] clean · [[Direct object:]] my windows · [[Adverb:]] one Saturday this month"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1 (main):]] I'm afraid — [[indicative]]",
+   "[[Clause 2 (object clause (that omitted)):]] I can't — [[indicative, here negated]]",
+   "[[Clause 3 (main):]] The next six Saturdays are already booked — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I'm afraid — [[internal (the energy never leaves the subject): a feeling]]",
+   "[[Clause 2 (object clause (that omitted)):]] I can't — [[active (the energy leaves the subject): coming]]",
+   "[[Clause 3 (main):]] The next six Saturdays are already booked — [[passive (energy from outside changes the subject physically or in status): someone books them]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I'm afraid — [[situational]]",
+   "[[Clause 2 (object clause (that omitted)):]] I can't — [[situational]]",
+   "[[Clause 3 (main):]] The next six Saturdays are already booked — [[perfect (a result now)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I'm afraid",
+   "[[Clause 2 (object clause (that omitted)):]] I can't",
+   "[[Clause 3 (main):]] The next six Saturdays are already booked"
+  ],
+  "pos": [
+   [
+    "Wash",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'m",
+    "verb"
+   ],
+   [
+    "afraid",
+    "adjective"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "next",
+    "adjective"
+   ],
+   [
+    "six",
+    "adjective (numerical)"
+   ],
+   [
+    "Saturdays",
+    "noun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "already",
+    "adverb"
+   ],
+   [
+    "booked",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Copular verb:]] 'm · [[Subject predicative:]] afraid",
+   "[[Clause 2 (object clause (that omitted)):]] — [[Subject:]] I · [[Verb:]] ca … (come) · [[Adverb:]] n't",
+   "[[Clause 3 (main):]] — [[Subject:]] The next six Saturdays · [[Verb:]] are … booked · [[Adverb:]] already"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1 (main, an offer):]] But I could come on Wednesday morning — [[optative (an offer)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, an offer):]] But I could come on Wednesday morning — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, an offer):]] But I could come on Wednesday morning — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, an offer):]] But I could come on Wednesday morning"
+  ],
+  "pos": [
+   [
+    "But",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "Wednesday",
+    "noun"
+   ],
+   [
+    "morning",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, an offer):]] — [[Conjunction:]] But · [[Subject:]] I · [[Verb:]] could come · [[Adverb:]] on Wednesday morning"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1 (main, a polite request):]] Could you come very early on Wednesday — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] I leave at 8.15 on weekdays — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a polite request):]] Could you come very early on Wednesday — [[receptive (energy from outside reaches the subject): a request to you]]",
+   "[[Clause 2 (main):]] I leave at 8.15 on weekdays — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a polite request):]] Could you come very early on Wednesday — [[prospective]]",
+   "[[Clause 2 (main):]] I leave at 8.15 on weekdays — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a polite request):]] Could you come very early on Wednesday",
+   "[[Clause 2 (main):]] I leave at 8.15 on weekdays"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "Could",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "early",
+    "adverb"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "Wednesday",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "leave",
+    "verb"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "8.15",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "weekdays",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a polite request):]] — [[Verb:]] Could … come · [[Subject:]] you · [[Adverb:]] very early · [[Adverb:]] on Wednesday",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] leave · [[Adverb:]] at 8.15 · [[Adverb:]] on weekdays"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1 (main, an offer):]] I could get to you by 8.30 — [[optative (an offer)]]",
+   "[[Clause 2 (main, a polite question):]] Would that be early enough — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, an offer):]] I could get to you by 8.30 — [[active (the energy leaves the subject): the subject's own movement]]",
+   "[[Clause 2 (main, a polite question):]] Would that be early enough — [[internal (the energy never leaves the subject): time]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, an offer):]] I could get to you by 8.30 — [[prospective]]",
+   "[[Clause 2 (main, a polite question):]] Would that be early enough — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, an offer):]] I could get to you by 8.30",
+   "[[Clause 2 (main, a polite question):]] Would that be early enough"
+  ],
+  "pos": [
+   [
+    "Wash",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "8.30",
+    "noun"
+   ],
+   [
+    "Would",
+    "verb"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "early",
+    "adverb"
+   ],
+   [
+    "enough",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, an offer):]] — [[Subject:]] I · [[Verb:]] could get · [[Adverb:]] to you · [[Adverb:]] by 8.30",
+   "[[Clause 2 (main, a polite question):]] — [[Verb:]] Would … be · [[Subject:]] that · [[Subject predicative:]] early enough"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1 (main):]] No, it wouldn't — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (main, a conditional):]] There would be nobody to let you in — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 3 (main):]] I leave the flat at 8.15 — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] No, it wouldn't — [[internal (the energy never leaves the subject): time]]",
+   "[[Clause 2 (main, a conditional):]] There would be nobody to let you in — [[internal (the energy never leaves the subject): being]]",
+   "[[Clause 3 (main):]] I leave the flat at 8.15 — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] No, it wouldn't — [[prospective]]",
+   "[[Clause 2 (main, a conditional):]] There would be nobody to let you in — [[prospective]]",
+   "[[Clause 3 (main):]] I leave the flat at 8.15 — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] No, it wouldn't",
+   "[[Clause 2 (main, a conditional):]] There would be nobody to let you in",
+   "[[Clause 3 (main):]] I leave the flat at 8.15"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "No",
+    "adverb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "There",
+    "adverb"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "nobody",
+    "pronoun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "let",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "in",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "leave",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "flat",
+    "adjective"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "8.15",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Adverb:]] No · [[Subject:]] it · [[Verb:]] would … (be) · [[Adverb:]] n't",
+   "[[Clause 2 (main, a conditional):]] — [[Adverb:]] There · [[Verb:]] would be · [[Subject:]] nobody to let you in",
+   "[[Clause 3 (main):]] — [[Subject:]] I · [[Verb:]] leave · [[Direct object:]] the flat · [[Adverb:]] at 8.15"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1 (main):]] Oh, 8.15 — [[indicative]]",
+   "[[Clause 2 (main):]] I thought — [[indicative]]",
+   "[[Clause 3 (object clause (that omitted)):]] you said 8.30 — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Oh, 8.15 — [[internal (the energy never leaves the subject): surprise]]",
+   "[[Clause 2 (main):]] I thought — [[internal (the energy never leaves the subject): an opinion]]",
+   "[[Clause 3 (object clause (that omitted)):]] you said 8.30 — [[active (the energy leaves the subject): saying]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Oh, 8.15 — [[situational]]",
+   "[[Clause 2 (main):]] I thought — [[synoptic past]]",
+   "[[Clause 3 (object clause (that omitted)):]] you said 8.30 — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Oh, 8.15",
+   "[[Clause 2 (main):]] I thought",
+   "[[Clause 3 (object clause (that omitted)):]] you said 8.30"
+  ],
+  "pos": [
+   [
+    "Wash",
+    "noun"
+   ],
+   [
+    "Oh",
+    "interjection"
+   ],
+   [
+    "8.15",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "thought",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "8.30",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Adverb:]] Oh · [[Adverb:]] 8.15",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] thought",
+   "[[Clause 3 (object clause (that omitted)):]] — [[Subject:]] you · [[Verb:]] said · [[Direct object:]] 8.30"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1 (main):]] Well, I suppose — [[indicative]]",
+   "[[Clause 2 (main, an offer):]] I could get to you by 8.00 — [[optative (an offer)]]",
+   "[[Clause 3 (adverbial (cause: as)):]] as you're an old customer — [[indicative]]",
+   "[[Clause 4 (main):]] But I couldn't make a habit of it — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Well, I suppose — [[internal (the energy never leaves the subject): an opinion]]",
+   "[[Clause 2 (main, an offer):]] I could get to you by 8.00 — [[active (the energy leaves the subject): the subject's own movement]]",
+   "[[Clause 3 (adverbial (cause: as)):]] as you're an old customer — [[internal (the energy never leaves the subject): being]]",
+   "[[Clause 4 (main):]] But I couldn't make a habit of it — [[active (the energy leaves the subject): making]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Well, I suppose — [[situational]]",
+   "[[Clause 2 (main, an offer):]] I could get to you by 8.00 — [[prospective]]",
+   "[[Clause 3 (adverbial (cause: as)):]] as you're an old customer — [[situational]]",
+   "[[Clause 4 (main):]] But I couldn't make a habit of it — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Well, I suppose",
+   "[[Clause 2 (main, an offer):]] I could get to you by 8.00",
+   "[[Clause 3 (adverbial (cause: as)):]] as you're an old customer",
+   "[[Clause 4 (main):]] But I couldn't make a habit of it"
+  ],
+  "pos": [
+   [
+    "Well",
+    "interjection"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "suppose",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "8.00",
+    "noun"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "you're",
+    "pronoun + verb (you are)"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "old",
+    "adjective"
+   ],
+   [
+    "customer",
+    "noun"
+   ],
+   [
+    "But",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "make",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "habit",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Conjunction:]] Well · [[Subject:]] I · [[Verb:]] suppose",
+   "[[Clause 2 (main, an offer):]] — [[Subject:]] I · [[Verb:]] could get · [[Adverb:]] to you · [[Adverb:]] by 8.00",
+   "[[Clause 3 (adverbial (cause: as)):]] — [[Conjunction:]] as · [[Subject:]] you · [[Copular verb:]] 're · [[Subject predicative:]] an old customer",
+   "[[Clause 4 (main):]] — [[Conjunction:]] But · [[Subject:]] I · [[Verb:]] could … make · [[Adverb:]] n't · [[Direct object:]] a habit of it"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1 (main):]] It means having breakfast at 6 — [[indicative]]",
+   "[[Clause 2 (main):]] and my wife doesn't like that — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] It means having breakfast at 6 — [[internal (the energy never leaves the subject): a meaning]]",
+   "[[Clause 2 (main):]] and my wife doesn't like that — [[internal (the energy never leaves the subject): a dislike]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] It means having breakfast at 6 — [[general]]",
+   "[[Clause 2 (main):]] and my wife doesn't like that — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] It means having breakfast at 6",
+   "[[Clause 2 (main):]] and my wife doesn't like that"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "means",
+    "verb"
+   ],
+   [
+    "having",
+    "noun (gerund)"
+   ],
+   [
+    "breakfast",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "6",
+    "adjective"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "wife",
+    "noun"
+   ],
+   [
+    "does",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "that",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] It · [[Verb:]] means · [[Direct object:]] having breakfast at 6",
+   "[[Clause 2 (main):]] — [[Conjunction:]] and · [[Subject:]] my wife · [[Verb:]] does … like · [[Adverb:]] n't · [[Direct object:]] that"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1 (main):]] She is always trying to persuade me to give up window-cleaning as it is — [[indicative]]",
+   "[[Clause 2 (main):]] She says — [[indicative]]",
+   "[[Clause 3 (object clause (that omitted)):]] it's dangerous — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] She is always trying to persuade me to give up window-cleaning as it is — [[active (the energy leaves the subject): trying]]",
+   "[[Clause 2 (main):]] She says — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 3 (object clause (that omitted)):]] it's dangerous — [[internal (the energy never leaves the subject): a quality]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] She is always trying to persuade me to give up window-cleaning as it is — [[progressive (repeated, annoying)]]",
+   "[[Clause 2 (main):]] She says — [[habitual]]",
+   "[[Clause 3 (object clause (that omitted)):]] it's dangerous — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] She is always trying to persuade me to give up window-cleaning as it is",
+   "[[Clause 2 (main):]] She says",
+   "[[Clause 3 (object clause (that omitted)):]] it's dangerous"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "always",
+    "adverb"
+   ],
+   [
+    "trying",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "persuade",
+    "noun"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "give",
+    "noun (infinitive)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "window-cleaning",
+    "noun (gerund)"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "says",
+    "verb"
+   ],
+   [
+    "it's",
+    "pronoun + verb (it is)"
+   ],
+   [
+    "dangerous",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] She · [[Verb:]] is … trying · [[Adverb:]] always · [[Direct object:]] to persuade me to give up window-cleaning · [[Adverb:]] as it is",
+   "[[Clause 2 (main):]] — [[Subject:]] She · [[Verb:]] says",
+   "[[Clause 3 (object clause (that omitted)):]] — [[Subject:]] it · [[Copular verb:]] 's · [[Subject predicative:]] dangerous"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1 (main, a question about a wish):]] What would she like you to do instead — [[optative (a wish)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a question about a wish):]] What would she like you to do instead — [[internal (the energy never leaves the subject): a wish]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a question about a wish):]] What would she like you to do instead — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a question about a wish):]] What would she like you to do instead"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "What",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "instead",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a question about a wish):]] — [[Direct object:]] What · [[Verb:]] would … like · [[Subject:]] she · [[Indirect object:]] you · [[Object predicative:]] to do · [[Adverb:]] instead"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1 (main):]] Her father has a shop — [[indicative]]",
+   "[[Clause 2 (main, a wish):]] and she would like me to work in it — [[optative (a wish)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Her father has a shop — [[middle (the energy leaves the subject and returns to it): having]]",
+   "[[Clause 2 (main, a wish):]] and she would like me to work in it — [[internal (the energy never leaves the subject): a wish]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Her father has a shop — [[situational]]",
+   "[[Clause 2 (main, a wish):]] and she would like me to work in it — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Her father has a shop",
+   "[[Clause 2 (main, a wish):]] and she would like me to work in it"
+  ],
+  "pos": [
+   [
+    "Wash",
+    "noun"
+   ],
+   [
+    "Her",
+    "pronoun"
+   ],
+   [
+    "father",
+    "noun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "shop",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "work",
+    "noun (infinitive)"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] Her father · [[Verb:]] has · [[Direct object:]] a shop",
+   "[[Clause 2 (main, a wish):]] — [[Conjunction:]] and · [[Subject:]] she · [[Verb:]] would like · [[Direct object:]] me · [[Object predicative:]] to work in it"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1 (main):]] She says — [[indicative]]",
+   "[[Clause 2 (object clause (that omitted)):]] it would be a nice steady job with regular hours — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] She says — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 2 (object clause (that omitted)):]] it would be a nice steady job with regular hours — [[internal (the energy never leaves the subject): a quality]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] She says — [[habitual]]",
+   "[[Clause 2 (object clause (that omitted)):]] it would be a nice steady job with regular hours — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] She says",
+   "[[Clause 2 (object clause (that omitted)):]] it would be a nice steady job with regular hours"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "says",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "nice",
+    "adjective"
+   ],
+   [
+    "steady",
+    "adjective"
+   ],
+   [
+    "job",
+    "noun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "regular",
+    "adjective"
+   ],
+   [
+    "hours",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] She · [[Verb:]] says",
+   "[[Clause 2 (object clause (that omitted)):]] — [[Subject:]] it · [[Copular verb:]] would be · [[Subject predicative:]] a nice steady job with regular hours"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] And if I worked in a shop — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] she would know — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 3 (object clause (where)):]] where I was — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] And if I worked in a shop — [[active (the energy leaves the subject): working]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] she would know — [[internal (the energy never leaves the subject): knowledge]]",
+   "[[Clause 3 (object clause (where)):]] where I was — [[internal (the energy never leaves the subject): being]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] And if I worked in a shop — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] she would know — [[unreal (general, present, future)]]",
+   "[[Clause 3 (object clause (where)):]] where I was — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] And if I worked in a shop",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] she would know",
+   "[[Clause 3 (object clause (where)):]] where I was"
+  ],
+  "pos": [
+   [
+    "And",
+    "conjunction"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "worked",
+    "verb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "shop",
+    "noun"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "know",
+    "noun (infinitive)"
+   ],
+   [
+    "where",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] And · [[Conjunction:]] if · [[Subject:]] I · [[Verb:]] worked · [[Adverb:]] in a shop",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Subject:]] she · [[Verb:]] would know",
+   "[[Clause 3 (object clause (where)):]] — [[Adverb:]] where · [[Subject:]] I · [[Verb:]] was"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1 (main):]] And are you really thinking of giving it up — [[indicative, inquisitive (a question)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] And are you really thinking of giving it up — [[internal (the energy never leaves the subject): thinking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] And are you really thinking of giving it up — [[progressive (a period)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] And are you really thinking of giving it up"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "And",
+    "conjunction"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "really",
+    "adverb"
+   ],
+   [
+    "thinking",
+    "participle"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "giving",
+    "noun (gerund)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "up",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Conjunction:]] And · [[Verb:]] are … thinking of · [[Subject:]] you · [[Adverb:]] really · [[Direct object:]] giving it up"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1 (main):]] No, I like the life — [[indicative]]",
+   "[[Clause 2 (main):]] At least, I like it in summer — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] No, I like the life — [[internal (the energy never leaves the subject): a liking]]",
+   "[[Clause 2 (main):]] At least, I like it in summer — [[internal (the energy never leaves the subject): a liking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] No, I like the life — [[general]]",
+   "[[Clause 2 (main):]] At least, I like it in summer — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] No, I like the life",
+   "[[Clause 2 (main):]] At least, I like it in summer"
+  ],
+  "pos": [
+   [
+    "Wash",
+    "noun"
+   ],
+   [
+    "No",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "like",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "life",
+    "noun"
+   ],
+   [
+    "At",
+    "preposition"
+   ],
+   [
+    "least",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "like",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "summer",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Adverb:]] No · [[Subject:]] I · [[Verb:]] like · [[Direct object:]] the life",
+   "[[Clause 2 (main):]] — [[Adverb:]] At least · [[Subject:]] I · [[Verb:]] like · [[Direct object:]] it · [[Adverb:]] in summer"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1 (main, a conditional):]] Besides, I would get bored working in a shop — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a conditional):]] Besides, I would get bored working in a shop — [[internal (the energy never leaves the subject): boredom]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a conditional):]] Besides, I would get bored working in a shop — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a conditional):]] Besides, I would get bored working in a shop"
+  ],
+  "pos": [
+   [
+    "Besides",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "bored",
+    "participle"
+   ],
+   [
+    "working",
+    "participle"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "shop",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a conditional):]] — [[Conjunction:]] Besides · [[Subject:]] I · [[Copular verb:]] would get · [[Subject predicative:]] bored · [[Adverb:]] working in a shop"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1 (main, a question about an arrangement):]] Well, will Wednesday at 8.00 suit you then, Miss Jones — [[subjunctive (unverified: the future), a question]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a question about an arrangement):]] Well, will Wednesday at 8.00 suit you then, Miss Jones — [[active (the energy leaves the subject): suiting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a question about an arrangement):]] Well, will Wednesday at 8.00 suit you then, Miss Jones — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a question about an arrangement):]] Well, will Wednesday at 8.00 suit you then, Miss Jones"
+  ],
+  "pos": [
+   [
+    "Well",
+    "interjection"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "Wednesday",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "8.00",
+    "noun"
+   ],
+   [
+    "suit",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "then",
+    "adverb"
+   ],
+   [
+    "Miss",
+    "noun"
+   ],
+   [
+    "Jones",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a question about an arrangement):]] — [[Conjunction:]] Well · [[Verb:]] will … suit · [[Subject:]] Wednesday at 8.00 · [[Direct object:]] you · [[Adverb:]] then · [[Adverb:]] Miss Jones"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1 (main, a conditional):]] Yes, it would be splendid — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (main):]] It's very good of you to come so early — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a conditional):]] Yes, it would be splendid — [[internal (the energy never leaves the subject): a quality]]",
+   "[[Clause 2 (main):]] It's very good of you to come so early — [[internal (the energy never leaves the subject): a quality]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a conditional):]] Yes, it would be splendid — [[prospective]]",
+   "[[Clause 2 (main):]] It's very good of you to come so early — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a conditional):]] Yes, it would be splendid",
+   "[[Clause 2 (main):]] It's very good of you to come so early"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "splendid",
+    "adjective"
+   ],
+   [
+    "It's",
+    "pronoun + verb (it is)"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "good",
+    "adjective"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ],
+   [
+    "so",
+    "adverb"
+   ],
+   [
+    "early",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a conditional):]] — [[Adverb:]] Yes · [[Subject:]] it · [[Copular verb:]] would be · [[Subject predicative:]] splendid",
+   "[[Clause 2 (main):]] — [[Subject:]] It · [[Copular verb:]] 's · [[Subject predicative:]] very good of you · [[Subject:]] to come so early"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1 (main, a promise):]] I will let you in — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (main, permission):]] and you can let yourself out — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a promise):]] I will let you in — [[active (the energy leaves the subject): letting]]",
+   "[[Clause 2 (main, permission):]] and you can let yourself out — [[active (the energy leaves the subject): letting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a promise):]] I will let you in — [[prospective]]",
+   "[[Clause 2 (main, permission):]] and you can let yourself out — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a promise):]] I will let you in",
+   "[[Clause 2 (main, permission):]] and you can let yourself out"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "let",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "in",
+    "adverb"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "can",
+    "verb"
+   ],
+   [
+    "let",
+    "noun (infinitive)"
+   ],
+   [
+    "yourself",
+    "pronoun"
+   ],
+   [
+    "out",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a promise):]] — [[Subject:]] I · [[Verb:]] will let in · [[Direct object:]] you",
+   "[[Clause 2 (main, permission):]] — [[Conjunction:]] and · [[Subject:]] you · [[Verb:]] can let out · [[Direct object:]] yourself"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1 (main, a request):]] You will shut the door carefully after you — [[optative (a polite request)]]",
+   "[[Clause 2 (main, a question tag):]] won't you — [[subjunctive (unverified: the future), a question, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a request):]] You will shut the door carefully after you — [[receptive (energy from outside reaches the subject): a request to you]]",
+   "[[Clause 2 (main, a question tag):]] won't you — [[receptive (energy from outside reaches the subject): a request to you]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a request):]] You will shut the door carefully after you — [[prospective]]",
+   "[[Clause 2 (main, a question tag):]] won't you — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a request):]] You will shut the door carefully after you",
+   "[[Clause 2 (main, a question tag):]] won't you"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "shut",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "door",
+    "noun"
+   ],
+   [
+    "carefully",
+    "adverb"
+   ],
+   [
+    "after",
+    "preposition"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a request):]] — [[Subject:]] You · [[Verb:]] will shut · [[Direct object:]] the door · [[Adverb:]] carefully · [[Adverb:]] after you",
+   "[[Clause 2 (main, a question tag):]] — [[Verb:]] wo … (shut) · [[Adverb:]] n't · [[Subject:]] you"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1 (main, a promise):]] Yes, of course I will — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (main):]] I always do — [[indicative]]",
+   "[[Clause 3 (main):]] Goodbye, Miss Jones — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a promise):]] Yes, of course I will — [[active (the energy leaves the subject): shutting]]",
+   "[[Clause 2 (main):]] I always do — [[active (the energy leaves the subject): shutting]]",
+   "[[Clause 3 (main):]] Goodbye, Miss Jones — [[internal (the energy never leaves the subject): a greeting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a promise):]] Yes, of course I will — [[prospective]]",
+   "[[Clause 2 (main):]] I always do — [[habitual]]",
+   "[[Clause 3 (main):]] Goodbye, Miss Jones — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a promise):]] Yes, of course I will",
+   "[[Clause 2 (main):]] I always do",
+   "[[Clause 3 (main):]] Goodbye, Miss Jones"
+  ],
+  "pos": [
+   [
+    "Wash",
+    "noun"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "course",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "always",
+    "adverb"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "Goodbye",
+    "interjection"
+   ],
+   [
+    "Miss",
+    "noun"
+   ],
+   [
+    "Jones",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a promise):]] — [[Adverb:]] Yes · [[Adverb:]] of course · [[Subject:]] I · [[Verb:]] will (shut it)",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Adverb:]] always · [[Verb:]] do (shut it)",
+   "[[Clause 3 (main):]] — [[Adverb:]] Goodbye · [[Adverb:]] Miss Jones"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "speak to",
+   "tale med"
+  ],
+  [
+   "please",
+   "tak (høfligt)"
+  ]
+ ],
+ "2": [
+  [
+   "speaking",
+   "det er (i telefonen)"
+  ]
+ ],
+ "3": [
+  [
+   "good morning",
+   "godmorgen"
+  ],
+  [
+   "clean",
+   "pudse"
+  ],
+  [
+   "windows",
+   "vinduer"
+  ],
+  [
+   "Saturday",
+   "lørdag"
+  ],
+  [
+   "this month",
+   "i denne måned"
+  ]
+ ],
+ "4": [
+  [
+   "I'm afraid",
+   "jeg er bange for"
+  ],
+  [
+   "next",
+   "næste"
+  ],
+  [
+   "already",
+   "allerede"
+  ],
+  [
+   "booked",
+   "optaget"
+  ]
+ ],
+ "5": [
+  [
+   "Wednesday morning",
+   "onsdag formiddag"
+  ]
+ ],
+ "6": [
+  [
+   "very early",
+   "meget tidligt"
+  ],
+  [
+   "leave",
+   "tage af sted"
+  ],
+  [
+   "weekdays",
+   "hverdage"
+  ]
+ ],
+ "7": [
+  [
+   "get to",
+   "være hos"
+  ],
+  [
+   "early enough",
+   "tidligt nok"
+  ]
+ ],
+ "8": [
+  [
+   "nobody",
+   "ingen"
+  ],
+  [
+   "let in",
+   "lukke ind"
+  ],
+  [
+   "flat",
+   "lejlighed"
+  ]
+ ],
+ "9": [
+  [
+   "think",
+   "tro"
+  ],
+  [
+   "say",
+   "sige"
+  ]
+ ],
+ "10": [
+  [
+   "suppose",
+   "gå ud fra"
+  ],
+  [
+   "old customer",
+   "gammel kunde"
+  ],
+  [
+   "make a habit of",
+   "gøre til en vane"
+  ]
+ ],
+ "11": [
+  [
+   "mean",
+   "betyde"
+  ],
+  [
+   "breakfast",
+   "morgenmad"
+  ],
+  [
+   "wife",
+   "kone"
+  ],
+  [
+   "like",
+   "bryde sig om"
+  ]
+ ],
+ "12": [
+  [
+   "always",
+   "hele tiden"
+  ],
+  [
+   "try",
+   "prøve"
+  ],
+  [
+   "persuade",
+   "overtale"
+  ],
+  [
+   "give up",
+   "holde op med"
+  ],
+  [
+   "window-cleaning",
+   "vinduespudsning"
+  ],
+  [
+   "as it is",
+   "som det er"
+  ],
+  [
+   "dangerous",
+   "farlig"
+  ]
+ ],
+ "13": [
+  [
+   "would like",
+   "ville gerne have"
+  ],
+  [
+   "instead",
+   "i stedet"
+  ]
+ ],
+ "14": [
+  [
+   "father",
+   "far"
+  ],
+  [
+   "shop",
+   "butik"
+  ],
+  [
+   "work",
+   "arbejde"
+  ]
+ ],
+ "15": [
+  [
+   "nice",
+   "god"
+  ],
+  [
+   "steady job",
+   "fast job"
+  ],
+  [
+   "regular hours",
+   "faste arbejdstider"
+  ]
+ ],
+ "16": [
+  [
+   "know",
+   "vide"
+  ],
+  [
+   "where",
+   "hvor"
+  ]
+ ],
+ "17": [
+  [
+   "really",
+   "virkelig"
+  ],
+  [
+   "think of",
+   "tænke på"
+  ],
+  [
+   "give up",
+   "holde op"
+  ]
+ ],
+ "18": [
+  [
+   "life",
+   "liv"
+  ],
+  [
+   "at least",
+   "i hvert fald"
+  ],
+  [
+   "in summer",
+   "om sommeren"
+  ]
+ ],
+ "19": [
+  [
+   "besides",
+   "desuden"
+  ],
+  [
+   "get bored",
+   "kede sig"
+  ]
+ ],
+ "20": [
+  [
+   "suit",
+   "passe"
+  ],
+  [
+   "then",
+   "så"
+  ]
+ ],
+ "21": [
+  [
+   "splendid",
+   "fint"
+  ],
+  [
+   "good of you",
+   "venligt af Dem"
+  ],
+  [
+   "so early",
+   "så tidligt"
+  ]
+ ],
+ "22": [
+  [
+   "let in",
+   "lukke ind"
+  ],
+  [
+   "let out",
+   "lukke ud"
+  ],
+  [
+   "yourself",
+   "Dem selv"
+  ]
+ ],
+ "23": [
+  [
+   "shut",
+   "lukke"
+  ],
+  [
+   "carefully",
+   "omhyggeligt"
+  ],
+  [
+   "after you",
+   "efter Dem"
+  ]
+ ],
+ "24": [
+  [
+   "of course",
+   "selvfølgelig"
+  ],
+  [
+   "always",
+   "altid"
+  ],
+  [
+   "goodbye",
+   "farvel"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Danish polite requests also use kunne and ville: Kunne De komme ...? Ville det være tidligt nok?"
+      ] : [
+        "Conditional forms are used in polite requests: Could I speak to ...? Could you / Would you come ...? Would that be early enough?",
+        "would like + object + to-infinitive: she would like me to work in it.",
+        "You will ..., won't you? is a request that expects the answer yes."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conditional forms in requests</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Conditional forms in requests</h1>
+<p class="sub">Could I speak to ...? Would that be early enough?, in English and in Danish</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Requests</span></h3>
+    <p class="ex">Could I speak to Mr Wash, please? (asking for permission)</p>
+    <p class="ex">Could you / Would you come and clean my windows? (asking someone to do something)</p>
+    <p class="ex">You will shut the door, won't you? (expecting yes)</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Offers, polite questions and wishes</span></h3>
+    <p class="ex">I could come on Wednesday morning. (offer)</p>
+    <p class="ex">Would that be early enough? (polite question)</p>
+    <p class="ex">What would she like you to do? She would like me to work in it. (wish)</p>
+  </div>
+</div>
+
+<h2>Why conditional forms?</h2>
+<p><span style="color:#1d4ed8">could</span> and <span style="color:#1d4ed8">would</span> are softer than <span style="color:#1d4ed8">can</span> and <span style="color:#1d4ed8">will</span>, because they sound like a 1st hypothetical: the speaker does not take the answer for granted. <span style="color:#1d4ed8">Could you come ...?</span> leaves the other person free to say no. <span style="color:#1d4ed8">Can you come ...?</span> and <span style="color:#1d4ed8">Will you come ...?</span> are more direct.</p>
+
+<h2>Forms</h2>
+<table>
+  <tr><th>form</th><th>example</th></tr>
+  <tr><td>Could I + infinitive?</td><td>Could I speak to Mr Wash?</td></tr>
+  <tr><td>Could / Would you + infinitive?</td><td>Could you come very early?</td></tr>
+  <tr><td>would like + object + to-infinitive</td><td>She would like me to work in it.</td></tr>
+  <tr><td>Will ... suit you?</td><td>Will Wednesday at 8.00 suit you?</td></tr>
+  <tr><td>You will ..., won't you?</td><td>You will shut the door, won't you?</td></tr>
+</table>
+
+<h2>Danish</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>Could I speak to Mr Wash?</td><td>Kunne jeg tale med hr. Wash?</td></tr>
+  <tr><td>Would that be early enough?</td><td>Ville det være tidligt nok?</td></tr>
+  <tr><td>She would like me to work in it.</td><td>Hun ville gerne have, at jeg arbejdede i den.</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> Danish uses <span style="color:#1d4ed8">kunne</span> and <span style="color:#1d4ed8">ville</span> in the same polite way. English <span style="color:#1d4ed8">would like + object + to-infinitive</span> (<span style="color:#1d4ed8">would like me to work</span>) is <span style="color:#1d4ed8">ville gerne have, at</span> + past in Danish (<span style="color:#1d4ed8">at jeg arbejdede</span>).</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+
+<h1>Betingede former i anmodninger</h1>
+<p class="sub">Could I speak to ...? Would that be early enough?, på engelsk og på dansk</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Anmodninger</span></h3>
+    <p class="ex">Could I speak to Mr Wash, please? (beder om lov)</p>
+    <p class="ex">Could you / Would you come and clean my windows? (beder nogen gøre noget)</p>
+    <p class="ex">You will shut the door, won't you? (forventer ja)</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Tilbud, høflige spørgsmål og ønsker</span></h3>
+    <p class="ex">I could come on Wednesday morning. (tilbud)</p>
+    <p class="ex">Would that be early enough? (høfligt spørgsmål)</p>
+    <p class="ex">What would she like you to do? She would like me to work in it. (ønske)</p>
+  </div>
+</div>
+
+<h2>Hvorfor betingede former?</h2>
+<p><span style="color:#1d4ed8">could</span> og <span style="color:#1d4ed8">would</span> er blødere end <span style="color:#1d4ed8">can</span> og <span style="color:#1d4ed8">will</span>, fordi de lyder som en 1st hypothetical: den, der taler, tager ikke svaret for givet. <span style="color:#1d4ed8">Could you come ...?</span> lader den anden frit sige nej. <span style="color:#1d4ed8">Can you come ...?</span> og <span style="color:#1d4ed8">Will you come ...?</span> er mere direkte.</p>
+
+<h2>Former</h2>
+<table>
+  <tr><th>form</th><th>eksempel</th></tr>
+  <tr><td>Could I + navnemåde?</td><td>Could I speak to Mr Wash?</td></tr>
+  <tr><td>Could / Would you + navnemåde?</td><td>Could you come very early?</td></tr>
+  <tr><td>would like + genstand + to-navnemåde</td><td>She would like me to work in it.</td></tr>
+  <tr><td>Will ... suit you?</td><td>Will Wednesday at 8.00 suit you?</td></tr>
+  <tr><td>You will ..., won't you?</td><td>You will shut the door, won't you?</td></tr>
+</table>
+
+<h2>Dansk</h2>
+<table>
+  <tr><th>Engelsk</th><th>Dansk</th></tr>
+  <tr><td>Could I speak to Mr Wash?</td><td>Kunne jeg tale med hr. Wash?</td></tr>
+  <tr><td>Would that be early enough?</td><td>Ville det være tidligt nok?</td></tr>
+  <tr><td>She would like me to work in it.</td><td>Hun ville gerne have, at jeg arbejdede i den.</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Dansk bruger <span style="color:#1d4ed8">kunne</span> og <span style="color:#1d4ed8">ville</span> på samme høflige måde. Engelsk <span style="color:#1d4ed8">would like + genstand + to-navnemåde</span> (<span style="color:#1d4ed8">would like me to work</span>) er <span style="color:#1d4ed8">ville gerne have, at</span> + datid på dansk (<span style="color:#1d4ed8">at jeg arbejdede</span>).</div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "Ann: ___ to Mr Wash, please?", "full": "Ann: Could I speak to Mr Wash, please?", "opts": [["Could I speak", "Can I to speak", "Would I speak"]], "ok": [[0]], "why": ["[[(a) Could I speak:]] A polite request for permission: Could I + infinitive ...? (Could I speak to Mr Wash, please?)."]}, "2": {"gap": "Wash: Wash ___.", "full": "Wash: Wash speaking.", "opts": [["speaking", "speaks", "is speak"]], "ok": [[0]], "why": ["[[(a) speaking:]] On the telephone: Wash speaking (= this is Wash speaking)."]}, "3": {"gap": "Ann: Good morning, Mr Wash. This is Ann Jones of 10 Cyprus Road. ___ you come and ___ my windows one Saturday this month?", "full": "Ann: Good morning, Mr Wash. This is Ann Jones of 10 Cyprus Road. Could you come and clean my windows one Saturday this month?", "opts": [["Could", "Would", "Shall", "Must"], ["clean", "to clean", "cleaning"]], "ok": [[0, 1], [0]], "why": ["[[(a) Could / Would:]] A polite request: Could you / Would you + infinitive ...? Could is more polite than can; shall and must do not make requests.", "[[(b) clean:]] After could, would, will, can, suit ... and after a modal, the infinitive without to."]}, "4": {"gap": "Wash: I'm afraid I ___. The next six Saturdays are already booked.", "full": "Wash: I'm afraid I can't. The next six Saturdays are already booked.", "opts": [["can't", "couldn't", "won't", "mustn't"]], "ok": [[0, 1]], "why": ["[[(a) can't / couldn't:]] A refusal or impossibility: can't / couldn't."]}, "5": {"gap": "But I ___ on Wednesday morning.", "full": "But I could come on Wednesday morning.", "opts": [["could come", "would came", "can to come"]], "ok": [[0]], "why": ["[[(a) could come:]] An offer: could + infinitive (I could come on Wednesday; I could get to you by 8.30)."]}, "6": {"gap": "Ann: ___ you ___ very early on Wednesday? I leave at 8.15 on weekdays.", "full": "Ann: Could you come very early on Wednesday? I leave at 8.15 on weekdays.", "opts": [["Could", "Shall", "Must"], ["come", "to come", "coming"]], "ok": [[0], [0]], "why": ["[[(a) Could:]] A polite request: Could you / Would you + infinitive ...? Could is more polite than can; shall and must do not make requests.", "[[(b) come:]] After could, would, will, can, suit ... and after a modal, the infinitive without to."]}, "7": {"gap": "Wash: I ___ to you by 8.30. ___ that be early enough?", "full": "Wash: I could get to you by 8.30. Would that be early enough?", "opts": [["could get", "would got", "can getting"], ["Would", "Shall", "Did"]], "ok": [[0], [0]], "why": ["[[(a) could get:]] An offer: could + infinitive (I could come on Wednesday; I could get to you by 8.30).", "[[(b) Would:]] would: a conditional or polite question (Would that be early enough? There would be nobody to let you in; it would be splendid)."]}, "8": {"gap": "Ann: No, it ___! There ___ be nobody to let you in. I ___ the flat at 8.15.", "full": "Ann: No, it wouldn't! There would be nobody to let you in. I leave the flat at 8.15.", "opts": [["wouldn't", "won't", "didn't"], ["would", "should", "did"], ["leave", "would leave", "left"]], "ok": [[0], [0], [0]], "why": ["[[(a) wouldn't:]] A short answer with would: No, it wouldn't.", "[[(b) would:]] would: a conditional or polite question (Would that be early enough? There would be nobody to let you in; it would be splendid).", "[[(c) leave:]] A habit or routine: the simple present (I leave the flat at 8.15)."]}, "9": {"gap": "Wash: Oh, 8.15! I ___ you ___ 8.30!", "full": "Wash: Oh, 8.15! I thought you said 8.30!", "opts": [["thought", "was thinking", "think"], ["said", "had say", "say"]], "ok": [[0], [0]], "why": ["[[(a) thought:]] Reporting a past misunderstanding: the simple past (I thought you said 8.30).", "[[(b) said:]] Reporting a past misunderstanding: the simple past (I thought you said 8.30)."]}, "10": {"gap": "Well, I suppose I ___ to you by 8.00 as you're an old customer. But I ___ ___ a habit of it.", "full": "Well, I suppose I could get to you by 8.00 as you're an old customer. But I couldn't make a habit of it.", "opts": [["could get", "would got", "can to get"], ["couldn't", "wouldn't to", "mustn't"], ["make", "to make", "making"]], "ok": [[0], [0], [0]], "why": ["[[(a) could get:]] An offer: could + infinitive (I could come on Wednesday; I could get to you by 8.30).", "[[(b) couldn't:]] couldn't + infinitive: something the speaker could not do regularly.", "[[(c) make:]] After could, would, will, can, suit ... and after a modal, the infinitive without to."]}, "11": {"gap": "It means ___ breakfast at 6 and my wife ___ that.", "full": "It means having breakfast at 6 and my wife doesn't like that.", "opts": [["having", "to have", "have"], ["doesn't like", "wouldn't likes", "don't like"]], "ok": [[0], [0]], "why": ["[[(a) having:]] It means + -ing; window-cleaning is a gerund used as a noun.", "[[(b) doesn't like:]] A present fact or habit: the simple present (my wife doesn't like that; she says; I like the life)."]}, "12": {"gap": "She ___ always ___ to persuade me to give up window-___ as it ___. She ___ it's dangerous.", "full": "She is always trying to persuade me to give up window-cleaning as it is. She says it's dangerous.", "opts": [["is", "would", "does"], ["trying", "try", "tries"], ["cleaning", "clean", "to clean"], ["is", "was", "would be"], ["says", "would say", "said"]], "ok": [[0], [0], [0], [0], [0]], "why": ["[[(a) is:]] be always + -ing: an action repeated so often that it annoys the speaker (She is always trying to persuade me).", "[[(b) trying:]] The present participle (-ing) after is / are in the present continuous.", "[[(c) cleaning:]] window-cleaning: a compound noun with a gerund.", "[[(d) is:]] A present fact or habit: the simple present (my wife doesn't like that; she says; I like the life).", "[[(e) says:]] A present fact or habit: the simple present (my wife doesn't like that; she says; I like the life)."]}, "13": {"gap": "Ann: What ___ she ___ you ___ instead?", "full": "Ann: What would she like you to do instead?", "opts": [["would", "will", "does"], ["like", "likes", "liking"], ["to do", "do", "doing"]], "ok": [[0], [0], [0]], "why": ["[[(a) would:]] would like: a polite wish (What would she like you to do? She would like me to work in it).", "[[(b) like:]] After could, would, will, can, suit ... and after a modal, the infinitive without to.", "[[(c) to do:]] After like + object, and after good of you, the infinitive with to: would like me to work; very good of you to come."]}, "14": {"gap": "Wash: Her father has a shop and she ___ me ___ in it.", "full": "Wash: Her father has a shop and she would like me to work in it.", "opts": [["would like", "would likes", "will liking"], ["to work", "work", "working"]], "ok": [[0], [0]], "why": ["[[(a) would like:]] would like: a polite wish (What would she like you to do? She would like me to work in it).", "[[(b) to work:]] After like + object, and after good of you, the infinitive with to: would like me to work; very good of you to come."]}, "15": {"gap": "She ___ it ___ be a nice steady job with regular hours.", "full": "She says it would be a nice steady job with regular hours.", "opts": [["says", "would say", "said"], ["would", "will", "should"]], "ok": [[0], [0]], "why": ["[[(a) says:]] A present fact or habit: the simple present (my wife doesn't like that; she says; I like the life).", "[[(b) would:]] would: a conditional or polite question (Would that be early enough? There would be nobody to let you in; it would be splendid)."]}, "16": {"gap": "And if I ___ in a shop she ___ where I was.", "full": "And if I worked in a shop she would know where I was.", "opts": [["worked", "would work", "work"], ["would know", "will know", "knew"]], "ok": [[0], [0]], "why": ["[[(a) worked:]] Protasis of a 1st hypothetical: the simple past (if I worked in a shop).", "[[(b) would know:]] Apodosis of a 1st hypothetical: would + infinitive (she would know where I was)."]}, "17": {"gap": "Ann: And ___ you really ___ of giving it up?", "full": "Ann: And are you really thinking of giving it up?", "opts": [["are", "do", "would"], ["thinking", "think", "thought"]], "ok": [[0], [0]], "why": ["[[(a) are:]] Present continuous question: are you really thinking of ...?", "[[(b) thinking:]] The present participle (-ing) after is / are in the present continuous."]}, "18": {"gap": "Wash: No, I ___ the life. At least, I ___ it in summer.", "full": "Wash: No, I like the life. At least, I like it in summer.", "opts": [["like", "would like", "am liking"], ["like", "would like", "am liking"]], "ok": [[0], [0]], "why": ["[[(a) like:]] A present fact or habit: the simple present (my wife doesn't like that; she says; I like the life).", "[[(b) like:]] A present fact or habit: the simple present (my wife doesn't like that; she says; I like the life)."]}, "19": {"gap": "Besides, I ___ bored working in a shop.", "full": "Besides, I would get bored working in a shop.", "opts": [["would get", "will got", "would getting"]], "ok": [[0]], "why": ["[[(a) would get:]] would: a conditional or polite question (Would that be early enough? There would be nobody to let you in; it would be splendid)."]}, "20": {"gap": "Well, ___ Wednesday at 8.00 ___ you then, Miss Jones?", "full": "Well, will Wednesday at 8.00 suit you then, Miss Jones?", "opts": [["will", "would", "shall"], ["suit", "suits", "suiting"]], "ok": [[0], [0]], "why": ["[[(a) will:]] Will ... suit you?: asking whether an arrangement is convenient.", "[[(b) suit:]] After could, would, will, can, suit ... and after a modal, the infinitive without to."]}, "21": {"gap": "Ann: Yes, it ___ be splendid. It's very good of you ___ so early.", "full": "Ann: Yes, it would be splendid. It's very good of you to come so early.", "opts": [["would", "will", "should"], ["to come", "coming", "come"]], "ok": [[0], [0]], "why": ["[[(a) would:]] would: a conditional or polite question (Would that be early enough? There would be nobody to let you in; it would be splendid).", "[[(b) to come:]] After like + object, and after good of you, the infinitive with to: would like me to work; very good of you to come."]}, "22": {"gap": "I ___ let you in and you can ___ yourself out.", "full": "I will let you in and you can let yourself out.", "opts": [["will", "would", "shall be"], ["let", "to let", "letting"]], "ok": [[0], [0]], "why": ["[[(a) will:]] will: a promise or decision about the future (I will let you in).", "[[(b) let:]] After could, would, will, can, suit ... and after a modal, the infinitive without to."]}, "23": {"gap": "You ___ shut the door carefully after you, ___ you?", "full": "You will shut the door carefully after you, won't you?", "opts": [["will", "would", "shall"], ["won't", "wouldn't", "don't"]], "ok": [[0], [0]], "why": ["[[(a) will:]] You will ..., won't you?: a request that expects the answer yes.", "[[(b) won't:]] Question tag after will: won't you?"]}, "24": {"gap": "Wash: Yes, of course I ___. I always ___. Goodbye, Miss Jones.", "full": "Wash: Yes, of course I will. I always do. Goodbye, Miss Jones.", "opts": [["will", "would", "do"], ["do", "will", "would"]], "ok": [[0], [0]], "why": ["[[(a) will:]] Short answer repeating will: Yes, of course I will.", "[[(b) do:]] Short answer for a habit, with do: I always do."]}}, "da": {"1": {"gap": "Ann: ___ tale med hr. Wash?", "full": "Ann: Kunne jeg tale med hr. Wash?", "opts": [["Kunne jeg", "Skulle jeg", "Ville jeg"]], "ok": [[0]], "why": ["[[(a) Kunne jeg:]] A polite request: Kunne jeg / Kunne De ...?"]}, "2": {"gap": "Wash: ___ Wash.", "full": "Wash: Det er Wash.", "opts": [["Det er", "Det var", "Det bliver"]], "ok": [[0]], "why": ["[[(a) Det er:]] On the telephone: Det er Wash."]}, "3": {"gap": "Ann: Godmorgen, hr. Wash. Det er Ann Jones fra Cyprus Road 10. ___ De komme og ___ mine vinduer en lørdag i denne måned?", "full": "Ann: Godmorgen, hr. Wash. Det er Ann Jones fra Cyprus Road 10. Kunne De komme og pudse mine vinduer en lørdag i denne måned?", "opts": [["Kunne", "Skulle", "Burde"], ["pudse", "pudser", "pudset"]], "ok": [[0], [0]], "why": ["[[(a) Kunne:]] A polite request: Kunne jeg / Kunne De ...?", "[[(b) pudse:]] After a modal (kunne, kan) the verb is an infinitive."]}, "4": {"gap": "Wash: Jeg er bange for, at det ___. De næste seks lørdage er allerede optaget.", "full": "Wash: Jeg er bange for, at det kan jeg ikke. De næste seks lørdage er allerede optaget.", "opts": [["kan jeg ikke", "jeg kan ikke", "kan ikke jeg"]], "ok": [[0]], "why": ["[[(a) kan jeg ikke:]] Object (det) first, so the verb comes before the subject, and ikke after the subject."]}, "5": {"gap": "Men jeg ___ onsdag formiddag.", "full": "Men jeg kunne komme onsdag formiddag.", "opts": [["kunne komme", "ville kommer", "kan kom"]], "ok": [[0]], "why": ["[[(a) kunne komme:]] An offer: kunne + infinitive."]}, "6": {"gap": "Ann: ___ De ___ meget tidligt om onsdagen? Jeg tager af sted klokken 8.15 på hverdage.", "full": "Ann: Kunne De komme meget tidligt om onsdagen? Jeg tager af sted klokken 8.15 på hverdage.", "opts": [["Kunne", "Skulle", "Burde"], ["komme", "kommer", "kommet"]], "ok": [[0], [0]], "why": ["[[(a) Kunne:]] A polite request: Kunne jeg / Kunne De ...?", "[[(b) komme:]] After a modal (kunne, kan) the verb is an infinitive."]}, "7": {"gap": "Wash: Jeg ___ hos Dem klokken 8.30. ___ det være tidligt nok?", "full": "Wash: Jeg kunne være hos Dem klokken 8.30. Ville det være tidligt nok?", "opts": [["kunne være", "ville er", "kan var"], ["Ville", "Skulle", "Burde"]], "ok": [[0], [0]], "why": ["[[(a) kunne være:]] An offer: kunne + infinitive.", "[[(b) Ville:]] A conditional or polite question: ville."]}, "8": {"gap": "Ann: Nej, det ___! Der ___ ikke være nogen til at lukke Dem ind. Jeg ___ hjemmefra klokken 8.15.", "full": "Ann: Nej, det ville det ikke! Der ville ikke være nogen til at lukke Dem ind. Jeg går hjemmefra klokken 8.15.", "opts": [["ville det ikke", "vil det ikke", "var det ikke"], ["ville", "skulle", "burde"], ["går", "ville gå", "gik"]], "ok": [[0], [0], [0]], "why": ["[[(a) ville det ikke:]] Short answer: det ville det ikke.", "[[(b) ville:]] A conditional or polite question: ville.", "[[(c) går:]] A fact or habit: the simple present."]}, "9": {"gap": "Wash: Nå, 8.15! Jeg ___, De ___ 8.30!", "full": "Wash: Nå, 8.15! Jeg troede, De sagde 8.30!", "opts": [["troede", "tror", "havde troet"], ["sagde", "siger", "ville sige"]], "ok": [[0], [0]], "why": ["[[(a) troede:]] A past misunderstanding: the simple past (troede, sagde).", "[[(b) sagde:]] A past misunderstanding: the simple past (troede, sagde)."]}, "10": {"gap": "Nå, jeg ___ hos Dem klokken 8.00, da De er en gammel kunde. Men det ___ gøre til en vane.", "full": "Nå, jeg kunne vel være hos Dem klokken 8.00, da De er en gammel kunde. Men det kan jeg ikke gøre til en vane.", "opts": [["kunne vel være", "ville vel er", "kan vel var"], ["kan jeg ikke", "jeg kan ikke", "kan ikke jeg"]], "ok": [[0], [0]], "why": ["[[(a) kunne vel være:]] An offer: kunne + infinitive.", "[[(b) kan jeg ikke:]] Object (det) first, so the verb comes before the subject, and ikke after the subject."]}, "11": {"gap": "Det betyder, at jeg ___ morgenmad klokken 6, og det ___.", "full": "Det betyder, at jeg skal spise morgenmad klokken 6, og det bryder min kone sig ikke om.", "opts": [["skal spise", "spiser skal", "skulle spist"], ["bryder min kone sig ikke om", "min kone bryder sig ikke om", "bryder sig min kone ikke om"]], "ok": [[0], [0]], "why": ["[[(a) skal spise:]] An obligation that follows from it: skal + infinitive.", "[[(b) bryder min kone sig ikke om:]] Object (det) first, so the verb comes before the subject, and ikke after the subject."]}, "12": {"gap": "Hun ___ at overtale mig til at holde op med ___, som det er. Hun ___, at det er farligt.", "full": "Hun prøver hele tiden at overtale mig til at holde op med vinduespudsning, som det er. Hun siger, at det er farligt.", "opts": [["prøver hele tiden", "hele tiden prøver", "prøvede hele tiden"], ["vinduespudsning", "vinduespudse", "at vinduespudser"], ["siger", "ville sige", "sagde"]], "ok": [[0], [0], [0]], "why": ["[[(a) prøver hele tiden:]] A fact or habit: the simple present.", "[[(b) vinduespudsning:]] A noun: vinduespudsning.", "[[(c) siger:]] A fact or habit: the simple present."]}, "13": {"gap": "Ann: Hvad ___, at De ___ i stedet?", "full": "Ann: Hvad ville hun gerne have, at De lavede i stedet?", "opts": [["ville hun gerne have", "vil hun gerne har", "skulle hun gerne have"], ["lavede", "laver", "ville lave"]], "ok": [[0], [0]], "why": ["[[(a) ville hun gerne have:]] A polite wish: ville gerne have, at ...", "[[(b) lavede:]] After ville gerne have, at ... the verb is in the past: at jeg arbejdede."]}, "14": {"gap": "Wash: Hendes far har en butik, og hun ___, at jeg ___ i den.", "full": "Wash: Hendes far har en butik, og hun ville gerne have, at jeg arbejdede i den.", "opts": [["ville gerne have", "vil gerne har", "skulle gerne havde"], ["arbejdede", "arbejder", "ville arbejde"]], "ok": [[0], [0]], "why": ["[[(a) ville gerne have:]] A polite wish: ville gerne have, at ...", "[[(b) arbejdede:]] After ville gerne have, at ... the verb is in the past: at jeg arbejdede."]}, "15": {"gap": "Hun ___, at det ___ være et godt, fast job med faste arbejdstider.", "full": "Hun siger, at det ville være et godt, fast job med faste arbejdstider.", "opts": [["siger", "ville sige", "sagde"], ["ville", "vil", "skulle"]], "ok": [[0], [0]], "why": ["[[(a) siger:]] A fact or habit: the simple present.", "[[(b) ville:]] A conditional or polite question: ville."]}, "16": {"gap": "Og hvis jeg ___ i en butik, ___, hvor jeg var.", "full": "Og hvis jeg arbejdede i en butik, ville hun vide, hvor jeg var.", "opts": [["arbejdede", "ville arbejde", "arbejder"], ["ville hun vide", "vil hun vide", "vidste hun"]], "ok": [[0], [0]], "why": ["[[(a) arbejdede:]] Protasis of an unreal condition: hvis + past.", "[[(b) ville hun vide:]] Something comes first, so the verb comes before the subject."]}, "17": {"gap": "Ann: Og ___ på at holde op?", "full": "Ann: Og tænker De virkelig på at holde op?", "opts": [["tænker De virkelig", "De tænker virkelig", "ville De virkelig tænke"]], "ok": [[0]], "why": ["[[(a) tænker De virkelig:]] Question: the verb comes before the subject."]}, "18": {"gap": "Wash: Nej, jeg ___ livet. I hvert fald ___ det om sommeren.", "full": "Wash: Nej, jeg kan lide livet. I hvert fald kan jeg lide det om sommeren.", "opts": [["kan lide", "ville kunne lide", "kunne lide"], ["kan jeg lide", "jeg kan lide", "kunne jeg lide"]], "ok": [[0], [0]], "why": ["[[(a) kan lide:]] A fact or habit: the simple present.", "[[(b) kan jeg lide:]] Something comes first, so the verb comes before the subject."]}, "19": {"gap": "Desuden ___ med at arbejde i en butik.", "full": "Desuden ville jeg kede mig med at arbejde i en butik.", "opts": [["ville jeg kede mig", "jeg ville kede mig", "vil jeg kede mig"]], "ok": [[0]], "why": ["[[(a) ville jeg kede mig:]] Something comes first, so the verb comes before the subject."]}, "20": {"gap": "Nå, ___ så, frøken Jones?", "full": "Nå, passer onsdag klokken 8.00 Dem så, frøken Jones?", "opts": [["passer onsdag klokken 8.00 Dem", "onsdag klokken 8.00 passer Dem", "passede onsdag klokken 8.00 Dem"]], "ok": [[0]], "why": ["[[(a) passer onsdag klokken 8.00 Dem:]] Question: the verb comes before the subject."]}, "21": {"gap": "Ann: Ja, det ___ være fint. Det er meget venligt af Dem ___ så tidligt.", "full": "Ann: Ja, det ville være fint. Det er meget venligt af Dem at komme så tidligt.", "opts": [["ville", "vil", "skulle"], ["at komme", "komme", "kommer"]], "ok": [[0], [0]], "why": ["[[(a) ville:]] A conditional or polite question: ville.", "[[(b) at komme:]] After venligt af Dem: at + infinitive."]}, "22": {"gap": "Jeg ___ Dem ind, og De kan ___ Dem selv ud.", "full": "Jeg lukker Dem ind, og De kan lukke Dem selv ud.", "opts": [["lukker", "vil lukker", "lukkede"], ["lukke", "lukker", "lukket"]], "ok": [[0], [0]], "why": ["[[(a) lukker:]] A fact or habit: the simple present.", "[[(b) lukke:]] After a modal (kunne, kan) the verb is an infinitive."]}, "23": {"gap": "De ___ døren omhyggeligt efter Dem, ___?", "full": "De lukker døren omhyggeligt efter Dem, ikke?", "opts": [["lukker", "vil lukker", "lukkede"], ["ikke", "vel ikke", "ikke sandt ikke"]], "ok": [[0], [0]], "why": ["[[(a) lukker:]] A fact or habit: the simple present.", "[[(b) ikke:]] A tag: ..., ikke?"]}, "24": {"gap": "Wash: Ja, selvfølgelig ___. Det gør jeg altid. Farvel, frøken Jones.", "full": "Wash: Ja, selvfølgelig gør jeg det. Det gør jeg altid. Farvel, frøken Jones.", "opts": [["gør jeg det", "jeg gør det", "gjorde jeg det"]], "ok": [[0]], "why": ["[[(a) gør jeg det:]] Something comes first, so the verb comes before the subject."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdefghijklmnop'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdefghijklmnop'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+</body>
+</html>

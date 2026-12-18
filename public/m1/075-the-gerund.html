@@ -1,0 +1,3569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The gerund</title>
+<meta property="og:title" content="The gerund">
+<meta property="og:description" content="The gerund. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose the gerund for each gap. Tap a sentence to select it. Tap again to see the translation. Hover over a sentence number to see the sentence in the other language. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="The gerund" data-dk="Gerundium" data-gap="The gerund">Gerundium</span></h1>
+  <div class="instrbox"><span class="s" data-da="Put the verbs in brackets into the gerund." data-dk="Vælg den rigtige form." data-gap="Put the verbs in brackets into the gerund.">Sæt verberne i parentes i den rigtige form; dansk bruger at + navnemåde, hvor engelsk har gerundium.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="He gave up ___." data-da="He gave up gambling.">Han holdt op med at spille.</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="Try to avoid ___ him angry." data-da="Try to avoid making him angry.">Prøv at undgå at gøre ham vred.</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="Stop ___ and start ___." data-da="Stop arguing and start working.">Hold op med at skændes, og begynd at arbejde.</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="The children prefer ___ TV to ___." data-da="The children prefer watching TV to reading.">Børnene foretrækker at se fjernsyn frem for at læse.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="I am against ___ any complaints." data-da="I am against making any complaints.">Jeg er imod at indgive nogen klager.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="It&#x27;s no use ___ over spilt milk. (proverb)" data-da="It&#x27;s no use crying over spilt milk. (proverb)">Det nytter ikke at græde over spildt mælk. (ordsprog)</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="I suggest ___ another meeting next week." data-da="I suggest holding another meeting next week.">Jeg foreslår, at vi holder endnu et møde i næste uge.</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="He finished ___ and sat down." data-da="He finished speaking and sat down.">Han holdt op med at tale og satte sig.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="He was fined for ___ without lights." data-da="He was fined for driving without lights.">Han fik en bøde for at køre uden lys.</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="It is difficult to get used to ___ with chopsticks." data-da="It is difficult to get used to eating with chopsticks.">Det er svært at vænne sig til at spise med spisepinde.</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="If you can&#x27;t turn the key, try ___ some oil in the lock." data-da="If you can&#x27;t turn the key, try putting some oil in the lock.">Hvis du ikke kan dreje nøglen, så prøv at komme lidt olie i låsen.</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="He lost no time in ___ down to work." data-da="He lost no time in getting down to work.">Han spildte ingen tid, men gik straks i gang med at arbejde.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="You can&#x27;t make an omelette without ___ eggs. (proverb)" data-da="You can&#x27;t make an omelette without breaking eggs. (proverb)">Man kan ikke lave en omelet uden at slå æg i stykker. (ordsprog)</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="We are looking forward to ___ your new book." data-da="We are looking forward to reading your new book.">Vi glæder os til at læse din nye bog.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="They escaped by ___ down ropes made of blankets." data-da="They escaped by sliding down ropes made of blankets.">De flygtede ved at glide ned ad reb lavet af tæpper.</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="They don&#x27;t allow ___ in here." data-da="They don&#x27;t allow smoking in here.">Det er ikke tilladt at ryge herinde.</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="He is thinking of ___ his job and ___ to America." data-da="He is thinking of leaving his job and going to America.">Han overvejer at sige sit job op og at tage til Amerika.</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="After ___ this article you will give up ___." data-da="After reading this article you will give up smoking.">Når du har læst denne artikel, holder du op med at ryge.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="If you put your money into that business, you risk ___ every penny." data-da="If you put your money into that business, you risk losing every penny.">Hvis du sætter dine penge i den forretning, risikerer du at miste hver en øre.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="Imagine ___ with someone who never stops ___." data-da="Imagine living with someone who never stops talking.">Forestil dig at bo sammen med én, der aldrig holder op med at snakke.</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="Is there anything here worth ___?" data-da="Is there anything here worth buying?">Er der noget her, som er værd at købe?</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="He was accused of ___ classified information to the press." data-da="He was accused of leaking classified information to the press.">Han blev anklaget for at lække fortrolige oplysninger til pressen.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="You&#x27;d better consult your lawyer before ___ to buy the property." data-da="You&#x27;d better consult your lawyer before deciding to buy the property.">Du må hellere spørge din advokat, før du beslutter dig for at købe ejendommen.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="I don&#x27;t enjoy ___ to the dentist." data-da="I don&#x27;t enjoy going to the dentist.">Jeg kan ikke lide at gå til tandlæge.</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="Would you mind ___ your pet snake somewhere else?" data-da="Would you mind putting your pet snake somewhere else?">Gider du at anbringe din kæle-slange et andet sted?</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="The hostages were rescued without a shot ___ fired." data-da="The hostages were rescued without a shot being fired.">Gidslerne blev befriet, uden at der blev affyret et eneste skud.</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="By ___ day and night he succeeded in ___ the job in time." data-da="By working day and night he succeeded in finishing the job in time.">Ved at arbejde dag og nat lykkedes det ham at blive færdig med arbejdet i tide.</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="He has a scheme for ___ grass grow in winter." data-da="He has a scheme for making grass grow in winter.">Han har en plan for at at få græs til at gro om vinteren.</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="I don&#x27;t feel like ___; what about ___ to a disco instead?" data-da="I don&#x27;t feel like working; what about going to a disco instead?">Jeg har ikke lyst til at arbejde; hvad med at tage på diskotek i stedet?</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="Would you mind ___ your name and address on the back of the cheque?" data-da="Would you mind writing your name and address on the back of the cheque?">Vil du være så venlig at skrive dit navn og din adresse på bagsiden af checken?</span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="If a thing is worth ___ at all, it is worth ___ well. (proverb)" data-da="If a thing is worth doing at all, it is worth doing well. (proverb)">Hvis en ting overhovedet er værd at gøre, er den værd at gøre ordentligt. (ordsprog)</span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="I hate ___ money." data-da="I hate borrowing money.">Jeg hader at låne penge.</span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="He was furious at ___ mistaken for an escaped convict." data-da="He was furious at being mistaken for an escaped convict.">Han var rasende over at blive forvekslet med en undsluppen straffefange.</span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="After ___ for ten minutes I succeeded in ___ him that there was no danger." data-da="After talking for ten minutes I succeeded in convincing him that there was no danger.">Efter at tale i ti minutter lykkedes det mig at overbevise ham om, at der ingen fare var.</span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="I remember ___ a review of that book and ___ I&#x27;d like to get it." data-da="I remember reading a review of that book and thinking I&#x27;d like to get it.">Jeg kan huske, at jeg læste en anmeldelse af den bog og tænkte, at jeg gerne ville have den.</span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="As a result of ___ at keyholes he learnt many facts which he had no hesitation in ___ to his own advantage." data-da="As a result of listening at keyholes he learnt many facts which he had no hesitation in using to his own advantage.">Fordi han lyttede ved nøglehuller, fik han mange ting at vide, som han ikke tøvede med at bruge til sin egen fordel.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1 (main):]] He gave up gambling — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He gave up gambling — [[middle (the energy leaves the subject and returns to it): giving up]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He gave up gambling — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He gave up gambling"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "gave",
+    "verb"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "gambling",
+    "noun (gerund)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] gave up · [[Direct object:]] gambling"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1 (main):]] Try to avoid making him angry — [[imperative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Try to avoid making him angry — [[receptive (energy from outside reaches the subject): an instruction to you]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Try to avoid making him angry — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Try to avoid making him angry"
+  ],
+  "pos": [
+   [
+    "Try",
+    "verb (imperative)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "avoid",
+    "noun (infinitive)"
+   ],
+   [
+    "making",
+    "noun (gerund)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "angry",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Try · [[Direct object:]] to avoid making him angry"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1 (main):]] Stop arguing — [[imperative]]",
+   "[[Clause 2 (main):]] and start working — [[imperative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Stop arguing — [[receptive (energy from outside reaches the subject): an instruction to you]]",
+   "[[Clause 2 (main):]] and start working — [[receptive (energy from outside reaches the subject): an instruction to you]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Stop arguing — [[prospective]]",
+   "[[Clause 2 (main):]] and start working — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Stop arguing",
+   "[[Clause 2 (main):]] and start working"
+  ],
+  "pos": [
+   [
+    "Stop",
+    "verb (imperative)"
+   ],
+   [
+    "arguing",
+    "noun (gerund)"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "start",
+    "verb (imperative)"
+   ],
+   [
+    "working",
+    "noun (gerund)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Stop · [[Direct object:]] arguing",
+   "[[Clause 2 (main):]] — [[Conjunction:]] and · [[Verb:]] start · [[Direct object:]] working"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1 (main):]] The children prefer watching TV to reading — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The children prefer watching TV to reading — [[internal (the energy never leaves the subject): a preference]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The children prefer watching TV to reading — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The children prefer watching TV to reading"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "prefer",
+    "verb"
+   ],
+   [
+    "watching",
+    "noun (gerund)"
+   ],
+   [
+    "TV",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "reading",
+    "noun (gerund)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] The children · [[Verb:]] prefer · [[Direct object:]] watching TV · [[Adverb:]] to reading"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1 (main):]] I am against making any complaints — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I am against making any complaints — [[internal (the energy never leaves the subject): an opinion]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I am against making any complaints — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I am against making any complaints"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "against",
+    "preposition"
+   ],
+   [
+    "making",
+    "noun (gerund)"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "complaints",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Copular verb:]] am · [[Adverb:]] against making any complaints"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1 (main):]] It's no use crying over spilt milk — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] It's no use crying over spilt milk — [[internal (the energy never leaves the subject): a general truth]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] It's no use crying over spilt milk — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] It's no use crying over spilt milk"
+  ],
+  "pos": [
+   [
+    "It's",
+    "pronoun + verb (it is)"
+   ],
+   [
+    "no",
+    "determiner"
+   ],
+   [
+    "use",
+    "noun"
+   ],
+   [
+    "crying",
+    "noun (gerund)"
+   ],
+   [
+    "over",
+    "preposition"
+   ],
+   [
+    "spilt",
+    "participle"
+   ],
+   [
+    "milk",
+    "noun"
+   ],
+   [
+    "proverb",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] It · [[Copular verb:]] 's · [[Subject predicative:]] no use · [[Subject:]] crying over spilt milk"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1 (main, a suggestion):]] I suggest holding another meeting next week — [[subjunctive (unverified: a suggestion)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a suggestion):]] I suggest holding another meeting next week — [[active (the energy leaves the subject): suggesting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a suggestion):]] I suggest holding another meeting next week — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a suggestion):]] I suggest holding another meeting next week"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "suggest",
+    "verb"
+   ],
+   [
+    "holding",
+    "noun (gerund)"
+   ],
+   [
+    "another",
+    "determiner"
+   ],
+   [
+    "meeting",
+    "participle"
+   ],
+   [
+    "next",
+    "adjective"
+   ],
+   [
+    "week",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a suggestion):]] — [[Subject:]] I · [[Verb:]] suggest · [[Direct object:]] holding another meeting next week"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1 (main):]] He finished speaking — [[indicative]]",
+   "[[Clause 2 (main):]] and sat down — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He finished speaking — [[active (the energy leaves the subject): finishing]]",
+   "[[Clause 2 (main):]] and sat down — [[middle (the energy leaves the subject and returns to it): sitting down]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He finished speaking — [[synoptic past]]",
+   "[[Clause 2 (main):]] and sat down — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He finished speaking",
+   "[[Clause 2 (main):]] and sat down"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "finished",
+    "verb"
+   ],
+   [
+    "speaking",
+    "noun (gerund)"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "sat",
+    "verb"
+   ],
+   [
+    "down",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] finished · [[Direct object:]] speaking",
+   "[[Clause 2 (main):]] — [[Conjunction:]] and · [[Verb:]] sat down"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1 (main):]] He was fined for driving without lights — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He was fined for driving without lights — [[passive (energy from outside changes the subject physically or in status): someone fined him]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He was fined for driving without lights — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He was fined for driving without lights"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "fined",
+    "participle"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "driving",
+    "noun (gerund)"
+   ],
+   [
+    "without",
+    "preposition"
+   ],
+   [
+    "lights",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] was fined · [[Adverb:]] for driving without lights"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1 (main):]] It is difficult to get used to eating with chopsticks — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] It is difficult to get used to eating with chopsticks — [[internal (the energy never leaves the subject): difficulty]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] It is difficult to get used to eating with chopsticks — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] It is difficult to get used to eating with chopsticks"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "difficult",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "used",
+    "participle"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "eating",
+    "noun (gerund)"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "chopsticks",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] It · [[Copular verb:]] is · [[Subject predicative:]] difficult · [[Subject:]] to get used to eating with chopsticks"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] If you can't turn the key — [[indicative, here negated]]",
+   "[[Clause 2 (apodosis, advice):]] try putting some oil in the lock — [[imperative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] If you can't turn the key — [[active (the energy leaves the subject): turning]]",
+   "[[Clause 2 (apodosis, advice):]] try putting some oil in the lock — [[receptive (energy from outside reaches the subject): an instruction to you]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] If you can't turn the key — [[situational]]",
+   "[[Clause 2 (apodosis, advice):]] try putting some oil in the lock — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] If you can't turn the key",
+   "[[Clause 2 (apodosis, advice):]] try putting some oil in the lock"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "turn",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "key",
+    "noun"
+   ],
+   [
+    "try",
+    "verb (imperative)"
+   ],
+   [
+    "putting",
+    "noun (gerund)"
+   ],
+   [
+    "some",
+    "determiner"
+   ],
+   [
+    "oil",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "lock",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] ca … turn · [[Adverb:]] n't · [[Direct object:]] the key",
+   "[[Clause 2 (apodosis, advice):]] — [[Verb:]] try · [[Direct object:]] putting some oil in the lock"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1 (main):]] He lost no time in getting down to work — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He lost no time in getting down to work — [[active (the energy leaves the subject): losing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He lost no time in getting down to work — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He lost no time in getting down to work"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "lost",
+    "verb"
+   ],
+   [
+    "no",
+    "determiner"
+   ],
+   [
+    "time",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "getting",
+    "noun (gerund)"
+   ],
+   [
+    "down",
+    "adverb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "work",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] lost · [[Direct object:]] no time · [[Adverb:]] in getting down to work"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1 (main):]] You can't make an omelette without breaking eggs — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] You can't make an omelette without breaking eggs — [[active (the energy leaves the subject): making]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] You can't make an omelette without breaking eggs — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] You can't make an omelette without breaking eggs"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "make",
+    "noun (infinitive)"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "omelette",
+    "noun"
+   ],
+   [
+    "without",
+    "preposition"
+   ],
+   [
+    "breaking",
+    "noun (gerund)"
+   ],
+   [
+    "eggs",
+    "noun"
+   ],
+   [
+    "proverb",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] You · [[Verb:]] ca … make · [[Adverb:]] n't · [[Direct object:]] an omelette · [[Adverb:]] without breaking eggs"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1 (main):]] We are looking forward to reading your new book — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] We are looking forward to reading your new book — [[internal (the energy never leaves the subject): anticipation]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] We are looking forward to reading your new book — [[continuous (now)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] We are looking forward to reading your new book"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "looking",
+    "participle"
+   ],
+   [
+    "forward",
+    "adverb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "reading",
+    "noun (gerund)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "new",
+    "adjective"
+   ],
+   [
+    "book",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] We · [[Verb:]] are looking forward · [[Adverb:]] to reading your new book"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1 (main):]] They escaped by sliding down ropes made of blankets — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] They escaped by sliding down ropes made of blankets — [[active (the energy leaves the subject): escaping]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] They escaped by sliding down ropes made of blankets — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] They escaped by sliding down ropes made of blankets"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "escaped",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "sliding",
+    "noun (gerund)"
+   ],
+   [
+    "down",
+    "adverb"
+   ],
+   [
+    "ropes",
+    "noun"
+   ],
+   [
+    "made",
+    "participle"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "blankets",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] They · [[Verb:]] escaped · [[Adverb:]] by sliding down ropes made of blankets"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1 (main):]] They don't allow smoking in here — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] They don't allow smoking in here — [[active (the energy leaves the subject): allowing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] They don't allow smoking in here — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] They don't allow smoking in here"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "allow",
+    "noun (infinitive)"
+   ],
+   [
+    "smoking",
+    "noun (gerund)"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "here",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] They · [[Verb:]] do … allow · [[Adverb:]] n't · [[Direct object:]] smoking · [[Adverb:]] in here"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1 (main):]] He is thinking of leaving his job and going to America — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He is thinking of leaving his job and going to America — [[internal (the energy never leaves the subject): thinking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He is thinking of leaving his job and going to America — [[continuous (now)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He is thinking of leaving his job and going to America"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "thinking",
+    "participle"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "leaving",
+    "noun (gerund)"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "job",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "going",
+    "noun (gerund)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "America",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] is thinking · [[Adverb:]] of leaving his job and going to America"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1 (main):]] After reading this article you will give up smoking — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] After reading this article you will give up smoking — [[middle (the energy leaves the subject and returns to it): giving up]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] After reading this article you will give up smoking — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] After reading this article you will give up smoking"
+  ],
+  "pos": [
+   [
+    "After",
+    "preposition"
+   ],
+   [
+    "reading",
+    "noun (gerund)"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "article",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "give",
+    "noun (infinitive)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "smoking",
+    "noun (gerund)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Adverb:]] After reading this article · [[Subject:]] you · [[Verb:]] will give up · [[Direct object:]] smoking"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1 (protasis of a 2nd conditional: if):]] If you put your money into that business — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 2nd conditional):]] you risk losing every penny — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 2nd conditional: if):]] If you put your money into that business — [[active (the energy leaves the subject): putting]]",
+   "[[Clause 2 (apodosis of a 2nd conditional):]] you risk losing every penny — [[internal (the energy never leaves the subject): risking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 2nd conditional: if):]] If you put your money into that business — [[prospective]]",
+   "[[Clause 2 (apodosis of a 2nd conditional):]] you risk losing every penny — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 2nd conditional: if):]] If you put your money into that business",
+   "[[Clause 2 (apodosis of a 2nd conditional):]] you risk losing every penny"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "put",
+    "verb"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "money",
+    "noun"
+   ],
+   [
+    "into",
+    "preposition"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "business",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "risk",
+    "verb"
+   ],
+   [
+    "losing",
+    "noun (gerund)"
+   ],
+   [
+    "every",
+    "determiner"
+   ],
+   [
+    "penny",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 2nd conditional: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] put · [[Direct object:]] your money · [[Adverb:]] into that business",
+   "[[Clause 2 (apodosis of a 2nd conditional):]] — [[Subject:]] you · [[Verb:]] risk · [[Direct object:]] losing every penny"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1 (main):]] Imagine living with someone — [[imperative]]",
+   "[[Clause 2 (adjectival (relative: who)):]] who never stops talking — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Imagine living with someone — [[receptive (energy from outside reaches the subject): an instruction to you]]",
+   "[[Clause 2 (adjectival (relative: who)):]] who never stops talking — [[active (the energy leaves the subject): talking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Imagine living with someone — [[prospective]]",
+   "[[Clause 2 (adjectival (relative: who)):]] who never stops talking — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Imagine living with someone",
+   "[[Clause 2 (adjectival (relative: who)):]] who never stops talking"
+  ],
+  "pos": [
+   [
+    "Imagine",
+    "verb (imperative)"
+   ],
+   [
+    "living",
+    "noun (gerund)"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "someone",
+    "pronoun"
+   ],
+   [
+    "who",
+    "pronoun"
+   ],
+   [
+    "never",
+    "adverb"
+   ],
+   [
+    "stops",
+    "verb"
+   ],
+   [
+    "talking",
+    "noun (gerund)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Imagine · [[Direct object:]] living with someone",
+   "[[Clause 2 (adjectival (relative: who)):]] — [[Subject:]] who · [[Adverb:]] never · [[Verb:]] stops · [[Direct object:]] talking"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1 (main):]] Is there anything here worth buying — [[indicative, inquisitive (a question)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Is there anything here worth buying — [[internal (the energy never leaves the subject): existence]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Is there anything here worth buying — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Is there anything here worth buying"
+  ],
+  "pos": [
+   [
+    "Is",
+    "verb"
+   ],
+   [
+    "there",
+    "adverb"
+   ],
+   [
+    "anything",
+    "pronoun"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "worth",
+    "adjective"
+   ],
+   [
+    "buying",
+    "noun (gerund)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Is · [[Adverb:]] there · [[Subject:]] anything · [[Adverb:]] here · [[Subject predicative:]] worth buying"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1 (main):]] He was accused of leaking classified information to the press — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He was accused of leaking classified information to the press — [[passive (energy from outside changes the subject physically or in status): someone accused him]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He was accused of leaking classified information to the press — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He was accused of leaking classified information to the press"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "accused",
+    "participle"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "leaking",
+    "noun (gerund)"
+   ],
+   [
+    "classified",
+    "participle"
+   ],
+   [
+    "information",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "press",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] was accused · [[Adverb:]] of leaking classified information to the press"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1 (main, advice):]] You'd better consult your lawyer before deciding to buy the property — [[subjunctive (unverified: a suggestion)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, advice):]] You'd better consult your lawyer before deciding to buy the property — [[active (the energy leaves the subject): consulting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, advice):]] You'd better consult your lawyer before deciding to buy the property — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, advice):]] You'd better consult your lawyer before deciding to buy the property"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "'d",
+    "verb"
+   ],
+   [
+    "better",
+    "adverb"
+   ],
+   [
+    "consult",
+    "noun (infinitive)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "lawyer",
+    "noun"
+   ],
+   [
+    "before",
+    "preposition"
+   ],
+   [
+    "deciding",
+    "noun (gerund)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "buy",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "property",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, advice):]] — [[Subject:]] You · [[Verb:]] 'd better consult · [[Direct object:]] your lawyer · [[Adverb:]] before deciding to buy the property"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1 (main):]] I don't enjoy going to the dentist — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I don't enjoy going to the dentist — [[internal (the energy never leaves the subject): a feeling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I don't enjoy going to the dentist — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I don't enjoy going to the dentist"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "enjoy",
+    "noun (infinitive)"
+   ],
+   [
+    "going",
+    "noun (gerund)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "dentist",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] do … enjoy · [[Adverb:]] n't · [[Direct object:]] going to the dentist"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1 (main, a request):]] Would you mind putting your pet snake somewhere else — [[optative (a polite request)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a request):]] Would you mind putting your pet snake somewhere else — [[receptive (energy from outside reaches the subject): a request to you]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a request):]] Would you mind putting your pet snake somewhere else — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a request):]] Would you mind putting your pet snake somewhere else"
+  ],
+  "pos": [
+   [
+    "Would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "mind",
+    "noun (infinitive)"
+   ],
+   [
+    "putting",
+    "noun (gerund)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "pet",
+    "noun"
+   ],
+   [
+    "snake",
+    "noun"
+   ],
+   [
+    "somewhere",
+    "adverb"
+   ],
+   [
+    "else",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a request):]] — [[Verb:]] Would … mind · [[Subject:]] you · [[Direct object:]] putting your pet snake somewhere else"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1 (main):]] The hostages were rescued without a shot being fired — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The hostages were rescued without a shot being fired — [[passive (energy from outside changes the subject physically or in status): someone rescued them]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The hostages were rescued without a shot being fired — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The hostages were rescued without a shot being fired"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "hostages",
+    "noun"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "rescued",
+    "participle"
+   ],
+   [
+    "without",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "shot",
+    "noun"
+   ],
+   [
+    "being",
+    "noun (gerund)"
+   ],
+   [
+    "fired",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] The hostages · [[Verb:]] were rescued · [[Adverb:]] without a shot being fired"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1 (main):]] By working day and night he succeeded in finishing the job in time — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] By working day and night he succeeded in finishing the job in time — [[middle (the energy leaves the subject and returns to it): succeeding]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] By working day and night he succeeded in finishing the job in time — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] By working day and night he succeeded in finishing the job in time"
+  ],
+  "pos": [
+   [
+    "By",
+    "preposition"
+   ],
+   [
+    "working",
+    "noun (gerund)"
+   ],
+   [
+    "day",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "night",
+    "noun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "succeeded",
+    "verb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "finishing",
+    "noun (gerund)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "job",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "time",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Adverb:]] By working day and night · [[Subject:]] he · [[Verb:]] succeeded · [[Adverb:]] in finishing the job in time"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1 (main):]] He has a scheme for making grass grow in winter — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He has a scheme for making grass grow in winter — [[internal (the energy never leaves the subject): possession]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He has a scheme for making grass grow in winter — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He has a scheme for making grass grow in winter"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "scheme",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "making",
+    "noun (gerund)"
+   ],
+   [
+    "grass",
+    "noun"
+   ],
+   [
+    "grow",
+    "noun (infinitive)"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "winter",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] has · [[Direct object:]] a scheme for making grass grow in winter"
+  ]
+ },
+ "29": {
+  "mood": [
+   "[[Clause 1 (main):]] I don't feel like working — [[indicative, here negated]]",
+   "[[Clause 2 (main, a suggestion):]] what about going to a disco instead — [[subjunctive (unverified: a suggestion)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I don't feel like working — [[internal (the energy never leaves the subject): a feeling]]",
+   "[[Clause 2 (main, a suggestion):]] what about going to a disco instead — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I don't feel like working — [[situational]]",
+   "[[Clause 2 (main, a suggestion):]] what about going to a disco instead — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I don't feel like working",
+   "[[Clause 2 (main, a suggestion):]] what about going to a disco instead"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "feel",
+    "noun (infinitive)"
+   ],
+   [
+    "like",
+    "preposition"
+   ],
+   [
+    "working",
+    "noun (gerund)"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "about",
+    "preposition"
+   ],
+   [
+    "going",
+    "noun (gerund)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "disco",
+    "noun"
+   ],
+   [
+    "instead",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] do … feel · [[Adverb:]] n't · [[Adverb:]] like working",
+   "[[Clause 2 (main, a suggestion):]] — [[Subject:]] what · [[Adverb:]] about going to a disco · [[Adverb:]] instead"
+  ]
+ },
+ "30": {
+  "mood": [
+   "[[Clause 1 (main, a request):]] Would you mind writing your name and address on the back of the cheque — [[optative (a polite request)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a request):]] Would you mind writing your name and address on the back of the cheque — [[receptive (energy from outside reaches the subject): a request to you]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a request):]] Would you mind writing your name and address on the back of the cheque — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a request):]] Would you mind writing your name and address on the back of the cheque"
+  ],
+  "pos": [
+   [
+    "Would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "mind",
+    "noun (infinitive)"
+   ],
+   [
+    "writing",
+    "noun (gerund)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "name",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "address",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "back",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "cheque",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a request):]] — [[Verb:]] Would … mind · [[Subject:]] you · [[Direct object:]] writing your name and address on the back of the cheque"
+  ]
+ },
+ "31": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] If a thing is worth doing at all — [[indicative]]",
+   "[[Clause 2 (apodosis of a 1st conditional):]] it is worth doing well — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] If a thing is worth doing at all — [[internal (the energy never leaves the subject): value]]",
+   "[[Clause 2 (apodosis of a 1st conditional):]] it is worth doing well — [[internal (the energy never leaves the subject): value]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] If a thing is worth doing at all — [[general]]",
+   "[[Clause 2 (apodosis of a 1st conditional):]] it is worth doing well — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] If a thing is worth doing at all",
+   "[[Clause 2 (apodosis of a 1st conditional):]] it is worth doing well"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "thing",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "worth",
+    "adjective"
+   ],
+   [
+    "doing",
+    "noun (gerund)"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "all",
+    "pronoun"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "worth",
+    "adjective"
+   ],
+   [
+    "doing",
+    "noun (gerund)"
+   ],
+   [
+    "well",
+    "adverb"
+   ],
+   [
+    "proverb",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st conditional: if):]] — [[Conjunction:]] If · [[Subject:]] a thing · [[Copular verb:]] is · [[Subject predicative:]] worth doing · [[Adverb:]] at all",
+   "[[Clause 2 (apodosis of a 1st conditional):]] — [[Subject:]] it · [[Copular verb:]] is · [[Subject predicative:]] worth doing well"
+  ]
+ },
+ "32": {
+  "mood": [
+   "[[Clause 1 (main):]] I hate borrowing money — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I hate borrowing money — [[internal (the energy never leaves the subject): a feeling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I hate borrowing money — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I hate borrowing money"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "hate",
+    "verb"
+   ],
+   [
+    "borrowing",
+    "noun (gerund)"
+   ],
+   [
+    "money",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] hate · [[Direct object:]] borrowing money"
+  ]
+ },
+ "33": {
+  "mood": [
+   "[[Clause 1 (main):]] He was furious at being mistaken for an escaped convict — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He was furious at being mistaken for an escaped convict — [[internal (the energy never leaves the subject): a feeling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He was furious at being mistaken for an escaped convict — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He was furious at being mistaken for an escaped convict"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "furious",
+    "adjective"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "being",
+    "noun (gerund)"
+   ],
+   [
+    "mistaken",
+    "participle"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "escaped",
+    "participle"
+   ],
+   [
+    "convict",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Copular verb:]] was · [[Subject predicative:]] furious · [[Adverb:]] at being mistaken for an escaped convict"
+  ]
+ },
+ "34": {
+  "mood": [
+   "[[Clause 1 (main):]] After talking for ten minutes I succeeded in convincing him — [[indicative]]",
+   "[[Clause 2 (nominal (that)):]] that there was no danger — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] After talking for ten minutes I succeeded in convincing him — [[middle (the energy leaves the subject and returns to it): succeeding]]",
+   "[[Clause 2 (nominal (that)):]] that there was no danger — [[internal (the energy never leaves the subject): existence]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] After talking for ten minutes I succeeded in convincing him — [[synoptic past]]",
+   "[[Clause 2 (nominal (that)):]] that there was no danger — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] After talking for ten minutes I succeeded in convincing him",
+   "[[Clause 2 (nominal (that)):]] that there was no danger"
+  ],
+  "pos": [
+   [
+    "After",
+    "preposition"
+   ],
+   [
+    "talking",
+    "noun (gerund)"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "ten",
+    "adjective (numerical)"
+   ],
+   [
+    "minutes",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "succeeded",
+    "verb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "convincing",
+    "noun (gerund)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "there",
+    "adverb"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "no",
+    "determiner"
+   ],
+   [
+    "danger",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Adverb:]] After talking for ten minutes · [[Subject:]] I · [[Verb:]] succeeded · [[Adverb:]] in convincing him",
+   "[[Clause 2 (nominal (that)):]] — [[Conjunction:]] that · [[Adverb:]] there · [[Verb:]] was · [[Subject:]] no danger"
+  ]
+ },
+ "35": {
+  "mood": [
+   "[[Clause 1 (main):]] I remember reading a review of that book and thinking — [[indicative]]",
+   "[[Clause 2 (nominal (that omitted), a wish):]] I'd like to get it — [[optative (a wish)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I remember reading a review of that book and thinking — [[internal (the energy never leaves the subject): memory]]",
+   "[[Clause 2 (nominal (that omitted), a wish):]] I'd like to get it — [[internal (the energy never leaves the subject): a wish]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I remember reading a review of that book and thinking — [[situational]]",
+   "[[Clause 2 (nominal (that omitted), a wish):]] I'd like to get it — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I remember reading a review of that book and thinking",
+   "[[Clause 2 (nominal (that omitted), a wish):]] I'd like to get it"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "remember",
+    "verb"
+   ],
+   [
+    "reading",
+    "noun (gerund)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "review",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "book",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "thinking",
+    "noun (gerund)"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'d",
+    "verb"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] remember · [[Direct object:]] reading a review of that book and thinking",
+   "[[Clause 2 (nominal (that omitted), a wish):]] — [[Subject:]] I · [[Verb:]] 'd like · [[Direct object:]] to get it"
+  ]
+ },
+ "36": {
+  "mood": [
+   "[[Clause 1 (main):]] As a result of listening at keyholes he learnt many facts — [[indicative]]",
+   "[[Clause 2 (adjectival (relative: which)):]] which he had no hesitation in using to his own advantage — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] As a result of listening at keyholes he learnt many facts — [[internal (the energy never leaves the subject): learning]]",
+   "[[Clause 2 (adjectival (relative: which)):]] which he had no hesitation in using to his own advantage — [[internal (the energy never leaves the subject): hesitation]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] As a result of listening at keyholes he learnt many facts — [[synoptic past]]",
+   "[[Clause 2 (adjectival (relative: which)):]] which he had no hesitation in using to his own advantage — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] As a result of listening at keyholes he learnt many facts",
+   "[[Clause 2 (adjectival (relative: which)):]] which he had no hesitation in using to his own advantage"
+  ],
+  "pos": [
+   [
+    "As",
+    "conjunction"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "result",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "listening",
+    "noun (gerund)"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "keyholes",
+    "noun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "learnt",
+    "verb"
+   ],
+   [
+    "many",
+    "adjective"
+   ],
+   [
+    "facts",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "no",
+    "determiner"
+   ],
+   [
+    "hesitation",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "using",
+    "noun (gerund)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "own",
+    "adjective"
+   ],
+   [
+    "advantage",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Adverb:]] As a result of listening at keyholes · [[Subject:]] he · [[Verb:]] learnt · [[Direct object:]] many facts",
+   "[[Clause 2 (adjectival (relative: which)):]] — [[Direct object:]] which · [[Subject:]] he · [[Verb:]] had · [[Direct object:]] no hesitation · [[Adverb:]] in using … to his own advantage"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "give up",
+   "holde op med"
+  ],
+  [
+   "gamble",
+   "spille"
+  ]
+ ],
+ "2": [
+  [
+   "try",
+   "prøve"
+  ],
+  [
+   "avoid",
+   "undgå"
+  ],
+  [
+   "angry",
+   "vred"
+  ]
+ ],
+ "3": [
+  [
+   "stop",
+   "holde op med"
+  ],
+  [
+   "argue",
+   "skændes"
+  ],
+  [
+   "start",
+   "begynde"
+  ],
+  [
+   "work",
+   "arbejde"
+  ]
+ ],
+ "4": [
+  [
+   "children",
+   "børn"
+  ],
+  [
+   "prefer",
+   "foretrække"
+  ],
+  [
+   "watch TV",
+   "se fjernsyn"
+  ],
+  [
+   "read",
+   "læse"
+  ]
+ ],
+ "5": [
+  [
+   "against",
+   "imod"
+  ],
+  [
+   "complaints",
+   "klager"
+  ]
+ ],
+ "6": [
+  [
+   "no use",
+   "nytter ikke"
+  ],
+  [
+   "cry",
+   "græde"
+  ],
+  [
+   "spilt milk",
+   "spildt mælk"
+  ],
+  [
+   "proverb",
+   "ordsprog"
+  ]
+ ],
+ "7": [
+  [
+   "suggest",
+   "foreslå"
+  ],
+  [
+   "hold",
+   "holde"
+  ],
+  [
+   "meeting",
+   "møde"
+  ],
+  [
+   "next week",
+   "næste uge"
+  ]
+ ],
+ "8": [
+  [
+   "finish",
+   "holde op med"
+  ],
+  [
+   "speak",
+   "tale"
+  ],
+  [
+   "sit down",
+   "sætte sig"
+  ]
+ ],
+ "9": [
+  [
+   "be fined",
+   "få en bøde"
+  ],
+  [
+   "drive",
+   "køre"
+  ],
+  [
+   "without",
+   "uden"
+  ],
+  [
+   "lights",
+   "lys"
+  ]
+ ],
+ "10": [
+  [
+   "difficult",
+   "svært"
+  ],
+  [
+   "get used to",
+   "vænne sig til"
+  ],
+  [
+   "eat",
+   "spise"
+  ],
+  [
+   "chopsticks",
+   "spisepinde"
+  ]
+ ],
+ "11": [
+  [
+   "turn",
+   "dreje"
+  ],
+  [
+   "key",
+   "nøgle"
+  ],
+  [
+   "oil",
+   "olie"
+  ],
+  [
+   "lock",
+   "lås"
+  ]
+ ],
+ "12": [
+  [
+   "lose no time",
+   "spilde ingen tid"
+  ],
+  [
+   "get down to work",
+   "gå i gang med arbejdet"
+  ]
+ ],
+ "13": [
+  [
+   "omelette",
+   "omelet"
+  ],
+  [
+   "break",
+   "slå i stykker"
+  ],
+  [
+   "eggs",
+   "æg"
+  ]
+ ],
+ "14": [
+  [
+   "look forward to",
+   "glæde sig til"
+  ],
+  [
+   "new",
+   "ny"
+  ],
+  [
+   "book",
+   "bog"
+  ]
+ ],
+ "15": [
+  [
+   "escape",
+   "flygte"
+  ],
+  [
+   "slide",
+   "glide"
+  ],
+  [
+   "ropes",
+   "reb"
+  ],
+  [
+   "blankets",
+   "tæpper"
+  ]
+ ],
+ "16": [
+  [
+   "allow",
+   "tillade"
+  ],
+  [
+   "smoke",
+   "ryge"
+  ],
+  [
+   "in here",
+   "herinde"
+  ]
+ ],
+ "17": [
+  [
+   "think of",
+   "overveje"
+  ],
+  [
+   "leave",
+   "sige op"
+  ],
+  [
+   "job",
+   "job"
+  ],
+  [
+   "go",
+   "tage"
+  ]
+ ],
+ "18": [
+  [
+   "article",
+   "artikel"
+  ],
+  [
+   "give up",
+   "holde op med"
+  ]
+ ],
+ "19": [
+  [
+   "business",
+   "forretning"
+  ],
+  [
+   "risk",
+   "risikere"
+  ],
+  [
+   "lose",
+   "miste"
+  ],
+  [
+   "every penny",
+   "hver en øre"
+  ]
+ ],
+ "20": [
+  [
+   "imagine",
+   "forestille sig"
+  ],
+  [
+   "live with",
+   "bo sammen med"
+  ],
+  [
+   "never",
+   "aldrig"
+  ],
+  [
+   "talk",
+   "snakke"
+  ]
+ ],
+ "21": [
+  [
+   "anything",
+   "noget"
+  ],
+  [
+   "worth",
+   "værd"
+  ],
+  [
+   "buy",
+   "købe"
+  ]
+ ],
+ "22": [
+  [
+   "be accused of",
+   "blive anklaget for"
+  ],
+  [
+   "leak",
+   "lække"
+  ],
+  [
+   "classified",
+   "fortrolig"
+  ],
+  [
+   "information",
+   "oplysninger"
+  ],
+  [
+   "press",
+   "presse"
+  ]
+ ],
+ "23": [
+  [
+   "had better",
+   "må hellere"
+  ],
+  [
+   "consult",
+   "spørge"
+  ],
+  [
+   "lawyer",
+   "advokat"
+  ],
+  [
+   "decide",
+   "beslutte sig"
+  ],
+  [
+   "property",
+   "ejendom"
+  ]
+ ],
+ "24": [
+  [
+   "enjoy",
+   "kunne lide"
+  ],
+  [
+   "dentist",
+   "tandlæge"
+  ]
+ ],
+ "25": [
+  [
+   "would you mind",
+   "gider du"
+  ],
+  [
+   "pet snake",
+   "kæle-slange"
+  ],
+  [
+   "somewhere else",
+   "et andet sted"
+  ]
+ ],
+ "26": [
+  [
+   "hostages",
+   "gidsler"
+  ],
+  [
+   "rescue",
+   "befri"
+  ],
+  [
+   "shot",
+   "skud"
+  ],
+  [
+   "fire",
+   "affyre"
+  ]
+ ],
+ "27": [
+  [
+   "day and night",
+   "dag og nat"
+  ],
+  [
+   "succeed in",
+   "lykkes med"
+  ],
+  [
+   "finish",
+   "blive færdig med"
+  ],
+  [
+   "in time",
+   "i tide"
+  ]
+ ],
+ "28": [
+  [
+   "scheme",
+   "plan"
+  ],
+  [
+   "grass",
+   "græs"
+  ],
+  [
+   "grow",
+   "gro"
+  ],
+  [
+   "winter",
+   "vinter"
+  ]
+ ],
+ "29": [
+  [
+   "feel like",
+   "have lyst til"
+  ],
+  [
+   "what about",
+   "hvad med"
+  ],
+  [
+   "disco",
+   "diskotek"
+  ],
+  [
+   "instead",
+   "i stedet"
+  ]
+ ],
+ "30": [
+  [
+   "write",
+   "skrive"
+  ],
+  [
+   "name",
+   "navn"
+  ],
+  [
+   "address",
+   "adresse"
+  ],
+  [
+   "back",
+   "bagside"
+  ],
+  [
+   "cheque",
+   "check"
+  ]
+ ],
+ "31": [
+  [
+   "thing",
+   "ting"
+  ],
+  [
+   "worth",
+   "værd"
+  ],
+  [
+   "at all",
+   "overhovedet"
+  ],
+  [
+   "well",
+   "ordentligt"
+  ]
+ ],
+ "32": [
+  [
+   "hate",
+   "hade"
+  ],
+  [
+   "borrow",
+   "låne"
+  ],
+  [
+   "money",
+   "penge"
+  ]
+ ],
+ "33": [
+  [
+   "furious",
+   "rasende"
+  ],
+  [
+   "be mistaken for",
+   "blive forvekslet med"
+  ],
+  [
+   "escaped",
+   "undsluppen"
+  ],
+  [
+   "convict",
+   "straffefange"
+  ]
+ ],
+ "34": [
+  [
+   "talk",
+   "tale"
+  ],
+  [
+   "minutes",
+   "minutter"
+  ],
+  [
+   "convince",
+   "overbevise"
+  ],
+  [
+   "danger",
+   "fare"
+  ]
+ ],
+ "35": [
+  [
+   "remember",
+   "huske"
+  ],
+  [
+   "review",
+   "anmeldelse"
+  ],
+  [
+   "think",
+   "tænke"
+  ],
+  [
+   "get",
+   "få"
+  ]
+ ],
+ "36": [
+  [
+   "as a result of",
+   "fordi"
+  ],
+  [
+   "listen",
+   "lytte"
+  ],
+  [
+   "keyholes",
+   "nøglehuller"
+  ],
+  [
+   "learn",
+   "få at vide"
+  ],
+  [
+   "facts",
+   "ting, fakta"
+  ],
+  [
+   "hesitation",
+   "tøven"
+  ],
+  [
+   "use",
+   "bruge"
+  ],
+  [
+   "advantage",
+   "fordel"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Danish has no gerund here: it uses at + infinitive, often after a preposition (holde op med at spille), or a clause (foreslår, at vi holder)."
+      ] : [
+        "The gerund is the -ing form used as a noun. It follows many verbs (avoid, enjoy, finish, mind, suggest) and every preposition (for driving, without breaking, look forward to reading).",
+        "Passive gerund: being + participle (being mistaken)."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The gerund</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>The gerund</h1>
+<p class="sub">gave up gambling, fined for driving, worth buying, in English and in Danish</p>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">After a verb</span></h3>
+    <p class="ex">He gave up gambling.</p>
+    <p class="ex">I don't enjoy going to the dentist.</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">After a preposition</span></h3>
+    <p class="ex">He was fined for driving without lights.</p>
+    <p class="ex">We are looking forward to reading your new book.</p>
+  </div>
+</div>
+<h2>What a gerund is</h2>
+<p>The gerund is the <span style="color:#1d4ed8">-ing</span> form used as a noun (<span style="color:#1d4ed8">noun (gerund)</span>). It can be the subject or object of a verb, or follow a preposition, and it can have its own object: <span style="color:#1d4ed8">making any complaints, leaking classified information</span>.</p>
+<h2>Where it is used</h2>
+<table>
+  <tr><th>where</th><th>words</th><th>example</th></tr>
+  <tr><td>verb + gerund</td><td>give up, avoid, stop, finish, suggest, allow, risk, imagine, enjoy, mind</td><td>He gave up gambling.</td></tr>
+  <tr><td>preposition + gerund</td><td>against, for, in, of, by, without, after, before, at</td><td>He was fined for driving without lights.</td></tr>
+  <tr><td>to (preposition) + gerund</td><td>look forward to, get used to, prefer ... to</td><td>We are looking forward to reading your new book.</td></tr>
+  <tr><td>expression + gerund</td><td>it's no use, be worth, would you mind, feel like, what about</td><td>Is there anything here worth buying?</td></tr>
+  <tr><td>passive gerund</td><td>being + participle</td><td>He was furious at being mistaken for a convict.</td></tr>
+</table>
+<h2>to: particle or preposition?</h2>
+<p>In <span style="color:#1d4ed8">look forward to, get used to, prefer ... to</span>, <span style="color:#1d4ed8">to</span> is a preposition, so the gerund follows: <span style="color:#1d4ed8">look forward to reading</span>, not <span style="color:#1d4ed8">look forward to read</span>.</p>
+<h2>Gerund or infinitive</h2>
+<p><span style="color:#1d4ed8">try putting</span> = try it to see if it works; <span style="color:#1d4ed8">try to put</span> = make an effort. <span style="color:#1d4ed8">remember reading</span> = remember an earlier action; <span style="color:#1d4ed8">remember to read</span> = remember to do it later. <span style="color:#1d4ed8">start working</span> = <span style="color:#1d4ed8">start to work</span>.</p>
+<h2>Danish</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>He gave up gambling.</td><td>Han holdt op med at spille.</td></tr>
+  <tr><td>Try to avoid making him angry.</td><td>Prøv at undgå at gøre ham vred.</td></tr>
+  <tr><td>We are looking forward to reading it.</td><td>Vi glæder os til at læse den.</td></tr>
+  <tr><td>I suggest holding another meeting.</td><td>Jeg foreslår, at vi holder endnu et møde.</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> Danish has no gerund in these places. It uses <span style="color:#1d4ed8">at</span> + infinitive, often after a preposition (<span style="color:#1d4ed8">holde op med at spille, glæde sig til at læse</span>), or a clause (<span style="color:#1d4ed8">foreslår, at vi holder</span>). English never has <span style="color:#1d4ed8">to</span> + infinitive after a preposition: <span style="color:#1d4ed8">for driving</span>, not <span style="color:#1d4ed8">for to drive</span>.</div>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+<h1>Gerundium</h1>
+<p class="sub">gave up gambling, fined for driving, worth buying, på engelsk og på dansk</p>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Efter et verbum</span></h3>
+    <p class="ex">He gave up gambling.</p>
+    <p class="ex">I don't enjoy going to the dentist.</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Efter et forholdsord</span></h3>
+    <p class="ex">He was fined for driving without lights.</p>
+    <p class="ex">We are looking forward to reading your new book.</p>
+  </div>
+</div>
+<h2>Hvad gerundium er</h2>
+<p>Gerundium er <span style="color:#1d4ed8">-ing</span>-formen brugt som navneord (<span style="color:#1d4ed8">noun (gerund)</span>). Det kan være grundled eller genstand for et verbum eller stå efter et forholdsord, og det kan have sin egen genstand: <span style="color:#1d4ed8">making any complaints, leaking classified information</span>.</p>
+<h2>Hvor det bruges</h2>
+<table>
+  <tr><th>hvor</th><th>ord</th><th>eksempel</th></tr>
+  <tr><td>verbum + gerundium</td><td>give up, avoid, stop, finish, suggest, allow, risk, imagine, enjoy, mind</td><td>He gave up gambling.</td></tr>
+  <tr><td>forholdsord + gerundium</td><td>against, for, in, of, by, without, after, before, at</td><td>He was fined for driving without lights.</td></tr>
+  <tr><td>to (forholdsord) + gerundium</td><td>look forward to, get used to, prefer ... to</td><td>We are looking forward to reading your new book.</td></tr>
+  <tr><td>udtryk + gerundium</td><td>it's no use, be worth, would you mind, feel like, what about</td><td>Is there anything here worth buying?</td></tr>
+  <tr><td>passivt gerundium</td><td>being + participle</td><td>He was furious at being mistaken for a convict.</td></tr>
+</table>
+<h2>to: partikel eller forholdsord?</h2>
+<p>I <span style="color:#1d4ed8">look forward to, get used to, prefer ... to</span> er <span style="color:#1d4ed8">to</span> et forholdsord, så gerundium følger: <span style="color:#1d4ed8">look forward to reading</span>, ikke <span style="color:#1d4ed8">look forward to read</span>.</p>
+<h2>Gerundium eller navnemåde</h2>
+<p><span style="color:#1d4ed8">try putting</span> = prøve det for at se, om det virker; <span style="color:#1d4ed8">try to put</span> = gøre en indsats. <span style="color:#1d4ed8">remember reading</span> = huske en tidligere handling; <span style="color:#1d4ed8">remember to read</span> = huske at gøre det senere. <span style="color:#1d4ed8">start working</span> = <span style="color:#1d4ed8">start to work</span>.</p>
+<h2>Dansk</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>He gave up gambling.</td><td>Han holdt op med at spille.</td></tr>
+  <tr><td>Try to avoid making him angry.</td><td>Prøv at undgå at gøre ham vred.</td></tr>
+  <tr><td>We are looking forward to reading it.</td><td>Vi glæder os til at læse den.</td></tr>
+  <tr><td>I suggest holding another meeting.</td><td>Jeg foreslår, at vi holder endnu et møde.</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Dansk har intet gerundium disse steder. Dansk bruger <span style="color:#1d4ed8">at</span> + navnemåde, ofte efter et forholdsord (<span style="color:#1d4ed8">holde op med at spille, glæde sig til at læse</span>), eller en ledsætning (<span style="color:#1d4ed8">foreslår, at vi holder</span>). Engelsk har aldrig <span style="color:#1d4ed8">to</span> + navnemåde efter et forholdsord: <span style="color:#1d4ed8">for driving</span>, ikke <span style="color:#1d4ed8">for to drive</span>.</div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "He gave up ___.", "full": "He gave up gambling.", "opts": [["gambling", "to gamble", "gamble"]], "ok": [[0]], "why": ["[[(a) gambling:]] Verb + gerund: after give up, avoid, stop, suggest, finish, allow, risk, imagine, enjoy (and mind, deny, keep, postpone, consider ...) the -ing form is used, never the infinitive."]}, "2": {"gap": "Try to avoid ___ him angry.", "full": "Try to avoid making him angry.", "opts": [["making", "to make", "make"]], "ok": [[0]], "why": ["[[(a) making:]] Verb + gerund: after give up, avoid, stop, suggest, finish, allow, risk, imagine, enjoy (and mind, deny, keep, postpone, consider ...) the -ing form is used, never the infinitive."]}, "3": {"gap": "Stop ___ and start ___.", "full": "Stop arguing and start working.", "opts": [["arguing", "to argue", "argue"], ["working", "to work", "work"]], "ok": [[0], [0]], "why": ["[[(a) arguing:]] Verb + gerund: after give up, avoid, stop, suggest, finish, allow, risk, imagine, enjoy (and mind, deny, keep, postpone, consider ...) the -ing form is used, never the infinitive.", "[[(b) working:]] start / begin + gerund or infinitive: start working = start to work. Here the gerund matches stop arguing."]}, "4": {"gap": "The children prefer ___ TV to ___.", "full": "The children prefer watching TV to reading.", "opts": [["watching", "to watch", "watch"], ["reading", "to read", "read"]], "ok": [[0], [0]], "why": ["[[(a) watching:]] prefer / hate / like + gerund for a general preference (The children prefer watching TV; I hate borrowing money). prefer ... to + gerund: prefer watching to reading.", "[[(b) reading:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}, "5": {"gap": "I am against ___ any complaints.", "full": "I am against making any complaints.", "opts": [["making", "to make", "make"]], "ok": [[0]], "why": ["[[(a) making:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}, "6": {"gap": "It's no use ___ over spilt milk. (proverb)", "full": "It's no use crying over spilt milk. (proverb)", "opts": [["crying", "to cry", "cry"]], "ok": [[0]], "why": ["[[(a) crying:]] Set expressions + gerund: it's no use, be worth, would you mind, feel like, what about."]}, "7": {"gap": "I suggest ___ another meeting next week.", "full": "I suggest holding another meeting next week.", "opts": [["holding", "to hold", "hold"]], "ok": [[0]], "why": ["[[(a) holding:]] Verb + gerund: after give up, avoid, stop, suggest, finish, allow, risk, imagine, enjoy (and mind, deny, keep, postpone, consider ...) the -ing form is used, never the infinitive."]}, "8": {"gap": "He finished ___ and sat down.", "full": "He finished speaking and sat down.", "opts": [["speaking", "to speak", "speak"]], "ok": [[0]], "why": ["[[(a) speaking:]] Verb + gerund: after give up, avoid, stop, suggest, finish, allow, risk, imagine, enjoy (and mind, deny, keep, postpone, consider ...) the -ing form is used, never the infinitive."]}, "9": {"gap": "He was fined for ___ without lights.", "full": "He was fined for driving without lights.", "opts": [["driving", "to drive", "drive"]], "ok": [[0]], "why": ["[[(a) driving:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}, "10": {"gap": "It is difficult to get used to ___ with chopsticks.", "full": "It is difficult to get used to eating with chopsticks.", "opts": [["eating", "to eat", "eat"]], "ok": [[0]], "why": ["[[(a) eating:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}, "11": {"gap": "If you can't turn the key, try ___ some oil in the lock.", "full": "If you can't turn the key, try putting some oil in the lock.", "opts": [["putting", "to put", "put"]], "ok": [[0]], "why": ["[[(a) putting:]] try + gerund = try it as an experiment, to see if it works (try putting some oil in the lock). try + infinitive = make an effort."]}, "12": {"gap": "He lost no time in ___ down to work.", "full": "He lost no time in getting down to work.", "opts": [["getting", "to get", "get"]], "ok": [[0]], "why": ["[[(a) getting:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}, "13": {"gap": "You can't make an omelette without ___ eggs. (proverb)", "full": "You can't make an omelette without breaking eggs. (proverb)", "opts": [["breaking", "to break", "break"]], "ok": [[0]], "why": ["[[(a) breaking:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}, "14": {"gap": "We are looking forward to ___ your new book.", "full": "We are looking forward to reading your new book.", "opts": [["reading", "to read", "read"]], "ok": [[0]], "why": ["[[(a) reading:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}, "15": {"gap": "They escaped by ___ down ropes made of blankets.", "full": "They escaped by sliding down ropes made of blankets.", "opts": [["sliding", "to slide", "slide"]], "ok": [[0]], "why": ["[[(a) sliding:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}, "16": {"gap": "They don't allow ___ in here.", "full": "They don't allow smoking in here.", "opts": [["smoking", "to smoke", "smoke"]], "ok": [[0]], "why": ["[[(a) smoking:]] Verb + gerund: after give up, avoid, stop, suggest, finish, allow, risk, imagine, enjoy (and mind, deny, keep, postpone, consider ...) the -ing form is used, never the infinitive."]}, "17": {"gap": "He is thinking of ___ his job and ___ to America.", "full": "He is thinking of leaving his job and going to America.", "opts": [["leaving", "to leave", "leave"], ["going", "to go", "go"]], "ok": [[0], [0]], "why": ["[[(a) leaving:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form.", "[[(b) going:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}, "18": {"gap": "After ___ this article you will give up ___.", "full": "After reading this article you will give up smoking.", "opts": [["reading", "to read", "read"], ["smoking", "to smoke", "smoke"]], "ok": [[0], [0]], "why": ["[[(a) reading:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form.", "[[(b) smoking:]] Verb + gerund: after give up, avoid, stop, suggest, finish, allow, risk, imagine, enjoy (and mind, deny, keep, postpone, consider ...) the -ing form is used, never the infinitive."]}, "19": {"gap": "If you put your money into that business, you risk ___ every penny.", "full": "If you put your money into that business, you risk losing every penny.", "opts": [["losing", "to lose", "lose"]], "ok": [[0]], "why": ["[[(a) losing:]] Verb + gerund: after give up, avoid, stop, suggest, finish, allow, risk, imagine, enjoy (and mind, deny, keep, postpone, consider ...) the -ing form is used, never the infinitive."]}, "20": {"gap": "Imagine ___ with someone who never stops ___.", "full": "Imagine living with someone who never stops talking.", "opts": [["living", "to live", "live"], ["talking", "to talk", "talk"]], "ok": [[0], [0]], "why": ["[[(a) living:]] Verb + gerund: after give up, avoid, stop, suggest, finish, allow, risk, imagine, enjoy (and mind, deny, keep, postpone, consider ...) the -ing form is used, never the infinitive.", "[[(b) talking:]] Verb + gerund: after give up, avoid, stop, suggest, finish, allow, risk, imagine, enjoy (and mind, deny, keep, postpone, consider ...) the -ing form is used, never the infinitive."]}, "21": {"gap": "Is there anything here worth ___?", "full": "Is there anything here worth buying?", "opts": [["buying", "to buy", "buy"]], "ok": [[0]], "why": ["[[(a) buying:]] Set expressions + gerund: it's no use, be worth, would you mind, feel like, what about."]}, "22": {"gap": "He was accused of ___ classified information to the press.", "full": "He was accused of leaking classified information to the press.", "opts": [["leaking", "to leak", "leak"]], "ok": [[0]], "why": ["[[(a) leaking:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}, "23": {"gap": "You'd better consult your lawyer before ___ to buy the property.", "full": "You'd better consult your lawyer before deciding to buy the property.", "opts": [["deciding", "to decide", "decide"]], "ok": [[0]], "why": ["[[(a) deciding:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}, "24": {"gap": "I don't enjoy ___ to the dentist.", "full": "I don't enjoy going to the dentist.", "opts": [["going", "to go", "go"]], "ok": [[0]], "why": ["[[(a) going:]] Verb + gerund: after give up, avoid, stop, suggest, finish, allow, risk, imagine, enjoy (and mind, deny, keep, postpone, consider ...) the -ing form is used, never the infinitive."]}, "25": {"gap": "Would you mind ___ your pet snake somewhere else?", "full": "Would you mind putting your pet snake somewhere else?", "opts": [["putting", "to put", "put"]], "ok": [[0]], "why": ["[[(a) putting:]] Set expressions + gerund: it's no use, be worth, would you mind, feel like, what about."]}, "26": {"gap": "The hostages were rescued without a shot ___ fired.", "full": "The hostages were rescued without a shot being fired.", "opts": [["being", "to be", "been"]], "ok": [[0]], "why": ["[[(a) being:]] The passive gerund: being + participle (without a shot being fired; furious at being mistaken)."]}, "27": {"gap": "By ___ day and night he succeeded in ___ the job in time.", "full": "By working day and night he succeeded in finishing the job in time.", "opts": [["working", "to work", "work"], ["finishing", "to finish", "finish"]], "ok": [[0], [0]], "why": ["[[(a) working:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form.", "[[(b) finishing:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}, "28": {"gap": "He has a scheme for ___ grass grow in winter.", "full": "He has a scheme for making grass grow in winter.", "opts": [["making", "to make", "make"]], "ok": [[0]], "why": ["[[(a) making:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}, "29": {"gap": "I don't feel like ___; what about ___ to a disco instead?", "full": "I don't feel like working; what about going to a disco instead?", "opts": [["working", "to work", "work"], ["going", "to go", "go"]], "ok": [[0], [0]], "why": ["[[(a) working:]] Set expressions + gerund: it's no use, be worth, would you mind, feel like, what about.", "[[(b) going:]] Set expressions + gerund: it's no use, be worth, would you mind, feel like, what about."]}, "30": {"gap": "Would you mind ___ your name and address on the back of the cheque?", "full": "Would you mind writing your name and address on the back of the cheque?", "opts": [["writing", "to write", "write"]], "ok": [[0]], "why": ["[[(a) writing:]] Set expressions + gerund: it's no use, be worth, would you mind, feel like, what about."]}, "31": {"gap": "If a thing is worth ___ at all, it is worth ___ well. (proverb)", "full": "If a thing is worth doing at all, it is worth doing well. (proverb)", "opts": [["doing", "to do", "do"], ["doing", "to do", "do"]], "ok": [[0], [0]], "why": ["[[(a) doing:]] Set expressions + gerund: it's no use, be worth, would you mind, feel like, what about.", "[[(b) doing:]] Set expressions + gerund: it's no use, be worth, would you mind, feel like, what about."]}, "32": {"gap": "I hate ___ money.", "full": "I hate borrowing money.", "opts": [["borrowing", "to borrow", "borrow"]], "ok": [[0]], "why": ["[[(a) borrowing:]] prefer / hate / like + gerund for a general preference (The children prefer watching TV; I hate borrowing money). prefer ... to + gerund: prefer watching to reading."]}, "33": {"gap": "He was furious at ___ mistaken for an escaped convict.", "full": "He was furious at being mistaken for an escaped convict.", "opts": [["being", "to be", "been"]], "ok": [[0]], "why": ["[[(a) being:]] The passive gerund: being + participle (without a shot being fired; furious at being mistaken)."]}, "34": {"gap": "After ___ for ten minutes I succeeded in ___ him that there was no danger.", "full": "After talking for ten minutes I succeeded in convincing him that there was no danger.", "opts": [["talking", "to talk", "talk"], ["convincing", "to convince", "convince"]], "ok": [[0], [0]], "why": ["[[(a) talking:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form.", "[[(b) convincing:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}, "35": {"gap": "I remember ___ a review of that book and ___ I'd like to get it.", "full": "I remember reading a review of that book and thinking I'd like to get it.", "opts": [["reading", "to read", "read"], ["thinking", "to think", "think"]], "ok": [[0], [0]], "why": ["[[(a) reading:]] remember + gerund: remember an earlier action (I remember reading a review). remember + infinitive: remember to do something later.", "[[(b) thinking:]] remember + gerund: remember an earlier action (I remember reading a review). remember + infinitive: remember to do something later."]}, "36": {"gap": "As a result of ___ at keyholes he learnt many facts which he had no hesitation in ___ to his own advantage.", "full": "As a result of listening at keyholes he learnt many facts which he had no hesitation in using to his own advantage.", "opts": [["listening", "to listen", "listen"], ["using", "to use", "use"]], "ok": [[0], [0]], "why": ["[[(a) listening:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form.", "[[(b) using:]] Preposition + gerund: after a preposition (against, for, to in get used to / look forward to, in, without, by, of, after, before, at) the verb takes the -ing form."]}}, "da": {"1": {"gap": "Han holdt op ___.", "full": "Han holdt op med at spille.", "opts": [["med at spille", "med spille", "med spillede"]], "ok": [[0]], "why": ["[[(a) med at spille:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at)."]}, "2": {"gap": "Prøv at undgå ___ ham vred.", "full": "Prøv at undgå at gøre ham vred.", "opts": [["at gøre", "gøre", "gjorde"]], "ok": [[0]], "why": ["[[(a) at gøre:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "3": {"gap": "Hold op ___, og begynd ___.", "full": "Hold op med at skændes, og begynd at arbejde.", "opts": [["med at skændes", "med skændes", "med skændtes"], ["at arbejde", "arbejde", "arbejdede"]], "ok": [[0], [0]], "why": ["[[(a) med at skændes:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at).", "[[(b) at arbejde:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "4": {"gap": "Børnene foretrækker ___ fjernsyn frem for ___.", "full": "Børnene foretrækker at se fjernsyn frem for at læse.", "opts": [["at se", "se", "så"], ["at læse", "læse", "læste"]], "ok": [[0], [0]], "why": ["[[(a) at se:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se).", "[[(b) at læse:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "5": {"gap": "Jeg er imod ___ nogen klager.", "full": "Jeg er imod at indgive nogen klager.", "opts": [["at indgive", "indgive", "indgav"]], "ok": [[0]], "why": ["[[(a) at indgive:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "6": {"gap": "Det nytter ikke ___ over spildt mælk. (ordsprog)", "full": "Det nytter ikke at græde over spildt mælk. (ordsprog)", "opts": [["at græde", "græde", "græd"]], "ok": [[0]], "why": ["[[(a) at græde:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "7": {"gap": "Jeg foreslår, at vi holder endnu et møde i næste uge.", "full": "Jeg foreslår, at vi holder endnu et møde i næste uge.", "opts": [], "ok": [], "why": []}, "8": {"gap": "Han holdt op ___ og satte sig.", "full": "Han holdt op med at tale og satte sig.", "opts": [["med at tale", "med tale", "med talte"]], "ok": [[0]], "why": ["[[(a) med at tale:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at)."]}, "9": {"gap": "Han fik en bøde ___ uden lys.", "full": "Han fik en bøde for at køre uden lys.", "opts": [["for at køre", "for køre", "for kørte"]], "ok": [[0]], "why": ["[[(a) for at køre:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at)."]}, "10": {"gap": "Det er svært at vænne sig ___ med spisepinde.", "full": "Det er svært at vænne sig til at spise med spisepinde.", "opts": [["til at spise", "til spise", "til spiste"]], "ok": [[0]], "why": ["[[(a) til at spise:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at)."]}, "11": {"gap": "Hvis du ikke kan dreje nøglen, så prøv ___ lidt olie i låsen.", "full": "Hvis du ikke kan dreje nøglen, så prøv at komme lidt olie i låsen.", "opts": [["at komme", "komme", "kom"]], "ok": [[0]], "why": ["[[(a) at komme:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "12": {"gap": "Han spildte ingen tid, men gik straks i gang ___.", "full": "Han spildte ingen tid, men gik straks i gang med at arbejde.", "opts": [["med at arbejde", "med arbejde", "med arbejdede"]], "ok": [[0]], "why": ["[[(a) med at arbejde:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at)."]}, "13": {"gap": "Man kan ikke lave en omelet uden ___ æg i stykker. (ordsprog)", "full": "Man kan ikke lave en omelet uden at slå æg i stykker. (ordsprog)", "opts": [["at slå", "slå", "slog"]], "ok": [[0]], "why": ["[[(a) at slå:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "14": {"gap": "Vi glæder os ___ din nye bog.", "full": "Vi glæder os til at læse din nye bog.", "opts": [["til at læse", "til læse", "til læste"]], "ok": [[0]], "why": ["[[(a) til at læse:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at)."]}, "15": {"gap": "De flygtede ___ ned ad reb lavet af tæpper.", "full": "De flygtede ved at glide ned ad reb lavet af tæpper.", "opts": [["ved at glide", "ved glide", "ved gled"]], "ok": [[0]], "why": ["[[(a) ved at glide:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at)."]}, "16": {"gap": "Det er ikke tilladt ___ herinde.", "full": "Det er ikke tilladt at ryge herinde.", "opts": [["at ryge", "ryge", "røg"]], "ok": [[0]], "why": ["[[(a) at ryge:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "17": {"gap": "Han overvejer ___ sit job op og ___ til Amerika.", "full": "Han overvejer at sige sit job op og at tage til Amerika.", "opts": [["at sige", "sige", "sagde"], ["at tage", "tage", "tog"]], "ok": [[0], [0]], "why": ["[[(a) at sige:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se).", "[[(b) at tage:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "18": {"gap": "Når du har læst denne artikel, holder du op ___.", "full": "Når du har læst denne artikel, holder du op med at ryge.", "opts": [["med at ryge", "med ryge", "med røg"]], "ok": [[0]], "why": ["[[(a) med at ryge:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at)."]}, "19": {"gap": "Hvis du sætter dine penge i den forretning, risikerer du ___ hver en øre.", "full": "Hvis du sætter dine penge i den forretning, risikerer du at miste hver en øre.", "opts": [["at miste", "miste", "mistede"]], "ok": [[0]], "why": ["[[(a) at miste:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "20": {"gap": "Forestil dig ___ sammen med én, der aldrig holder op ___.", "full": "Forestil dig at bo sammen med én, der aldrig holder op med at snakke.", "opts": [["at bo", "bo", "boede"], ["med at snakke", "med snakke", "med snakkede"]], "ok": [[0], [0]], "why": ["[[(a) at bo:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se).", "[[(b) med at snakke:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at)."]}, "21": {"gap": "Er der noget her, som er værd ___?", "full": "Er der noget her, som er værd at købe?", "opts": [["at købe", "købe", "købte"]], "ok": [[0]], "why": ["[[(a) at købe:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "22": {"gap": "Han blev anklaget ___ fortrolige oplysninger til pressen.", "full": "Han blev anklaget for at lække fortrolige oplysninger til pressen.", "opts": [["for at lække", "for lække", "for lækkede"]], "ok": [[0]], "why": ["[[(a) for at lække:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at)."]}, "23": {"gap": "Du må hellere spørge din advokat, før du beslutter dig ___ ejendommen.", "full": "Du må hellere spørge din advokat, før du beslutter dig for at købe ejendommen.", "opts": [["for at købe", "for købe", "for købte"]], "ok": [[0]], "why": ["[[(a) for at købe:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at)."]}, "24": {"gap": "Jeg kan ikke lide ___ til tandlæge.", "full": "Jeg kan ikke lide at gå til tandlæge.", "opts": [["at gå", "gå", "gik"]], "ok": [[0]], "why": ["[[(a) at gå:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "25": {"gap": "Gider du ___ din kæle-slange et andet sted?", "full": "Gider du at anbringe din kæle-slange et andet sted?", "opts": [["at anbringe", "anbringe", "anbragte"]], "ok": [[0]], "why": ["[[(a) at anbringe:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "26": {"gap": "Gidslerne blev befriet, uden at der blev affyret et eneste skud.", "full": "Gidslerne blev befriet, uden at der blev affyret et eneste skud.", "opts": [], "ok": [], "why": []}, "27": {"gap": "Ved ___ dag og nat lykkedes det ham ___ færdig med arbejdet i tide.", "full": "Ved at arbejde dag og nat lykkedes det ham at blive færdig med arbejdet i tide.", "opts": [["at arbejde", "arbejde", "arbejdede"], ["at blive", "blive", "blev"]], "ok": [[0], [0]], "why": ["[[(a) at arbejde:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se).", "[[(b) at blive:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "28": {"gap": "Han har en plan ___ græs til at gro om vinteren.", "full": "Han har en plan for at at få græs til at gro om vinteren.", "opts": [["for at at få", "for at få", "for at fik"]], "ok": [[0]], "why": ["[[(a) for at at få:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at)."]}, "29": {"gap": "Jeg har ikke lyst ___; hvad med ___ på diskotek i stedet?", "full": "Jeg har ikke lyst til at arbejde; hvad med at tage på diskotek i stedet?", "opts": [["til at arbejde", "til arbejde", "til arbejdede"], ["at tage", "tage", "tog"]], "ok": [[0], [0]], "why": ["[[(a) til at arbejde:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at).", "[[(b) at tage:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "30": {"gap": "Vil du være så venlig ___ dit navn og din adresse på bagsiden af checken?", "full": "Vil du være så venlig at skrive dit navn og din adresse på bagsiden af checken?", "opts": [["at skrive", "skrive", "skrev"]], "ok": [[0]], "why": ["[[(a) at skrive:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "31": {"gap": "Hvis en ting overhovedet er værd ___, er den værd ___ ordentligt. (ordsprog)", "full": "Hvis en ting overhovedet er værd at gøre, er den værd at gøre ordentligt. (ordsprog)", "opts": [["at gøre", "gøre", "gjorde"], ["at gøre", "gøre", "gjorde"]], "ok": [[0], [0]], "why": ["[[(a) at gøre:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se).", "[[(b) at gøre:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "32": {"gap": "Jeg hader ___ penge.", "full": "Jeg hader at låne penge.", "opts": [["at låne", "låne", "lånte"]], "ok": [[0]], "why": ["[[(a) at låne:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "33": {"gap": "Han var rasende over ___ forvekslet med en undsluppen straffefange.", "full": "Han var rasende over at blive forvekslet med en undsluppen straffefange.", "opts": [["at blive", "blive", "blev"]], "ok": [[0]], "why": ["[[(a) at blive:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "34": {"gap": "Efter ___ i ti minutter lykkedes det mig ___ ham om, at der ingen fare var.", "full": "Efter at tale i ti minutter lykkedes det mig at overbevise ham om, at der ingen fare var.", "opts": [["at tale", "tale", "talte"], ["at overbevise", "overbevise", "overbeviste"]], "ok": [[0], [0]], "why": ["[[(a) at tale:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se).", "[[(b) at overbevise:]] Danish: at + infinitive where English has a gerund (undgå at gøre; foretrække at se)."]}, "35": {"gap": "Jeg kan huske, at jeg læste en anmeldelse af den bog og tænkte, at jeg gerne ville have den.", "full": "Jeg kan huske, at jeg læste en anmeldelse af den bog og tænkte, at jeg gerne ville have den.", "opts": [], "ok": [], "why": []}, "36": {"gap": "Fordi han lyttede ved nøglehuller, fik han mange ting at vide, som han ikke tøvede ___ til sin egen fordel.", "full": "Fordi han lyttede ved nøglehuller, fik han mange ting at vide, som han ikke tøvede med at bruge til sin egen fordel.", "opts": [["med at bruge", "med bruge", "med brugte"]], "ok": [[0]], "why": ["[[(a) med at bruge:]] Danish: preposition + at + infinitive (holde op med at; glæde sig til at; anklaget for at)."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdefghijklmnop'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdefghijklmnop'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+<script>(function(){var h=document.querySelector('h1 .s');if(!h)return;function f(){if(h.querySelector('.blu'))return;var t=h.textContent,m=t.match(/^(.*\s)(to|at)$/);if(m){h.innerHTML='';h.appendChild(document.createTextNode(m[1]));var b=document.createElement('span');b.className='blu';b.style.color='#1d4ed8';b.textContent=m[2];h.appendChild(b);}}f();new MutationObserver(f).observe(h,{childList:true,characterData:true,subtree:true});})();</script>
+</body>
+</html>

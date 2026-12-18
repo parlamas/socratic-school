@@ -1,0 +1,4011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1st hypothetical</title>
+<meta property="og:title" content="1st hypothetical">
+<meta property="og:description" content="The 1st hypothetical. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose the past or would for each gap. Tap a sentence to select it. Tap again to see the translation. Hover over a sentence number to see the sentence in the other language. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="The 1st hypothetical" data-dk="Betingede sætninger" data-gap="The 1st hypothetical">1st hypothetical</span></h1>
+  <div class="instrbox"><span class="s" data-da="Put the verbs in brackets into the correct tenses." data-dk="Vælg den rigtige form af verbet." data-gap="Put the verbs in brackets into the correct tenses.">Sæt verberne i parentes i den rigtige tid.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="If I had a typewriter I ___ it myself." data-da="If I had a typewriter I would type it myself.">Hvis jeg havde en skrivemaskine, ville jeg skrive det selv.</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="If I ___ his address I&#x27;d give it to you." data-da="If I knew his address I&#x27;d give it to you.">Hvis jeg kendte hans adresse, ville jeg give dig den.</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="He ___ a lot better if he shaved more often." data-da="He would look a lot better if he shaved more often.">Han ville se meget bedre ud, hvis han barberede sig oftere.</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="If you ___ for lower stakes you wouldn&#x27;t lose so much." data-da="If you played for lower stakes you wouldn&#x27;t lose so much.">Hvis du spillede om lavere indsatser, ville du ikke tabe så meget.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="If he worked more slowly he ___ so many mistakes." data-da="If he worked more slowly he wouldn&#x27;t make so many mistakes.">Hvis han arbejdede langsommere, ville han ikke lave så mange fejl.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="I shouldn&#x27;t drink that wine if I ___ you." data-da="I shouldn&#x27;t drink that wine if I were you.">Jeg ville ikke drikke den vin, hvis jeg var dig.</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="More tourists would come to this country if it ___ a better climate." data-da="More tourists would come to this country if it had a better climate.">Der ville komme flere turister til dette land, hvis det havde et bedre klima.</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="If I were sent to prison ___ me?" data-da="If I were sent to prison would you visit me?">Hvis jeg blev sendt i fængsel, ville du så besøge mig?</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="If someone ___ you a helicopter what would you do with it?" data-da="If someone gave you a helicopter what would you do with it?">Hvis nogen gav dig en helikopter, hvad ville du så gøre med den?</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="I ___ shares in that company if I had some money." data-da="I would buy shares in that company if I had some money.">Jeg ville købe aktier i det firma, hvis jeg havde nogle penge.</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="If he ___ his windscreen he&#x27;d be able to see where he was going." data-da="If he cleaned his windscreen he&#x27;d be able to see where he was going.">Hvis han gjorde sin forrude ren, ville han kunne se, hvor han kørte.</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="If you drove your car into the river ___ to get out?" data-da="If you drove your car into the river would you be able to get out?">Hvis du kørte din bil ud i floden, ville du så kunne komme ud?</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="If you ___ to a union you couldn&#x27;t get a job." data-da="If you didn&#x27;t belong to a union you couldn&#x27;t get a job.">Hvis du ikke var medlem af en fagforening, kunne du ikke få et job.</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="If I ___ a big prize in a lottery I&#x27;d give up my job." data-da="If I won a big prize in a lottery I&#x27;d give up my job.">Hvis jeg vandt en stor præmie i lotteriet, ville jeg sige mit job op.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="What ___ if you found a burglar in your house?" data-da="What would you do if you found a burglar in your house?">Hvad ville du gøre, hvis du fandt en indbrudstyv i dit hus?</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="I could tell you what this means if I ___ Greek." data-da="I could tell you what this means if I knew Greek.">Jeg kunne fortælle dig, hvad det betyder, hvis jeg kunne græsk.</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="If everybody ___ £1 we would have enough." data-da="If everybody gave £1 we would have enough.">Hvis alle gav 1 pund, ville vi have nok.</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="He might get fat if he ___ smoking." data-da="He might get fat if he stopped smoking.">Han ville måske blive tyk, hvis han holdt op med at ryge.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="If he knew that it was dangerous he ___." data-da="If he knew that it was dangerous he wouldn&#x27;t come.">Hvis han vidste, at det var farligt, ville han ikke komme.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="If you ___ someone drowning what would you do?" data-da="If you saw someone drowning what would you do?">Hvis du så nogen drukne, hvad ville du så gøre?</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="I ___ ruined if I bought her everything she asked for." data-da="I would be ruined if I bought her everything she asked for.">Jeg ville blive ruineret, hvis jeg købte hende alt, hvad hun bad om.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="If you slept under a mosquito net you ___ bitten so often." data-da="If you slept under a mosquito net you wouldn&#x27;t be bitten so often.">Hvis du sov under et myggenet, ville du ikke blive stukket så tit.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="I could get a job easily if I ___ a degree." data-da="I could get a job easily if I had a degree.">Jeg kunne let få et job, hvis jeg havde en universitetsgrad.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="If she ___ her hair differently she might look quite nice." data-da="If she did her hair differently she might look quite nice.">Hvis hun satte sit hår anderledes, ville hun måske se ret pæn ud.</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="If we had more rain our crops ___ faster." data-da="If we had more rain our crops would grow faster.">Hvis vi fik mere regn, ville vores afgrøder vokse hurtigere.</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="The whole machine would fall to pieces if you ___ that screw." data-da="The whole machine would fall to pieces if you removed that screw.">Hele maskinen ville falde fra hinanden, hvis du fjernede den skrue.</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="I ___ a horse if I could afford it." data-da="I would keep a horse if I could afford it.">Jeg ville holde hest, hvis jeg havde råd til det.</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="I&#x27;d go and see him more often if he ___ on a bus route." data-da="I&#x27;d go and see him more often if he lived on a bus route.">Jeg ville tage hen og besøge ham oftere, hvis han boede ved en busrute.</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="If they ___ the sale of alcohol at football matches there might be less violence." data-da="If they banned the sale of alcohol at football matches there might be less violence.">Hvis de forbød salg af alkohol ved fodboldkampe, ville der måske være mindre vold.</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="I ___ to help if I thought I&#x27;d be any use." data-da="I would offer to help if I thought I&#x27;d be any use.">Jeg ville tilbyde at hjælpe, hvis jeg troede, jeg kunne gøre nogen nytte.</span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="What would you do if the lift ___ stuck between two floors?" data-da="What would you do if the lift got stuck between two floors?">Hvad ville du gøre, hvis elevatoren satte sig fast mellem to etager?</span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="If you ___ the walls white the room would be much brighter." data-da="If you painted the walls white the room would be much brighter.">Hvis du malede væggene hvide, ville værelset være meget lysere.</span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="If you ___ your job would it affect your pension?" data-da="If you changed your job would it affect your pension?">Hvis du skiftede job, ville det så påvirke din pension?</span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="If you knew you had only six weeks to live how ___ those six weeks?" data-da="If you knew you had only six weeks to live how would you spend those six weeks?">Hvis du vidste, at du kun havde seks uger tilbage at leve i, hvordan ville du bruge de seks uger?</span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="You wouldn&#x27;t have so much trouble with your car if you ___ it serviced regularly." data-da="You wouldn&#x27;t have so much trouble with your car if you had it serviced regularly.">Du ville ikke have så mange problemer med din bil, hvis du fik den efterset regelmæssigt.</span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="I&#x27;d climb over the wall if there ___ so much broken glass on top of it." data-da="I&#x27;d climb over the wall if there weren&#x27;t so much broken glass on top of it.">Jeg ville klatre over muren, hvis der ikke var så meget glasskår oven på den.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I had a typewriter — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] I would type it myself — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I had a typewriter — [[middle (the energy leaves the subject and returns to it): having]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] I would type it myself — [[active (the energy leaves the subject): typing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I had a typewriter — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] I would type it myself — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I had a typewriter",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] I would type it myself"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "typewriter",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "type",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "myself",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] I · [[Verb:]] had · [[Direct object:]] a typewriter",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Subject:]] I · [[Verb:]] would type · [[Direct object:]] it · [[Adverb:]] myself"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I knew his address — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] I'd give it to you — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I knew his address — [[internal (the energy never leaves the subject): knowledge]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] I'd give it to you — [[active (the energy leaves the subject): giving]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I knew his address — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] I'd give it to you — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I knew his address",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] I'd give it to you"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "knew",
+    "verb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "address",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'d",
+    "verb"
+   ],
+   [
+    "give",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "you",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] I · [[Verb:]] knew · [[Direct object:]] his address",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Subject:]] I · [[Verb:]] 'd give · [[Direct object:]] it · [[Indirect object:]] to you"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] He would look a lot better — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if he shaved more often — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] He would look a lot better — [[internal (the energy never leaves the subject): a look]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if he shaved more often — [[middle (the energy leaves the subject and returns to it): shaving]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] He would look a lot better — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if he shaved more often — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] He would look a lot better",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if he shaved more often"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "look",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "lot",
+    "noun"
+   ],
+   [
+    "better",
+    "adjective"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "shaved",
+    "verb"
+   ],
+   [
+    "more",
+    "adverb"
+   ],
+   [
+    "often",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Subject:]] He · [[Copular verb:]] would look · [[Adverb:]] a lot · [[Subject predicative:]] better",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] he · [[Verb:]] shaved · [[Adverb:]] more often"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you played for lower stakes — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] you wouldn't lose so much — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you played for lower stakes — [[active (the energy leaves the subject): playing]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] you wouldn't lose so much — [[middle (the energy leaves the subject and returns to it): losing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you played for lower stakes — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] you wouldn't lose so much — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you played for lower stakes",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] you wouldn't lose so much"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "played",
+    "verb"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "lower",
+    "adjective"
+   ],
+   [
+    "stakes",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "lose",
+    "noun (infinitive)"
+   ],
+   [
+    "so",
+    "adverb"
+   ],
+   [
+    "much",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] played · [[Adverb:]] for lower stakes",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Subject:]] you · [[Verb:]] would … lose · [[Adverb:]] n't · [[Direct object:]] so much"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If he worked more slowly — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] he wouldn't make so many mistakes — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If he worked more slowly — [[active (the energy leaves the subject): working]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] he wouldn't make so many mistakes — [[active (the energy leaves the subject): making]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If he worked more slowly — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] he wouldn't make so many mistakes — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If he worked more slowly",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] he wouldn't make so many mistakes"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "worked",
+    "verb"
+   ],
+   [
+    "more",
+    "adverb"
+   ],
+   [
+    "slowly",
+    "adverb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "make",
+    "noun (infinitive)"
+   ],
+   [
+    "so",
+    "adverb"
+   ],
+   [
+    "many",
+    "adjective"
+   ],
+   [
+    "mistakes",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] he · [[Verb:]] worked · [[Adverb:]] more slowly",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Subject:]] he · [[Verb:]] would … make · [[Adverb:]] n't · [[Direct object:]] so many mistakes"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I shouldn't drink that wine — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I were you — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I shouldn't drink that wine — [[middle (the energy leaves the subject and returns to it): drinking]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I were you — [[internal (the energy never leaves the subject): being]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I shouldn't drink that wine — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I were you — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I shouldn't drink that wine",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I were you"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "drink",
+    "noun (infinitive)"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "wine",
+    "noun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Subject:]] I · [[Verb:]] should … drink · [[Adverb:]] n't · [[Direct object:]] that wine",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] I · [[Copular verb:]] were · [[Subject predicative:]] you"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] More tourists would come to this country — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if it had a better climate — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] More tourists would come to this country — [[active (the energy leaves the subject): the subject's own movement]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if it had a better climate — [[middle (the energy leaves the subject and returns to it): having]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] More tourists would come to this country — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if it had a better climate — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] More tourists would come to this country",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if it had a better climate"
+  ],
+  "pos": [
+   [
+    "More",
+    "adjective"
+   ],
+   [
+    "tourists",
+    "noun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "country",
+    "noun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "better",
+    "adjective"
+   ],
+   [
+    "climate",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Subject:]] More tourists · [[Verb:]] would come · [[Adverb:]] to this country",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] it · [[Verb:]] had · [[Direct object:]] a better climate"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I were sent to prison — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] would you visit me — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I were sent to prison — [[passive (energy from outside changes the subject physically or in status): someone sends me]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] would you visit me — [[active (the energy leaves the subject): visiting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I were sent to prison — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] would you visit me — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I were sent to prison",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] would you visit me"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "sent",
+    "participle"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "prison",
+    "noun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "visit",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] I · [[Verb:]] were sent · [[Adverb:]] to prison",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Verb:]] would … visit · [[Subject:]] you · [[Direct object:]] me"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If someone gave you a helicopter — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] what would you do with it — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If someone gave you a helicopter — [[active (the energy leaves the subject): giving]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] what would you do with it — [[active (the energy leaves the subject): doing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If someone gave you a helicopter — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] what would you do with it — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If someone gave you a helicopter",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] what would you do with it"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "someone",
+    "pronoun"
+   ],
+   [
+    "gave",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "helicopter",
+    "noun"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] someone · [[Verb:]] gave · [[Indirect object:]] you · [[Direct object:]] a helicopter",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Direct object:]] what · [[Verb:]] would … do · [[Subject:]] you · [[Adverb:]] with it"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would buy shares in that company — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I had some money — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would buy shares in that company — [[middle (the energy leaves the subject and returns to it): buying]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I had some money — [[middle (the energy leaves the subject and returns to it): having]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would buy shares in that company — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I had some money — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would buy shares in that company",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I had some money"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "buy",
+    "noun (infinitive)"
+   ],
+   [
+    "shares",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "company",
+    "noun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "some",
+    "determiner"
+   ],
+   [
+    "money",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Subject:]] I · [[Verb:]] would buy · [[Direct object:]] shares · [[Adverb:]] in that company",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] I · [[Verb:]] had · [[Direct object:]] some money"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If he cleaned his windscreen — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] he'd be able to see — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 3 (object clause (where)):]] where he was going — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If he cleaned his windscreen — [[active (the energy leaves the subject): cleaning]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] he'd be able to see — [[receptive (energy from outside reaches the subject): seeing]]",
+   "[[Clause 3 (object clause (where)):]] where he was going — [[active (the energy leaves the subject): driving]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If he cleaned his windscreen — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] he'd be able to see — [[unreal (general, present, future)]]",
+   "[[Clause 3 (object clause (where)):]] where he was going — [[progressive (past)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If he cleaned his windscreen",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] he'd be able to see",
+   "[[Clause 3 (object clause (where)):]] where he was going"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "cleaned",
+    "verb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "windscreen",
+    "noun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "'d",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "able",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "see",
+    "noun (infinitive)"
+   ],
+   [
+    "where",
+    "adverb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "going",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] he · [[Verb:]] cleaned · [[Direct object:]] his windscreen",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Subject:]] he · [[Verb:]] 'd be able · [[Direct object:]] to see",
+   "[[Clause 3 (object clause (where)):]] — [[Adverb:]] where · [[Subject:]] he · [[Verb:]] was going"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you drove your car into the river — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] would you be able to get out — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you drove your car into the river — [[active (the energy leaves the subject): driving]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] would you be able to get out — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you drove your car into the river — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] would you be able to get out — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you drove your car into the river",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] would you be able to get out"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "drove",
+    "verb"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "car",
+    "noun"
+   ],
+   [
+    "into",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "river",
+    "noun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "able",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "out",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] drove · [[Direct object:]] your car · [[Adverb:]] into the river",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Verb:]] would … be able · [[Subject:]] you · [[Direct object:]] to get out"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you didn't belong to a union — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] you couldn't get a job — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you didn't belong to a union — [[passive (energy from outside changes the subject physically or in status): a status (membership)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] you couldn't get a job — [[middle (the energy leaves the subject and returns to it): getting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you didn't belong to a union — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] you couldn't get a job — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you didn't belong to a union",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] you couldn't get a job"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "belong",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "union",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "job",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] did … belong · [[Adverb:]] n't · [[Adverb:]] to a union",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Subject:]] you · [[Verb:]] could … get · [[Adverb:]] n't · [[Direct object:]] a job"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I won a big prize in a lottery — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] I'd give up my job — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I won a big prize in a lottery — [[middle (the energy leaves the subject and returns to it): winning]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] I'd give up my job — [[active (the energy leaves the subject): giving up]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I won a big prize in a lottery — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] I'd give up my job — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If I won a big prize in a lottery",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] I'd give up my job"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "won",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "big",
+    "adjective"
+   ],
+   [
+    "prize",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "lottery",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'d",
+    "verb"
+   ],
+   [
+    "give",
+    "noun (infinitive)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "job",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] I · [[Verb:]] won · [[Direct object:]] a big prize · [[Adverb:]] in a lottery",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Subject:]] I · [[Verb:]] 'd give up · [[Direct object:]] my job"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] What would you do — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if you found a burglar in your house — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] What would you do — [[active (the energy leaves the subject): doing]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if you found a burglar in your house — [[active (the energy leaves the subject): finding]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] What would you do — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if you found a burglar in your house — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] What would you do",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if you found a burglar in your house"
+  ],
+  "pos": [
+   [
+    "What",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "found",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "burglar",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "house",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Direct object:]] What · [[Verb:]] would … do · [[Subject:]] you",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] you · [[Verb:]] found · [[Direct object:]] a burglar · [[Adverb:]] in your house"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I could tell you — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (object clause (what)):]] what this means — [[indicative]]",
+   "[[Clause 3 (protasis of a 1st hypothetical: if):]] if I knew Greek — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I could tell you — [[active (the energy leaves the subject): telling]]",
+   "[[Clause 2 (object clause (what)):]] what this means — [[internal (the energy never leaves the subject): a meaning]]",
+   "[[Clause 3 (protasis of a 1st hypothetical: if):]] if I knew Greek — [[internal (the energy never leaves the subject): knowledge]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I could tell you — [[unreal (general, present, future)]]",
+   "[[Clause 2 (object clause (what)):]] what this means — [[general]]",
+   "[[Clause 3 (protasis of a 1st hypothetical: if):]] if I knew Greek — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I could tell you",
+   "[[Clause 2 (object clause (what)):]] what this means",
+   "[[Clause 3 (protasis of a 1st hypothetical: if):]] if I knew Greek"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "tell",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "this",
+    "pronoun"
+   ],
+   [
+    "means",
+    "verb"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "knew",
+    "verb"
+   ],
+   [
+    "Greek",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Subject:]] I · [[Verb:]] could tell · [[Indirect object:]] you",
+   "[[Clause 2 (object clause (what)):]] — [[Direct object:]] what · [[Subject:]] this · [[Verb:]] means",
+   "[[Clause 3 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] I · [[Verb:]] knew · [[Direct object:]] Greek"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If everybody gave £1 — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] we would have enough — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If everybody gave £1 — [[active (the energy leaves the subject): giving]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] we would have enough — [[middle (the energy leaves the subject and returns to it): having]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If everybody gave £1 — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] we would have enough — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If everybody gave £1",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] we would have enough"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "everybody",
+    "pronoun"
+   ],
+   [
+    "gave",
+    "verb"
+   ],
+   [
+    "1",
+    "adjective"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "enough",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] everybody · [[Verb:]] gave · [[Direct object:]] £1",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Subject:]] we · [[Verb:]] would have · [[Direct object:]] enough"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] He might get fat — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if he stopped smoking — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] He might get fat — [[internal (the energy never leaves the subject): a change]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if he stopped smoking — [[middle (the energy leaves the subject and returns to it): stopping]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] He might get fat — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if he stopped smoking — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] He might get fat",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if he stopped smoking"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "might",
+    "verb"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "fat",
+    "adjective"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "stopped",
+    "verb"
+   ],
+   [
+    "smoking",
+    "noun (gerund)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Subject:]] He · [[Copular verb:]] might get · [[Subject predicative:]] fat",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] he · [[Verb:]] stopped · [[Direct object:]] smoking"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If he knew — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (object clause):]] that it was dangerous — [[indicative]]",
+   "[[Clause 3 (apodosis of a 1st hypothetical):]] he wouldn't come — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If he knew — [[internal (the energy never leaves the subject): knowledge]]",
+   "[[Clause 2 (object clause):]] that it was dangerous — [[internal (the energy never leaves the subject): a quality]]",
+   "[[Clause 3 (apodosis of a 1st hypothetical):]] he wouldn't come — [[active (the energy leaves the subject): the subject's own movement]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If he knew — [[unreal (general, present, future)]]",
+   "[[Clause 2 (object clause):]] that it was dangerous — [[situational]]",
+   "[[Clause 3 (apodosis of a 1st hypothetical):]] he wouldn't come — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If he knew",
+   "[[Clause 2 (object clause):]] that it was dangerous",
+   "[[Clause 3 (apodosis of a 1st hypothetical):]] he wouldn't come"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "knew",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "dangerous",
+    "adjective"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] he · [[Verb:]] knew",
+   "[[Clause 2 (object clause):]] — [[Conjunction:]] that · [[Subject:]] it · [[Copular verb:]] was · [[Subject predicative:]] dangerous",
+   "[[Clause 3 (apodosis of a 1st hypothetical):]] — [[Subject:]] he · [[Verb:]] would … come · [[Adverb:]] n't"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you saw someone drowning — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] what would you do — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you saw someone drowning — [[receptive (energy from outside reaches the subject): seeing]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] what would you do — [[active (the energy leaves the subject): doing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you saw someone drowning — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] what would you do — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you saw someone drowning",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] what would you do"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "saw",
+    "verb"
+   ],
+   [
+    "someone",
+    "pronoun"
+   ],
+   [
+    "drowning",
+    "participle"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] saw · [[Direct object:]] someone · [[Object predicative:]] drowning",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Direct object:]] what · [[Verb:]] would … do · [[Subject:]] you"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would be ruined — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I bought her everything — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 3 (adjectival (relative, that omitted)):]] she asked for — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would be ruined — [[passive (energy from outside changes the subject physically or in status): a status (ruin)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I bought her everything — [[middle (the energy leaves the subject and returns to it): buying]]",
+   "[[Clause 3 (adjectival (relative, that omitted)):]] she asked for — [[active (the energy leaves the subject): asking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would be ruined — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I bought her everything — [[unreal (general, present, future)]]",
+   "[[Clause 3 (adjectival (relative, that omitted)):]] she asked for — [[habitual (past)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would be ruined",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I bought her everything",
+   "[[Clause 3 (adjectival (relative, that omitted)):]] she asked for"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "ruined",
+    "participle"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "bought",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "everything",
+    "pronoun"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "for",
+    "preposition"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Subject:]] I · [[Verb:]] would be ruined",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] I · [[Verb:]] bought · [[Indirect object:]] her · [[Direct object:]] everything",
+   "[[Clause 3 (adjectival (relative, that omitted)):]] — [[Subject:]] she · [[Verb:]] asked for"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you slept under a mosquito net — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] you wouldn't be bitten so often — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you slept under a mosquito net — [[internal (the energy never leaves the subject): sleeping]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] you wouldn't be bitten so often — [[passive (energy from outside changes the subject physically or in status): insects bite you]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you slept under a mosquito net — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] you wouldn't be bitten so often — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you slept under a mosquito net",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] you wouldn't be bitten so often"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "slept",
+    "verb"
+   ],
+   [
+    "under",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "mosquito",
+    "noun"
+   ],
+   [
+    "net",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "bitten",
+    "participle"
+   ],
+   [
+    "so",
+    "adverb"
+   ],
+   [
+    "often",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] slept · [[Adverb:]] under a mosquito net",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Subject:]] you · [[Verb:]] would … be bitten · [[Adverb:]] n't · [[Adverb:]] so often"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I could get a job easily — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I had a degree — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I could get a job easily — [[middle (the energy leaves the subject and returns to it): getting]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I had a degree — [[middle (the energy leaves the subject and returns to it): having]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I could get a job easily — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I had a degree — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I could get a job easily",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I had a degree"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "job",
+    "noun"
+   ],
+   [
+    "easily",
+    "adverb"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "degree",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Subject:]] I · [[Verb:]] could get · [[Direct object:]] a job · [[Adverb:]] easily",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] I · [[Verb:]] had · [[Direct object:]] a degree"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If she did her hair differently — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] she might look quite nice — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If she did her hair differently — [[middle (the energy leaves the subject and returns to it): doing one's hair]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] she might look quite nice — [[internal (the energy never leaves the subject): a look]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If she did her hair differently — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] she might look quite nice — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If she did her hair differently",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] she might look quite nice"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "hair",
+    "noun"
+   ],
+   [
+    "differently",
+    "adverb"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "might",
+    "verb"
+   ],
+   [
+    "look",
+    "noun (infinitive)"
+   ],
+   [
+    "quite",
+    "adverb"
+   ],
+   [
+    "nice",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] she · [[Verb:]] did · [[Direct object:]] her hair · [[Adverb:]] differently",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Subject:]] she · [[Copular verb:]] might look · [[Adverb:]] quite · [[Subject predicative:]] nice"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If we had more rain — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] our crops would grow faster — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If we had more rain — [[middle (the energy leaves the subject and returns to it): having]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] our crops would grow faster — [[internal (the energy never leaves the subject): growing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If we had more rain — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] our crops would grow faster — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If we had more rain",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] our crops would grow faster"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "more",
+    "adjective"
+   ],
+   [
+    "rain",
+    "noun"
+   ],
+   [
+    "our",
+    "pronoun"
+   ],
+   [
+    "crops",
+    "noun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "grow",
+    "noun (infinitive)"
+   ],
+   [
+    "faster",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] we · [[Verb:]] had · [[Direct object:]] more rain",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Subject:]] our crops · [[Verb:]] would grow · [[Adverb:]] faster"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] The whole machine would fall to pieces — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if you removed that screw — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] The whole machine would fall to pieces — [[internal (the energy never leaves the subject): falling]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if you removed that screw — [[active (the energy leaves the subject): removing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] The whole machine would fall to pieces — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if you removed that screw — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] The whole machine would fall to pieces",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if you removed that screw"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "whole",
+    "adjective"
+   ],
+   [
+    "machine",
+    "noun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "fall",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "pieces",
+    "noun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "removed",
+    "verb"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "screw",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Subject:]] The whole machine · [[Verb:]] would fall · [[Adverb:]] to pieces",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] you · [[Verb:]] removed · [[Direct object:]] that screw"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would keep a horse — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I could afford it — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would keep a horse — [[middle (the energy leaves the subject and returns to it): keeping]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I could afford it — [[middle (the energy leaves the subject and returns to it): affording]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would keep a horse — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I could afford it — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would keep a horse",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I could afford it"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "keep",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "horse",
+    "noun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "afford",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Subject:]] I · [[Verb:]] would keep · [[Direct object:]] a horse",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] I · [[Verb:]] could afford · [[Direct object:]] it"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I'd go and see him more often — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if he lived on a bus route — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I'd go and see him more often — [[active (the energy leaves the subject): visiting]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if he lived on a bus route — [[internal (the energy never leaves the subject): living]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I'd go and see him more often — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if he lived on a bus route — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I'd go and see him more often",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if he lived on a bus route"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'d",
+    "verb"
+   ],
+   [
+    "go",
+    "noun (infinitive)"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "see",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "more",
+    "adverb"
+   ],
+   [
+    "often",
+    "adverb"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "lived",
+    "verb"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "bus",
+    "noun"
+   ],
+   [
+    "route",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Subject:]] I · [[Verb:]] 'd go · [[Conjunction:]] and · [[Verb:]] see · [[Direct object:]] him · [[Adverb:]] more often",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] he · [[Verb:]] lived · [[Adverb:]] on a bus route"
+  ]
+ },
+ "29": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If they banned the sale of alcohol at football matches — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] there might be less violence — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If they banned the sale of alcohol at football matches — [[active (the energy leaves the subject): banning]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] there might be less violence — [[internal (the energy never leaves the subject): being]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If they banned the sale of alcohol at football matches — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] there might be less violence — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If they banned the sale of alcohol at football matches",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] there might be less violence"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "banned",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "sale",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "alcohol",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "football",
+    "noun"
+   ],
+   [
+    "matches",
+    "noun"
+   ],
+   [
+    "there",
+    "adverb"
+   ],
+   [
+    "might",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "less",
+    "adjective"
+   ],
+   [
+    "violence",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] they · [[Verb:]] banned · [[Direct object:]] the sale of alcohol · [[Adverb:]] at football matches",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Adverb:]] there · [[Verb:]] might be · [[Subject:]] less violence"
+  ]
+ },
+ "30": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would offer to help — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I thought — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 3 (object clause (that omitted)):]] I'd be any use — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would offer to help — [[active (the energy leaves the subject): offering]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I thought — [[internal (the energy never leaves the subject): an opinion]]",
+   "[[Clause 3 (object clause (that omitted)):]] I'd be any use — [[internal (the energy never leaves the subject): usefulness]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would offer to help — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I thought — [[unreal (general, present, future)]]",
+   "[[Clause 3 (object clause (that omitted)):]] I'd be any use — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I would offer to help",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if I thought",
+   "[[Clause 3 (object clause (that omitted)):]] I'd be any use"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "offer",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "help",
+    "noun (infinitive)"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "thought",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'d",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "use",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Subject:]] I · [[Verb:]] would offer · [[Direct object:]] to help",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] I · [[Verb:]] thought",
+   "[[Clause 3 (object clause (that omitted)):]] — [[Subject:]] I · [[Copular verb:]] 'd be · [[Subject predicative:]] any use"
+  ]
+ },
+ "31": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] What would you do — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if the lift got stuck between two floors — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] What would you do — [[active (the energy leaves the subject): doing]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if the lift got stuck between two floors — [[internal (the energy never leaves the subject): getting stuck]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] What would you do — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if the lift got stuck between two floors — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] What would you do",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if the lift got stuck between two floors"
+  ],
+  "pos": [
+   [
+    "What",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "lift",
+    "noun"
+   ],
+   [
+    "got",
+    "verb"
+   ],
+   [
+    "stuck",
+    "adjective"
+   ],
+   [
+    "between",
+    "preposition"
+   ],
+   [
+    "two",
+    "adjective (numerical)"
+   ],
+   [
+    "floors",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Direct object:]] What · [[Verb:]] would … do · [[Subject:]] you",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] the lift · [[Copular verb:]] got · [[Subject predicative:]] stuck · [[Adverb:]] between two floors"
+  ]
+ },
+ "32": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you painted the walls white — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] the room would be much brighter — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you painted the walls white — [[active (the energy leaves the subject): painting]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] the room would be much brighter — [[internal (the energy never leaves the subject): a quality]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you painted the walls white — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] the room would be much brighter — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you painted the walls white",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] the room would be much brighter"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "painted",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "walls",
+    "noun"
+   ],
+   [
+    "white",
+    "adjective"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "room",
+    "noun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "much",
+    "adverb"
+   ],
+   [
+    "brighter",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] painted · [[Direct object:]] the walls · [[Object predicative:]] white",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Subject:]] the room · [[Copular verb:]] would be · [[Adverb:]] much · [[Subject predicative:]] brighter"
+  ]
+ },
+ "33": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you changed your job — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] would it affect your pension — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you changed your job — [[middle (the energy leaves the subject and returns to it): changing]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] would it affect your pension — [[active (the energy leaves the subject): affecting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you changed your job — [[unreal (general, present, future)]]",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] would it affect your pension — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you changed your job",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] would it affect your pension"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "changed",
+    "verb"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "job",
+    "noun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "affect",
+    "noun (infinitive)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "pension",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] changed · [[Direct object:]] your job",
+   "[[Clause 2 (apodosis of a 1st hypothetical):]] — [[Verb:]] would … affect · [[Subject:]] it · [[Direct object:]] your pension"
+  ]
+ },
+ "34": {
+  "mood": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you knew — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (object clause (that omitted)):]] you had only six weeks to live — [[indicative]]",
+   "[[Clause 3 (apodosis of a 1st hypothetical):]] how would you spend those six weeks — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you knew — [[internal (the energy never leaves the subject): knowledge]]",
+   "[[Clause 2 (object clause (that omitted)):]] you had only six weeks to live — [[middle (the energy leaves the subject and returns to it): having]]",
+   "[[Clause 3 (apodosis of a 1st hypothetical):]] how would you spend those six weeks — [[active (the energy leaves the subject): spending]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you knew — [[unreal (general, present, future)]]",
+   "[[Clause 2 (object clause (that omitted)):]] you had only six weeks to live — [[situational]]",
+   "[[Clause 3 (apodosis of a 1st hypothetical):]] how would you spend those six weeks — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] If you knew",
+   "[[Clause 2 (object clause (that omitted)):]] you had only six weeks to live",
+   "[[Clause 3 (apodosis of a 1st hypothetical):]] how would you spend those six weeks"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "knew",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "only",
+    "adverb"
+   ],
+   [
+    "six",
+    "adjective (numerical)"
+   ],
+   [
+    "weeks",
+    "noun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "live",
+    "noun (infinitive)"
+   ],
+   [
+    "how",
+    "adverb"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "spend",
+    "noun"
+   ],
+   [
+    "those",
+    "determiner"
+   ],
+   [
+    "six",
+    "adjective (numerical)"
+   ],
+   [
+    "weeks",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] If · [[Subject:]] you · [[Verb:]] knew",
+   "[[Clause 2 (object clause (that omitted)):]] — [[Subject:]] you · [[Verb:]] had · [[Adverb:]] only · [[Direct object:]] six weeks to live",
+   "[[Clause 3 (apodosis of a 1st hypothetical):]] — [[Adverb:]] how · [[Verb:]] would … spend · [[Subject:]] you · [[Direct object:]] those six weeks"
+  ]
+ },
+ "35": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] You wouldn't have so much trouble with your car — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if you had it serviced regularly — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] You wouldn't have so much trouble with your car — [[middle (the energy leaves the subject and returns to it): having]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if you had it serviced regularly — [[active (the energy leaves the subject): having something done]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] You wouldn't have so much trouble with your car — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if you had it serviced regularly — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] You wouldn't have so much trouble with your car",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if you had it serviced regularly"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "so",
+    "adverb"
+   ],
+   [
+    "much",
+    "adverb"
+   ],
+   [
+    "trouble",
+    "noun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "car",
+    "noun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "serviced",
+    "participle"
+   ],
+   [
+    "regularly",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Subject:]] You · [[Verb:]] would … have · [[Adverb:]] n't · [[Direct object:]] so much trouble · [[Adverb:]] with your car",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Subject:]] you · [[Verb:]] had · [[Direct object:]] it · [[Object predicative:]] serviced · [[Adverb:]] regularly"
+  ]
+ },
+ "36": {
+  "mood": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I'd climb over the wall — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if there weren't so much broken glass on top of it — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I'd climb over the wall — [[active (the energy leaves the subject): climbing]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if there weren't so much broken glass on top of it — [[internal (the energy never leaves the subject): being]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I'd climb over the wall — [[unreal (general, present, future)]]",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if there weren't so much broken glass on top of it — [[unreal (general, present, future)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] I'd climb over the wall",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] if there weren't so much broken glass on top of it"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'d",
+    "verb"
+   ],
+   [
+    "climb",
+    "noun (infinitive)"
+   ],
+   [
+    "over",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "wall",
+    "noun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "there",
+    "adverb"
+   ],
+   [
+    "were",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "so",
+    "adverb"
+   ],
+   [
+    "much",
+    "adverb"
+   ],
+   [
+    "broken",
+    "adjective"
+   ],
+   [
+    "glass",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "top",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (apodosis of a 1st hypothetical):]] — [[Subject:]] I · [[Verb:]] 'd climb · [[Adverb:]] over the wall",
+   "[[Clause 2 (protasis of a 1st hypothetical: if):]] — [[Conjunction:]] if · [[Adverb:]] there · [[Verb:]] were · [[Adverb:]] n't · [[Subject:]] so much broken glass · [[Adverb:]] on top of it"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "typewriter",
+   "skrivemaskine"
+  ],
+  [
+   "type",
+   "skrive på maskine"
+  ],
+  [
+   "myself",
+   "selv"
+  ]
+ ],
+ "2": [
+  [
+   "know",
+   "kende"
+  ],
+  [
+   "address",
+   "adresse"
+  ],
+  [
+   "give",
+   "give"
+  ]
+ ],
+ "3": [
+  [
+   "look better",
+   "se bedre ud"
+  ],
+  [
+   "a lot",
+   "meget"
+  ],
+  [
+   "shave",
+   "barbere sig"
+  ],
+  [
+   "more often",
+   "oftere"
+  ]
+ ],
+ "4": [
+  [
+   "play for stakes",
+   "spille om indsatser"
+  ],
+  [
+   "lower",
+   "lavere"
+  ],
+  [
+   "lose",
+   "tabe"
+  ]
+ ],
+ "5": [
+  [
+   "slowly",
+   "langsomt"
+  ],
+  [
+   "make mistakes",
+   "lave fejl"
+  ]
+ ],
+ "6": [
+  [
+   "drink",
+   "drikke"
+  ],
+  [
+   "wine",
+   "vin"
+  ],
+  [
+   "if I were you",
+   "hvis jeg var dig"
+  ]
+ ],
+ "7": [
+  [
+   "tourists",
+   "turister"
+  ],
+  [
+   "country",
+   "land"
+  ],
+  [
+   "climate",
+   "klima"
+  ]
+ ],
+ "8": [
+  [
+   "send to prison",
+   "sende i fængsel"
+  ],
+  [
+   "visit",
+   "besøge"
+  ]
+ ],
+ "9": [
+  [
+   "someone",
+   "nogen"
+  ],
+  [
+   "helicopter",
+   "helikopter"
+  ]
+ ],
+ "10": [
+  [
+   "buy",
+   "købe"
+  ],
+  [
+   "shares",
+   "aktier"
+  ],
+  [
+   "company",
+   "firma"
+  ],
+  [
+   "money",
+   "penge"
+  ]
+ ],
+ "11": [
+  [
+   "clean",
+   "gøre ren"
+  ],
+  [
+   "windscreen",
+   "forrude"
+  ],
+  [
+   "be able to",
+   "kunne"
+  ]
+ ],
+ "12": [
+  [
+   "drive",
+   "køre"
+  ],
+  [
+   "river",
+   "flod"
+  ],
+  [
+   "get out",
+   "komme ud"
+  ]
+ ],
+ "13": [
+  [
+   "belong to",
+   "være medlem af"
+  ],
+  [
+   "union",
+   "fagforening"
+  ],
+  [
+   "get a job",
+   "få et job"
+  ]
+ ],
+ "14": [
+  [
+   "win",
+   "vinde"
+  ],
+  [
+   "big prize",
+   "stor præmie"
+  ],
+  [
+   "lottery",
+   "lotteri"
+  ],
+  [
+   "give up",
+   "sige op"
+  ]
+ ],
+ "15": [
+  [
+   "find",
+   "finde"
+  ],
+  [
+   "burglar",
+   "indbrudstyv"
+  ],
+  [
+   "house",
+   "hus"
+  ]
+ ],
+ "16": [
+  [
+   "tell",
+   "fortælle"
+  ],
+  [
+   "mean",
+   "betyde"
+  ],
+  [
+   "know Greek",
+   "kunne græsk"
+  ]
+ ],
+ "17": [
+  [
+   "everybody",
+   "alle"
+  ],
+  [
+   "£1",
+   "1 pund"
+  ],
+  [
+   "enough",
+   "nok"
+  ]
+ ],
+ "18": [
+  [
+   "get fat",
+   "blive tyk"
+  ],
+  [
+   "stop smoking",
+   "holde op med at ryge"
+  ]
+ ],
+ "19": [
+  [
+   "dangerous",
+   "farlig"
+  ],
+  [
+   "come",
+   "komme"
+  ]
+ ],
+ "20": [
+  [
+   "see",
+   "se"
+  ],
+  [
+   "someone",
+   "nogen"
+  ],
+  [
+   "drown",
+   "drukne"
+  ]
+ ],
+ "21": [
+  [
+   "ruin",
+   "ruinere"
+  ],
+  [
+   "buy",
+   "købe"
+  ],
+  [
+   "ask for",
+   "bede om"
+  ]
+ ],
+ "22": [
+  [
+   "sleep",
+   "sove"
+  ],
+  [
+   "mosquito net",
+   "myggenet"
+  ],
+  [
+   "bite",
+   "stikke"
+  ],
+  [
+   "so often",
+   "så tit"
+  ]
+ ],
+ "23": [
+  [
+   "easily",
+   "let"
+  ],
+  [
+   "degree",
+   "universitetsgrad"
+  ]
+ ],
+ "24": [
+  [
+   "do one's hair",
+   "sætte sit hår"
+  ],
+  [
+   "differently",
+   "anderledes"
+  ],
+  [
+   "quite nice",
+   "ret pæn"
+  ]
+ ],
+ "25": [
+  [
+   "rain",
+   "regn"
+  ],
+  [
+   "crops",
+   "afgrøder"
+  ],
+  [
+   "grow",
+   "vokse"
+  ],
+  [
+   "faster",
+   "hurtigere"
+  ]
+ ],
+ "26": [
+  [
+   "whole",
+   "hele"
+  ],
+  [
+   "machine",
+   "maskine"
+  ],
+  [
+   "fall to pieces",
+   "falde fra hinanden"
+  ],
+  [
+   "remove",
+   "fjerne"
+  ],
+  [
+   "screw",
+   "skrue"
+  ]
+ ],
+ "27": [
+  [
+   "keep a horse",
+   "holde hest"
+  ],
+  [
+   "afford",
+   "have råd til"
+  ]
+ ],
+ "28": [
+  [
+   "go and see",
+   "tage hen og besøge"
+  ],
+  [
+   "bus route",
+   "busrute"
+  ]
+ ],
+ "29": [
+  [
+   "ban",
+   "forbyde"
+  ],
+  [
+   "sale",
+   "salg"
+  ],
+  [
+   "alcohol",
+   "alkohol"
+  ],
+  [
+   "football matches",
+   "fodboldkampe"
+  ],
+  [
+   "less",
+   "mindre"
+  ],
+  [
+   "violence",
+   "vold"
+  ]
+ ],
+ "30": [
+  [
+   "offer",
+   "tilbyde"
+  ],
+  [
+   "help",
+   "hjælpe"
+  ],
+  [
+   "be any use",
+   "gøre nogen nytte"
+  ]
+ ],
+ "31": [
+  [
+   "lift",
+   "elevator"
+  ],
+  [
+   "get stuck",
+   "sætte sig fast"
+  ],
+  [
+   "between two floors",
+   "mellem to etager"
+  ]
+ ],
+ "32": [
+  [
+   "paint",
+   "male"
+  ],
+  [
+   "walls",
+   "vægge"
+  ],
+  [
+   "white",
+   "hvid"
+  ],
+  [
+   "bright",
+   "lys"
+  ]
+ ],
+ "33": [
+  [
+   "change",
+   "skifte"
+  ],
+  [
+   "job",
+   "job"
+  ],
+  [
+   "affect",
+   "påvirke"
+  ],
+  [
+   "pension",
+   "pension"
+  ]
+ ],
+ "34": [
+  [
+   "only",
+   "kun"
+  ],
+  [
+   "six weeks",
+   "seks uger"
+  ],
+  [
+   "live",
+   "leve"
+  ],
+  [
+   "spend",
+   "bruge"
+  ]
+ ],
+ "35": [
+  [
+   "trouble",
+   "problemer"
+  ],
+  [
+   "have serviced",
+   "få efterset"
+  ],
+  [
+   "regularly",
+   "regelmæssigt"
+  ]
+ ],
+ "36": [
+  [
+   "climb over",
+   "klatre over"
+  ],
+  [
+   "wall",
+   "mur"
+  ],
+  [
+   "broken glass",
+   "glasskår"
+  ],
+  [
+   "on top of",
+   "oven på"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Danish: hvis + simple past, ville + infinitive: Hvis jeg havde en skrivemaskine, ville jeg skrive det selv."
+      ] : [
+        "1st hypothetical (general, present, future, unreal): if + simple past, would + infinitive: If I had a typewriter I would type it myself.",
+        "In the protasis were is used for all persons, especially in If I were you; was is also common with I / he / she / it.",
+        "In the apodosis could or might can replace would: I could get a job easily if I had a degree; he might get fat if he stopped smoking."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1st hypothetical</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>The 1st hypothetical</h1>
+<p class="sub">If I had a typewriter I would type it myself, in English and in Danish</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Protasis: if + simple past</span></h3>
+    <p class="ex">If I knew his address ...</p>
+    <p class="ex">... if I were you.</p>
+    <p class="ex">not: if I would know</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Apodosis: would + infinitive</span></h3>
+    <p class="ex">... I would type it myself.</p>
+    <p class="ex">What would you do ...?</p>
+    <p class="ex">also could / might: I could get a job; he might get fat</p>
+  </div>
+</div>
+
+<h2>The names</h2>
+<table>
+  <tr><th>name</th><th>meaning</th><th>example</th></tr>
+  <tr><td>1st conditional</td><td>general truth or habit (real)</td><td>Ice turns to water if you heat it.</td></tr>
+  <tr><td>2nd conditional</td><td>future (real)</td><td>If I see him I will give him a lift.</td></tr>
+  <tr><td><b>1st hypothetical</b></td><td><b>general, present, future (unreal)</b></td><td><b>If I saw him I would give him a lift.</b></td></tr>
+  <tr><td>2nd hypothetical</td><td>past (unreal)</td><td>If I had seen him I would have given him a lift.</td></tr>
+</table>
+
+<h2>Points to notice</h2>
+<p>The past form in the protasis does not show past time; it shows that the condition is unreal or unlikely. With <span style="color:#1d4ed8">be</span>, <span style="color:#1d4ed8">were</span> is used for all persons, especially in <span style="color:#1d4ed8">If I were you</span>; <span style="color:#1d4ed8">was</span> is also common with <span style="color:#1d4ed8">I / he / she / it / there</span>. <span style="color:#1d4ed8">I should</span> is possible instead of <span style="color:#1d4ed8">I would</span> (<span style="color:#1d4ed8">I shouldn't drink that wine if I were you</span>).</p>
+
+<h2>Danish</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>If I had a typewriter I would type it myself.</td><td>Hvis jeg havde en skrivemaskine, ville jeg skrive det selv.</td></tr>
+  <tr><td>If I were you ...</td><td>Hvis jeg var dig ...</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> Danish works the same way: <span style="color:#1d4ed8">hvis</span> + past, <span style="color:#1d4ed8">ville</span> + infinitive. Danish can also use the past in the apodosis (<span style="color:#1d4ed8">skrev jeg det selv</span>); English needs <span style="color:#1d4ed8">would</span>.</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+
+<h1>1st hypothetical</h1>
+<p class="sub">If I had a typewriter I would type it myself, på engelsk og på dansk</p>
+
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Protasis: if + simpel datid</span></h3>
+    <p class="ex">If I knew his address ...</p>
+    <p class="ex">... if I were you.</p>
+    <p class="ex">ikke: if I would know</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Apodosis: would + navnemåde</span></h3>
+    <p class="ex">... I would type it myself.</p>
+    <p class="ex">What would you do ...?</p>
+    <p class="ex">også could / might: I could get a job; he might get fat</p>
+  </div>
+</div>
+
+<h2>Navnene</h2>
+<table>
+  <tr><th>navn</th><th>betydning</th><th>eksempel</th></tr>
+  <tr><td>1st conditional</td><td>almen sandhed eller vane (virkelig)</td><td>Ice turns to water if you heat it.</td></tr>
+  <tr><td>2nd conditional</td><td>fremtid (virkelig)</td><td>If I see him I will give him a lift.</td></tr>
+  <tr><td><b>1st hypothetical</b></td><td><b>almen, nutid, fremtid (uvirkelig)</b></td><td><b>If I saw him I would give him a lift.</b></td></tr>
+  <tr><td>2nd hypothetical</td><td>fortid (uvirkelig)</td><td>If I had seen him I would have given him a lift.</td></tr>
+</table>
+
+<h2>Bemærk</h2>
+<p>Datidsformen i protasis viser ikke fortid; den viser, at betingelsen er uvirkelig eller usandsynlig. Med <span style="color:#1d4ed8">be</span> bruges <span style="color:#1d4ed8">were</span> i alle personer, især i <span style="color:#1d4ed8">If I were you</span>; <span style="color:#1d4ed8">was</span> er også almindeligt med <span style="color:#1d4ed8">I / he / she / it / there</span>. <span style="color:#1d4ed8">I should</span> kan bruges i stedet for <span style="color:#1d4ed8">I would</span> (<span style="color:#1d4ed8">I shouldn't drink that wine if I were you</span>).</p>
+
+<h2>Dansk</h2>
+<table>
+  <tr><th>Engelsk</th><th>Dansk</th></tr>
+  <tr><td>If I had a typewriter I would type it myself.</td><td>Hvis jeg havde en skrivemaskine, ville jeg skrive det selv.</td></tr>
+  <tr><td>If I were you ...</td><td>Hvis jeg var dig ...</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Dansk fungerer på samme måde: <span style="color:#1d4ed8">hvis</span> + datid, <span style="color:#1d4ed8">ville</span> + navnemåde. Dansk kan også bruge datid i apodosis (<span style="color:#1d4ed8">skrev jeg det selv</span>); engelsk skal bruge <span style="color:#1d4ed8">would</span>.</div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "If I had a typewriter I ___ it myself.", "full": "If I had a typewriter I would type it myself.", "opts": [["would type", "will type", "typed"]], "ok": [[0]], "why": ["[[(a) would type:]] Apodosis of a 1st hypothetical: would + infinitive. Not will, which belongs to the 2nd conditional (real)."]}, "2": {"gap": "If I ___ his address I'd give it to you.", "full": "If I knew his address I'd give it to you.", "opts": [["knew", "would know", "know"]], "ok": [[0]], "why": ["[[(a) knew:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "3": {"gap": "He ___ a lot better if he shaved more often.", "full": "He would look a lot better if he shaved more often.", "opts": [["would look", "will look", "looked"]], "ok": [[0]], "why": ["[[(a) would look:]] Apodosis of a 1st hypothetical: would + infinitive. Not will, which belongs to the 2nd conditional (real)."]}, "4": {"gap": "If you ___ for lower stakes you wouldn't lose so much.", "full": "If you played for lower stakes you wouldn't lose so much.", "opts": [["played", "would play", "play"]], "ok": [[0]], "why": ["[[(a) played:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "5": {"gap": "If he worked more slowly he ___ so many mistakes.", "full": "If he worked more slowly he wouldn't make so many mistakes.", "opts": [["wouldn't make", "won't make", "didn't make"]], "ok": [[0]], "why": ["[[(a) wouldn't make:]] Apodosis of a 1st hypothetical, negative: wouldn't + infinitive."]}, "6": {"gap": "I shouldn't drink that wine if I ___ you.", "full": "I shouldn't drink that wine if I were you.", "opts": [["were", "was", "would be", "am"]], "ok": [[0, 1]], "why": ["[[(a) were / was:]] Protasis of a 1st hypothetical with be: were for all persons; was is also used with I / he / she / it / there. If I were you ..."]}, "7": {"gap": "More tourists would come to this country if it ___ a better climate.", "full": "More tourists would come to this country if it had a better climate.", "opts": [["had", "would have", "has"]], "ok": [[0]], "why": ["[[(a) had:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "8": {"gap": "If I were sent to prison ___ me?", "full": "If I were sent to prison would you visit me?", "opts": [["would you visit", "will you visit", "did you visit"]], "ok": [[0]], "why": ["[[(a) would you visit:]] Apodosis of a 1st hypothetical as a question: would + subject + infinitive."]}, "9": {"gap": "If someone ___ you a helicopter what would you do with it?", "full": "If someone gave you a helicopter what would you do with it?", "opts": [["gave", "would give", "gives"]], "ok": [[0]], "why": ["[[(a) gave:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "10": {"gap": "I ___ shares in that company if I had some money.", "full": "I would buy shares in that company if I had some money.", "opts": [["would buy", "will buy", "bought"]], "ok": [[0]], "why": ["[[(a) would buy:]] Apodosis of a 1st hypothetical: would + infinitive. Not will, which belongs to the 2nd conditional (real)."]}, "11": {"gap": "If he ___ his windscreen he'd be able to see where he was going.", "full": "If he cleaned his windscreen he'd be able to see where he was going.", "opts": [["cleaned", "would clean", "cleans"]], "ok": [[0]], "why": ["[[(a) cleaned:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "12": {"gap": "If you drove your car into the river ___ to get out?", "full": "If you drove your car into the river would you be able to get out?", "opts": [["would you be able", "will you be able", "were you able"]], "ok": [[0]], "why": ["[[(a) would you be able:]] Apodosis of a 1st hypothetical as a question: would + subject + infinitive."]}, "13": {"gap": "If you ___ to a union you couldn't get a job.", "full": "If you didn't belong to a union you couldn't get a job.", "opts": [["didn't belong", "wouldn't belong", "don't belong"]], "ok": [[0]], "why": ["[[(a) didn't belong:]] Protasis of a 1st hypothetical, negative: didn't + infinitive, not wouldn't."]}, "14": {"gap": "If I ___ a big prize in a lottery I'd give up my job.", "full": "If I won a big prize in a lottery I'd give up my job.", "opts": [["won", "would win", "win"]], "ok": [[0]], "why": ["[[(a) won:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "15": {"gap": "What ___ if you found a burglar in your house?", "full": "What would you do if you found a burglar in your house?", "opts": [["would you do", "will you do", "did you do"]], "ok": [[0]], "why": ["[[(a) would you do:]] Apodosis of a 1st hypothetical as a question: would + subject + infinitive."]}, "16": {"gap": "I could tell you what this means if I ___ Greek.", "full": "I could tell you what this means if I knew Greek.", "opts": [["knew", "would know", "know"]], "ok": [[0]], "why": ["[[(a) knew:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "17": {"gap": "If everybody ___ £1 we would have enough.", "full": "If everybody gave £1 we would have enough.", "opts": [["gave", "would give", "gives"]], "ok": [[0]], "why": ["[[(a) gave:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "18": {"gap": "He might get fat if he ___ smoking.", "full": "He might get fat if he stopped smoking.", "opts": [["stopped", "would stop", "stops"]], "ok": [[0]], "why": ["[[(a) stopped:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "19": {"gap": "If he knew that it was dangerous he ___.", "full": "If he knew that it was dangerous he wouldn't come.", "opts": [["wouldn't come", "won't come", "didn't come"]], "ok": [[0]], "why": ["[[(a) wouldn't come:]] Apodosis of a 1st hypothetical, negative: wouldn't + infinitive."]}, "20": {"gap": "If you ___ someone drowning what would you do?", "full": "If you saw someone drowning what would you do?", "opts": [["saw", "would see", "see"]], "ok": [[0]], "why": ["[[(a) saw:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "21": {"gap": "I ___ ruined if I bought her everything she asked for.", "full": "I would be ruined if I bought her everything she asked for.", "opts": [["would be", "will be", "was"]], "ok": [[0]], "why": ["[[(a) would be:]] Apodosis of a 1st hypothetical: would + infinitive. Not will, which belongs to the 2nd conditional (real)."]}, "22": {"gap": "If you slept under a mosquito net you ___ bitten so often.", "full": "If you slept under a mosquito net you wouldn't be bitten so often.", "opts": [["wouldn't be", "won't be", "weren't"]], "ok": [[0]], "why": ["[[(a) wouldn't be:]] Apodosis of a 1st hypothetical, negative: wouldn't + infinitive."]}, "23": {"gap": "I could get a job easily if I ___ a degree.", "full": "I could get a job easily if I had a degree.", "opts": [["had", "would have", "have"]], "ok": [[0]], "why": ["[[(a) had:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "24": {"gap": "If she ___ her hair differently she might look quite nice.", "full": "If she did her hair differently she might look quite nice.", "opts": [["did", "would do", "does"]], "ok": [[0]], "why": ["[[(a) did:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "25": {"gap": "If we had more rain our crops ___ faster.", "full": "If we had more rain our crops would grow faster.", "opts": [["would grow", "will grow", "grew"]], "ok": [[0]], "why": ["[[(a) would grow:]] Apodosis of a 1st hypothetical: would + infinitive. Not will, which belongs to the 2nd conditional (real)."]}, "26": {"gap": "The whole machine would fall to pieces if you ___ that screw.", "full": "The whole machine would fall to pieces if you removed that screw.", "opts": [["removed", "would remove", "remove"]], "ok": [[0]], "why": ["[[(a) removed:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "27": {"gap": "I ___ a horse if I could afford it.", "full": "I would keep a horse if I could afford it.", "opts": [["would keep", "will keep", "kept"]], "ok": [[0]], "why": ["[[(a) would keep:]] Apodosis of a 1st hypothetical: would + infinitive. Not will, which belongs to the 2nd conditional (real)."]}, "28": {"gap": "I'd go and see him more often if he ___ on a bus route.", "full": "I'd go and see him more often if he lived on a bus route.", "opts": [["lived", "would live", "lives"]], "ok": [[0]], "why": ["[[(a) lived:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "29": {"gap": "If they ___ the sale of alcohol at football matches there might be less violence.", "full": "If they banned the sale of alcohol at football matches there might be less violence.", "opts": [["banned", "would ban", "ban"]], "ok": [[0]], "why": ["[[(a) banned:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "30": {"gap": "I ___ to help if I thought I'd be any use.", "full": "I would offer to help if I thought I'd be any use.", "opts": [["would offer", "will offer", "offered"]], "ok": [[0]], "why": ["[[(a) would offer:]] Apodosis of a 1st hypothetical: would + infinitive. Not will, which belongs to the 2nd conditional (real)."]}, "31": {"gap": "What would you do if the lift ___ stuck between two floors?", "full": "What would you do if the lift got stuck between two floors?", "opts": [["got", "would get", "gets"]], "ok": [[0]], "why": ["[[(a) got:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "32": {"gap": "If you ___ the walls white the room would be much brighter.", "full": "If you painted the walls white the room would be much brighter.", "opts": [["painted", "would paint", "paint"]], "ok": [[0]], "why": ["[[(a) painted:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "33": {"gap": "If you ___ your job would it affect your pension?", "full": "If you changed your job would it affect your pension?", "opts": [["changed", "would change", "change"]], "ok": [[0]], "why": ["[[(a) changed:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "34": {"gap": "If you knew you had only six weeks to live how ___ those six weeks?", "full": "If you knew you had only six weeks to live how would you spend those six weeks?", "opts": [["would you spend", "will you spend", "did you spend"]], "ok": [[0]], "why": ["[[(a) would you spend:]] Apodosis of a 1st hypothetical as a question: would + subject + infinitive."]}, "35": {"gap": "You wouldn't have so much trouble with your car if you ___ it serviced regularly.", "full": "You wouldn't have so much trouble with your car if you had it serviced regularly.", "opts": [["had", "would have", "have"]], "ok": [[0]], "why": ["[[(a) had:]] Protasis of a 1st hypothetical (unreal: general, present or future): the simple past, not would. The past form shows that the condition is unreal."]}, "36": {"gap": "I'd climb over the wall if there ___ so much broken glass on top of it.", "full": "I'd climb over the wall if there weren't so much broken glass on top of it.", "opts": [["weren't", "wasn't", "wouldn't be", "isn't"]], "ok": [[0, 1]], "why": ["[[(a) weren't / wasn't:]] Protasis of a 1st hypothetical with be: were for all persons; was is also used with I / he / she / it / there. If I were you ..."]}}, "da": {"1": {"gap": "Hvis jeg havde en skrivemaskine, ___ det selv.", "full": "Hvis jeg havde en skrivemaskine, ville jeg skrive det selv.", "opts": [["ville jeg skrive", "skrev jeg", "vil jeg skrive", "skriver jeg"]], "ok": [[0, 1]], "why": ["[[(a) ville jeg skrive / skrev jeg:]] The hvis-clause comes first, so in the apodosis the verb comes before the subject: ville jeg skrive; ville vores afgrøder vokse."]}, "2": {"gap": "Hvis jeg ___ hans adresse, ville jeg give dig den.", "full": "Hvis jeg kendte hans adresse, ville jeg give dig den.", "opts": [["kendte", "ville kende", "kender"]], "ok": [[0]], "why": ["[[(a) kendte:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "3": {"gap": "Han ___ meget bedre ud, hvis han barberede sig oftere.", "full": "Han ville se meget bedre ud, hvis han barberede sig oftere.", "opts": [["ville se", "så", "vil se", "ser"]], "ok": [[0, 1]], "why": ["[[(a) ville se / så:]] Apodosis: ville + infinitive (sometimes the simple past): jeg ville købe."]}, "4": {"gap": "Hvis du ___ om lavere indsatser, ville du ikke tabe så meget.", "full": "Hvis du spillede om lavere indsatser, ville du ikke tabe så meget.", "opts": [["spillede", "ville spille", "spiller"]], "ok": [[0]], "why": ["[[(a) spillede:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "5": {"gap": "Hvis han arbejdede langsommere, ___ så mange fejl.", "full": "Hvis han arbejdede langsommere, ville han ikke lave så mange fejl.", "opts": [["ville han ikke lave", "vil han ikke lave", "laver han ikke"]], "ok": [[0]], "why": ["[[(a) ville han ikke lave:]] Inversion after the hvis-clause, and ikke after the subject: ville han ikke lave."]}, "6": {"gap": "Jeg ville ikke drikke den vin, hvis jeg ___ dig.", "full": "Jeg ville ikke drikke den vin, hvis jeg var dig.", "opts": [["var", "ville være", "er"]], "ok": [[0]], "why": ["[[(a) var:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "7": {"gap": "Der ville komme flere turister til dette land, hvis det ___ et bedre klima.", "full": "Der ville komme flere turister til dette land, hvis det havde et bedre klima.", "opts": [["havde", "ville have", "har"]], "ok": [[0]], "why": ["[[(a) havde:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "8": {"gap": "Hvis jeg blev sendt i fængsel, ___ mig?", "full": "Hvis jeg blev sendt i fængsel, ville du så besøge mig?", "opts": [["ville du så besøge", "vil du så besøge", "besøger du så"]], "ok": [[0]], "why": ["[[(a) ville du så besøge:]] Question: ville comes before the subject: ville du så besøge mig?"]}, "9": {"gap": "Hvis nogen ___ dig en helikopter, hvad ville du så gøre med den?", "full": "Hvis nogen gav dig en helikopter, hvad ville du så gøre med den?", "opts": [["gav", "ville give", "giver"]], "ok": [[0]], "why": ["[[(a) gav:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "10": {"gap": "Jeg ___ aktier i det firma, hvis jeg havde nogle penge.", "full": "Jeg ville købe aktier i det firma, hvis jeg havde nogle penge.", "opts": [["ville købe", "vil købe", "køber"]], "ok": [[0]], "why": ["[[(a) ville købe:]] Apodosis: ville + infinitive (sometimes the simple past): jeg ville købe."]}, "11": {"gap": "Hvis han ___ sin forrude ren, ville han kunne se, hvor han kørte.", "full": "Hvis han gjorde sin forrude ren, ville han kunne se, hvor han kørte.", "opts": [["gjorde", "ville gøre", "gør"]], "ok": [[0]], "why": ["[[(a) gjorde:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "12": {"gap": "Hvis du kørte din bil ud i floden, ___ komme ud?", "full": "Hvis du kørte din bil ud i floden, ville du så kunne komme ud?", "opts": [["ville du så kunne", "vil du så kunne", "kan du så"]], "ok": [[0]], "why": ["[[(a) ville du så kunne:]] Question: ville comes before the subject: ville du så besøge mig?"]}, "13": {"gap": "Hvis du ikke ___ medlem af en fagforening, kunne du ikke få et job.", "full": "Hvis du ikke var medlem af en fagforening, kunne du ikke få et job.", "opts": [["var", "ville være", "er"]], "ok": [[0]], "why": ["[[(a) var:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "14": {"gap": "Hvis jeg ___ en stor præmie i lotteriet, ville jeg sige mit job op.", "full": "Hvis jeg vandt en stor præmie i lotteriet, ville jeg sige mit job op.", "opts": [["vandt", "ville vinde", "vinder"]], "ok": [[0]], "why": ["[[(a) vandt:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "15": {"gap": "Hvad ___, hvis du fandt en indbrudstyv i dit hus?", "full": "Hvad ville du gøre, hvis du fandt en indbrudstyv i dit hus?", "opts": [["ville du gøre", "vil du gøre", "gør du"]], "ok": [[0]], "why": ["[[(a) ville du gøre:]] Question: ville comes before the subject: ville du så besøge mig?"]}, "16": {"gap": "Jeg kunne fortælle dig, hvad det betyder, hvis jeg ___ græsk.", "full": "Jeg kunne fortælle dig, hvad det betyder, hvis jeg kunne græsk.", "opts": [["kunne", "ville kunne", "kan"]], "ok": [[0]], "why": ["[[(a) kunne:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "17": {"gap": "Hvis alle ___ 1 pund, ville vi have nok.", "full": "Hvis alle gav 1 pund, ville vi have nok.", "opts": [["gav", "ville give", "giver"]], "ok": [[0]], "why": ["[[(a) gav:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "18": {"gap": "Han ville måske blive tyk, hvis han ___ med at ryge.", "full": "Han ville måske blive tyk, hvis han holdt op med at ryge.", "opts": [["holdt op", "ville holde op", "holder op"]], "ok": [[0]], "why": ["[[(a) holdt op:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "19": {"gap": "Hvis han vidste, at det var farligt, ___.", "full": "Hvis han vidste, at det var farligt, ville han ikke komme.", "opts": [["ville han ikke komme", "vil han ikke komme", "kommer han ikke"]], "ok": [[0]], "why": ["[[(a) ville han ikke komme:]] Inversion after the hvis-clause, and ikke after the subject: ville han ikke lave."]}, "20": {"gap": "Hvis du ___ nogen drukne, hvad ville du så gøre?", "full": "Hvis du så nogen drukne, hvad ville du så gøre?", "opts": [["så", "ville se", "ser"]], "ok": [[0]], "why": ["[[(a) så:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "21": {"gap": "Jeg ___ ruineret, hvis jeg købte hende alt, hvad hun bad om.", "full": "Jeg ville blive ruineret, hvis jeg købte hende alt, hvad hun bad om.", "opts": [["ville blive", "vil blive", "bliver"]], "ok": [[0]], "why": ["[[(a) ville blive:]] Apodosis: ville + infinitive (sometimes the simple past): jeg ville købe."]}, "22": {"gap": "Hvis du sov under et myggenet, ___ stukket så tit.", "full": "Hvis du sov under et myggenet, ville du ikke blive stukket så tit.", "opts": [["ville du ikke blive", "vil du ikke blive", "bliver du ikke"]], "ok": [[0]], "why": ["[[(a) ville du ikke blive:]] Inversion after the hvis-clause, and ikke after the subject: ville han ikke lave."]}, "23": {"gap": "Jeg kunne let få et job, hvis jeg ___ en universitetsgrad.", "full": "Jeg kunne let få et job, hvis jeg havde en universitetsgrad.", "opts": [["havde", "ville have", "har"]], "ok": [[0]], "why": ["[[(a) havde:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "24": {"gap": "Hvis hun ___ sit hår anderledes, ville hun måske se ret pæn ud.", "full": "Hvis hun satte sit hår anderledes, ville hun måske se ret pæn ud.", "opts": [["satte", "ville sætte", "sætter"]], "ok": [[0]], "why": ["[[(a) satte:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "25": {"gap": "Hvis vi fik mere regn, ___ hurtigere.", "full": "Hvis vi fik mere regn, ville vores afgrøder vokse hurtigere.", "opts": [["ville vores afgrøder vokse", "vil vores afgrøder vokse", "vokser vores afgrøder"]], "ok": [[0]], "why": ["[[(a) ville vores afgrøder vokse:]] The hvis-clause comes first, so in the apodosis the verb comes before the subject: ville jeg skrive; ville vores afgrøder vokse."]}, "26": {"gap": "Hele maskinen ville falde fra hinanden, hvis du ___ den skrue.", "full": "Hele maskinen ville falde fra hinanden, hvis du fjernede den skrue.", "opts": [["fjernede", "ville fjerne", "fjerner"]], "ok": [[0]], "why": ["[[(a) fjernede:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "27": {"gap": "Jeg ___ hest, hvis jeg havde råd til det.", "full": "Jeg ville holde hest, hvis jeg havde råd til det.", "opts": [["ville holde", "vil holde", "holder"]], "ok": [[0]], "why": ["[[(a) ville holde:]] Apodosis: ville + infinitive (sometimes the simple past): jeg ville købe."]}, "28": {"gap": "Jeg ville tage hen og besøge ham oftere, hvis han ___ ved en busrute.", "full": "Jeg ville tage hen og besøge ham oftere, hvis han boede ved en busrute.", "opts": [["boede", "ville bo", "bor"]], "ok": [[0]], "why": ["[[(a) boede:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "29": {"gap": "Hvis de ___ salg af alkohol ved fodboldkampe, ville der måske være mindre vold.", "full": "Hvis de forbød salg af alkohol ved fodboldkampe, ville der måske være mindre vold.", "opts": [["forbød", "ville forbyde", "forbyder"]], "ok": [[0]], "why": ["[[(a) forbød:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "30": {"gap": "Jeg ___ at hjælpe, hvis jeg troede, jeg kunne gøre nogen nytte.", "full": "Jeg ville tilbyde at hjælpe, hvis jeg troede, jeg kunne gøre nogen nytte.", "opts": [["ville tilbyde", "vil tilbyde", "tilbyder"]], "ok": [[0]], "why": ["[[(a) ville tilbyde:]] Apodosis: ville + infinitive (sometimes the simple past): jeg ville købe."]}, "31": {"gap": "Hvad ville du gøre, hvis elevatoren ___ mellem to etager?", "full": "Hvad ville du gøre, hvis elevatoren satte sig fast mellem to etager?", "opts": [["satte sig fast", "ville sætte sig fast", "sætter sig fast"]], "ok": [[0]], "why": ["[[(a) satte sig fast:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "32": {"gap": "Hvis du ___ væggene hvide, ville værelset være meget lysere.", "full": "Hvis du malede væggene hvide, ville værelset være meget lysere.", "opts": [["malede", "ville male", "maler"]], "ok": [[0]], "why": ["[[(a) malede:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "33": {"gap": "Hvis du ___ job, ville det så påvirke din pension?", "full": "Hvis du skiftede job, ville det så påvirke din pension?", "opts": [["skiftede", "ville skifte", "skifter"]], "ok": [[0]], "why": ["[[(a) skiftede:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "34": {"gap": "Hvis du vidste, at du kun havde seks uger tilbage at leve i, hvordan ___ de seks uger?", "full": "Hvis du vidste, at du kun havde seks uger tilbage at leve i, hvordan ville du bruge de seks uger?", "opts": [["ville du bruge", "vil du bruge", "bruger du"]], "ok": [[0]], "why": ["[[(a) ville du bruge:]] Question: ville comes before the subject: ville du så besøge mig?"]}, "35": {"gap": "Du ville ikke have så mange problemer med din bil, hvis du ___ den efterset regelmæssigt.", "full": "Du ville ikke have så mange problemer med din bil, hvis du fik den efterset regelmæssigt.", "opts": [["fik", "ville få", "får"]], "ok": [[0]], "why": ["[[(a) fik:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}, "36": {"gap": "Jeg ville klatre over muren, hvis der ikke ___ så meget glasskår oven på den.", "full": "Jeg ville klatre over muren, hvis der ikke var så meget glasskår oven på den.", "opts": [["var", "ville være", "er"]], "ok": [[0]], "why": ["[[(a) var:]] Protasis (hvis ...): the simple past, as in English: hvis jeg kendte; hvis jeg var dig."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdefghijklmnop'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdefghijklmnop'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+</body>
+</html>
