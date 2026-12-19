@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilingual grammar exercises for schools</title>
+<meta name="description" content="Interactive English grammar exercises with Danish, Polish or Greek. Every sentence in both languages, every answer explained.">
+<meta property="og:title" content="Bilingual grammar exercises for schools">
+<meta property="og:description" content="English with Danish, Polish or Greek. Every sentence in both languages, every answer explained.">
+<style>
+  :root { --ink:#1b2a49; --text:#2a2a2a; --muted:#666; --paper:#faf8f3; --card:#fff; --line:#e4dfd3; --red:#a8201a; --violet:#8a2be2; --gold:#c9a227; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--text); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.6; }
+  a { color: var(--ink); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+
+  /* top bar */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(250,248,243,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 12px; }
+  .brand { font-family: Georgia, serif; font-weight: bold; color: var(--ink); font-size: 18px; text-decoration: none; white-space: nowrap; }
+  .langs { display: flex; gap: 6px; }
+  .langs button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 9px; font-size: 14px; cursor: pointer; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+  .langs button.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+  .langs svg { display: block; border-radius: 2px; }
+  @media (max-width: 560px) { .langs .lt { display: none; } }
+
+  /* hero */
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-family: Georgia, serif; color: var(--ink); font-size: clamp(32px, 5vw, 50px); line-height: 1.12; margin: 0 0 18px; max-width: 820px; }
+  .hero p.lead { font-size: clamp(18px, 2.2vw, 21px); color: #444; max-width: 720px; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 16px; }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.ghost { border: 1.5px solid var(--ink); color: var(--ink); background: #fff; }
+  .pairs { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .pair { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 8px; font-size: 15px; }
+
+  /* preview sentence */
+  .demo { margin: 38px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; box-shadow: 0 6px 22px rgba(27,42,73,.06); max-width: 760px; }
+  .demo .row { display: flex; gap: 14px; align-items: flex-start; }
+  .demo .num { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #8a8478; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; margin-top: 4px; }
+  .demo .sen { font-family: Georgia, serif; font-size: 21px; color: #222; }
+  .demo .tr { font-family: Georgia, serif; font-size: 17px; color: #1f5fbf; margin-top: 4px; }
+  .demo .gap { display: inline-block; min-width: 44px; border-bottom: 2px solid var(--red); text-align: center; color: var(--red); font-weight: bold; }
+  .demo .ch { margin: 12px 0 0 38px; display: flex; gap: 8px; }
+  .demo .ch span { border: 1px solid #ccc; border-radius: 7px; padding: 3px 12px; font-size: 15px; background: #fff; }
+  .demo .ch span.ok { background: #e8f5e9; border-color: #2e7d32; color: #1b5e20; font-weight: 600; }
+  .demo .why { margin: 12px 0 0 38px; font-size: 15px; color: #444; background: #f6f3ea; border-radius: 8px; padding: 10px 14px; }
+  .dag { color: var(--violet); font-weight: bold; }
+
+  section { padding: 56px 0; }
+  section.alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-family: Georgia, serif; color: var(--ink); font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 30px; max-width: 720px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .feat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 20px 18px; }
+  section.alt .feat { background: var(--paper); }
+  .feat .ic { font-size: 22px; width: 42px; height: 42px; border-radius: 10px; background: #eef1f7; color: var(--ink); display: flex; align-items: center; justify-content: center; margin-bottom: 10px; font-weight: bold; }
+  .feat h3 { margin: 0 0 6px; font-size: 18px; color: var(--ink); }
+  .feat p { margin: 0; font-size: 15.5px; color: #444; }
+
+  /* samples */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .tabs button { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 16px; font-size: 15.5px; cursor: pointer; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .tabs button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .smp { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; text-decoration: none; color: inherit; transition: transform .12s, box-shadow .12s, border-color .12s; }
+  .smp:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(27,42,73,.10); border-color: #c8c0ad; }
+  .smp .no { font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+  .smp h3 { font-family: Georgia, serif; margin: 4px 0 8px; font-size: 20px; color: var(--ink); }
+  .smp p { margin: 0 0 14px; font-size: 15px; color: #444; flex: 1; }
+  .smp .meta { font-size: 13.5px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  .smp .go { color: var(--red); font-weight: 600; }
+  .smp.inv { border-color: #d9c8f3; background: linear-gradient(180deg, #fbf8ff, #fff); }
+  .smp.inv h3 { color: var(--violet); }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; padding: 0; margin: 0; list-style: none; }
+  .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px 54px; position: relative; font-size: 15.5px; }
+  section.alt .steps li { background: var(--paper); }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 16px; top: 15px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .steps b { color: var(--ink); }
+
+  .contact { background: var(--ink); color: #e9ecf4; border-radius: 16px; padding: 34px 30px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 26px; align-items: center; }
+  .contact h2 { color: #fff; }
+  .contact p { margin: 0 0 8px; }
+  .contact a { color: #fff; }
+  .contact .box { background: rgba(255,255,255,.08); border-radius: 12px; padding: 18px 20px; font-size: 16px; }
+  .contact .box div { margin: 4px 0; }
+  .contact .btn { background: #fff; color: var(--ink); margin-top: 10px; }
+  @media (max-width: 760px) { .contact { grid-template-columns: 1fr; } }
+
+  footer { padding: 30px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" data-t="brand">Grammar exercises for schools</a>
+    <div class="langs" id="langs"></div>
+  </div>
+</div>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <h1 data-t="h1">English grammar exercises, in English and in your students' language</h1>
+    <p class="lead" data-t="lead">Interactive exercises for English with Danish, Polish or Greek. Every sentence is in both languages, and every answer is explained. Students see why an answer is right, not only that it is right.</p>
+    <div class="cta">
+      <a class="btn primary" href="#samples" data-t="cta1">Try the samples</a>
+      <a class="btn ghost" href="#contact" data-t="cta2">Ask about the full set</a>
+    </div>
+    <div class="pairs" id="pairs"></div>
+
+    <div class="demo" aria-hidden="true">
+      <div class="row"><div class="num">1</div>
+        <div>
+          <div class="sen">He has<span class="dag">†</span> <span class="gap">an</span> MBA.</div>
+          <div class="tr" data-t="demoTr">Han har<span class="dag">†</span> en MBA.</div>
+        </div>
+      </div>
+      <div class="ch"><span>a</span><span class="ok">an</span></div>
+      <div class="why" data-t="demoWhy">The next word is "MBA". Its first sound is a vowel: "em". So "an": the sound decides, not the letter.</div>
+    </div>
+  </div>
+</div>
+
+<section class="alt" id="what">
+  <div class="wrap">
+    <h2 data-t="whatH">What each exercise gives your students</h2>
+    <p class="sub" data-t="whatSub">Each file opens in any browser, on a computer, tablet or phone. There is nothing to install and no login.</p>
+    <div class="grid">
+      <div class="feat"><div class="ic">⇄</div><h3 data-t="f1h">Two languages, side by side</h3><p data-t="f1p">Every sentence is in English and in the student's language. Tap a sentence to see it in the other language.</p></div>
+      <div class="feat"><div class="ic">?</div><h3 data-t="f2h">Every answer explained</h3><p data-t="f2p">For every gap there is an explanation of why the answer is right and why the others are wrong, in both languages.</p></div>
+      <div class="feat"><div class="ic">§</div><h3 data-t="f3h">Theory in both languages</h3><p data-t="f3p">Each exercise has its own theory page, first in the student's language and then in English, with a note on where the two languages differ.</p></div>
+      <div class="feat"><div class="ic">◇</div><h3 data-t="f4h">The whole sentence analysed</h3><p data-t="f4p">Mood, diathesis, aspect, parts of speech, clauses and syntax for every sentence, so grammar is seen as one system, not as separate rules.</p></div>
+      <div class="feat"><div class="ic">Aa</div><h3 data-t="f5h">Vocabulary for every sentence</h3><p data-t="f5p">The words of each sentence, with their translation, one tap away.</p></div>
+      <div class="feat"><div class="ic" style="color:#8a2be2">†</div><h3 data-t="f6h">Voluntary and involuntary meanings</h3><p data-t="f6p">A dagger marks every verb with an involuntary meaning (a state, not an action). Students learn why "I know" is never "I am knowing". The notion is the same in every language.</p></div>
+      <div class="feat"><div class="ic">🔊</div><h3 data-t="f7h">Listen</h3><p data-t="f7p">Every sentence can be heard, in English and in the other language.</p></div>
+      <div class="feat"><div class="ic">✓</div><h3 data-t="f8h">Practice that keeps score</h3><p data-t="f8p">The score, find a word, go to a sentence, a bookmark and a new order of sentences on every visit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="samples">
+  <div class="wrap">
+    <h2 data-t="smpH">Samples</h2>
+    <p class="sub" data-t="smpSub">A few sentences from each of four exercises, with every feature working. Choose the language pair.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="samples" id="smpGrid"></div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <h2 data-t="howH">How to try a sample</h2>
+    <p class="sub" data-t="howSub">The panel on the right holds all the controls.</p>
+    <ol class="steps">
+      <li data-t="s1"><b>Choose</b> the answer under each sentence.</li>
+      <li data-t="s2"><b>Tap a sentence</b> to select it, and tap again to see it in the other language.</li>
+      <li data-t="s3"><b>Tap the flag</b> to see the explanations and the theory in the other language.</li>
+      <li data-t="s4"><b>Tap the panels</b>: the first one explains the answer; Mood, Diathesis, Aspect, Parts of speech, Clauses, Syntax and Voc analyse the sentence.</li>
+      <li data-t="s5"><b>Tap Invol</b> to show the daggers † on involuntary meanings.</li>
+      <li data-t="s6"><b>Tap Theory</b> to read the theory of the exercise in both languages.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2 data-t="cH">The full set for your school</h2>
+        <p data-t="cP1">The samples show a few sentences of each exercise. The full exercises, and the rest of the set, are available to schools.</p>
+        <p data-t="cP2">Write to ask about the exercises, the language pairs and the terms for your school.</p>
+      </div>
+      <div class="box">
+        <div><b>Isidoros Parlamas</b></div>
+        <div data-t="cAuthor">Author of "The Universal Fundamentals of Grammar"</div>
+        <div><a href="mailto:mind@horistics.com">mind@horistics.com</a></div>
+        <div><a href="tel:+4527134483">+45 27 13 44 83</a></div>
+        <a class="btn" href="mailto:mind@horistics.com?subject=Grammar%20exercises%20for%20schools" data-t="cBtn">Write an email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© Isidoros Parlamas · Horistics · <a href="mailto:mind@horistics.com">mind@horistics.com</a></div>
+</footer>
+
+<script>
+var FLAG = {
+  en: '<svg width="22" height="15" viewBox="0 0 60 30"><clipPath id="c1"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#c1)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>',
+  da: '<svg width="22" height="15" viewBox="0 0 37 28"><rect width="37" height="28" fill="#c8102e"/><rect x="12" width="4" height="28" fill="#fff"/><rect y="12" width="37" height="4" fill="#fff"/></svg>',
+  pl: '<svg width="22" height="15" viewBox="0 0 16 10"><rect width="16" height="5" fill="#fff"/><rect y="5" width="16" height="5" fill="#dc143c"/><rect width="16" height="10" fill="none" stroke="#ccc" stroke-width="0.4"/></svg>',
+  el: '<svg width="22" height="15" viewBox="0 0 27 18"><rect width="27" height="18" fill="#0d5eaf"/><g fill="#fff"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#0d5eaf"/><rect x="4" width="2" height="10" fill="#fff"/><rect y="4" width="10" height="2" fill="#fff"/></svg>'
+};
+var LNAME = { en: 'English', da: 'Dansk', pl: 'Polski', el: 'Ελληνικά' };
+
+var T = {
+ en: {
+  brand: 'Grammar exercises for schools',
+  h1: "English grammar exercises, in English and in your students' language",
+  lead: 'Interactive exercises for English with Danish, Polish or Greek. Every sentence is in both languages, and every answer is explained. Students see why an answer is right, not only that it is right.',
+  cta1: 'Try the samples', cta2: 'Ask about the full set',
+  pair: { da: 'English and Danish', pl: 'English and Polish', el: 'English and Greek' },
+  demoTr: 'Han har<span class="dag">†</span> en MBA.',
+  demoWhy: 'The next word is "MBA". Its first sound is a vowel: "em". So "an": the sound decides, not the letter.',
+  whatH: 'What each exercise gives your students',
+  whatSub: 'Each file opens in any browser, on a computer, tablet or phone. There is nothing to install and no login.',
+  f1h: 'Two languages, side by side', f1p: "Every sentence is in English and in the student's language. Tap a sentence to see it in the other language.",
+  f2h: 'Every answer explained', f2p: 'For every gap there is an explanation of why the answer is right and why the others are wrong, in both languages.',
+  f3h: 'Theory in both languages', f3p: "Each exercise has its own theory page, first in the student's language and then in English, with a note on where the two languages differ.",
+  f4h: 'The whole sentence analysed', f4p: 'Mood, diathesis, aspect, parts of speech, clauses and syntax for every sentence, so grammar is seen as one system, not as separate rules.',
+  f5h: 'Vocabulary for every sentence', f5p: 'The words of each sentence, with their translation, one tap away.',
+  f6h: 'Voluntary and involuntary meanings', f6p: 'A dagger marks every verb with an involuntary meaning (a state, not an action). Students learn why "I know" is never "I am knowing". The notion is the same in every language.',
+  f7h: 'Listen', f7p: 'Every sentence can be heard, in English and in the other language.',
+  f8h: 'Practice that keeps score', f8p: 'The score, find a word, go to a sentence, a bookmark and a new order of sentences on every visit.',
+  smpH: 'Samples', smpSub: 'A few sentences from each of four exercises, with every feature working. Choose the language pair.',
+  open: 'Open', sentences: 'sentences', of: 'of',
+  ex: {
+   '001': ['A or an?', 'The sound of the next word decides: a teacher, an hour, a university, an MBA.'],
+   '002': ['The or no article?', 'Does the listener know which one? Cats in general, or the cats next door.'],
+   '003': ['A, an, the or no article?', 'First mention "a", then "the"; jobs; "by the pound" and "a pound".'],
+   '004': ['Articles, possessives and "one"', 'He took off his coat; she pulled him by the sleeve; one plate, a dozen.']
+  },
+  invH: 'Voluntary or involuntary?', invP: 'The same verb as an action, as a state and as a habit: we are having dinner, I have two brothers, we have dinner at six. In English, Danish, Polish and Greek at once.', inv4: 'All four languages',
+  howH: 'How to try a sample', howSub: 'The panel on the right holds all the controls.',
+  s1: '<b>Choose</b> the answer under each sentence.',
+  s2: '<b>Tap a sentence</b> to select it, and tap again to see it in the other language.',
+  s3: '<b>Tap the flag</b> to see the explanations and the theory in the other language.',
+  s4: '<b>Tap the panels</b>: the first one explains the answer; Mood, Diathesis, Aspect, Parts of speech, Clauses, Syntax and Voc analyse the sentence.',
+  s5: '<b>Tap Invol</b> to show the daggers † on involuntary meanings.',
+  s6: '<b>Tap Theory</b> to read the theory of the exercise in both languages.',
+  cH: 'The full set for your school',
+  cP1: 'The samples show a few sentences of each exercise. The full exercises, and the rest of the set, are available to schools.',
+  cP2: 'Write to ask about the exercises, the language pairs and the terms for your school.',
+  cAuthor: 'Author of "The Universal Fundamentals of Grammar"', cBtn: 'Write an email'
+ },
+ da: {
+  brand: 'Grammatikøvelser til skoler',
+  h1: 'Engelske grammatikøvelser, på engelsk og på elevernes eget sprog',
+  lead: 'Interaktive øvelser i engelsk med dansk, polsk eller græsk. Hver sætning står på begge sprog, og hvert svar er forklaret. Eleverne ser, hvorfor et svar er rigtigt, ikke kun at det er rigtigt.',
+  cta1: 'Prøv eksemplerne', cta2: 'Spørg om hele sættet',
+  pair: { da: 'Engelsk og dansk', pl: 'Engelsk og polsk', el: 'Engelsk og græsk' },
+  demoTr: 'Han har<span class="dag">†</span> en MBA.',
+  demoWhy: 'Det næste ord er "MBA". Dets første lyd er en vokal: "em". Altså "an": det er lyden, der bestemmer, ikke bogstavet.',
+  whatH: 'Hvad hver øvelse giver dine elever',
+  whatSub: 'Hver fil åbner i enhver browser, på computer, tablet eller telefon. Der skal intet installeres, og der er intet login.',
+  f1h: 'To sprog side om side', f1p: 'Hver sætning står på engelsk og på elevens sprog. Tryk på en sætning for at se den på det andet sprog.',
+  f2h: 'Hvert svar forklaret', f2p: 'Til hvert hul er der en forklaring på, hvorfor svaret er rigtigt, og hvorfor de andre er forkerte, på begge sprog.',
+  f3h: 'Teori på begge sprog', f3p: 'Hver øvelse har sin egen teoriside, først på elevens sprog og så på engelsk, med en note om, hvor de to sprog er forskellige.',
+  f4h: 'Hele sætningen analyseret', f4p: 'Modus, diatese, aspekt, ordklasser, sætninger og syntaks for hver sætning, så grammatikken ses som ét system, ikke som spredte regler.',
+  f5h: 'Ordforråd til hver sætning', f5p: 'Ordene i hver sætning, med oversættelse, et tryk væk.',
+  f6h: 'Viljebestemte og ufrivillige betydninger', f6p: 'En dolk markerer hvert udsagnsord med en ufrivillig betydning (en tilstand, ikke en handling). Eleverne lærer, hvorfor "I know" aldrig er "I am knowing". Begrebet er det samme på alle sprog.',
+  f7h: 'Lyt', f7p: 'Hver sætning kan høres, på engelsk og på det andet sprog.',
+  f8h: 'Øvelse med point', f8p: 'Point, find et ord, gå til en sætning, et bogmærke og en ny rækkefølge af sætningerne ved hvert besøg.',
+  smpH: 'Eksempler', smpSub: 'Nogle få sætninger fra hver af fire øvelser, hvor alle funktioner virker. Vælg sprogparret.',
+  open: 'Åbn', sentences: 'sætninger', of: 'af',
+  ex: {
+   '001': ['A eller an?', 'Lyden i det næste ord bestemmer: a teacher, an hour, a university, an MBA.'],
+   '002': ['The eller ingen artikel?', 'Ved lytteren, hvilken der menes? Katte i almindelighed eller kattene ved siden af.'],
+   '003': ['A, an, the eller ingen artikel?', 'Første gang "a", derefter "the"; erhverv; "by the pound" og "a pound".'],
+   '004': ['Kendeord, ejestedord og "one"', 'He took off his coat; she pulled him by the sleeve; one plate, a dozen.']
+  },
+  invH: 'Viljebestemt eller ufrivillig?', invP: 'Det samme udsagnsord som handling, som tilstand og som vane: we are having dinner, I have two brothers, we have dinner at six. På engelsk, dansk, polsk og græsk på én gang.', inv4: 'Alle fire sprog',
+  howH: 'Sådan prøver du et eksempel', howSub: 'Panelet til højre har alle knapperne.',
+  s1: '<b>Vælg</b> svaret under hver sætning.',
+  s2: '<b>Tryk på en sætning</b> for at vælge den, og tryk igen for at se den på det andet sprog.',
+  s3: '<b>Tryk på flaget</b> for at se forklaringerne og teorien på det andet sprog.',
+  s4: '<b>Tryk på panelerne</b>: det første forklarer svaret; Mood, Diathesis, Aspect, Parts of speech, Clauses, Syntax og Voc analyserer sætningen.',
+  s5: '<b>Tryk på Invol</b> for at vise dolkene † ved ufrivillige betydninger.',
+  s6: '<b>Tryk på Theory</b> for at læse øvelsens teori på begge sprog.',
+  cH: 'Hele sættet til din skole',
+  cP1: 'Eksemplerne viser nogle få sætninger fra hver øvelse. De fulde øvelser og resten af sættet kan fås af skoler.',
+  cP2: 'Skriv og spørg om øvelserne, sprogparrene og vilkårene for din skole.',
+  cAuthor: 'Forfatter til "The Universal Fundamentals of Grammar"', cBtn: 'Skriv en e-mail'
+ },
+ pl: {
+  brand: 'Ćwiczenia gramatyczne dla szkół',
+  h1: 'Ćwiczenia z gramatyki angielskiej, po angielsku i w języku uczniów',
+  lead: 'Interaktywne ćwiczenia z angielskiego z duńskim, polskim lub greckim. Każde zdanie jest w obu językach, a każda odpowiedź jest wyjaśniona. Uczniowie widzą, dlaczego odpowiedź jest poprawna, a nie tylko, że jest poprawna.',
+  cta1: 'Wypróbuj przykłady', cta2: 'Zapytaj o cały zestaw',
+  pair: { da: 'Angielski i duński', pl: 'Angielski i polski', el: 'Angielski i grecki' },
+  demoTr: 'On ma<span class="dag">†</span> dyplom MBA.',
+  demoWhy: 'Następne słowo to "MBA". Jego pierwszy dźwięk to samogłoska: "em". Więc "an": decyduje dźwięk, nie litera.',
+  whatH: 'Co każde ćwiczenie daje uczniom',
+  whatSub: 'Każdy plik otwiera się w dowolnej przeglądarce, na komputerze, tablecie lub telefonie. Nic nie trzeba instalować i nie ma logowania.',
+  f1h: 'Dwa języki obok siebie', f1p: 'Każde zdanie jest po angielsku i w języku ucznia. Dotknij zdania, aby zobaczyć je w drugim języku.',
+  f2h: 'Każda odpowiedź wyjaśniona', f2p: 'Do każdej luki jest wyjaśnienie, dlaczego odpowiedź jest poprawna, a pozostałe nie, w obu językach.',
+  f3h: 'Teoria w obu językach', f3p: 'Każde ćwiczenie ma własną stronę teorii, najpierw w języku ucznia, potem po angielsku, z uwagą o tym, czym oba języki się różnią.',
+  f4h: 'Analiza całego zdania', f4p: 'Tryb, diateza, aspekt, części mowy, zdania składowe i składnia dla każdego zdania, aby gramatyka była jednym systemem, a nie zbiorem osobnych reguł.',
+  f5h: 'Słownictwo do każdego zdania', f5p: 'Słowa każdego zdania z tłumaczeniem, jedno dotknięcie dalej.',
+  f6h: 'Znaczenia zamierzone i niezamierzone', f6p: 'Sztylet oznacza każdy czasownik o znaczeniu niezamierzonym (stan, nie czynność). Uczniowie uczą się, dlaczego "I know" nigdy nie jest "I am knowing". To pojęcie jest takie samo w każdym języku.',
+  f7h: 'Słuchaj', f7p: 'Każde zdanie można odsłuchać, po angielsku i w drugim języku.',
+  f8h: 'Ćwiczenie z punktacją', f8p: 'Punkty, wyszukiwanie słowa, przejście do zdania, zakładka i nowa kolejność zdań przy każdej wizycie.',
+  smpH: 'Przykłady', smpSub: 'Kilka zdań z każdego z czterech ćwiczeń, ze wszystkimi funkcjami. Wybierz parę językową.',
+  open: 'Otwórz', sentences: 'zdań', of: 'z',
+  ex: {
+   '001': ['A czy an?', 'Decyduje dźwięk następnego słowa: a teacher, an hour, a university, an MBA.'],
+   '002': ['The czy bez przedimka?', 'Czy słuchacz wie, o który chodzi? Koty w ogóle czy koty sąsiadów.'],
+   '003': ['A, an, the czy brak przedimka?', 'Pierwsza wzmianka "a", potem "the"; zawody; "by the pound" i "a pound".'],
+   '004': ['Przedimki, zaimki dzierżawcze i "one"', 'He took off his coat; she pulled him by the sleeve; one plate, a dozen.']
+  },
+  invH: 'Zamierzone czy niezamierzone?', invP: 'Ten sam czasownik jako czynność, jako stan i jako nawyk: we are having dinner, I have two brothers, we have dinner at six. Po angielsku, duńsku, polsku i grecku naraz.', inv4: 'Wszystkie cztery języki',
+  howH: 'Jak wypróbować przykład', howSub: 'Panel po prawej ma wszystkie przyciski.',
+  s1: '<b>Wybierz</b> odpowiedź pod każdym zdaniem.',
+  s2: '<b>Dotknij zdania</b>, aby je zaznaczyć, i jeszcze raz, aby zobaczyć je w drugim języku.',
+  s3: '<b>Dotknij flagi</b>, aby zobaczyć wyjaśnienia i teorię w drugim języku.',
+  s4: '<b>Dotknij paneli</b>: pierwszy wyjaśnia odpowiedź; Mood, Diathesis, Aspect, Parts of speech, Clauses, Syntax i Voc analizują zdanie.',
+  s5: '<b>Dotknij Invol</b>, aby pokazać sztylety † przy znaczeniach niezamierzonych.',
+  s6: '<b>Dotknij Theory</b>, aby przeczytać teorię ćwiczenia w obu językach.',
+  cH: 'Cały zestaw dla twojej szkoły',
+  cP1: 'Przykłady pokazują kilka zdań z każdego ćwiczenia. Pełne ćwiczenia i reszta zestawu są dostępne dla szkół.',
+  cP2: 'Napisz, aby zapytać o ćwiczenia, pary językowe i warunki dla twojej szkoły.',
+  cAuthor: 'Autor "The Universal Fundamentals of Grammar"', cBtn: 'Napisz e-mail'
+ },
+ el: {
+  brand: 'Ασκήσεις γραμματικής για σχολεία',
+  h1: 'Ασκήσεις αγγλικής γραμματικής, στα αγγλικά και στη γλώσσα των μαθητών σας',
+  lead: 'Διαδραστικές ασκήσεις αγγλικών με δανικά, πολωνικά ή ελληνικά. Κάθε πρόταση είναι και στις δύο γλώσσες, και κάθε απάντηση εξηγείται. Οι μαθητές βλέπουν γιατί μια απάντηση είναι σωστή, όχι μόνο ότι είναι σωστή.',
+  cta1: 'Δοκιμάστε τα δείγματα', cta2: 'Ρωτήστε για όλη τη σειρά',
+  pair: { da: 'Αγγλικά και δανικά', pl: 'Αγγλικά και πολωνικά', el: 'Αγγλικά και ελληνικά' },
+  demoTr: 'Έχει<span class="dag">†</span> MBA.',
+  demoWhy: 'Η επόμενη λέξη είναι το "MBA". Ο πρώτος της ήχος είναι φωνήεν: "εμ". Άρα "an": αποφασίζει ο ήχος, όχι το γράμμα.',
+  whatH: 'Τι δίνει κάθε άσκηση στους μαθητές σας',
+  whatSub: 'Κάθε αρχείο ανοίγει σε οποιονδήποτε φυλλομετρητή, σε υπολογιστή, τάμπλετ ή κινητό. Δεν χρειάζεται εγκατάσταση ούτε σύνδεση.',
+  f1h: 'Δύο γλώσσες δίπλα δίπλα', f1p: 'Κάθε πρόταση είναι στα αγγλικά και στη γλώσσα του μαθητή. Πατήστε μια πρόταση για να τη δείτε στην άλλη γλώσσα.',
+  f2h: 'Κάθε απάντηση εξηγείται', f2p: 'Για κάθε κενό υπάρχει εξήγηση γιατί η απάντηση είναι σωστή και γιατί οι άλλες είναι λάθος, και στις δύο γλώσσες.',
+  f3h: 'Θεωρία και στις δύο γλώσσες', f3p: 'Κάθε άσκηση έχει τη δική της σελίδα θεωρίας, πρώτα στη γλώσσα του μαθητή και μετά στα αγγλικά, με μια σημείωση για το πού διαφέρουν οι δύο γλώσσες.',
+  f4h: 'Ανάλυση όλης της πρότασης', f4p: 'Έγκλιση, διάθεση, όψη, μέρη του λόγου, προτάσεις και σύνταξη για κάθε πρόταση, ώστε η γραμματική να φαίνεται ως ένα σύστημα και όχι ως σκόρπιοι κανόνες.',
+  f5h: 'Λεξιλόγιο για κάθε πρόταση', f5p: 'Οι λέξεις κάθε πρότασης, με τη μετάφρασή τους, ένα πάτημα μακριά.',
+  f6h: 'Εκούσιες και ακούσιες σημασίες', f6p: 'Ένας οβελός σημειώνει κάθε ρήμα με ακούσια σημασία (κατάσταση, όχι πράξη). Οι μαθητές μαθαίνουν γιατί το "I know" δεν γίνεται ποτέ "I am knowing". Η έννοια είναι η ίδια σε κάθε γλώσσα.',
+  f7h: 'Ακρόαση', f7p: 'Κάθε πρόταση ακούγεται, στα αγγλικά και στην άλλη γλώσσα.',
+  f8h: 'Εξάσκηση με βαθμολογία', f8p: 'Βαθμολογία, αναζήτηση λέξης, μετάβαση σε πρόταση, σελιδοδείκτης και νέα σειρά προτάσεων σε κάθε επίσκεψη.',
+  smpH: 'Δείγματα', smpSub: 'Λίγες προτάσεις από καθεμιά από τέσσερις ασκήσεις, με όλες τις λειτουργίες. Διαλέξτε το ζεύγος γλωσσών.',
+  open: 'Άνοιγμα', sentences: 'προτάσεις', of: 'από',
+  ex: {
+   '001': ['A ή an;', 'Αποφασίζει ο ήχος της επόμενης λέξης: a teacher, an hour, a university, an MBA.'],
+   '002': ['The ή χωρίς άρθρο;', 'Ξέρει ο ακροατής ποιο εννοούμε; Οι γάτες γενικά ή οι γάτες του διπλανού σπιτιού.'],
+   '003': ['A, an, the ή κανένα άρθρο;', 'Πρώτη αναφορά "a", μετά "the"· επαγγέλματα· "by the pound" και "a pound".'],
+   '004': ['Άρθρα, κτητικά και "one"', 'He took off his coat; she pulled him by the sleeve; one plate, a dozen.']
+  },
+  invH: 'Εκούσιο ή ακούσιο;', invP: 'Το ίδιο ρήμα ως πράξη, ως κατάσταση και ως συνήθεια: we are having dinner, I have two brothers, we have dinner at six. Στα αγγλικά, δανικά, πολωνικά και ελληνικά μαζί.', inv4: 'Και οι τέσσερις γλώσσες',
+  howH: 'Πώς δοκιμάζετε ένα δείγμα', howSub: 'Το πλαίσιο στα δεξιά έχει όλα τα κουμπιά.',
+  s1: '<b>Διαλέξτε</b> την απάντηση κάτω από κάθε πρόταση.',
+  s2: '<b>Πατήστε μια πρόταση</b> για να την επιλέξετε, και ξανά για να τη δείτε στην άλλη γλώσσα.',
+  s3: '<b>Πατήστε τη σημαία</b> για να δείτε τις εξηγήσεις και τη θεωρία στην άλλη γλώσσα.',
+  s4: '<b>Πατήστε τα πλαίσια</b>: το πρώτο εξηγεί την απάντηση· τα Mood, Diathesis, Aspect, Parts of speech, Clauses, Syntax και Voc αναλύουν την πρόταση.',
+  s5: '<b>Πατήστε Invol</b> για να εμφανιστούν οι οβελοί † στις ακούσιες σημασίες.',
+  s6: '<b>Πατήστε Theory</b> για να διαβάσετε τη θεωρία της άσκησης και στις δύο γλώσσες.',
+  cH: 'Όλη η σειρά για το σχολείο σας',
+  cP1: 'Τα δείγματα δείχνουν λίγες προτάσεις από κάθε άσκηση. Οι πλήρεις ασκήσεις και η υπόλοιπη σειρά διατίθενται σε σχολεία.',
+  cP2: 'Γράψτε για να ρωτήσετε για τις ασκήσεις, τα ζεύγη γλωσσών και τους όρους για το σχολείο σας.',
+  cAuthor: 'Συγγραφέας του "The Universal Fundamentals of Grammar"', cBtn: 'Στείλτε email'
+ }
+};
+
+var SAMPLES = {
+  '001': { file: '001-a-or-an', n: 8, total: 50 },
+  '002': { file: '002-the-or-no-article', n: 6, total: 36 },
+  '003': { file: '003-a-an-the', n: 6, total: 36 },
+  '004': { file: '004-articles-possessives-one', n: 8, total: 60 }
+};
+
+var lang = 'en', pair = 'da';
+
+function render() {
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.brand;
+  document.querySelectorAll('[data-t]').forEach(function (el) {
+    var v = t[el.dataset.t];
+    if (v != null) el.innerHTML = v;
+  });
+  document.getElementById('langs').innerHTML = ['en', 'da', 'pl', 'el'].map(function (l) {
+    return '<button class="' + (l === lang ? 'on' : '') + '" onclick="setLang(\'' + l + '\')" aria-label="' + LNAME[l] + '">' + FLAG[l] + '<span class="lt">' + LNAME[l] + '</span></button>';
+  }).join('');
+  document.getElementById('pairs').innerHTML = ['da', 'pl', 'el'].map(function (p) {
+    return '<span class="pair">' + FLAG.en + FLAG[p] + t.pair[p] + '</span>';
+  }).join('');
+  document.getElementById('tabs').innerHTML = ['da', 'pl', 'el'].map(function (p) {
+    return '<button class="' + (p === pair ? 'on' : '') + '" onclick="setPair(\'' + p + '\')">' + FLAG.en + FLAG[p] + t.pair[p] + '</button>';
+  }).join('');
+  var h = Object.keys(SAMPLES).map(function (k) {
+    var s = SAMPLES[k], e = t.ex[k];
+    return '<a class="smp" href="/for-schools/samples/' + s.file + '-' + pair + '-sample.html" target="_blank" rel="noopener">' +
+      '<span class="no">' + k + '</span><h3>' + e[0] + '</h3><p>' + e[1] + '</p>' +
+      '<span class="meta"><span>' + s.n + ' ' + t.of + ' ' + s.total + ' ' + t.sentences + '</span><span class="go">' + t.open + ' →</span></span></a>';
+  }).join('');
+  h += '<a class="smp inv" href="/for-schools/samples/invol-sample.html" target="_blank" rel="noopener">' +
+    '<span class="no">invol</span><h3>' + t.invH + ' <span class="dag">†</span></h3><p>' + t.invP + '</p>' +
+    '<span class="meta"><span>' + t.inv4 + ' · 20 ' + t.of + ' 144 ' + t.sentences + '</span><span class="go">' + t.open + ' →</span></span></a>';
+  document.getElementById('smpGrid').innerHTML = h;
+}
+function setLang(l) {
+  lang = l;
+  if (l !== 'en') pair = l;
+  try { localStorage.setItem('fsLang', l); } catch (e) {}
+  render();
+}
+function setPair(p) { pair = p; render(); }
+
+(function () {
+  var q = (location.search.match(/[?&]lang=(en|da|pl|el)/) || [])[1], saved = null;
+  try { saved = localStorage.getItem('fsLang'); } catch (e) {}
+  var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  lang = q || saved || (T[nav] ? nav : 'en');
+  if (lang !== 'en') pair = lang;
+  render();
+})();
+</script>
+</body>
+</html>

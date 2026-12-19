@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Involuntary meanings of verbs. Sample</title>
+<style>
+  :root { --fs: 19px; --ink: #1b2a49; --blue: #1f5fbf; --red: #b3261e; --green: #1e7d3a; --bg: #f6f4ef; --card: #fff; --line: #e2ddd2; --vol: #1e7d3a; --inv: #8a2be2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: var(--bg); font-size: var(--fs); }
+  header { position: sticky; top: 0; z-index: 20; background: #fffdf8; border-bottom: 2px solid var(--ink); padding: 10px 16px 8px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  h1.title { font-size: 1.25em; margin: 0 12px 0 0; }
+  .flags button { border: 2px solid transparent; background: none; padding: 2px; border-radius: 6px; cursor: pointer; line-height: 0; }
+  .flags button.on { border-color: var(--ink); }
+  .flags svg { width: 34px; height: 23px; border-radius: 3px; box-shadow: 0 0 0 1px #0002; }
+  .ctl button, .ctl select { font: 14px system-ui, sans-serif; padding: 6px 10px; border: 1px solid #b9b2a3; background: #fff; border-radius: 8px; cursor: pointer; color: var(--ink); }
+  .ctl button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .ctl button:hover { border-color: var(--ink); }
+  .tabs button { font-weight: 600; }
+  .stats { font: 14px system-ui, sans-serif; margin-top: 6px; gap: 14px; }
+  .bar { flex: 1; min-width: 120px; height: 10px; background: #e7e2d7; border-radius: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #2e8b57, #4caf50); transition: width .3s; }
+  .streak { font-weight: 700; color: #c26d00; }
+  .hint { font: 14px system-ui, sans-serif; color: #555; margin-top: 6px; }
+  main { max-width: 900px; margin: 0 auto; padding: 18px 16px 80px 56px; }
+  .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 12px; margin: 0 0 14px; transition: box-shadow .2s, border-color .2s; }
+  .card.cur { border-color: var(--ink); box-shadow: 0 0 0 3px #1b2a4922; }
+  .card.ok { background: #f1faf3; border-color: #9fd3ad; }
+  .card.bad { background: #fdf1f0; border-color: #eab0ab; }
+  .num { position: absolute; left: -42px; top: 14px; width: 32px; height: 32px; border-radius: 50%; background: #8c8577; color: #fff; font: 700 13px system-ui, sans-serif; display: flex; align-items: center; justify-content: center; }
+  .card.ok .num { background: var(--green); } .card.bad .num { background: var(--red); }
+  .sent { font-size: 1.15em; line-height: 1.5; cursor: pointer; }
+  .vb { font-weight: 700; color: var(--blue); border-bottom: 2px solid var(--blue); }
+  .dag { color: var(--inv); font-weight: 700; }
+  .gap { display: inline-block; min-width: 90px; border-bottom: 2px dashed #8c8577; text-align: center; color: #8c8577; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .btns button { font: 600 15px system-ui, sans-serif; padding: 8px 16px; border-radius: 22px; border: 2px solid #c9c2b4; background: #fff; cursor: pointer; color: var(--ink); }
+  .btns button:hover:not(:disabled) { border-color: var(--ink); transform: translateY(-1px); }
+  .btns button.right { background: var(--green); border-color: var(--green); color: #fff; }
+  .btns button.wrong { background: var(--red); border-color: var(--red); color: #fff; text-decoration: line-through; }
+  .btns button:disabled { cursor: default; }
+  .btns .bi { color: var(--inv); }
+  .fb { font: 15px system-ui, sans-serif; margin-top: 8px; display: none; }
+  .fb.show { display: block; }
+  .fb b { color: var(--ink); }
+  .tr { display: none; margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; font-size: .92em; }
+  .tr.show { display: block; }
+  .tr p { margin: 3px 0; cursor: pointer; }
+  .tr .lg { display: inline-block; width: 30px; font: 700 12px system-ui, sans-serif; color: #8c8577; }
+  .done { display: none; text-align: center; background: #fff8e1; border: 2px solid #f0c75e; border-radius: 12px; padding: 18px; margin-top: 20px; font-size: 1.1em; }
+  .done.show { display: block; }
+  #toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(80px); background: var(--ink); color: #fff; font: 600 16px system-ui, sans-serif; padding: 10px 20px; border-radius: 24px; transition: transform .3s; z-index: 50; }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+  #fx { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+  #theoryBox { position: fixed; inset: 0; background: rgba(20,25,40,.55); display: none; z-index: 60; }
+  #theoryBox.open { display: block; }
+  #theoryBox .in { position: absolute; inset: 24px; max-width: 920px; margin: 0 auto; background: #fff; border-radius: 12px; overflow: auto; padding: 24px 32px 40px; }
+  #theoryBox .x { position: sticky; top: 0; float: right; font: 600 15px system-ui, sans-serif; padding: 6px 14px; border-radius: 8px; border: 1px solid #b9b2a3; background: #fff; cursor: pointer; }
+  .th h1 { font-size: 1.5em; } .th h2 { font-size: 1.15em; margin-top: 1.4em; border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+  .th .ex { color: var(--blue); }
+  .th table { border-collapse: collapse; margin: 8px 0; width: 100%; }
+  .th td, .th th { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+  .th th { background: #f3efe6; }
+  .th .note { background: #eef4fd; border-left: 4px solid var(--blue); padding: 10px 14px; margin: 14px 0; }
+  .th hr { margin: 48px 0 8px; border: 0; border-top: 2px solid var(--ink); }
+  @media print {
+    header, #toast, #fx, .btns, .done { display: none !important; }
+    main { padding-left: 50px; }
+    .card { break-inside: avoid; }
+    .tr { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div style="max-width:760px;margin:14px auto 0;padding:12px 16px;border:1px solid #c9a227;border-radius:10px;background:#fffdf5;font-family:-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.5">
+  <p style="margin:0 0 8px"><b>Sample.</b> This is a sample of 20 sentences from a 144-sentence exercise. The full set is available to schools.</p>
+  <p style="margin:0"><a href="/for-schools" style="display:inline-block;margin-right:8px;padding:5px 12px;border:1px solid #a11;border-radius:6px;color:#a11;text-decoration:none;font-weight:600">The exercises for schools</a><a href="mailto:mind@horistics.com" style="display:inline-block;padding:5px 12px;border:1px solid #a11;border-radius:6px;color:#a11;text-decoration:none;font-weight:600">mind@horistics.com</a></p>
+</div>
+<header>
+  <div class="row">
+    <h1 class="title" id="ttl">Voluntary or involuntary?</h1>
+    <span class="flags" id="flags"></span>
+    <span class="ctl tabs"><button id="mMean" class="on"></button><button id="mForm"></button></span>
+    <span class="ctl"><button id="bTheory"></button></span>
+  </div>
+  <div class="row ctl" style="margin-top:6px">
+    <select id="verb"></select>
+    <button id="bOrder"></button>
+    <button id="bTr"></button>
+    <button id="bNext"></button>
+    <button id="bShow"></button>
+    <button id="bReset"></button>
+    <button id="bVoice">🔊</button>
+    <button id="bMinus">A−</button><button id="bPlus">A+</button>
+    <button id="bPrint"></button>
+  </div>
+  <div class="row stats">
+    <span id="score"></span><span class="bar"><i id="barI"></i></span><span class="streak" id="streak"></span>
+  </div>
+  <div class="hint" id="hint"></div>
+</header>
+<main>
+  <div id="list"></div>
+  <div class="done" id="done"></div>
+</main>
+<div id="toast"></div>
+<canvas id="fx"></canvas>
+<div id="theoryBox"><div class="in"><button class="x" id="bClose">✕</button><div class="th" id="thBody"></div></div></div>
+
+<script>
+var ITEMS = [{"en0": "I (have) two brothers.", "h": 0, "v": "have", "t": "I", "en": "I [have] two brothers.", "alt": "am having", "da": "Jeg [har] to brødre.", "pl": "[Mam] dwóch braci.", "el": "[Έχω] δύο αδέλφια.", "n": {"en": "have = possess: a state", "da": "have = eje: en tilstand", "pl": "mieć = posiadać: stan", "el": "έχω = κατέχω: κατάσταση"}}, {"en0": "We (have) dinner now; can I call you back?", "h": 0, "v": "have", "t": "V", "en": "We [are having] dinner now; can I call you back?", "alt": "have", "da": "Vi [spiser] aftensmad nu; kan jeg ringe tilbage?", "pl": "[Jemy] teraz kolację; mogę oddzwonić?", "el": "[Τρώμε] βραδινό τώρα· μπορώ να σε ξαναπάρω;", "n": {"en": "have dinner = eat: an action", "da": "spise: en handling", "pl": "jeść: czynność", "el": "τρώω: πράξη"}}, {"en0": "We (have) dinner at six every day.", "h": 1, "v": "have", "t": "V", "en": "We [have] dinner at six every day.", "alt": "are having", "da": "Vi [spiser] aftensmad klokken seks hver dag.", "pl": "Codziennie [jemy] kolację o szóstej.", "el": "[Τρώμε] βραδινό στις έξι κάθε μέρα.", "n": {"en": "have dinner = eat: an action", "da": "spise: en handling", "pl": "jeść: czynność", "el": "τρώω: πράξη"}}, {"en0": "The parcel (weigh) two kilos.", "h": 0, "v": "weigh", "t": "I", "en": "The parcel [weighs] two kilos.", "alt": "is weighing", "da": "Pakken [vejer] to kilo.", "pl": "Paczka [waży] dwa kilogramy.", "el": "Το δέμα [ζυγίζει] δύο κιλά.", "n": {"en": "weigh = have a weight: a state", "da": "veje = have en vægt: en tilstand", "pl": "ważyć = mieć wagę: stan", "el": "ζυγίζω = έχω βάρος: κατάσταση"}}, {"en0": "The postman (weigh) the parcel.", "h": 0, "v": "weigh", "t": "V", "en": "The postman [is weighing] the parcel.", "alt": "weighs", "da": "Postbuddet [vejer] pakken.", "pl": "Listonosz [waży] paczkę.", "el": "Ο ταχυδρόμος [ζυγίζει] το δέμα.", "n": {"en": "weigh = put on the scales: an action", "da": "veje = lægge på vægten: en handling", "pl": "ważyć = kłaść na wagę: czynność", "el": "ζυγίζω = βάζω στη ζυγαριά: πράξη"}}, {"en0": "The postman (weigh) every parcel before he sends it.", "h": 1, "v": "weigh", "t": "V", "en": "The postman [weighs] every parcel before he sends it.", "alt": "is weighing", "da": "Postbuddet [vejer] hver pakke, før han sender den.", "pl": "Listonosz [waży] każdą paczkę przed wysłaniem.", "el": "Ο ταχυδρόμος [ζυγίζει] κάθε δέμα πριν το στείλει.", "n": {"en": "weigh = put on the scales: an action", "da": "veje = lægge på vægten: en handling", "pl": "ważyć = kłaść na wagę: czynność", "el": "ζυγίζω = βάζω στη ζυγαριά: πράξη"}}, {"en0": "My sister (be) a doctor.", "h": 0, "v": "be", "t": "I", "en": "My sister [is] a doctor.", "alt": "is being", "da": "Min søster [er] læge.", "pl": "Moja siostra [jest] lekarką.", "el": "Η αδελφή μου [είναι] γιατρός.", "n": {"en": "be = what someone is: a state", "da": "være: en tilstand", "pl": "być: stan", "el": "είμαι: κατάσταση"}}, {"en0": "You (be) very rude today.", "h": 0, "v": "be", "t": "V", "en": "You [are being] very rude today.", "alt": "are", "da": "Du [opfører dig] meget uhøfligt i dag.", "pl": "[Zachowujesz się] dziś bardzo niegrzecznie.", "el": "[Φέρεσαι] πολύ αγενώς σήμερα.", "n": {"en": "be rude = behave rudely: an action you choose", "da": "opføre sig: en handling, du vælger", "pl": "zachowywać się: czynność z wyboru", "el": "φέρομαι: πράξη που διαλέγεις"}}, {"en0": "He (be) rude to the waiters every time we eat out.", "h": 1, "v": "be", "t": "V", "en": "He [is] rude to the waiters every time we eat out.", "alt": "is being", "da": "Han [opfører sig] uhøfligt over for tjenerne, hver gang vi spiser ude.", "pl": "Za każdym razem, gdy jemy na mieście, [zachowuje się] niegrzecznie wobec kelnerów.", "el": "[Φέρεται] αγενώς στους σερβιτόρους κάθε φορά που τρώμε έξω.", "n": {"en": "be rude = behave rudely: an action", "da": "opføre sig: en handling", "pl": "zachowywać się: czynność", "el": "φέρομαι: πράξη"}}, {"en0": "Tom (like) jazz.", "h": 0, "v": "like", "t": "I", "en": "Tom [likes] jazz.", "alt": "is liking", "da": "Tom [kan lide] jazz.", "pl": "Tom [lubi] jazz.", "el": "Στον Τομ [αρέσει] η τζαζ.", "n": {"en": "like: a feeling, a state", "da": "kunne lide: en følelse, en tilstand", "pl": "lubić: uczucie, stan", "el": "αρέσω: συναίσθημα, κατάσταση"}}, {"en0": "I (know) the answer.", "h": 0, "v": "know", "t": "I", "en": "I [know] the answer.", "alt": "am knowing", "da": "Jeg [kender] svaret.", "pl": "[Znam] odpowiedź.", "el": "[Ξέρω] την απάντηση.", "n": {"en": "know: a state of the mind", "da": "vide, kende: en tilstand i sindet", "pl": "znać, wiedzieć: stan umysłu", "el": "ξέρω: κατάσταση του νου"}}, {"en0": "I (think) you are right.", "h": 0, "v": "think", "t": "I", "en": "I [think] you are right.", "alt": "am thinking", "da": "Jeg [synes], du har ret.", "pl": "[Myślę], że masz rację.", "el": "[Νομίζω] ότι έχεις δίκιο.", "n": {"en": "think = believe, have an opinion: a state", "da": "synes = mene: en tilstand", "pl": "myśleć = uważać: stan", "el": "νομίζω = πιστεύω: κατάσταση"}}, {"en0": "She (think) about her exam.", "h": 0, "v": "think", "t": "V", "en": "She [is thinking] about her exam.", "alt": "thinks", "da": "Hun [tænker] på sin eksamen.", "pl": "Ona [myśli] o egzaminie.", "el": "[Σκέφτεται] την εξέτασή της.", "n": {"en": "think about = turn the mind to: an action", "da": "tænke på: en handling", "pl": "myśleć o: czynność", "el": "σκέφτομαι: πράξη του νου"}}, {"en0": "She (think) about her work every evening.", "h": 1, "v": "think", "t": "V", "en": "She [thinks] about her work every evening.", "alt": "is thinking", "da": "Hun [tænker] på sit arbejde hver aften.", "pl": "Ona co wieczór [myśli] o pracy.", "el": "[Σκέφτεται] τη δουλειά της κάθε βράδυ.", "n": {"en": "think about = turn the mind to: an action", "da": "tænke på: en handling", "pl": "myśleć o: czynność", "el": "σκέφτομαι: πράξη του νου"}}, {"en0": "I (see) the mountains from here.", "h": 0, "v": "see", "t": "I", "en": "I [can see] the mountains from here.", "alt": "am seeing", "da": "Jeg [kan se] bjergene herfra.", "pl": "[Widzę] stąd góry.", "el": "[Βλέπω] τα βουνά από εδώ.", "n": {"en": "see = perceive with the eyes: it happens to us", "da": "se = opfatte: det sker for os", "pl": "widzieć: dzieje się samo", "el": "βλέπω = αντιλαμβάνομαι: μας συμβαίνει"}}, {"en0": "I (see) the doctor tomorrow.", "h": 0, "v": "see", "t": "V", "en": "I [am seeing] the doctor tomorrow.", "alt": "see", "da": "Jeg [skal til] lægen i morgen.", "pl": "Jutro [idę] do lekarza.", "el": "Αύριο [θα δω] τον γιατρό.", "n": {"en": "see = meet, visit: an action", "da": "se = møde, besøge: en handling", "pl": "widzieć się = spotkać: czynność", "el": "βλέπω = συναντώ: πράξη"}}, {"en0": "I (see) the dentist twice a year.", "h": 1, "v": "see", "t": "V", "en": "I [see] the dentist twice a year.", "alt": "am seeing", "da": "Jeg [går til] tandlæge to gange om året.", "pl": "[Chodzę] do dentysty dwa razy w roku.", "el": "[Βλέπω] τον οδοντίατρο δύο φορές τον χρόνο.", "n": {"en": "see = visit: an action", "da": "gå til = besøge: en handling", "pl": "chodzić do = odwiedzać: czynność", "el": "βλέπω = επισκέπτομαι: πράξη"}}, {"en0": "This soup (smell) wonderful.", "h": 0, "v": "smell", "t": "I", "en": "This soup [smells] wonderful.", "alt": "is smelling", "da": "Denne suppe [dufter] vidunderligt.", "pl": "Ta zupa wspaniale [pachnie].", "el": "Αυτή η σούπα [μυρίζει] υπέροχα.", "n": {"en": "smell = have a smell: a state", "da": "dufte = have en duft: en tilstand", "pl": "pachnieć = mieć zapach: stan", "el": "μυρίζω = έχω μυρωδιά: κατάσταση"}}, {"en0": "Why you (smell) the milk?", "h": 0, "v": "smell", "t": "V", "en": "Why [are you smelling] the milk?", "alt": "do you smell", "da": "Hvorfor [lugter] du til mælken?", "pl": "Dlaczego [wąchasz] mleko?", "el": "Γιατί [μυρίζεις] το γάλα;", "n": {"en": "smell = put your nose to: an action", "da": "lugte til: en handling", "pl": "wąchać: czynność", "el": "μυρίζω = βάζω τη μύτη: πράξη"}}, {"en0": "My grandmother (smell) the milk every morning before she drinks it.", "h": 1, "v": "smell", "t": "V", "en": "My grandmother [smells] the milk every morning before she drinks it.", "alt": "is smelling", "da": "Min mormor [lugter til] mælken hver morgen, før hun drikker den.", "pl": "Babcia co rano [wącha] mleko, zanim je wypije.", "el": "Η γιαγιά μου [μυρίζει] το γάλα κάθε πρωί πριν το πιει.", "n": {"en": "smell = put your nose to: an action", "da": "lugte til: en handling", "pl": "wąchać: czynność", "el": "μυρίζω = βάζω τη μύτη: πράξη"}}];
+var THEORY = {"en": "\n<h1>Voluntary and involuntary meanings of verbs</h1>\n<h2>1. Two kinds of meaning</h2>\n<p>A verb can have a <b>voluntary</b> meaning: something we do, choose to do, start and stop. It is an action.</p>\n<p>Or it can have an <b>involuntary</b> meaning: something that happens to us, or simply is so. It is a state. In these files a dagger † marks every involuntary meaning.</p>\n<p><span class=\"ex\">I am reading a book.</span> (voluntary) &nbsp; <span class=\"ex\">I know† the answer.</span> (involuntary)</p>\n<h2>2. The meaning, not the verb</h2>\n<p>Many verbs have both meanings. So we never ask \"Which verb is it?\" We ask \"What does it mean here?\"</p>\n<table><tr><th>Involuntary †</th><th>Voluntary</th></tr><tr><td><span class=\"ex\">I have† a dog.</span></td><td><span class=\"ex\">We are having dinner.</span></td></tr><tr><td><span class=\"ex\">I see† the sea.</span></td><td><span class=\"ex\">I am seeing Tom tomorrow.</span></td></tr><tr><td><span class=\"ex\">I think† you are right.</span></td><td><span class=\"ex\">I am thinking about the problem.</span></td></tr><tr><td><span class=\"ex\">The soup smells† good.</span></td><td><span class=\"ex\">She is smelling the milk.</span></td></tr><tr><td><span class=\"ex\">The parcel weighs† two kilos.</span></td><td><span class=\"ex\">He is weighing the parcel.</span></td></tr><tr><td><span class=\"ex\">This jug holds† two litres.</span></td><td><span class=\"ex\">She is holding the baby.</span></td></tr></table>\n<h2>3. Two tests</h2>\n<p><b>Test 1.</b> Can I do it on purpose, now, and stop when I like? If yes, the meaning is voluntary.</p>\n<p><b>Test 2.</b> Can it answer the question \"What are you doing?\" <span class=\"ex\">\"I am cooking.\"</span> Yes: voluntary. <span class=\"ex\">\"I am knowing the answer.\"</span> Impossible: involuntary.</p>\n<h2>4. Grammar, not paragrammar</h2>\n<p>The difference between a voluntary and an involuntary meaning is <b>grammar</b>: it belongs to the meaning, and the meaning is the same in every language. <span class=\"ex\">I know†</span>, <span class=\"ex\">Jeg ved†</span>, <span class=\"ex\">Wiem†</span>, <span class=\"ex\">Ξέρω†</span>: one and the same state in four languages.</p>\n<p>What changes from language to language is only the form, and form is <b>paragrammar</b>. One language may use a single word for two meanings: Greek \"ακούω\" = hear† and listen; Danish \"se\" = see† and watch; Polish \"myśleć\" = think† (believe) and think (reflect). The word is the same; the meaning decides.</p>\n<h2>5. Involuntary meanings do not take continuous tenses</h2>\n<p>A state is not something in progress, so an involuntary meaning is not used in the continuous tenses. English shows this in the form:</p>\n<p><span class=\"ex\">I know† him,</span> never <span class=\"ex\">I am knowing him.</span><br><span class=\"ex\">She has† two cars,</span> never <span class=\"ex\">She is having two cars.</span><br>but <span class=\"ex\">We are having dinner.</span> (voluntary)</p>\n<p>Danish, Polish and Greek have no separate continuous tense, but there too a state cannot be presented as something in progress: Danish \"Jeg sidder og ved svaret\" is impossible, just like English \"I am knowing the answer\".</p>\n<div class=\"note\"><b>The rule in one line.</b> Ask what the verb means here. Action now: voluntary, continuous. Action as a habit: voluntary, simple tense. State: involuntary †, never continuous.</div>\n<h2>6. Voluntary does not mean continuous: habits</h2>\n<p>A voluntary meaning <b>can</b> take the continuous, but it does not have to. When the action is a <b>habit</b>, something repeated regularly, English uses the simple tense:</p>\n<table><tr><th>State (involuntary †)</th><th>Action now (voluntary)</th><th>Habit (voluntary)</th></tr><tr><td><span class=\"ex\">I have† two brothers.</span></td><td><span class=\"ex\">We are having dinner now.</span></td><td><span class=\"ex\">We have dinner at six every day.</span></td></tr><tr><td><span class=\"ex\">I see† the sea.</span></td><td><span class=\"ex\">I am seeing the dentist tomorrow.</span></td><td><span class=\"ex\">I see the dentist twice a year.</span></td></tr><tr><td><span class=\"ex\">The soup smells† good.</span></td><td><span class=\"ex\">She is smelling the milk.</span></td><td><span class=\"ex\">She smells the milk every morning.</span></td></tr><tr><td><b>Simple tense</b></td><td><b>Continuous</b></td><td><b>Simple tense</b></td></tr></table>\n<p>The habit meaning is grammar too: it is the same in every language. Danish, Polish and Greek say it with words of time and frequency (hver dag, codziennie, κάθε μέρα); English also shows it in the form.</p>\n<h2>7. The involuntary meanings</h2>\n<p><b>Having and being:</b> have (possess), have got, own, possess, belong, owe, contain, hold (contain), consist, include, involve, concern, cost, weigh, measure, equal, fit, suit, be (what someone is), exist, deserve, depend, matter, lack, resemble.</p>\n<p><b>The senses:</b> see, hear, smell, taste, feel, notice (perceiving); and how things are to the senses: look, sound, seem, appear, smell, taste, feel.</p>\n<p><b>The mind:</b> know, understand, see (understand), believe, think (believe), consider (regard as), suppose, expect (suppose), imagine (suppose), doubt, realise, recognise, remember, forget, mean, intend, agree, disagree.</p>\n<p><b>Feelings and wishes:</b> want, need, wish, prefer, like, love, adore, hate, dislike, detest, envy, fear, trust, admire (respect), appreciate, mind (object), care, surprise, impress, please.</p>\n<h2>8. The exercise</h2>\n<p><b>Meaning:</b> read the sentence and decide whether the marked verb has a voluntary or an involuntary meaning. This works in all four languages. <b>English form:</b> choose the right English form; an involuntary meaning cannot be continuous.</p>\n", "da": "\n<h1>Viljebestemte og ufrivillige betydninger af udsagnsord</h1>\n<h2>1. To slags betydning</h2>\n<p>Et udsagnsord kan have en <b>viljebestemt</b> betydning: noget vi gør, vælger at gøre, begynder og holder op med. Det er en handling.</p>\n<p>Eller det kan have en <b>ufrivillig</b> betydning: noget der sker for os, eller som bare er sådan. Det er en tilstand. I disse filer markerer en dolk † hver ufrivillig betydning.</p>\n<p><span class=\"ex\">Jeg læser en bog.</span> (viljebestemt) &nbsp; <span class=\"ex\">Jeg ved† svaret.</span> (ufrivillig)</p>\n<h2>2. Betydningen, ikke udsagnsordet</h2>\n<p>Mange udsagnsord har begge betydninger. Derfor spørger vi aldrig \"Hvilket udsagnsord er det?\" Vi spørger \"Hvad betyder det her?\"</p>\n<table><tr><th>Ufrivillig †</th><th>Viljebestemt</th></tr><tr><td><span class=\"ex\">Jeg har† en hund.</span></td><td><span class=\"ex\">Vi spiser aftensmad.</span></td></tr><tr><td><span class=\"ex\">Jeg ser† havet.</span></td><td><span class=\"ex\">Jeg ser Tom i morgen.</span></td></tr><tr><td><span class=\"ex\">Jeg synes†, du har ret.</span></td><td><span class=\"ex\">Jeg tænker på problemet.</span></td></tr><tr><td><span class=\"ex\">Suppen dufter† godt.</span></td><td><span class=\"ex\">Hun lugter til mælken.</span></td></tr><tr><td><span class=\"ex\">Pakken vejer† to kilo.</span></td><td><span class=\"ex\">Han vejer pakken.</span></td></tr><tr><td><span class=\"ex\">Kanden rummer† to liter.</span></td><td><span class=\"ex\">Hun holder babyen.</span></td></tr></table>\n<h2>3. To prøver</h2>\n<p><b>Prøve 1.</b> Kan jeg gøre det med vilje, nu, og holde op, når jeg vil? Hvis ja, er betydningen viljebestemt.</p>\n<p><b>Prøve 2.</b> Kan det svare på spørgsmålet \"Hvad laver du?\" <span class=\"ex\">\"Jeg laver mad.\"</span> Ja: viljebestemt. <span class=\"ex\">\"Jeg ved svaret.\"</span> Umuligt: ufrivillig.</p>\n<h2>4. Grammatik, ikke paragrammatik</h2>\n<p>Forskellen mellem en viljebestemt og en ufrivillig betydning er <b>grammatik</b>: den hører til betydningen, og betydningen er den samme i alle sprog. <span class=\"ex\">I know†</span>, <span class=\"ex\">Jeg ved†</span>, <span class=\"ex\">Wiem†</span>, <span class=\"ex\">Ξέρω†</span>: én og samme tilstand på fire sprog.</p>\n<p>Det, der skifter fra sprog til sprog, er kun formen, og formen er <b>paragrammatik</b>. Et sprog kan bruge ét ord til to betydninger: dansk \"se\" = se† og se på (watch); dansk \"høre\" = høre† og lytte (listen); græsk \"ακούω\" = høre† og lytte; polsk \"myśleć\" = tro† og tænke. Ordet er det samme; betydningen afgør det.</p>\n<h2>5. Ufrivillige betydninger står ikke i udvidet tid (continuous)</h2>\n<p>En tilstand er ikke noget, der er i gang, så en ufrivillig betydning bruges ikke i de udvidede tider. Engelsk viser det i formen:</p>\n<p><span class=\"ex\">I know† him,</span> aldrig <span class=\"ex\">I am knowing him.</span><br><span class=\"ex\">She has† two cars,</span> aldrig <span class=\"ex\">She is having two cars.</span><br>men <span class=\"ex\">We are having dinner.</span> (viljebestemt)</p>\n<p>Dansk, polsk og græsk har ingen særlig udvidet tid, men heller ikke her kan en tilstand vises som noget, der er i gang: \"Jeg sidder og ved svaret\" er umuligt, ligesom engelsk \"I am knowing the answer\".</p>\n<div class=\"note\"><b>Reglen på én linje.</b> Spørg, hvad udsagnsordet betyder her. Handling nu: viljebestemt, continuous. Handling som vane: viljebestemt, simpel tid. Tilstand: ufrivillig †, aldrig continuous.</div>\n<h2>6. Viljebestemt betyder ikke continuous: vaner</h2>\n<p>En viljebestemt betydning <b>kan</b> stå i continuous, men den behøver ikke. Når handlingen er en <b>vane</b>, noget der gentages regelmæssigt, bruger engelsk simpel tid:</p>\n<table><tr><th>Tilstand (ufrivillig †)</th><th>Handling nu (viljebestemt)</th><th>Vane (viljebestemt)</th></tr><tr><td><span class=\"ex\">I have† two brothers.</span></td><td><span class=\"ex\">We are having dinner now.</span></td><td><span class=\"ex\">We have dinner at six every day.</span></td></tr><tr><td><span class=\"ex\">Jeg har† to brødre.</span></td><td><span class=\"ex\">Vi spiser aftensmad nu.</span></td><td><span class=\"ex\">Vi spiser aftensmad klokken seks hver dag.</span></td></tr><tr><td><b>Simpel tid</b></td><td><b>Continuous</b></td><td><b>Simpel tid</b></td></tr></table>\n<p>Vanebetydningen er også grammatik: den er den samme i alle sprog. Dansk, polsk og græsk udtrykker den med ord for tid og hyppighed (hver dag, codziennie, κάθε μέρα); engelsk viser den også i formen.</p>\n<h2>7. De ufrivillige betydninger</h2>\n<p><b>At have og at være:</b> have (eje), eje, besidde, tilhøre, skylde, indeholde, rumme, bestå af, inkludere, indebære, vedrøre, koste, veje, måle, være lig med, passe, klæde, være (hvad nogen er), findes, fortjene, afhænge af, betyde noget, mangle, ligne.</p>\n<p><b>Sanserne:</b> se, høre, lugte, smage, mærke, bemærke (at opfatte); og hvordan noget er for sanserne: se ud, lyde, virke, dufte, smage, føles.</p>\n<p><b>Sindet:</b> vide, kende, forstå, tro, synes, mene, betragte som, gå ud fra, regne med, forestille sig, tvivle, indse, genkende, huske, glemme, betyde, have til hensigt, være enig, være uenig.</p>\n<p><b>Følelser og ønsker:</b> ville have, have brug for, ønske, foretrække, kunne lide, elske, forgude, hade, ikke bryde sig om, afsky, misunde, frygte, stole på, beundre (respektere), sætte pris på, have noget imod, være ligeglad, overraske, imponere, glæde.</p>\n<h2>8. Øvelsen</h2>\n<p><b>Betydning:</b> læs sætningen, og afgør, om det markerede udsagnsord har en viljebestemt eller en ufrivillig betydning. Det virker på alle fire sprog. <b>Engelsk form:</b> vælg den rigtige engelske form; en ufrivillig betydning kan ikke stå i continuous.</p>\n", "pl": "\n<h1>Znaczenia czasowników zależne od woli i mimowolne</h1>\n<h2>1. Dwa rodzaje znaczenia</h2>\n<p>Czasownik może mieć znaczenie <b>zależne od woli</b>: coś, co robimy, co wybieramy, co zaczynamy i kończymy. To jest czynność.</p>\n<p>Albo może mieć znaczenie <b>mimowolne</b>: coś, co nam się przydarza albo po prostu jest. To jest stan. W tych plikach sztylet † oznacza każde znaczenie mimowolne.</p>\n<p><span class=\"ex\">Czytam książkę.</span> (zależne od woli) &nbsp; <span class=\"ex\">Znam† odpowiedź.</span> (mimowolne)</p>\n<h2>2. Znaczenie, nie czasownik</h2>\n<p>Wiele czasowników ma oba znaczenia. Dlatego nigdy nie pytamy \"Jaki to czasownik?\" Pytamy \"Co on tu znaczy?\"</p>\n<table><tr><th>Mimowolne †</th><th>Zależne od woli</th></tr><tr><td><span class=\"ex\">Mam† psa.</span></td><td><span class=\"ex\">Jemy kolację.</span></td></tr><tr><td><span class=\"ex\">Widzę† morze.</span></td><td><span class=\"ex\">Jutro widzę się z Tomem.</span></td></tr><tr><td><span class=\"ex\">Myślę†, że masz rację.</span></td><td><span class=\"ex\">Myślę o tym problemie.</span></td></tr><tr><td><span class=\"ex\">Zupa ładnie pachnie†.</span></td><td><span class=\"ex\">Ona wącha mleko.</span></td></tr><tr><td><span class=\"ex\">Paczka waży† dwa kilo.</span></td><td><span class=\"ex\">On waży paczkę.</span></td></tr><tr><td><span class=\"ex\">Dzbanek mieści† dwa litry.</span></td><td><span class=\"ex\">Ona trzyma dziecko.</span></td></tr></table>\n<h2>3. Dwa testy</h2>\n<p><b>Test 1.</b> Czy mogę to zrobić celowo, teraz, i przestać, kiedy zechcę? Jeśli tak, znaczenie jest zależne od woli.</p>\n<p><b>Test 2.</b> Czy to może być odpowiedź na pytanie \"Co robisz?\" <span class=\"ex\">\"Gotuję.\"</span> Tak: zależne od woli. <span class=\"ex\">\"Znam odpowiedź.\"</span> Niemożliwe: mimowolne.</p>\n<h2>4. Gramatyka, nie paragramatyka</h2>\n<p>Różnica między znaczeniem zależnym od woli a mimowolnym to <b>gramatyka</b>: należy do znaczenia, a znaczenie jest takie samo w każdym języku. <span class=\"ex\">I know†</span>, <span class=\"ex\">Jeg ved†</span>, <span class=\"ex\">Wiem†</span>, <span class=\"ex\">Ξέρω†</span>: jeden i ten sam stan w czterech językach.</p>\n<p>Od języka do języka zmienia się tylko forma, a forma to <b>paragramatyka</b>. Język może używać jednego słowa dla dwóch znaczeń: polskie \"myśleć\" = sądzić† i zastanawiać się; polskie \"ważyć\" = mieć wagę† i kłaść na wagę; greckie \"ακούω\" = słyszeć† i słuchać; duńskie \"se\" = widzieć† i oglądać. Słowo jest to samo; decyduje znaczenie.</p>\n<h2>5. Znaczenia mimowolne nie występują w czasach ciągłych (continuous)</h2>\n<p>Stan nie jest czymś, co trwa w toku, więc znaczenie mimowolne nie występuje w czasach ciągłych. Angielski pokazuje to w formie:</p>\n<p><span class=\"ex\">I know† him,</span> nigdy <span class=\"ex\">I am knowing him.</span><br><span class=\"ex\">She has† two cars,</span> nigdy <span class=\"ex\">She is having two cars.</span><br>ale <span class=\"ex\">We are having dinner.</span> (zależne od woli)</p>\n<p>Polski, duński i grecki nie mają osobnego czasu ciągłego, ale i tam stanu nie da się przedstawić jako czegoś w toku: \"Jestem w trakcie znania odpowiedzi\" jest niemożliwe, tak samo jak angielskie \"I am knowing the answer\".</p>\n<div class=\"note\"><b>Zasada w jednym zdaniu.</b> Zapytaj, co czasownik tu znaczy. Czynność teraz: zależne od woli, continuous. Czynność jako nawyk: zależne od woli, czas prosty. Stan: mimowolne †, nigdy continuous.</div>\n<h2>6. Zależne od woli nie znaczy continuous: nawyki</h2>\n<p>Znaczenie zależne od woli <b>może</b> występować w continuous, ale nie musi. Kiedy czynność jest <b>nawykiem</b>, czymś powtarzanym regularnie, angielski używa czasu prostego:</p>\n<table><tr><th>Stan (mimowolne †)</th><th>Czynność teraz (zależne od woli)</th><th>Nawyk (zależne od woli)</th></tr><tr><td><span class=\"ex\">I have† two brothers.</span></td><td><span class=\"ex\">We are having dinner now.</span></td><td><span class=\"ex\">We have dinner at six every day.</span></td></tr><tr><td><span class=\"ex\">Mam† dwóch braci.</span></td><td><span class=\"ex\">Teraz jemy kolację.</span></td><td><span class=\"ex\">Codziennie jemy kolację o szóstej.</span></td></tr><tr><td><b>Czas prosty</b></td><td><b>Continuous</b></td><td><b>Czas prosty</b></td></tr></table>\n<p>Znaczenie nawyku to także gramatyka: jest takie samo w każdym języku. Polski, duński i grecki wyrażają je słowami czasu i częstotliwości (codziennie, hver dag, κάθε μέρα); angielski pokazuje je także w formie.</p>\n<h2>7. Znaczenia mimowolne</h2>\n<p><b>Mieć i być:</b> mieć (posiadać), posiadać, należeć, być winnym, zawierać, mieścić, składać się, obejmować, wiązać się, dotyczyć, kosztować, ważyć, mierzyć, równać się, pasować, być (kim ktoś jest), istnieć, zasługiwać, zależeć, mieć znaczenie, brakować, przypominać (być podobnym).</p>\n<p><b>Zmysły:</b> widzieć, słyszeć, czuć (zapach), smakować, czuć (dotykiem), zauważać (postrzeganie); i jak coś działa na zmysły: wyglądać, brzmieć, wydawać się, pachnieć, smakować, być w dotyku.</p>\n<p><b>Umysł:</b> wiedzieć, znać, rozumieć, wierzyć, myśleć (sądzić), uważać za, przypuszczać, spodziewać się, wyobrażać sobie (przypuszczać), wątpić, zdawać sobie sprawę, rozpoznawać, pamiętać, zapominać, znaczyć, mieć na myśli, zamierzać, zgadzać się, nie zgadzać się.</p>\n<p><b>Uczucia i pragnienia:</b> chcieć, potrzebować, życzyć sobie, woleć, lubić, kochać, uwielbiać, nienawidzić, nie lubić, nie znosić, zazdrościć, bać się, ufać, podziwiać (szanować), doceniać, mieć coś przeciwko, obchodzić, zaskakiwać, imponować, cieszyć.</p>\n<h2>8. Ćwiczenie</h2>\n<p><b>Znaczenie:</b> przeczytaj zdanie i zdecyduj, czy zaznaczony czasownik ma znaczenie zależne od woli, czy mimowolne. Działa to we wszystkich czterech językach. <b>Forma angielska:</b> wybierz właściwą formę angielską; znaczenie mimowolne nie może być w continuous.</p>\n", "el": "\n<h1>Εκούσιες και ακούσιες σημασίες των ρημάτων</h1>\n<h2>1. Δύο είδη σημασίας</h2>\n<p>Ένα ρήμα μπορεί να έχει <b>εκούσια</b> σημασία: κάτι που κάνουμε, που επιλέγουμε να κάνουμε, που αρχίζουμε και σταματάμε. Είναι πράξη.</p>\n<p>Ή μπορεί να έχει <b>ακούσια</b> σημασία: κάτι που μας συμβαίνει ή που απλώς ισχύει. Είναι κατάσταση. Σε αυτά τα αρχεία ο οβελός † σημειώνει κάθε ακούσια σημασία.</p>\n<p><span class=\"ex\">Διαβάζω ένα βιβλίο.</span> (εκούσια) &nbsp; <span class=\"ex\">Ξέρω† την απάντηση.</span> (ακούσια)</p>\n<h2>2. Η σημασία, όχι το ρήμα</h2>\n<p>Πολλά ρήματα έχουν και τις δύο σημασίες. Γι' αυτό ποτέ δεν ρωτάμε \"Ποιο ρήμα είναι;\" Ρωτάμε \"Τι σημαίνει εδώ;\"</p>\n<table><tr><th>Ακούσια †</th><th>Εκούσια</th></tr><tr><td><span class=\"ex\">Έχω† σκύλο.</span></td><td><span class=\"ex\">Τρώμε βραδινό.</span></td></tr><tr><td><span class=\"ex\">Βλέπω† τη θάλασσα.</span></td><td><span class=\"ex\">Αύριο θα δω τον Τομ.</span></td></tr><tr><td><span class=\"ex\">Νομίζω† ότι έχεις δίκιο.</span></td><td><span class=\"ex\">Σκέφτομαι το πρόβλημα.</span></td></tr><tr><td><span class=\"ex\">Η σούπα μυρίζει† ωραία.</span></td><td><span class=\"ex\">Μυρίζει το γάλα.</span></td></tr><tr><td><span class=\"ex\">Το δέμα ζυγίζει† δύο κιλά.</span></td><td><span class=\"ex\">Ζυγίζει το δέμα.</span></td></tr><tr><td><span class=\"ex\">Η κανάτα χωράει† δύο λίτρα.</span></td><td><span class=\"ex\">Κρατάει το μωρό.</span></td></tr></table>\n<h2>3. Δύο δοκιμές</h2>\n<p><b>Δοκιμή 1.</b> Μπορώ να το κάνω επίτηδες, τώρα, και να σταματήσω όποτε θέλω; Αν ναι, η σημασία είναι εκούσια.</p>\n<p><b>Δοκιμή 2.</b> Μπορεί να απαντήσει στην ερώτηση \"Τι κάνεις τώρα;\" <span class=\"ex\">\"Μαγειρεύω.\"</span> Ναι: εκούσια. <span class=\"ex\">\"Ξέρω την απάντηση.\"</span> Αδύνατο: ακούσια.</p>\n<h2>4. Γραμματική, όχι παραγραμματική</h2>\n<p>Η διαφορά ανάμεσα σε εκούσια και ακούσια σημασία είναι <b>γραμματική</b>: ανήκει στη σημασία, και η σημασία είναι η ίδια σε κάθε γλώσσα. <span class=\"ex\">I know†</span>, <span class=\"ex\">Jeg ved†</span>, <span class=\"ex\">Wiem†</span>, <span class=\"ex\">Ξέρω†</span>: μία και η ίδια κατάσταση σε τέσσερις γλώσσες.</p>\n<p>Από γλώσσα σε γλώσσα αλλάζει μόνο η μορφή, και η μορφή είναι <b>παραγραμματική</b>. Μια γλώσσα μπορεί να έχει μία λέξη για δύο σημασίες: το ελληνικό \"ακούω\" = αντιλαμβάνομαι με τα αυτιά† και προσέχω με τα αυτιά (hear† και listen)· το \"βλέπω\" = see† και watch· το δανικό \"se\" και το πολωνικό \"myśleć\" το ίδιο. Η λέξη είναι η ίδια· αποφασίζει η σημασία.</p>\n<h2>5. Οι ακούσιες σημασίες δεν παίρνουν διαρκείς χρόνους (continuous)</h2>\n<p>Μια κατάσταση δεν είναι κάτι που βρίσκεται σε εξέλιξη, γι' αυτό μια ακούσια σημασία δεν μπαίνει στους διαρκείς χρόνους. Τα αγγλικά το δείχνουν στη μορφή:</p>\n<p><span class=\"ex\">I know† him,</span> ποτέ <span class=\"ex\">I am knowing him.</span><br><span class=\"ex\">She has† two cars,</span> ποτέ <span class=\"ex\">She is having two cars.</span><br>αλλά <span class=\"ex\">We are having dinner.</span> (εκούσια)</p>\n<p>Τα ελληνικά, τα δανικά και τα πολωνικά δεν έχουν ξεχωριστό διαρκή χρόνο, αλλά ούτε εκεί μια κατάσταση μπορεί να παρουσιαστεί σαν κάτι σε εξέλιξη: \"Αυτή τη στιγμή είμαι στη διαδικασία να ξέρω την απάντηση\" δεν λέγεται, όπως και το αγγλικό \"I am knowing the answer\".</p>\n<div class=\"note\"><b>Ο κανόνας σε μία γραμμή.</b> Ρώτα τι σημαίνει το ρήμα εδώ. Πράξη τώρα: εκούσια, continuous. Πράξη ως συνήθεια: εκούσια, απλός χρόνος. Κατάσταση: ακούσια †, ποτέ continuous.</div>\n<h2>6. Εκούσια δεν σημαίνει continuous: συνήθειες</h2>\n<p>Μια εκούσια σημασία <b>μπορεί</b> να πάρει continuous, αλλά δεν είναι υποχρεωτικό. Όταν η πράξη είναι <b>συνήθεια</b>, κάτι που επαναλαμβάνεται τακτικά, τα αγγλικά χρησιμοποιούν απλό χρόνο:</p>\n<table><tr><th>Κατάσταση (ακούσια †)</th><th>Πράξη τώρα (εκούσια)</th><th>Συνήθεια (εκούσια)</th></tr><tr><td><span class=\"ex\">I have† two brothers.</span></td><td><span class=\"ex\">We are having dinner now.</span></td><td><span class=\"ex\">We have dinner at six every day.</span></td></tr><tr><td><span class=\"ex\">Έχω† δύο αδέλφια.</span></td><td><span class=\"ex\">Τρώμε βραδινό τώρα.</span></td><td><span class=\"ex\">Τρώμε βραδινό στις έξι κάθε μέρα.</span></td></tr><tr><td><b>Απλός χρόνος</b></td><td><b>Continuous</b></td><td><b>Απλός χρόνος</b></td></tr></table>\n<p>Η σημασία της συνήθειας είναι κι αυτή γραμματική: είναι η ίδια σε κάθε γλώσσα. Τα ελληνικά, τα δανικά και τα πολωνικά την εκφράζουν με λέξεις χρόνου και συχνότητας (κάθε μέρα, hver dag, codziennie)· τα αγγλικά τη δείχνουν και στη μορφή.</p>\n<h2>7. Οι ακούσιες σημασίες</h2>\n<p><b>Έχω και είμαι:</b> έχω (κατέχω), κατέχω, διαθέτω, ανήκω, χρωστάω, περιέχω, χωράω, αποτελούμαι, περιλαμβάνω, αφορώ, κοστίζω, ζυγίζω, έχω διαστάσεις, ισούμαι, κάνω (για ρούχα), πηγαίνω (ταιριάζω), είμαι (τι είναι κάποιος), υπάρχω, αξίζω, εξαρτώμαι, μετράω (είμαι σημαντικός), λείπω, μοιάζω.</p>\n<p><b>Οι αισθήσεις:</b> βλέπω, ακούω, μυρίζω, γεύομαι, νιώθω, παρατηρώ (αντίληψη)· και πώς είναι κάτι στις αισθήσεις: φαίνομαι, ακούγομαι, μυρίζω, έχω γεύση, είμαι στην αφή.</p>\n<p><b>Ο νους:</b> ξέρω, γνωρίζω, καταλαβαίνω, πιστεύω, νομίζω, θεωρώ, υποθέτω, φαντάζομαι (υποθέτω), αμφιβάλλω, συνειδητοποιώ, αναγνωρίζω, θυμάμαι, ξεχνάω, σημαίνω, εννοώ, σκοπεύω, συμφωνώ, διαφωνώ.</p>\n<p><b>Συναισθήματα και επιθυμίες:</b> θέλω, χρειάζομαι, εύχομαι, προτιμώ, μου αρέσει, αγαπώ, λατρεύω, μισώ, δεν μου αρέσει, σιχαίνομαι, ζηλεύω, φοβάμαι, εμπιστεύομαι, θαυμάζω (εκτιμώ), εκτιμώ, με πειράζει, με νοιάζει, εκπλήσσω, εντυπωσιάζω, ικανοποιώ.</p>\n<h2>8. Η άσκηση</h2>\n<p><b>Σημασία:</b> διάβασε την πρόταση και αποφάσισε αν το σημειωμένο ρήμα έχει εκούσια ή ακούσια σημασία. Λειτουργεί και στις τέσσερις γλώσσες. <b>Αγγλική μορφή:</b> διάλεξε τη σωστή αγγλική μορφή· μια ακούσια σημασία δεν μπαίνει σε continuous.</p>\n"};
+var LANGS = ['en', 'da', 'pl', 'el'];
+var LNAME = { en: 'EN', da: 'DA', pl: 'PL', el: 'EL' };
+var VOICE = { en: 'en-GB', da: 'da-DK', pl: 'pl-PL', el: 'el-GR' };
+var UI = {
+  en: { volH: 'Voluntary meaning: an action, but here a habit (it is repeated regularly). A habit takes the simple tense, not the continuous.', ttl: 'Voluntary or involuntary?', mean: 'Meaning', form: 'English form', theory: 'Theory', all: 'All verbs', byverb: 'Order: pairs', shuffled: 'Order: shuffled', tr: 'Translations', next: 'Next unanswered', show: 'Show answers', reset: 'Start again', print: 'Print', vol: 'Voluntary', inv: 'Involuntary †', score: 'Score', of: 'of', streak: 'in a row', right: 'Right.', wrong: 'Not quite.', volL: 'Voluntary meaning: an action. The continuous is possible.', invL: 'Involuntary meaning †: a state. No continuous.', done: 'Well done! You finished. Score:',
+        hintM: 'Read each sentence. In English you see only the bare infinitive. What does the blue verb mean here: an action (voluntary) or a state (involuntary †)? Keys: V or 1 = voluntary, I or 2 = involuntary, arrows = move, T = translations, S = listen. Tap a sentence to hear it.',
+        hintF: 'Choose the right English form. An involuntary meaning † is a state and does not take the continuous. Keys: 1 and 2 = choose, arrows = move, T = translations, S = listen.', row: 'in a row!' },
+  da: { volH: 'Viljebestemt betydning: en handling, men her en vane (den gentages regelmæssigt). En vane står i simpel tid, ikke i continuous.', ttl: 'Viljebestemt eller ufrivillig?', mean: 'Betydning', form: 'Engelsk form', theory: 'Teori', all: 'Alle udsagnsord', byverb: 'Rækkefølge: par', shuffled: 'Rækkefølge: blandet', tr: 'Oversættelser', next: 'Næste ubesvarede', show: 'Vis svar', reset: 'Start forfra', print: 'Udskriv', vol: 'Viljebestemt', inv: 'Ufrivillig †', score: 'Point', of: 'af', streak: 'i træk', right: 'Rigtigt.', wrong: 'Ikke helt.', volL: 'Viljebestemt betydning: en handling. Continuous er mulig.', invL: 'Ufrivillig betydning †: en tilstand. Ingen continuous.', done: 'Flot! Du er færdig. Point:',
+        hintM: 'Læs hver sætning. På engelsk ser du kun navnemåden uden "to". Hvad betyder det blå udsagnsord her: en handling (viljebestemt) eller en tilstand (ufrivillig †)? Taster: V eller 1 = viljebestemt, I eller 2 = ufrivillig, pile = flyt, T = oversættelser, S = lyt. Tryk på en sætning for at høre den.',
+        hintF: 'Vælg den rigtige engelske form. En ufrivillig betydning † er en tilstand og står ikke i continuous. Taster: 1 og 2 = vælg, pile = flyt, T = oversættelser, S = lyt.', row: 'i træk!' },
+  pl: { volH: 'Znaczenie zależne od woli: czynność, ale tutaj nawyk (powtarza się regularnie). Nawyk wymaga czasu prostego, nie continuous.', ttl: 'Zależne od woli czy mimowolne?', mean: 'Znaczenie', form: 'Forma angielska', theory: 'Teoria', all: 'Wszystkie czasowniki', byverb: 'Kolejność: pary', shuffled: 'Kolejność: losowa', tr: 'Tłumaczenia', next: 'Następne bez odpowiedzi', show: 'Pokaż odpowiedzi', reset: 'Od nowa', print: 'Drukuj', vol: 'Zależne od woli', inv: 'Mimowolne †', score: 'Wynik', of: 'z', streak: 'z rzędu', right: 'Dobrze.', wrong: 'Nie całkiem.', volL: 'Znaczenie zależne od woli: czynność. Continuous jest możliwy.', invL: 'Znaczenie mimowolne †: stan. Bez continuous.', done: 'Brawo! Koniec. Wynik:',
+        hintM: 'Przeczytaj każde zdanie. Po angielsku widzisz tylko bezokolicznik bez "to". Co znaczy tu niebieski czasownik: czynność (zależne od woli) czy stan (mimowolne †)? Klawisze: V lub 1 = zależne od woli, I lub 2 = mimowolne, strzałki = przejście, T = tłumaczenia, S = odsłuchaj. Kliknij zdanie, aby je usłyszeć.',
+        hintF: 'Wybierz właściwą formę angielską. Znaczenie mimowolne † to stan i nie występuje w continuous. Klawisze: 1 i 2 = wybór, strzałki = przejście, T = tłumaczenia, S = odsłuchaj.', row: 'z rzędu!' },
+  el: { volH: 'Εκούσια σημασία: πράξη, αλλά εδώ συνήθεια (επαναλαμβάνεται τακτικά). Η συνήθεια παίρνει απλό χρόνο, όχι continuous.', ttl: 'Εκούσια ή ακούσια;', mean: 'Σημασία', form: 'Αγγλική μορφή', theory: 'Θεωρία', all: 'Όλα τα ρήματα', byverb: 'Σειρά: ζεύγη', shuffled: 'Σειρά: ανακατεμένη', tr: 'Μεταφράσεις', next: 'Επόμενη αναπάντητη', show: 'Δείξε απαντήσεις', reset: 'Από την αρχή', print: 'Εκτύπωση', vol: 'Εκούσια', inv: 'Ακούσια †', score: 'Βαθμός', of: 'από', streak: 'στη σειρά', right: 'Σωστά.', wrong: 'Όχι ακριβώς.', volL: 'Εκούσια σημασία: πράξη. Ο διαρκής χρόνος είναι δυνατός.', invL: 'Ακούσια σημασία †: κατάσταση. Χωρίς διαρκή χρόνο.', done: 'Μπράβο! Τελείωσες. Βαθμός:',
+        hintM: 'Διάβασε κάθε πρόταση. Στα αγγλικά βλέπεις μόνο το απαρέμφατο χωρίς "to". Τι σημαίνει εδώ το μπλε ρήμα: πράξη (εκούσια) ή κατάσταση (ακούσια †); Πλήκτρα: V ή 1 = εκούσια, I ή 2 = ακούσια, βέλη = μετακίνηση, T = μεταφράσεις, S = άκουσε. Πάτησε μια πρόταση για να την ακούσεις.',
+        hintF: 'Διάλεξε τη σωστή αγγλική μορφή. Μια ακούσια σημασία † είναι κατάσταση και δεν μπαίνει σε continuous. Πλήκτρα: 1 και 2 = επιλογή, βέλη = μετακίνηση, T = μεταφράσεις, S = άκουσε.', row: 'στη σειρά!' }
+};
+var FLAG = {
+  en: '<svg viewBox="0 0 60 30"><clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>',
+  da: '<svg viewBox="0 0 37 28"><rect width="37" height="28" fill="#C8102E"/><rect x="12" width="4" height="28" fill="#fff"/><rect y="12" width="37" height="4" fill="#fff"/></svg>',
+  pl: '<svg viewBox="0 0 16 10"><rect width="16" height="5" fill="#fff"/><rect y="5" width="16" height="5" fill="#DC143C"/></svg>',
+  el: '<svg viewBox="0 0 27 18"><rect width="27" height="18" fill="#0D5EAF"/><g fill="#fff"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#0D5EAF"/><rect x="4" width="2" height="10" fill="#fff"/><rect y="4" width="10" height="2" fill="#fff"/></svg>'
+};
+
+var L = 'en', MODE = 'mean', voiceOn = true, showTr = false, fs = 19;
+var order = ITEMS.map(function (_, i) { return i; });
+var shuffled = false, filterVerb = '';
+var ans = { mean: {}, form: {} }, revealed = { mean: {}, form: {} };
+var streak = 0, cur = -1;
+var formOpts = ITEMS.map(function (it) { return it.alt ? (Math.random() < .5 ? [0, 1] : [1, 0]) : null; });
+
+function u(k) { return UI[L][k]; }
+function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function mark(s, dag) {
+  var h = esc(s).replace(/\[([^\]]*)\]/g, '<span class="vb">$1</span>');
+  if (dag) { var i = h.lastIndexOf('</span>'); h = h.slice(0, i + 7) + '<span class="dag">†</span>' + h.slice(i + 7); }
+  return h;
+}
+function plain(s) { return s.replace(/[\[\]†()]/g, ''); }
+function inf(s) { return esc(s).replace(/\(([^)]*)\)/, '<span class="vb">($1)</span>'); }
+function txt(i, l) { return l === 'en' && !isAnswered(i) ? ITEMS[i].en0 : ITEMS[i][l]; }
+function correctForm(it) { return it.en.match(/\[([^\]]*)\]/)[1]; }
+function visible(i) {
+  var it = ITEMS[i];
+  if (filterVerb && it.v !== filterVerb) return false;
+  if (MODE === 'form' && !it.alt) return false;
+  return true;
+}
+function isAnswered(i) { return ans[MODE][i] !== undefined || revealed[MODE][i]; }
+function isRight(i) {
+  var a = ans[MODE][i]; if (a === undefined) return null;
+  var it = ITEMS[i];
+  return MODE === 'mean' ? a === it.t : a === correctForm(it);
+}
+
+function render() {
+  document.documentElement.lang = L;
+  document.getElementById('ttl').textContent = u('ttl');
+  document.getElementById('mMean').textContent = u('mean');
+  document.getElementById('mForm').textContent = u('form');
+  document.getElementById('mMean').classList.toggle('on', MODE === 'mean');
+  document.getElementById('mForm').classList.toggle('on', MODE === 'form');
+  document.getElementById('bTheory').textContent = u('theory');
+  document.getElementById('bOrder').textContent = shuffled ? u('shuffled') : u('byverb');
+  document.getElementById('bTr').textContent = u('tr');
+  document.getElementById('bTr').classList.toggle('on', showTr);
+  document.getElementById('bNext').textContent = u('next');
+  document.getElementById('bShow').textContent = u('show');
+  document.getElementById('bReset').textContent = u('reset');
+  document.getElementById('bPrint').textContent = u('print');
+  document.getElementById('bVoice').classList.toggle('on', voiceOn);
+  document.getElementById('hint').textContent = MODE === 'mean' ? u('hintM') : u('hintF');
+  var sel = document.getElementById('verb'), vs = [];
+  ITEMS.forEach(function (it) { if (vs.indexOf(it.v) < 0) vs.push(it.v); });
+  vs.sort();
+  sel.innerHTML = '<option value="">' + u('all') + '</option>' + vs.map(function (v) { return '<option' + (v === filterVerb ? ' selected' : '') + '>' + v + '</option>'; }).join('');
+  document.getElementById('flags').innerHTML = LANGS.map(function (l) { return '<button data-l="' + l + '" class="' + (l === L ? 'on' : '') + '" title="' + LNAME[l] + '">' + FLAG[l] + '</button>'; }).join('');
+  var list = document.getElementById('list'), h = '', n = 0;
+  order.forEach(function (i) {
+    if (!visible(i)) return;
+    n++;
+    h += cardHTML(i, n);
+  });
+  list.innerHTML = h;
+  if (cur >= 0 && !document.getElementById('c' + cur)) cur = -1;
+  if (cur >= 0) document.getElementById('c' + cur).classList.add('cur');
+  score();
+}
+function cardHTML(i, n) {
+  var it = ITEMS[i], done = isAnswered(i), r = isRight(i);
+  var cls = 'card' + (r === true ? ' ok' : r === false ? ' bad' : '');
+  var dag = done && it.t === 'I';
+  var sent, btns;
+  var lang = MODE === 'form' ? 'en' : L;
+  if (MODE === 'mean') {
+    sent = L === 'en' && !done ? inf(it.en0) : mark(it[L], dag);
+    var a = ans.mean[i];
+    function b(code, cl, label) {
+      var c = cl;
+      if (done) { if (code === it.t) c += ' right'; else if (a === code) c += ' wrong'; }
+      return '<button class="' + c + '" data-a="' + code + '"' + (done ? ' disabled' : '') + '>' + label + '</button>';
+    }
+    btns = b('V', 'bv', u('vol')) + b('I', 'bi', u('inv'));
+  } else {
+    var right = correctForm(it), opts = formOpts[i].map(function (k) { return k === 0 ? right : it.alt; });
+    sent = done ? mark(it.en, dag) : inf(it.en0);
+    var a2 = ans.form[i];
+    btns = opts.map(function (o) {
+      var c = '';
+      if (done) { if (o === right) c = 'right'; else if (a2 === o) c = 'wrong'; }
+      return '<button class="' + c + '" data-f="' + esc(o) + '"' + (done ? ' disabled' : '') + '>' + esc(o) + '</button>';
+    }).join('');
+  }
+  var fb = '';
+  if (done) {
+    fb = '<b>' + (r === true ? u('right') + ' ' : r === false ? u('wrong') + ' ' : '') + (it.t === 'I' ? u('invL') : it.h ? u('volH') : u('volL')) + '</b><br>' + esc(it.n[L]);
+  }
+  var tr = LANGS.filter(function (l) { return l !== lang; }).map(function (l) {
+    return '<p data-sp="' + l + '"><span class="lg">' + LNAME[l] + '</span>' + (l === 'en' && !done ? inf(it.en0) : mark(it[l], dag)) + '</p>';
+  }).join('');
+  return '<div class="' + cls + '" id="c' + i + '" data-i="' + i + '"><span class="num">' + n + '</span>' +
+    '<div class="sent" lang="' + lang + '">' + sent + '</div><div class="btns">' + btns + '</div>' +
+    '<div class="fb' + (done ? ' show' : '') + '">' + fb + '</div>' +
+    '<div class="tr' + (showTr ? ' show' : '') + '">' + tr + '</div></div>';
+}
+function score() {
+  var tot = 0, done = 0, right = 0;
+  order.forEach(function (i) {
+    if (!visible(i)) return;
+    tot++;
+    if (isAnswered(i)) done++;
+    if (isRight(i) === true) right++;
+  });
+  document.getElementById('score').textContent = u('score') + ': ' + right + ' / ' + done + '  (' + done + ' ' + u('of') + ' ' + tot + ')';
+  document.getElementById('barI').style.width = (tot ? 100 * done / tot : 0) + '%';
+  document.getElementById('streak').textContent = streak >= 2 ? '🔥 ' + streak + ' ' + u('streak') : '';
+  var d = document.getElementById('done');
+  if (tot && done === tot) { d.innerHTML = '🎉 ' + u('done') + ' <b>' + right + ' / ' + tot + '</b>'; d.classList.add('show'); }
+  else d.classList.remove('show');
+}
+function answer(i, val) {
+  if (isAnswered(i)) return;
+  ans[MODE][i] = val;
+  var r = isRight(i);
+  streak = r ? streak + 1 : 0;
+  var el = document.getElementById('c' + i), n = el.querySelector('.num').textContent;
+  var tmp = document.createElement('div'); tmp.innerHTML = cardHTML(i, n);
+  el.replaceWith(tmp.firstChild);
+  setCur(i, false);
+  if (r && streak && streak % 5 === 0) { toast('🔥 ' + streak + ' ' + u('row')); burst(); }
+  score();
+  var allDone = order.every(function (k) { return !visible(k) || isAnswered(k); });
+  if (allDone) burst(true);
+}
+function setCur(i, scroll) {
+  var old = document.querySelector('.card.cur'); if (old) old.classList.remove('cur');
+  cur = i; var el = document.getElementById('c' + i);
+  if (el) { el.classList.add('cur'); if (scroll) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+}
+function visList() { return order.filter(visible); }
+function move(d) {
+  var v = visList(); if (!v.length) return;
+  var p = v.indexOf(cur); p = p < 0 ? 0 : Math.max(0, Math.min(v.length - 1, p + d));
+  setCur(v[p], true);
+}
+function speak(text, lang) {
+  if (!voiceOn || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  var ut = new SpeechSynthesisUtterance(plain(text).replace(/"/g, ''));
+  ut.lang = VOICE[lang];
+  var vs = speechSynthesis.getVoices().filter(function (v) { return v.lang && v.lang.replace('_', '-').toLowerCase().indexOf(lang) === 0; });
+  if (vs.length) ut.voice = vs[0];
+  ut.rate = 0.9;
+  speechSynthesis.speak(ut);
+}
+function sayCard(i) {
+  var it = ITEMS[i], lang = MODE === 'form' ? 'en' : L;
+  speak(txt(i, lang), lang);
+}
+function toast(t) { var e = document.getElementById('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove('show'); }, 1600); }
+function burst(big) {
+  var c = document.getElementById('fx'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  var P = [], N = big ? 160 : 60, cols = ['#1f5fbf', '#c8102e', '#1e7d3a', '#f0c75e', '#8a2be2'];
+  for (var k = 0; k < N; k++) P.push({ x: innerWidth / 2, y: innerHeight / 3, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 2, c: cols[k % 5], s: 4 + Math.random() * 5 });
+  var f = 0;
+  (function step() {
+    x.clearRect(0, 0, c.width, c.height);
+    P.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy += .45; x.fillStyle = p.c; x.fillRect(p.x, p.y, p.s, p.s); });
+    if (++f < 90) requestAnimationFrame(step); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+function openTheory() {
+  var first = MODE === 'form' && L === 'en' ? 'en' : L;
+  var rest = LANGS.filter(function (l) { return l !== first; });
+  document.getElementById('thBody').innerHTML = [first].concat(rest).map(function (l) { return '<div lang="' + l + '">' + THEORY[l] + '</div>'; }).join('<hr>');
+  document.getElementById('theoryBox').classList.add('open');
+  document.getElementById('theoryBox').querySelector('.in').scrollTop = 0;
+}
+
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  var fl = t.closest('#flags button'); if (fl) { L = fl.dataset.l; render(); return; }
+  var card = t.closest('.card');
+  if (card) {
+    var i = +card.dataset.i;
+    var ba = t.closest('button[data-a]'); if (ba) { answer(i, ba.dataset.a); return; }
+    var bf = t.closest('button[data-f]'); if (bf) { answer(i, bf.dataset.f); return; }
+    var sp = t.closest('p[data-sp]'); if (sp) { speak(txt(i, sp.dataset.sp), sp.dataset.sp); setCur(i, false); return; }
+    if (t.closest('.sent')) { setCur(i, false); sayCard(i); card.querySelector('.tr').classList.toggle('show'); return; }
+    setCur(i, false);
+  }
+});
+document.getElementById('mMean').onclick = function () { MODE = 'mean'; streak = 0; render(); };
+document.getElementById('mForm').onclick = function () { MODE = 'form'; streak = 0; render(); };
+document.getElementById('bTheory').onclick = openTheory;
+document.getElementById('bClose').onclick = function () { document.getElementById('theoryBox').classList.remove('open'); };
+document.getElementById('theoryBox').onclick = function (e) { if (e.target.id === 'theoryBox') this.classList.remove('open'); };
+document.getElementById('verb').onchange = function () { filterVerb = this.value; render(); };
+document.getElementById('bOrder').onclick = function () {
+  shuffled = !shuffled;
+  order = ITEMS.map(function (_, i) { return i; });
+  if (shuffled) for (var k = order.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var s = order[k]; order[k] = order[j]; order[j] = s; }
+  render();
+};
+document.getElementById('bTr').onclick = function () { showTr = !showTr; render(); };
+document.getElementById('bNext').onclick = function () { var v = visList().filter(function (i) { return !isAnswered(i); }); if (v.length) setCur(v[0], true); };
+document.getElementById('bShow').onclick = function () { visList().forEach(function (i) { if (!isAnswered(i)) revealed[MODE][i] = true; }); render(); };
+document.getElementById('bReset').onclick = function () { ans[MODE] = {}; revealed[MODE] = {}; streak = 0; cur = -1; render(); window.scrollTo(0, 0); };
+document.getElementById('bVoice').onclick = function () { voiceOn = !voiceOn; if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel(); render(); };
+document.getElementById('bMinus').onclick = function () { fs = Math.max(14, fs - 1); document.documentElement.style.setProperty('--fs', fs + 'px'); };
+document.getElementById('bPlus').onclick = function () { fs = Math.min(30, fs + 1); document.documentElement.style.setProperty('--fs', fs + 'px'); };
+document.getElementById('bPrint').onclick = function () { window.print(); };
+document.addEventListener('keydown', function (e) {
+  if (e.target.tagName === 'SELECT') return;
+  if (document.getElementById('theoryBox').classList.contains('open')) { if (e.key === 'Escape') document.getElementById('theoryBox').classList.remove('open'); return; }
+  var k = e.key.toLowerCase();
+  if (k === 'arrowdown' || k === 'arrowright' || k === 'j') { e.preventDefault(); move(1); return; }
+  if (k === 'arrowup' || k === 'arrowleft' || k === 'k') { e.preventDefault(); move(-1); return; }
+  if (cur < 0) { if (['v', 'i', '1', '2', 's', 't'].indexOf(k) >= 0) move(0); else return; }
+  var card = document.getElementById('c' + cur); if (!card) return;
+  if (k === 's') { sayCard(cur); return; }
+  if (k === 't') { card.querySelector('.tr').classList.toggle('show'); return; }
+  if (MODE === 'mean') {
+    if (k === 'v' || k === '1') answer(cur, 'V');
+    else if (k === 'i' || k === '2') answer(cur, 'I');
+  } else if (k === '1' || k === '2') {
+    var b = card.querySelectorAll('button[data-f]')[+k - 1]; if (b) answer(cur, b.dataset.f);
+  }
+});
+render();
+</script>
+</body>
+</html>

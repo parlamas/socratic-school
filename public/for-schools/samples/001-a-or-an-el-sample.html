@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A or an? English–Greek sample</title>
+<meta property="og:title" content="A or an?">
+<meta property="og:description" content="Choose a or an. In English and in Greek.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p.item > .s { position: relative; padding-left: 34px; }
+  p.item > .s::before { position: absolute; left: 0; top: 0.25em; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 4px 16px; font-size: 16px; margin: 0 8px 0 0; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .plgap { display: inline-block; width: 1em; text-align: center; font-size: 0.6em; line-height: 1; color: #a9afb5; vertical-align: 0.25em; }
+  body.mode-pl .hint.hen, body:not(.mode-pl) .hint.hpl { display: none; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .dag { color: #8a2be2; font-weight: bold; }
+  body:not(.show-dag) .dag { display: none; }
+  .gbar button.involBtn { font-weight: bold; color: #8a2be2; }
+  .gbar button.involBtn.on { background: #8a2be2; color: #fff; border-color: #8a2be2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p><b>Sample.</b> This is a sample of 8 sentences from a 50-sentence exercise. The full set is available to schools.</p>
+    <p class="links"><a href="/for-schools">The exercises for schools</a><a href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+  </div>
+  <div class="hint hen">Choose "a" or "an" under each sentence. Tap a sentence to select it. Tap again to see the Greek translation. Tap the Greek flag for the explanations and the theory in Greek, and the British flag to come back. Tap Invol to show the daggers †. A dagger marks an involuntary meaning of a verb (a state, not a voluntary action).</div><div class="hint hpl">Διάλεξε "a" ή "an" κάτω από κάθε πρόταση. Πάτησε μια πρόταση για να την επιλέξεις. Πάτησε ξανά για να δεις την ελληνική μετάφραση. Πάτησε την ελληνική σημαία για τις εξηγήσεις και τη θεωρία στα ελληνικά, και τη βρετανική σημαία για να επιστρέψεις. Πάτησε Invol για να εμφανιστούν οι οβελοί †. Ο οβελός σημειώνει ακούσια σημασία ρήματος (κατάσταση, όχι εκούσια πράξη).</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="A or an?" data-gap="A or an?">A ή an;</span></h1>
+
+  <div class="instrbox"><span class="s" data-da="Exercise 1. Choose a or an." data-gap="Exercise 1. Choose a or an.">Άσκηση 1. Διάλεξε a ή an.</span></div>
+
+  <p class="item"><span class="s" data-k="1" data-gap="She is ___ teacher." data-da="She is a teacher." data-ans="a">Είναι _ δασκάλα.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="I ate ___ apple." data-da="I ate an apple." data-ans="an">Έφαγα ένα μήλο.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="We saw† ___ elephant at the zoo." data-da="We saw† an elephant at the zoo." data-ans="an">Είδαμε† έναν ελέφαντα στον ζωολογικό κήπο.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="My brother has† ___ dog." data-da="My brother has† a dog." data-ans="a">Ο αδελφός μου έχει† ένα σκυλί.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <hr>
+  <h1><span class="s" data-da="Tricky cases" data-gap="Tricky cases">Δύσκολες περιπτώσεις</span></h1>
+  <div class="instrbox"><span class="s" data-da="Exercise 2. Listen to the first sound, not the first letter. Choose a or an." data-gap="Exercise 2. Listen to the first sound, not the first letter. Choose a or an.">Άσκηση 2. Άκου τον πρώτο ήχο, όχι το πρώτο γράμμα. Διάλεξε a ή an.</span></div>
+  <p class="item"><span class="s" data-k="21" data-gap="We waited for ___ hour." data-da="We waited for an hour." data-ans="an">Περιμέναμε μία ώρα.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="He studies at ___ university in Aarhus." data-da="He studies at a university in Aarhus." data-ans="a">Σπουδάζει σε _ πανεπιστήμιο στο Ώρχους.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="He has† ___ MBA." data-da="He has† an MBA." data-ans="an">Έχει† _ MBA.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="We saw† ___ UFO over the lake." data-da="We saw† a UFO over the lake." data-ans="a">Είδαμε† ένα UFO πάνω από τη λίμνη.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(true)" title="English" aria-label="English"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(false)" title="Ελληνικά" aria-label="Ελληνικά"><svg width="21" height="14" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#0d5eaf"/><g fill="#fff"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#0d5eaf"/><rect x="4" width="2" height="10" fill="#fff"/><rect y="4" width="10" height="2" fill="#fff"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">A / an?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <button class="involBtn" onclick="toggleInvol()" title="Show the daggers: involuntary meanings">Invol</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  // new order on every visit, separately within each exercise (1-20 and 21-50)
+  (function () {
+    var all = [].slice.call(document.querySelectorAll('p.item'));
+    [all.filter(function (p) { return +p.querySelector('.s').dataset.k <= 20; }),
+     all.filter(function (p) { return +p.querySelector('.s').dataset.k > 20; })].forEach(function (grp) {
+      var slots = grp.map(function (p) { var m = document.createComment(''); p.before(m); return m; });
+      var mixed = grp.slice();
+      for (var i = mixed.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = mixed[i]; mixed[i] = mixed[j]; mixed[j] = t; }
+      slots.forEach(function (m, i) { m.replaceWith(mixed[i]); });
+    });
+  })();
+
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {}, answersDa = {}, MODE = 'en';
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.innerHTML = plHTML(el.dataset.en);
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function plHTML(t) { return esc(t).replace(/ ?_ ?/g, '<span class="plgap">•</span>'); }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'), true);
+    else speak(el.dataset.da, true);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(el.dataset.en, false);
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, MODE === 'en'); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('el') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    text = String(text).replace(/†/g, '');
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"_]/g, ''));
+    u.lang = en ? 'en-GB' : 'el-GR';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "why": [
+   "The next word: [[teacher]].",
+   "Its first sound: [[a consonant sound, /t/]].",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] She is an English teacher. — Now the next word is \"English\", which begins with the vowel sound /ɪ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] She is a teacher — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She is a teacher — [[passive (a post: a status given from outside)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She is a teacher — [[situational, identifying]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She is a teacher",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "teacher",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Copular verb:]] is · [[Subject predicative:]] a teacher"
+  ]
+ },
+ "2": {
+  "why": [
+   "The next word: [[apple]].",
+   "Its first sound: [[a vowel sound, /æ/]].",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] I ate a red apple. — Now the next word is \"red\", which begins with the consonant sound /r/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] I ate an apple — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I ate an apple — [[middle (eating: the energy goes out to the food and returns to the subject as nourishment)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I ate an apple — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I ate an apple",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "ate",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "apple",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] ate · [[Direct object:]] an apple"
+  ]
+ },
+ "4": {
+  "why": [
+   "The next word: [[elephant]].",
+   "Its first sound: [[a vowel sound, /e/]].",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] We saw a huge elephant at the zoo. — Now the next word is \"huge\", which begins with the consonant sound /h/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] We saw an elephant at the zoo — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We saw an elephant at the zoo — [[receptive (seeing: the light reaches the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We saw an elephant at the zoo — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We saw an elephant at the zoo",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "saw",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "elephant",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "zoo",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] saw · [[Direct object:]] an elephant · [[Adverb:]] at the zoo"
+  ]
+ },
+ "6": {
+  "why": [
+   "The next word: [[dog]].",
+   "Its first sound: [[a consonant sound, /d/]].",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] My brother has an old dog. — Now the next word is \"old\", which begins with the vowel sound /əʊ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] My brother has a dog — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] My brother has a dog — [[middle (possession: comes from social interaction and returns to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] My brother has a dog — [[situational, possessive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] My brother has a dog",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "My",
+    "pronoun"
+   ],
+   [
+    "brother",
+    "noun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "dog",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] My brother · [[Verb:]] has · [[Direct object:]] a dog"
+  ]
+ },
+ "21": {
+  "why": [
+   "The next word: [[hour]].",
+   "Its first sound: [[a vowel sound, /aʊ/]].",
+   "The letter is a consonant (h), but the h is silent. The first sound is a vowel sound. The sound decides, not the letter.",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] We waited for a whole hour. — Now the next word is \"whole\", which begins with the consonant sound /h/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] We waited for an hour — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We waited for an hour — [[internal (waiting is no action: the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We waited for an hour — [[synoptic past, durative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We waited for an hour",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "waited",
+    "verb"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "hour",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] waited · [[Adverb:]] for an hour"
+  ]
+ },
+ "23": {
+  "why": [
+   "The next word: [[university]].",
+   "Its first sound: [[a consonant sound, /j/]].",
+   "The letter is a vowel (u), but the first sound is /j/, as in \"you\": a consonant sound.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] He studies at an old university in Aarhus. — Now the next word is \"old\", which begins with the vowel sound /əʊ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] He studies at a university in Aarhus — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He studies at a university in Aarhus — [[middle (studying: the effort goes out and returns to the subject as knowledge)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He studies at a university in Aarhus — [[situational, durative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He studies at a university in Aarhus",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "studies",
+    "verb"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "university",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "Aarhus",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] studies · [[Adverb:]] at a university · [[Adverb:]] in Aarhus"
+  ]
+ },
+ "26": {
+  "why": [
+   "The next word: [[MBA]].",
+   "Its first sound: [[a vowel sound, /e/ (the letter name \"em\")]].",
+   "An abbreviation said letter by letter takes the article by the sound of the first letter's name: M is said \"em\", which begins with a vowel sound.",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] He has a master's degree. — Now the next word is \"master's\", which begins with the consonant sound /m/. The same letter, but now it is said as a sound, not as a letter name. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] He has an MBA — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He has an MBA — [[middle (an education: acquired through study, returns to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He has an MBA — [[perfect, possessive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He has an MBA",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "MBA",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] has · [[Direct object:]] an MBA"
+  ]
+ },
+ "35": {
+  "why": [
+   "The next word: [[UFO]].",
+   "Its first sound: [[a consonant sound, /j/ (the letter name \"you\")]].",
+   "UFO is said letter by letter. The letter U is said \"you\", which begins with a consonant sound.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] We saw an object over the lake. — Now the next word is \"object\", which begins with the vowel sound /ɒ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] We saw a UFO over the lake — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We saw a UFO over the lake — [[receptive (seeing: the light reaches the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We saw a UFO over the lake — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We saw a UFO over the lake",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "saw",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "UFO",
+    "noun"
+   ],
+   [
+    "over",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "lake",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] saw · [[Direct object:]] a UFO · [[Adverb:]] over the lake"
+  ]
+ }
+};
+
+  var GNAME = { why: 'A or an?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "she",
+   "αυτή"
+  ],
+  [
+   "is (to be)",
+   "είναι (είμαι)"
+  ],
+  [
+   "a",
+   "(δεν μεταφράζεται εδώ)"
+  ],
+  [
+   "teacher",
+   "δάσκαλος, δασκάλα"
+  ]
+ ],
+ "2": [
+  [
+   "I",
+   "εγώ"
+  ],
+  [
+   "ate (to eat)",
+   "έφαγα (τρώω)"
+  ],
+  [
+   "an",
+   "ένα"
+  ],
+  [
+   "apple",
+   "μήλο"
+  ]
+ ],
+ "4": [
+  [
+   "we",
+   "εμείς"
+  ],
+  [
+   "saw† (to see)",
+   "είδαμε† (βλέπω)"
+  ],
+  [
+   "an",
+   "έναν"
+  ],
+  [
+   "elephant",
+   "ελέφαντας"
+  ],
+  [
+   "at the zoo",
+   "στον ζωολογικό κήπο"
+  ]
+ ],
+ "6": [
+  [
+   "my brother",
+   "ο αδελφός μου"
+  ],
+  [
+   "has† (to have)",
+   "έχει† (έχω)"
+  ],
+  [
+   "a",
+   "ένα"
+  ],
+  [
+   "dog",
+   "σκύλος, σκυλί"
+  ]
+ ],
+ "21": [
+  [
+   "we",
+   "εμείς"
+  ],
+  [
+   "waited (to wait)",
+   "περιμέναμε (περιμένω)"
+  ],
+  [
+   "for an hour",
+   "(για) μία ώρα"
+  ],
+  [
+   "hour",
+   "ώρα"
+  ]
+ ],
+ "23": [
+  [
+   "he",
+   "αυτός"
+  ],
+  [
+   "studies (to study)",
+   "σπουδάζει (σπουδάζω)"
+  ],
+  [
+   "at a university",
+   "σε πανεπιστήμιο"
+  ],
+  [
+   "university",
+   "πανεπιστήμιο"
+  ]
+ ],
+ "26": [
+  [
+   "he",
+   "αυτός"
+  ],
+  [
+   "has† (to have)",
+   "έχει† (έχω)"
+  ],
+  [
+   "an",
+   "(δεν μεταφράζεται εδώ)"
+  ],
+  [
+   "MBA (Master of Business Administration)",
+   "μεταπτυχιακό στη διοίκηση επιχειρήσεων (MBA)"
+  ]
+ ],
+ "35": [
+  [
+   "we",
+   "εμείς"
+  ],
+  [
+   "saw† (to see)",
+   "είδαμε† (βλέπω)"
+  ],
+  [
+   "a",
+   "ένα"
+  ],
+  [
+   "UFO",
+   "ΑΤΙΑ (άγνωστο ιπτάμενο αντικείμενο), UFO"
+  ],
+  [
+   "over the lake",
+   "πάνω από τη λίμνη"
+  ],
+  [
+   "lake",
+   "λίμνη"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl && selEl !== el) { selEl.classList.remove('sel'); show(selEl, MODE === 'en'); }
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + ((MODE === 'pl' && area === 'why') ? 'A ή an;' : GNAME[area]) + (selN ? (MODE === 'pl' ? ' — πρόταση ' : ' — sentence ') + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>' + (MODE === 'pl' ? 'Πάτησε πρώτα μια πρόταση.' : 'Tap a sentence first.') + '</p>';
+    } else if (!answers[selN] && area !== 'voc') {
+      h += '<p>' + (MODE === 'pl' ? 'Διάλεξε πρώτα "a" ή "an".' : 'Choose "a" or "an" first.') + '</p>';
+    } else {
+      if (area === 'voc') {
+        // the sentence in both languages: the English one full once its gap is answered
+        var enS = answers[selN] ? selEl.dataset.da : selEl.dataset.gap.replace('___', '_');
+        var plS = selEl.dataset.en;
+        var rows = [['English', enS], ['Ελληνικά', plS]];
+        if (MODE === 'pl') rows.reverse();
+        rows.forEach(function (r) { h += '<p class="da"><b>' + r[0] + ':</b> ' + plHTML(r[1]) + '</p>'; });
+      } else h += '<p class="da">' + esc(selEl.dataset.da) + '</p>';
+      if (MODE === 'pl' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">Αυτή η ανάλυση αφορά την αγγλική πρόταση. Η έγκλιση, η διάθεση και η όψη είναι σημασία, άρα είναι οι ίδιες και στην ελληνική πρόταση.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why' && MODE === 'pl') h += '<ul class="aspectNote">' + [
+        "Το \"a\" και το \"an\" είναι μία λέξη, το αόριστο άρθρο, με την ίδια σημασία. Η επιλογή αφορά τη μορφή (παραγραμματική), όχι τη σημασία.",
+        "Το \"an\" μπαίνει πριν από φωνήεν· το \"a\" πριν από σύμφωνο.",
+        "Αποφασίζει ο ήχος, όχι το γράμμα: an hour, a university.",
+        "Το άρθρο πάει με την επόμενη λέξη, όχι με το ουσιαστικό: a car, an old car.",
+        "Τα ελληνικά συχνά παραλείπουν το άρθρο, αλλά τα αγγλικά το χρειάζονται: She is a teacher (όχι: She is teacher)."
+      ].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      else if (area === 'why') h += '<ul class="aspectNote">' + [
+        "\"a\" and \"an\" are one word, the indefinite article, with the same meaning. The choice is form (paragrammar), not meaning.",
+        "\"an\" comes before a vowel sound; \"a\" comes before a consonant sound.",
+        "The sound decides, not the letter: an hour, a university.",
+        "The article goes with the next word, not with the noun: a car, an old car."
+      ].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g) h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + ((area === 'why' && MODE === 'pl') ? PLWHY[selEl.dataset.k] : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>"A" and "an" in English</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .a { color:var(--a); font-weight:bold; }
+  .an { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.a-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.an-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>"A" and "an" in English</h1>
+<p class="sub">One word with two forms: how to choose between them</p>
+
+<h2>1. The principle</h2>
+
+<p>"A" and "an" are the same word: the indefinite article. They have the same meaning: one thing of a kind, not yet identified. So the grammar is the same. Only the form differs, and form is paragrammar.</p>
+
+<p>This is the opposite of two different words that express two different concepts. There, the choice is grammar. Here, one concept has two forms, so the choice is paragrammar, and nothing in the meaning can decide it. Only the sound of the next word decides it.</p>
+
+<div class="principle">
+  <div class="box a-box">
+    <h3><span class="a">a</span> = before a consonant sound</h3>
+    <p class="ex">a teacher, a new car, a university, a one-way ticket</p>
+  </div>
+  <div class="box an-box">
+    <h3><span class="an">an</span> = before a vowel sound</h3>
+    <p class="ex">an apple, an old car, an hour, an MBA</p>
+  </div>
+</div>
+
+<p>Why two forms? "An" is the older form. It meant "one", like Greek "ένας". Before a consonant sound the n was dropped. Before a vowel sound it stayed, so that the two vowels do not run together: "an apple" is easier to say than "a apple".</p>
+
+<h2>2. The sound, not the letter</h2>
+
+<p>The rule is about the first <b>sound</b> of the next word, not its first letter. Usually the letter and the sound agree. When they do not, the sound decides.</p>
+
+<table>
+  <tr><th>Case</th><th>The first sound</th><th>Examples</th></tr>
+  <tr><td>Silent h</td><td>a vowel sound</td><td><span class="an">an</span> hour, <span class="an">an</span> honest woman, <span class="an">an</span> honour, <span class="an">an</span> heir, <span class="an">an</span> hourly bus</td></tr>
+  <tr><td>Pronounced h</td><td>/h/, a consonant sound</td><td><span class="a">a</span> hotel, <span class="a">a</span> historic moment, <span class="a">a</span> hard decision</td></tr>
+  <tr><td>u, eu said "you"</td><td>/j/, a consonant sound</td><td><span class="a">a</span> university, <span class="a">a</span> useful tool, <span class="a">a</span> unicorn, <span class="a">a</span> uniform, <span class="a">a</span> European, <span class="a">a</span> euro</td></tr>
+  <tr><td>u said /ʌ/</td><td>a vowel sound</td><td><span class="an">an</span> umbrella, <span class="an">an</span> unusual day, <span class="an">an</span> unopened letter</td></tr>
+  <tr><td>"one"</td><td>/w/, a consonant sound</td><td><span class="a">a</span> one-way ticket, <span class="a">a</span> one-room flat</td></tr>
+  <tr><td>Letters said by name</td><td>the sound of the letter's name</td><td><span class="an">an</span> MBA ("em"), <span class="an">an</span> FBI agent ("ef"), <span class="an">an</span> SMS ("es"), <span class="an">an</span> X-ray ("ex"), <span class="a">a</span> UFO ("you"), <span class="a">a</span> U-turn ("you")</td></tr>
+  <tr><td>Abbreviations said as a word</td><td>the first sound of that word</td><td><span class="a">a</span> NATO officer ("nay-toe")</td></tr>
+  <tr><td>Numbers</td><td>the first sound of the number word</td><td><span class="an">an</span> eight-hour flight, <span class="an">an</span> 11-year-old boy ("eleven"), <span class="a">a</span> 12-year-old boy ("twelve")</td></tr>
+</table>
+
+<h2>3. Three tests</h2>
+
+<table>
+  <tr><th>Test</th><th>What to do</th><th>Example</th></tr>
+  <tr><td>Find the next word</td><td>The article goes with the word right after it, which is often an adjective, not the noun.</td><td>"an old car" but "a car"; "a lovely evening" but "an evening"</td></tr>
+  <tr><td>Say it aloud</td><td>Say the next word and listen to its first sound. Do not look at the first letter.</td><td>"hour" begins with /aʊ/: "an hour"</td></tr>
+  <tr><td>Letters or a word?</td><td>For an abbreviation, ask how it is said: letter by letter, or as a word.</td><td>"an MBA" (em-bee-ay), "a NATO officer" (nay-toe)</td></tr>
+</table>
+
+<div class="note">
+  <b>For Greek speakers.</b> Greek has the indefinite article ένας, μία, ένα, but leaves it out where English needs it: after "είμαι" with a profession (Είναι δασκάλα = She is a teacher) and often after "έχω" (Έχει MBA = He has an MBA). In English a singular countable noun needs "a" or "an". Then the sound of the next word decides which form: "a house", but "an old house". One more difference: the Greek article changes with the gender of the noun (ένας, μία, ένα); the English one has no gender and changes only with the sound.
+</div>
+
+<div class="note">
+  <b>Older British English.</b> You may meet "an hotel" or "an historic event" in older texts. Then the h was not pronounced. Today it is, so today it is "a hotel" and "a historic event".
+</div>
+
+<h2>4. Summary</h2>
+
+<table>
+  <tr><th>The next word begins with</th><th>Article</th><th>Example</th></tr>
+  <tr><td>a consonant sound</td><td class="a">a</td><td>a dog, a hotel, a university, a one-way ticket, a UFO</td></tr>
+  <tr><td>a vowel sound</td><td class="an">an</td><td>an apple, an hour, an umbrella, an MBA, an 11-year-old</td></tr>
+</table>
+
+<div class="note">
+  <b>The rule in one line.</b> Say the next word: if it begins with a vowel sound, it is "an"; if it begins with a consonant sound, it is "a". The sound decides, not the letter and not the noun.
+</div>
+
+
+<h2>5. Voluntary and involuntary meanings †</h2>
+<p>A verb can have a voluntary meaning (something we do or choose to do) or an involuntary meaning (something that happens to us or is simply so: a state). In these exercises a dagger † marks every involuntary meaning, so that you get used to noticing it. Tap Invol to show the daggers.</p>
+<table>
+  <tr><th>Involuntary †</th><th>Voluntary</th></tr>
+  <tr><td><span style="color:#1f5fbf">I have† a dog.</span> (possession)</td><td><span style="color:#1f5fbf">I have a bath every morning.</span> (an action)</td></tr>
+  <tr><td><span style="color:#1f5fbf">I see† the sea.</span> (my eyes perceive it)</td><td><span style="color:#1f5fbf">I am seeing Tom tomorrow.</span> (meeting)</td></tr>
+  <tr><td><span style="color:#1f5fbf">I think† it is cheap.</span> (= believe)</td><td><span style="color:#1f5fbf">I am thinking about the problem.</span></td></tr>
+  <tr><td><span style="color:#1f5fbf">The milk smells† sour.</span></td><td><span style="color:#1f5fbf">She is smelling the milk.</span></td></tr>
+</table>
+<p>Typical involuntary meanings: have (possession), have got, want, like, love, dislike, need, know, believe, understand, remember, mean, mind, seem, cost, hear, see (perceive), think (= believe), expect (= suppose), belong, owe, matter.</p>
+<div class="note"><b>Why it matters.</b> Involuntary meanings are not used in the continuous tenses: "I know† him", never "I am knowing him". The same verb with a voluntary meaning can be continuous: "We are having dinner." The distinction is the same in every language: it is grammar, not paragrammar.</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+
+<h1>"A" και "an" στα αγγλικά</h1>
+<p class="sub">Μία λέξη με δύο μορφές: πώς διαλέγουμε ανάμεσά τους</p>
+
+<h2>1. Η αρχή</h2>
+
+<p>Το "a" και το "an" είναι η ίδια λέξη: το αόριστο άρθρο. Έχουν την ίδια σημασία: ένα πράγμα κάποιου είδους, που δεν έχει ακόμη προσδιοριστεί. Άρα η γραμματική είναι η ίδια. Διαφέρει μόνο η μορφή, και η μορφή είναι παραγραμματική.</p>
+
+<p>Αυτό είναι το αντίθετο από δύο διαφορετικές λέξεις που εκφράζουν δύο διαφορετικές έννοιες. Εκεί η επιλογή είναι γραμματική. Εδώ μία έννοια έχει δύο μορφές, άρα η επιλογή είναι παραγραμματική, και τίποτα στη σημασία δεν μπορεί να την αποφασίσει. Την αποφασίζει μόνο ο ήχος της επόμενης λέξης.</p>
+
+<div class="principle">
+  <div class="box a-box">
+    <h3><span class="a">a</span> = πριν από σύμφωνο</h3>
+    <p class="ex">a teacher, a new car, a university, a one-way ticket</p>
+  </div>
+  <div class="box an-box">
+    <h3><span class="an">an</span> = πριν από φωνήεν</h3>
+    <p class="ex">an apple, an old car, an hour, an MBA</p>
+  </div>
+</div>
+
+<p>Γιατί δύο μορφές; Το "an" είναι η παλαιότερη μορφή. Σήμαινε "ένας", όπως το ελληνικό "ένας". Πριν από σύμφωνο το n χάθηκε. Πριν από φωνήεν έμεινε, για να μη συγκρούονται δύο φωνήεντα: το "an apple" λέγεται πιο εύκολα από το "a apple".</p>
+
+<h2>2. Ο ήχος, όχι το γράμμα</h2>
+
+<p>Ο κανόνας αφορά τον πρώτο <b>ήχο</b> της επόμενης λέξης, όχι το πρώτο της γράμμα. Συνήθως το γράμμα και ο ήχος συμφωνούν. Όταν δεν συμφωνούν, αποφασίζει ο ήχος.</p>
+
+<table>
+  <tr><th>Περίπτωση</th><th>Ο πρώτος ήχος</th><th>Παραδείγματα</th></tr>
+  <tr><td>Άηχο h</td><td>φωνήεν</td><td><span class="an">an</span> hour, <span class="an">an</span> honest woman, <span class="an">an</span> honour, <span class="an">an</span> heir, <span class="an">an</span> hourly bus</td></tr>
+  <tr><td>Προφερόμενο h</td><td>/h/, σύμφωνο</td><td><span class="a">a</span> hotel, <span class="a">a</span> historic moment, <span class="a">a</span> hard decision</td></tr>
+  <tr><td>u, eu που προφέρονται "γιου"</td><td>/j/, σύμφωνο</td><td><span class="a">a</span> university, <span class="a">a</span> useful tool, <span class="a">a</span> unicorn, <span class="a">a</span> uniform, <span class="a">a</span> European, <span class="a">a</span> euro</td></tr>
+  <tr><td>u που προφέρεται /ʌ/</td><td>φωνήεν</td><td><span class="an">an</span> umbrella, <span class="an">an</span> unusual day, <span class="an">an</span> unopened letter</td></tr>
+  <tr><td>"one"</td><td>/w/, σύμφωνο</td><td><span class="a">a</span> one-way ticket, <span class="a">a</span> one-room flat</td></tr>
+  <tr><td>Γράμματα που λέγονται με το όνομά τους</td><td>ο ήχος του ονόματος του γράμματος</td><td><span class="an">an</span> MBA ("εμ"), <span class="an">an</span> FBI agent ("εφ"), <span class="an">an</span> SMS ("ες"), <span class="an">an</span> X-ray ("εξ"), <span class="a">a</span> UFO ("γιου"), <span class="a">a</span> U-turn ("γιου")</td></tr>
+  <tr><td>Συντομογραφίες που λέγονται ως λέξη</td><td>ο πρώτος ήχος αυτής της λέξης</td><td><span class="a">a</span> NATO officer ("νέι-του")</td></tr>
+  <tr><td>Αριθμοί</td><td>ο πρώτος ήχος του αριθμητικού</td><td><span class="an">an</span> eight-hour flight, <span class="an">an</span> 11-year-old boy ("eleven"), <span class="a">a</span> 12-year-old boy ("twelve")</td></tr>
+</table>
+
+<h2>3. Τρεις δοκιμές</h2>
+
+<table>
+  <tr><th>Δοκιμή</th><th>Τι κάνουμε</th><th>Παράδειγμα</th></tr>
+  <tr><td>Βρες την επόμενη λέξη</td><td>Το άρθρο πάει με τη λέξη που ακολουθεί αμέσως, που συχνά είναι επίθετο και όχι το ουσιαστικό.</td><td>"an old car" αλλά "a car"· "a lovely evening" αλλά "an evening"</td></tr>
+  <tr><td>Πες τη δυνατά</td><td>Πες την επόμενη λέξη και άκουσε τον πρώτο της ήχο. Μην κοιτάς το πρώτο γράμμα.</td><td>το "hour" αρχίζει με /aʊ/: "an hour"</td></tr>
+  <tr><td>Γράμματα ή λέξη;</td><td>Σε μια συντομογραφία ρώτα πώς λέγεται: γράμμα γράμμα ή ως λέξη.</td><td>"an MBA" (εμ-μπι-έι), "a NATO officer" (νέι-του)</td></tr>
+</table>
+
+<div class="note">
+  <b>Για Έλληνες.</b> Τα ελληνικά έχουν το αόριστο άρθρο ένας, μία, ένα, αλλά το παραλείπουν εκεί όπου τα αγγλικά το χρειάζονται: μετά το "είμαι" με επάγγελμα (Είναι δασκάλα = She is a teacher) και συχνά μετά το "έχω" (Έχει MBA = He has an MBA). Στα αγγλικά ένα αριθμήσιμο ουσιαστικό στον ενικό θέλει "a" ή "an". Έπειτα ο ήχος της επόμενης λέξης αποφασίζει ποια μορφή: "a house", αλλά "an old house". Και κάτι ακόμη: το ελληνικό άρθρο αλλάζει με το γένος του ουσιαστικού (ένας, μία, ένα)· το αγγλικό δεν έχει γένος, αλλάζει μόνο με τον ήχο.
+</div>
+
+<div class="note">
+  <b>Παλαιότερα βρετανικά αγγλικά.</b> Σε παλιά κείμενα μπορεί να συναντήσεις "an hotel" ή "an historic event". Τότε το h δεν προφερόταν. Σήμερα προφέρεται, γι' αυτό σήμερα λέμε "a hotel" και "a historic event".
+</div>
+
+<h2>4. Σύνοψη</h2>
+
+<table>
+  <tr><th>Η επόμενη λέξη αρχίζει με</th><th>Άρθρο</th><th>Παράδειγμα</th></tr>
+  <tr><td>σύμφωνο</td><td class="a">a</td><td>a dog, a hotel, a university, a one-way ticket, a UFO</td></tr>
+  <tr><td>φωνήεν</td><td class="an">an</td><td>an apple, an hour, an umbrella, an MBA, an 11-year-old</td></tr>
+</table>
+
+<div class="note">
+  <b>Ο κανόνας σε μία γραμμή.</b> Πες την επόμενη λέξη: αν αρχίζει με φωνήεν, είναι "an"· αν αρχίζει με σύμφωνο, είναι "a". Αποφασίζει ο ήχος, όχι το γράμμα και όχι το ουσιαστικό.
+</div>
+
+<h2>5. Εκούσιες και ακούσιες σημασίες †</h2>
+<p>Ένα ρήμα μπορεί να έχει εκούσια σημασία (κάτι που κάνουμε ή επιλέγουμε να κάνουμε) ή ακούσια σημασία (κάτι που μας συμβαίνει ή απλώς ισχύει: μια κατάσταση). Σε αυτές τις ασκήσεις ο οβελός † σημειώνει κάθε ακούσια σημασία, για να συνηθίσεις να την προσέχεις. Πάτησε το Invol για να εμφανιστούν οι οβελοί.</p>
+<table>
+  <tr><th>Ακούσια †</th><th>Εκούσια</th></tr>
+  <tr><td><span style="color:#1f5fbf">Έχω† ένα σκυλί.</span> (κατοχή)</td><td><span style="color:#1f5fbf">Κάνω μπάνιο κάθε πρωί.</span> (πράξη)</td></tr>
+  <tr><td><span style="color:#1f5fbf">Βλέπω† τη θάλασσα.</span> (τα μάτια μου την αντιλαμβάνονται)</td><td><span style="color:#1f5fbf">Αύριο θα δω τον Τομ.</span> (συνάντηση)</td></tr>
+  <tr><td><span style="color:#1f5fbf">Νομίζω† ότι είναι φθηνό.</span></td><td><span style="color:#1f5fbf">Σκέφτομαι το πρόβλημα.</span></td></tr>
+  <tr><td><span style="color:#1f5fbf">Το γάλα μυρίζει† ξινό.</span></td><td><span style="color:#1f5fbf">Μυρίζει το γάλα.</span></td></tr>
+</table>
+<p>Συνηθισμένες ακούσιες σημασίες: έχω (κατοχή), θέλω, μου αρέσει, αγαπώ, χρειάζομαι, ξέρω, πιστεύω, καταλαβαίνω, θυμάμαι, εννοώ, με πειράζει, φαίνομαι, κοστίζω, ακούω, βλέπω (αντιλαμβάνομαι), νομίζω, ανήκω, χρωστάω, μετράω (έχω σημασία).</p>
+<div class="note"><b>Γιατί έχει σημασία.</b> Στα αγγλικά οι ακούσιες σημασίες δεν μπαίνουν στους διαρκείς χρόνους (continuous): "I know† him", ποτέ "I am knowing him". Το ίδιο ρήμα με εκούσια σημασία μπορεί να μπει σε διαρκή χρόνο: "We are having dinner." Η διάκριση είναι η ίδια σε κάθε γλώσσα: είναι γραμματική, όχι παραγραμματική.</div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'pl' ? two : one, second = MODE === 'pl' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var PLWHY = {"1": ["Η επόμενη λέξη: [[teacher]].", "Ο πρώτος της ήχος: [[σύμφωνο, /t/]].", "[[a]]: το \"a\" μπαίνει πριν από σύμφωνο.", "Όχι [[an]]: το \"an\" μπαίνει μόνο πριν από φωνήεν.", "[[Πότε θα ήταν σωστό το \"an\":]] She is an English teacher. — Τώρα η επόμενη λέξη είναι το \"English\", που αρχίζει με το φωνήεν /ɪ/. Το ουσιαστικό μπορεί να μείνει το ίδιο: το άρθρο πάει με την επόμενη λέξη.", "[[Ελληνικά:]] \"Είναι δασκάλα\", χωρίς άρθρο. Τα αγγλικά θέλουν άρθρο πριν από επάγγελμα: She is a teacher."], "2": ["Η επόμενη λέξη: [[apple]].", "Ο πρώτος της ήχος: [[φωνήεν, /æ/]].", "[[an]]: το \"an\" μπαίνει πριν από φωνήεν.", "Όχι [[a]]: το \"a\" πριν από φωνήεν θα έβαζε δύο φωνήεντα το ένα δίπλα στο άλλο.", "[[Πότε θα ήταν σωστό το \"a\":]] I ate a red apple. — Τώρα η επόμενη λέξη είναι το \"red\", που αρχίζει με το σύμφωνο /r/. Το ουσιαστικό μπορεί να μείνει το ίδιο: το άρθρο πάει με την επόμενη λέξη.", "[[Ελληνικά:]] \"ένα μήλο\": το ελληνικό άρθρο ακολουθεί το γένος (το μήλο, ένα μήλο)· το αγγλικό ακολουθεί τον ήχο."], "4": ["Η επόμενη λέξη: [[elephant]].", "Ο πρώτος της ήχος: [[φωνήεν, /e/]].", "[[an]]: το \"an\" μπαίνει πριν από φωνήεν.", "Όχι [[a]]: το \"a\" πριν από φωνήεν θα έβαζε δύο φωνήεντα το ένα δίπλα στο άλλο.", "[[Πότε θα ήταν σωστό το \"a\":]] We saw a huge elephant at the zoo. — Τώρα η επόμενη λέξη είναι το \"huge\", που αρχίζει με το σύμφωνο /h/. Το ουσιαστικό μπορεί να μείνει το ίδιο: το άρθρο πάει με την επόμενη λέξη.", "[[Ελληνικά:]] \"έναν ελέφαντα\": αρσενικό, αιτιατική. Το αγγλικό άρθρο δεν έχει ούτε γένος ούτε πτώση."], "6": ["Η επόμενη λέξη: [[dog]].", "Ο πρώτος της ήχος: [[σύμφωνο, /d/]].", "[[a]]: το \"a\" μπαίνει πριν από σύμφωνο.", "Όχι [[an]]: το \"an\" μπαίνει μόνο πριν από φωνήεν.", "[[Πότε θα ήταν σωστό το \"an\":]] My brother has an old dog. — Τώρα η επόμενη λέξη είναι το \"old\", που αρχίζει με το φωνήεν /əʊ/. Το ουσιαστικό μπορεί να μείνει το ίδιο: το άρθρο πάει με την επόμενη λέξη."], "21": ["Η επόμενη λέξη: [[hour]].", "Ο πρώτος της ήχος: [[φωνήεν, /aʊ/]].", "Το γράμμα είναι σύμφωνο (h), αλλά το h είναι άηχο. Ο πρώτος ήχος είναι φωνήεν. Αποφασίζει ο ήχος, όχι το γράμμα.", "[[an]]: το \"an\" μπαίνει πριν από φωνήεν.", "Όχι [[a]]: το \"a\" πριν από φωνήεν θα έβαζε δύο φωνήεντα το ένα δίπλα στο άλλο.", "[[Πότε θα ήταν σωστό το \"a\":]] We waited for a whole hour. — Τώρα η επόμενη λέξη είναι το \"whole\", που αρχίζει με το σύμφωνο /h/. Το ουσιαστικό μπορεί να μείνει το ίδιο: το άρθρο πάει με την επόμενη λέξη."], "23": ["Η επόμενη λέξη: [[university]].", "Ο πρώτος της ήχος: [[σύμφωνο, /j/]].", "Το γράμμα είναι φωνήεν (u), αλλά ο πρώτος ήχος είναι /j/, όπως στο \"you\": σύμφωνο.", "[[a]]: το \"a\" μπαίνει πριν από σύμφωνο.", "Όχι [[an]]: το \"an\" μπαίνει μόνο πριν από φωνήεν.", "[[Πότε θα ήταν σωστό το \"an\":]] He studies at an old university in Aarhus. — Τώρα η επόμενη λέξη είναι το \"old\", που αρχίζει με το φωνήεν /əʊ/. Το ουσιαστικό μπορεί να μείνει το ίδιο: το άρθρο πάει με την επόμενη λέξη.", "[[Ελληνικά:]] \"σε πανεπιστήμιο\", συχνά χωρίς άρθρο. Τα αγγλικά θέλουν \"a\"."], "26": ["Η επόμενη λέξη: [[MBA]].", "Ο πρώτος της ήχος: [[φωνήεν, /e/ (το όνομα του γράμματος \"εμ\")]].", "Μια συντομογραφία που λέγεται γράμμα γράμμα παίρνει άρθρο ανάλογα με τον ήχο του ονόματος του πρώτου γράμματος: το M λέγεται \"εμ\", που αρχίζει με φωνήεν.", "[[an]]: το \"an\" μπαίνει πριν από φωνήεν.", "Όχι [[a]]: το \"a\" πριν από φωνήεν θα έβαζε δύο φωνήεντα το ένα δίπλα στο άλλο.", "[[Πότε θα ήταν σωστό το \"a\":]] He has a master's degree. — Τώρα η επόμενη λέξη είναι το \"master's\", που αρχίζει με το σύμφωνο /m/. Το ίδιο γράμμα, αλλά τώρα λέγεται ως ήχος, όχι ως όνομα γράμματος.", "[[Ελληνικά:]] \"Έχει MBA\", χωρίς άρθρο. Τα αγγλικά θέλουν \"an\"."], "35": ["Η επόμενη λέξη: [[UFO]].", "Ο πρώτος της ήχος: [[σύμφωνο, /j/ (το όνομα του γράμματος \"γιου\")]].", "Το UFO λέγεται γράμμα γράμμα. Το γράμμα U λέγεται \"γιου\", που αρχίζει με σύμφωνο.", "[[a]]: το \"a\" μπαίνει πριν από σύμφωνο.", "Όχι [[an]]: το \"an\" μπαίνει μόνο πριν από φωνήεν.", "[[Πότε θα ήταν σωστό το \"an\":]] We saw an object over the lake. — Τώρα η επόμενη λέξη είναι το \"object\", που αρχίζει με το φωνήεν /ɒ/. Το ουσιαστικό μπορεί να μείνει το ίδιο: το άρθρο πάει με την επόμενη λέξη."]};
+setAll = function (isEn) {
+  MODE = isEn ? 'en' : 'pl';
+  document.body.classList.toggle('mode-pl', !isEn);
+  document.documentElement.lang = isEn ? 'en' : 'el';
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, isEn); });
+  if (openArea && selEl) showG(openArea, true);
+};
+document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) {
+      // Danish flag: show the English with the gap left blank
+      var parts = el.dataset.gap.split('___');
+      el.innerHTML = esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    } else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+<script>
+// daggers † (involuntary meanings) are hidden until the Invol button is pressed
+(function () {
+  var _esc = esc;
+  esc = function (t) { return _esc(t).replace(/†/g, '<span class="dag">†</span>'); };
+  var _show = show;
+  show = function (el, ex) {
+    _show(el, ex);
+    if (el.innerHTML.indexOf('†') >= 0 && !el.querySelector('.dag')) el.innerHTML = el.innerHTML.replace(/†/g, '<span class="dag">†</span>');
+  };
+  window.toggleInvol = function () {
+    var on = document.body.classList.toggle('show-dag');
+    document.querySelectorAll('.involBtn').forEach(function (b) { b.classList.toggle('on', on); });
+  };
+  spans.forEach(function (el) { show(el, el.classList.contains('da')); });
+  if (openArea && selEl) showG(openArea, true);
+})();
+</script>
+</body>
+</html>
