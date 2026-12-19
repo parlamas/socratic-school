@@ -1,0 +1,3603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>whatever, whenever, whoever etc.</title>
+<meta property="og:title" content="whatever, whenever, whoever etc.">
+<meta property="og:description" content="whatever, whenever, whoever etc. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p.item > .s { position: relative; padding-left: 34px; }
+  p.item > .s::before { position: absolute; left: 0; top: 0.25em; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+  .dag { color: #8a2be2; font-weight: bold; }
+  body:not(.show-dag) .dag { display: none; }
+  .gbar button.involBtn { font-weight: bold; color: #8a2be2; }
+  .gbar button.involBtn.on { background: #8a2be2; color: #fff; border-color: #8a2be2; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose the correct form for each gap. Tap a sentence to select it. Tap again to see the translation. Hover over a sentence number to see the sentence in the other language. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back. Tap Invol to show the daggers †. A dagger marks an involuntary meaning of a verb (a state, not a voluntary action).</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="whatever, whenever, whoever etc." data-dk="whatever, whenever, whoever osv." data-gap="whatever, whenever, whoever etc.">whatever, whenever, whoever osv.</span></h1>
+  <div class="instrbox"><span class="s" data-da="Fill each of the gaps with one of the following words: however, whatever, whenever, wherever, whichever, whoever." data-dk="Vælg den rigtige form." data-gap="Fill each of the gaps with one of the following words: however, whatever, whenever, wherever, whichever, whoever.">Udfyld hullerne med hvad end, hvem end, hvor end, hver gang osv.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="___ you do, don&#x27;t mention my name. (I particularly don&#x27;t want† you to.)" data-da="Whatever you do, don&#x27;t mention my name. (I particularly don&#x27;t want† you to.)">Hvad du end gør, så nævn ikke mit navn. (Det vil† jeg især ikke have, at du gør.)</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="He lives in Wick, ___ that is. (I don&#x27;t know† and don&#x27;t much care.)" data-da="He lives in Wick, wherever that is. (I don&#x27;t know† and don&#x27;t much care.)">Han bor i Wick, hvor det så end er. (Det ved† jeg ikke, og jeg er også ligeglad.)</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="— Ann (looking out of the window): Bill&#x27;s van –
+— Tom: It isn&#x27;t a van, it&#x27;s a station wagon.
+— Ann: Well, ___ it is, it&#x27;s just been given a parking ticket!" data-da="— Ann (looking out of the window): Bill&#x27;s van –
+— Tom: It isn&#x27;t a van, it&#x27;s a station wagon.
+— Ann: Well, whatever it is, it&#x27;s just been given a parking ticket!">— Ann (kigger ud ad vinduet): Bills varevogn –
+— Tom: Det er ikke en varevogn, det er en stationcar.
+— Ann: Nå, hvad det end er, så har den lige fået en parkeringsbøde!</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="You&#x27;ll never escape. He&#x27;ll find you, ___ you hide yourself. (no matter where)" data-da="You&#x27;ll never escape. He&#x27;ll find you, wherever you hide yourself. (no matter where)">Du slipper aldrig væk. Han finder dig, hvor du end gemmer dig. (lige meget hvor)</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="___ of you broke this window will have to pay for it." data-da="Whichever of you broke this window will have to pay for it.">Hvem af jer der end har smadret den her rude, skal betale for den.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="___ broke this window will have to pay for it." data-da="Whoever broke this window will have to pay for it.">Hvem der end har smadret den her rude, skal betale for den.</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="The lift works perfectly for Tom, but ___ I use it, the doors stick. (every time)" data-da="The lift works perfectly for Tom, but whenever I use it, the doors stick. (every time)">Elevatoren virker perfekt for Tom, men hver gang jeg bruger den, sætter dørene sig fast. (hver gang)</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="I&#x27;d rather have† a room of my own, ___ small, than share with someone." data-da="I&#x27;d rather have† a room of my own, however small, than share with someone.">Jeg vil hellere have† mit eget værelse, hvor lille det end er, end dele med nogen.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="___ told you I&#x27;d lend you five hundred pounds was pulling your leg." data-da="Whoever told you I&#x27;d lend you five hundred pounds was pulling your leg.">Hvem der end fortalte dig, at jeg ville låne dig 500 pund, tog gas på dig.</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="— Shall I type it or send it like this?
+— ___ you like†." data-da="— Shall I type it or send it like this?
+— Whichever you like†.">— Skal jeg skrive det på maskine eller sende det sådan her?
+— Hvad du end foretrækker†.</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="— You&#x27;re wanted on the phone!
+— I can&#x27;t come now. Ask ___ it is to leave his number and I&#x27;ll ring him back in half an hour." data-da="— You&#x27;re wanted on the phone!
+— I can&#x27;t come now. Ask whoever it is to leave his number and I&#x27;ll ring him back in half an hour.">— Der er telefon til dig!
+— Jeg kan ikke komme nu. Bed hvem det end er, om at lægge sit nummer, så ringer jeg tilbage om en halv time.</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="___ rich you are you can&#x27;t buy happiness." data-da="However rich you are you can&#x27;t buy happiness.">Hvor rig du end er, kan du ikke købe lykke.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="He&#x27;s a phrenologist, ___ that is. (I don&#x27;t know†.)" data-da="He&#x27;s a phrenologist, whatever that is. (I don&#x27;t know†.)">Han er frenolog, hvad det så end er. (Det ved† jeg ikke.)</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="We must finish tonight, ___ long it takes us. (no matter how long)" data-da="We must finish tonight, however long it takes us. (no matter how long)">Vi skal blive færdige i aften, hvor lang tid det end tager os. (lige meget hvor længe)</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="___ it rains, my roof leaks." data-da="Whenever it rains, my roof leaks.">Hver gang det regner, er mit tag utæt.</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="Announcement: A box of dangerous drugs has been removed from the hospital dispensary. Will ___ took it please return it immediately?" data-da="Announcement: A box of dangerous drugs has been removed from the hospital dispensary. Will whoever took it please return it immediately?">Meddelelse: En æske med farlig medicin er blevet fjernet fra hospitalets apotek. Vil den, der tog den, venligst levere den tilbage med det samme?</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="Mothers in this district are not letting their children out alone till ___ committed these murders has been arrested." data-da="Mothers in this district are not letting their children out alone till whoever committed these murders has been arrested.">Mødrene i dette kvarter lader ikke deres børn gå ud alene, før den, der har begået disse mord, er blevet anholdt.</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="He started half an hour ago and his car is faster than yours. ___ fast you drive, you won&#x27;t catch him up." data-da="He started half an hour ago and his car is faster than yours. However fast you drive, you won&#x27;t catch him up.">Han kørte for en halv time siden, og hans bil er hurtigere end din. Hvor hurtigt du end kører, indhenter du ham ikke.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="Married man (to bachelor friend): You can do ___ you like† in the evenings but I have to go home to my wife." data-da="Married man (to bachelor friend): You can do whatever you like† in the evenings but I have to go home to my wife.">Gift mand (til ungkarleven): Du kan gøre hvad du end vil† om aftenen, men jeg skal hjem til min kone.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="___ my neighbour is cooking there is a smell of burning. (every time)" data-da="Whenever my neighbour is cooking there is a smell of burning. (every time)">Hver gang min nabo laver mad, lugter det brændt. (hver gang)</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="I hope that ___ left this rubbish here is going to clear it away." data-da="I hope that whoever left this rubbish here is going to clear it away.">Jeg håber, at den, der har efterladt dette affald her, vil fjerne det.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="We each draw a card and ___ of us has† the lowest card does the washing up. Or ___ has† the lowest card." data-da="We each draw a card and whichever of us has† the lowest card does the washing up. Or whoever has† the lowest card.">Vi trækker hver et kort, og hvem af os der end har† det laveste kort, vasker op. Eller hvem der end har† det laveste kort.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="If I say, &quot;Heads, I win; tails, you lose,&quot; I will win ___ happens. Or I will win ___ way the coin falls." data-da="If I say, &quot;Heads, I win; tails, you lose,&quot; I will win whatever happens. Or I will win whichever way the coin falls.">Hvis jeg siger: &quot;Plat, jeg vinder; krone, du taber,&quot; så vinder jeg, hvad der end sker. Eller jeg vinder, hvilken vej mønten end falder.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="___ used the bathroom last forgot† to clean the bath." data-da="Whoever used the bathroom last forgot† to clean the bath.">Den, der brugte badeværelset sidst, glemte† at gøre badekarret rent.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <button class="involBtn" onclick="toggleInvol()" title="Show the daggers: involuntary meanings">Invol</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    text = String(text).replace(/†/g, '');
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1 (adverbial (concession: whatever)):]] Whatever you do — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (main):]] don't mention my name — [[imperative, here negated]]",
+   "[[Clause 3 (main):]] I particularly don't want you to — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (adverbial (concession: whatever)):]] Whatever you do — [[active (the energy leaves the subject): doing]]",
+   "[[Clause 2 (main):]] don't mention my name — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 3 (main):]] I particularly don't want you to — [[internal (the energy never leaves the subject): wanting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (adverbial (concession: whatever)):]] Whatever you do — [[prospective]]",
+   "[[Clause 2 (main):]] don't mention my name — [[prospective]]",
+   "[[Clause 3 (main):]] I particularly don't want you to — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (adverbial (concession: whatever)):]] Whatever you do",
+   "[[Clause 2 (main):]] don't mention my name",
+   "[[Clause 3 (main):]] I particularly don't want you to"
+  ],
+  "pos": [
+   [
+    "Whatever",
+    "pronoun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "mention",
+    "noun (infinitive)"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "name",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "particularly",
+    "adverb"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "want",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (adverbial (concession: whatever)):]] — [[Direct object:]] Whatever · [[Subject:]] you · [[Verb:]] do",
+   "[[Clause 2 (main):]] — [[Subject:]] — · [[Verb:]] don't mention · [[Direct object:]] my name",
+   "[[Clause 3 (main):]] — [[Subject:]] I · [[Adverb:]] particularly · [[Verb:]] don't want · [[Direct object:]] you to"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1 (main):]] He lives in Wick — [[indicative]]",
+   "[[Clause 2 (adverbial (concession: wherever)):]] wherever that is — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 3 (main):]] I don't know and don't much care — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He lives in Wick — [[internal (the energy never leaves the subject): living]]",
+   "[[Clause 2 (adverbial (concession: wherever)):]] wherever that is — [[internal (the energy never leaves the subject): location]]",
+   "[[Clause 3 (main):]] I don't know and don't much care — [[internal (the energy never leaves the subject): knowing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He lives in Wick — [[habitual]]",
+   "[[Clause 2 (adverbial (concession: wherever)):]] wherever that is — [[situational]]",
+   "[[Clause 3 (main):]] I don't know and don't much care — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He lives in Wick",
+   "[[Clause 2 (adverbial (concession: wherever)):]] wherever that is",
+   "[[Clause 3 (main):]] I don't know and don't much care"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "lives",
+    "verb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "Wick",
+    "noun"
+   ],
+   [
+    "wherever",
+    "adverb"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "know",
+    "noun (infinitive)"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "much",
+    "adverb"
+   ],
+   [
+    "care",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] lives · [[Adverb:]] in Wick",
+   "[[Clause 2 (adverbial (concession: wherever)):]] — [[Adverb:]] wherever · [[Subject:]] that · [[Verb:]] is",
+   "[[Clause 3 (main):]] — [[Subject:]] I · [[Verb:]] don't know and don't much care"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1 (main):]] Bill's van — [[indicative]]",
+   "[[Clause 2 (main):]] It isn't a van, it's a station wagon — [[indicative, here negated]]",
+   "[[Clause 3 (adverbial (concession: whatever)):]] Well, whatever it is — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 4 (main):]] it's just been given a parking ticket — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Bill's van — [[internal (the energy never leaves the subject): naming]]",
+   "[[Clause 2 (main):]] It isn't a van, it's a station wagon — [[internal (the energy never leaves the subject): identity]]",
+   "[[Clause 3 (adverbial (concession: whatever)):]] Well, whatever it is — [[internal (the energy never leaves the subject): identity]]",
+   "[[Clause 4 (main):]] it's just been given a parking ticket — [[receptive (energy from outside reaches the subject): a parking ticket]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Bill's van — [[situational]]",
+   "[[Clause 2 (main):]] It isn't a van, it's a station wagon — [[situational]]",
+   "[[Clause 3 (adverbial (concession: whatever)):]] Well, whatever it is — [[situational]]",
+   "[[Clause 4 (main):]] it's just been given a parking ticket — [[perfect]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Bill's van",
+   "[[Clause 2 (main):]] It isn't a van, it's a station wagon",
+   "[[Clause 3 (adverbial (concession: whatever)):]] Well, whatever it is",
+   "[[Clause 4 (main):]] it's just been given a parking ticket"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "looking",
+    "participle"
+   ],
+   [
+    "out",
+    "adverb"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "window",
+    "noun"
+   ],
+   [
+    "Bill's",
+    "noun"
+   ],
+   [
+    "van",
+    "noun"
+   ],
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "van",
+    "noun"
+   ],
+   [
+    "it's",
+    "pronoun + verb (it is)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "station",
+    "noun"
+   ],
+   [
+    "wagon",
+    "noun"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "Well",
+    "interjection"
+   ],
+   [
+    "whatever",
+    "pronoun"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "it's",
+    "pronoun + verb (it is)"
+   ],
+   [
+    "just",
+    "adverb"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "given",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "parking",
+    "noun"
+   ],
+   [
+    "ticket",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] Bill's van",
+   "[[Clause 2 (main):]] — [[Subject:]] It · [[Copular verb:]] isn't · [[Subject predicative:]] a van · [[Subject:]] it · [[Copular verb:]] 's · [[Subject predicative:]] a station wagon",
+   "[[Clause 3 (adverbial (concession: whatever)):]] — [[Subject predicative:]] whatever · [[Subject:]] it · [[Copular verb:]] is",
+   "[[Clause 4 (main):]] — [[Subject:]] it · [[Adverb:]] just · [[Verb:]] 's been given · [[Direct object:]] a parking ticket"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1 (main):]] You'll never escape — [[subjunctive (unverified: the future), here negated]]",
+   "[[Clause 2 (main):]] He'll find you — [[subjunctive (unverified: the future)]]",
+   "[[Clause 3 (adverbial (concession: wherever)):]] wherever you hide yourself — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] You'll never escape — [[active (the energy leaves the subject): escaping]]",
+   "[[Clause 2 (main):]] He'll find you — [[active (the energy leaves the subject): finding]]",
+   "[[Clause 3 (adverbial (concession: wherever)):]] wherever you hide yourself — [[active (the energy leaves the subject): hiding]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] You'll never escape — [[prospective]]",
+   "[[Clause 2 (main):]] He'll find you — [[prospective]]",
+   "[[Clause 3 (adverbial (concession: wherever)):]] wherever you hide yourself — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] You'll never escape",
+   "[[Clause 2 (main):]] He'll find you",
+   "[[Clause 3 (adverbial (concession: wherever)):]] wherever you hide yourself"
+  ],
+  "pos": [
+   [
+    "You'll",
+    "pronoun + verb (you will)"
+   ],
+   [
+    "never",
+    "adverb"
+   ],
+   [
+    "escape",
+    "noun"
+   ],
+   [
+    "He'll",
+    "pronoun + verb (he will)"
+   ],
+   [
+    "find",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "wherever",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "hide",
+    "noun"
+   ],
+   [
+    "yourself",
+    "pronoun"
+   ],
+   [
+    "no",
+    "adverb"
+   ],
+   [
+    "matter",
+    "noun"
+   ],
+   [
+    "where",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] You · [[Adverb:]] never · [[Verb:]] 'll escape",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Verb:]] 'll find · [[Direct object:]] you",
+   "[[Clause 3 (adverbial (concession: wherever)):]] — [[Adverb:]] wherever · [[Subject:]] you · [[Verb:]] hide · [[Direct object:]] yourself"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1 (nominal (whichever)):]] Whichever of you broke this window — [[indicative]]",
+   "[[Clause 2 (main):]] Whichever of you broke this window will have to pay for it — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (nominal (whichever)):]] Whichever of you broke this window — [[active (the energy leaves the subject): breaking]]",
+   "[[Clause 2 (main):]] Whichever of you broke this window will have to pay for it — [[active (the energy leaves the subject): paying]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (nominal (whichever)):]] Whichever of you broke this window — [[synoptic past]]",
+   "[[Clause 2 (main):]] Whichever of you broke this window will have to pay for it — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (nominal (whichever)):]] Whichever of you broke this window",
+   "[[Clause 2 (main):]] Whichever of you broke this window will have to pay for it"
+  ],
+  "pos": [
+   [
+    "Whichever",
+    "pronoun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "broke",
+    "verb"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "window",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "pay",
+    "noun (infinitive)"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (nominal (whichever)):]] — [[Subject:]] Whichever of you · [[Verb:]] broke · [[Direct object:]] this window",
+   "[[Clause 2 (main):]] — [[Subject:]] Whichever of you broke this window · [[Verb:]] will have to pay · [[Adverb:]] for it"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1 (nominal (whoever)):]] Whoever broke this window — [[indicative]]",
+   "[[Clause 2 (main):]] Whoever broke this window will have to pay for it — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (nominal (whoever)):]] Whoever broke this window — [[active (the energy leaves the subject): breaking]]",
+   "[[Clause 2 (main):]] Whoever broke this window will have to pay for it — [[active (the energy leaves the subject): paying]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (nominal (whoever)):]] Whoever broke this window — [[synoptic past]]",
+   "[[Clause 2 (main):]] Whoever broke this window will have to pay for it — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (nominal (whoever)):]] Whoever broke this window",
+   "[[Clause 2 (main):]] Whoever broke this window will have to pay for it"
+  ],
+  "pos": [
+   [
+    "Whoever",
+    "pronoun"
+   ],
+   [
+    "broke",
+    "verb"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "window",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "pay",
+    "noun (infinitive)"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (nominal (whoever)):]] — [[Subject:]] Whoever · [[Verb:]] broke · [[Direct object:]] this window",
+   "[[Clause 2 (main):]] — [[Subject:]] Whoever broke this window · [[Verb:]] will have to pay · [[Adverb:]] for it"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1 (main):]] The lift works perfectly for Tom — [[indicative]]",
+   "[[Clause 2 (main):]] but the doors stick — [[indicative]]",
+   "[[Clause 3 (adverbial (time: whenever)):]] whenever I use it — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The lift works perfectly for Tom — [[internal (the energy never leaves the subject): working]]",
+   "[[Clause 2 (main):]] but the doors stick — [[internal (the energy never leaves the subject): sticking]]",
+   "[[Clause 3 (adverbial (time: whenever)):]] whenever I use it — [[active (the energy leaves the subject): using]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The lift works perfectly for Tom — [[habitual]]",
+   "[[Clause 2 (main):]] but the doors stick — [[habitual]]",
+   "[[Clause 3 (adverbial (time: whenever)):]] whenever I use it — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The lift works perfectly for Tom",
+   "[[Clause 2 (main):]] but the doors stick",
+   "[[Clause 3 (adverbial (time: whenever)):]] whenever I use it"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "lift",
+    "noun"
+   ],
+   [
+    "works",
+    "verb"
+   ],
+   [
+    "perfectly",
+    "adverb"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "whenever",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "use",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "doors",
+    "noun"
+   ],
+   [
+    "stick",
+    "verb"
+   ],
+   [
+    "every",
+    "determiner"
+   ],
+   [
+    "time",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] The lift · [[Verb:]] works · [[Adverb:]] perfectly · [[Adverb:]] for Tom",
+   "[[Clause 2 (main):]] — [[Conjunction:]] but · [[Subject:]] the doors · [[Verb:]] stick",
+   "[[Clause 3 (adverbial (time: whenever)):]] — [[Conjunction:]] whenever · [[Subject:]] I · [[Verb:]] use · [[Direct object:]] it"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1 (main):]] I'd rather have a room of my own — [[subjunctive (unverified: what should happen)]]",
+   "[[Clause 2 (adverbial (concession: however)):]] however small — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 3 (adverbial (comparison: than)):]] than share with someone — [[subjunctive (unverified: what should happen)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I'd rather have a room of my own — [[internal (the energy never leaves the subject): preferring]]",
+   "[[Clause 2 (adverbial (concession: however)):]] however small — [[internal (the energy never leaves the subject): size]]",
+   "[[Clause 3 (adverbial (comparison: than)):]] than share with someone — [[active (the energy leaves the subject): sharing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I'd rather have a room of my own — [[prospective]]",
+   "[[Clause 2 (adverbial (concession: however)):]] however small — [[situational]]",
+   "[[Clause 3 (adverbial (comparison: than)):]] than share with someone — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I'd rather have a room of my own",
+   "[[Clause 2 (adverbial (concession: however)):]] however small",
+   "[[Clause 3 (adverbial (comparison: than)):]] than share with someone"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'d",
+    "verb"
+   ],
+   [
+    "rather",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "room",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "own",
+    "adjective"
+   ],
+   [
+    "however",
+    "adverb"
+   ],
+   [
+    "small",
+    "adjective"
+   ],
+   [
+    "than",
+    "conjunction"
+   ],
+   [
+    "share",
+    "noun (infinitive)"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "someone",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] 'd rather have · [[Direct object:]] a room of my own",
+   "[[Clause 2 (adverbial (concession: however)):]] — [[Adverb:]] however · [[Subject predicative:]] small",
+   "[[Clause 3 (adverbial (comparison: than)):]] — [[Conjunction:]] than · [[Verb:]] share · [[Adverb:]] with someone"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1 (nominal (whoever)):]] Whoever told you — [[indicative]]",
+   "[[Clause 2 (nominal (that)):]] I'd lend you five hundred pounds — [[subjunctive (unverified: the future)]]",
+   "[[Clause 3 (main):]] Whoever told you I'd lend you five hundred pounds was pulling your leg — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (nominal (whoever)):]] Whoever told you — [[active (the energy leaves the subject): telling]]",
+   "[[Clause 2 (nominal (that)):]] I'd lend you five hundred pounds — [[active (the energy leaves the subject): lending]]",
+   "[[Clause 3 (main):]] Whoever told you I'd lend you five hundred pounds was pulling your leg — [[active (the energy leaves the subject): teasing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (nominal (whoever)):]] Whoever told you — [[synoptic past]]",
+   "[[Clause 2 (nominal (that)):]] I'd lend you five hundred pounds — [[prospective]]",
+   "[[Clause 3 (main):]] Whoever told you I'd lend you five hundred pounds was pulling your leg — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (nominal (whoever)):]] Whoever told you",
+   "[[Clause 2 (nominal (that)):]] I'd lend you five hundred pounds",
+   "[[Clause 3 (main):]] Whoever told you I'd lend you five hundred pounds was pulling your leg"
+  ],
+  "pos": [
+   [
+    "Whoever",
+    "pronoun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'d",
+    "verb"
+   ],
+   [
+    "lend",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "five",
+    "adjective"
+   ],
+   [
+    "hundred",
+    "adjective"
+   ],
+   [
+    "pounds",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "pulling",
+    "participle"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "leg",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (nominal (whoever)):]] — [[Subject:]] Whoever · [[Verb:]] told · [[Indirect object:]] you",
+   "[[Clause 2 (nominal (that)):]] — [[Subject:]] I · [[Verb:]] 'd lend · [[Indirect object:]] you · [[Direct object:]] five hundred pounds",
+   "[[Clause 3 (main):]] — [[Subject:]] Whoever told you I'd lend you five hundred pounds · [[Verb:]] was pulling · [[Direct object:]] your leg"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1 (main):]] Shall I type it or send it like this? — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (nominal (whichever)):]] Whichever you like — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Shall I type it or send it like this? — [[active (the energy leaves the subject): typing]]",
+   "[[Clause 2 (nominal (whichever)):]] Whichever you like — [[internal (the energy never leaves the subject): liking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Shall I type it or send it like this? — [[prospective]]",
+   "[[Clause 2 (nominal (whichever)):]] Whichever you like — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Shall I type it or send it like this?",
+   "[[Clause 2 (nominal (whichever)):]] Whichever you like"
+  ],
+  "pos": [
+   [
+    "Shall",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "type",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "or",
+    "conjunction"
+   ],
+   [
+    "send",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "like",
+    "preposition"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "Whichever",
+    "pronoun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "like",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Shall type or send · [[Subject:]] I · [[Direct object:]] it · [[Adverb:]] like this",
+   "[[Clause 2 (nominal (whichever)):]] — [[Direct object:]] Whichever · [[Subject:]] you · [[Verb:]] like"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1 (main):]] You're wanted on the phone! — [[indicative]]",
+   "[[Clause 2 (main):]] I can't come now — [[indicative, here negated]]",
+   "[[Clause 3 (main):]] Ask whoever it is to leave his number — [[imperative]]",
+   "[[Clause 4 (nominal (whoever)):]] whoever it is — [[indicative]]",
+   "[[Clause 5 (main):]] and I'll ring him back in half an hour — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] You're wanted on the phone! — [[passive (energy from outside changes the subject physically or in status): being wanted]]",
+   "[[Clause 2 (main):]] I can't come now — [[active (the energy leaves the subject): coming]]",
+   "[[Clause 3 (main):]] Ask whoever it is to leave his number — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 4 (nominal (whoever)):]] whoever it is — [[internal (the energy never leaves the subject): identity]]",
+   "[[Clause 5 (main):]] and I'll ring him back in half an hour — [[active (the energy leaves the subject): ringing back]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] You're wanted on the phone! — [[situational]]",
+   "[[Clause 2 (main):]] I can't come now — [[situational]]",
+   "[[Clause 3 (main):]] Ask whoever it is to leave his number — [[prospective]]",
+   "[[Clause 4 (nominal (whoever)):]] whoever it is — [[situational]]",
+   "[[Clause 5 (main):]] and I'll ring him back in half an hour — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] You're wanted on the phone!",
+   "[[Clause 2 (main):]] I can't come now",
+   "[[Clause 3 (main):]] Ask whoever it is to leave his number",
+   "[[Clause 4 (nominal (whoever)):]] whoever it is",
+   "[[Clause 5 (main):]] and I'll ring him back in half an hour"
+  ],
+  "pos": [
+   [
+    "You're",
+    "pronoun + verb (you are)"
+   ],
+   [
+    "wanted",
+    "participle"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "phone",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ],
+   [
+    "now",
+    "adverb"
+   ],
+   [
+    "Ask",
+    "verb (imperative)"
+   ],
+   [
+    "whoever",
+    "pronoun"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "leave",
+    "noun (infinitive)"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "number",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "I'll",
+    "pronoun + verb (I will)"
+   ],
+   [
+    "ring",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "back",
+    "adverb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "half",
+    "noun"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "hour",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] You · [[Verb:]] 're wanted · [[Adverb:]] on the phone",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] can't come · [[Adverb:]] now",
+   "[[Clause 3 (main):]] — [[Subject:]] — · [[Verb:]] Ask · [[Direct object:]] whoever it is · [[Object predicative:]] to leave his number",
+   "[[Clause 4 (nominal (whoever)):]] — [[Subject predicative:]] whoever · [[Subject:]] it · [[Copular verb:]] is",
+   "[[Clause 5 (main):]] — [[Conjunction:]] and · [[Subject:]] I · [[Verb:]] 'll ring back · [[Direct object:]] him · [[Adverb:]] in half an hour"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1 (adverbial (concession: however)):]] However rich you are — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (main):]] you can't buy happiness — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (adverbial (concession: however)):]] However rich you are — [[internal (the energy never leaves the subject): wealth]]",
+   "[[Clause 2 (main):]] you can't buy happiness — [[active (the energy leaves the subject): buying]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (adverbial (concession: however)):]] However rich you are — [[situational]]",
+   "[[Clause 2 (main):]] you can't buy happiness — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (adverbial (concession: however)):]] However rich you are",
+   "[[Clause 2 (main):]] you can't buy happiness"
+  ],
+  "pos": [
+   [
+    "However",
+    "adverb"
+   ],
+   [
+    "rich",
+    "adjective"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "buy",
+    "noun (infinitive)"
+   ],
+   [
+    "happiness",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (adverbial (concession: however)):]] — [[Subject predicative:]] However rich · [[Subject:]] you · [[Copular verb:]] are",
+   "[[Clause 2 (main):]] — [[Subject:]] you · [[Verb:]] can't buy · [[Direct object:]] happiness"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1 (main):]] He's a phrenologist — [[indicative]]",
+   "[[Clause 2 (adverbial (concession: whatever)):]] whatever that is — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 3 (main):]] I don't know — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He's a phrenologist — [[internal (the energy never leaves the subject): identity]]",
+   "[[Clause 2 (adverbial (concession: whatever)):]] whatever that is — [[internal (the energy never leaves the subject): identity]]",
+   "[[Clause 3 (main):]] I don't know — [[internal (the energy never leaves the subject): knowing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He's a phrenologist — [[situational]]",
+   "[[Clause 2 (adverbial (concession: whatever)):]] whatever that is — [[situational]]",
+   "[[Clause 3 (main):]] I don't know — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He's a phrenologist",
+   "[[Clause 2 (adverbial (concession: whatever)):]] whatever that is",
+   "[[Clause 3 (main):]] I don't know"
+  ],
+  "pos": [
+   [
+    "He's",
+    "pronoun + verb (he is)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "phrenologist",
+    "noun"
+   ],
+   [
+    "whatever",
+    "pronoun"
+   ],
+   [
+    "that",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "know",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Copular verb:]] 's · [[Subject predicative:]] a phrenologist",
+   "[[Clause 2 (adverbial (concession: whatever)):]] — [[Subject predicative:]] whatever · [[Subject:]] that · [[Copular verb:]] is",
+   "[[Clause 3 (main):]] — [[Subject:]] I · [[Verb:]] don't know"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1 (main):]] We must finish tonight — [[subjunctive (unverified: an obligation)]]",
+   "[[Clause 2 (adverbial (concession: however)):]] however long it takes us — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] We must finish tonight — [[active (the energy leaves the subject): finishing]]",
+   "[[Clause 2 (adverbial (concession: however)):]] however long it takes us — [[internal (the energy never leaves the subject): duration]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] We must finish tonight — [[prospective]]",
+   "[[Clause 2 (adverbial (concession: however)):]] however long it takes us — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] We must finish tonight",
+   "[[Clause 2 (adverbial (concession: however)):]] however long it takes us"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "finish",
+    "noun (infinitive)"
+   ],
+   [
+    "tonight",
+    "adverb"
+   ],
+   [
+    "however",
+    "adverb"
+   ],
+   [
+    "long",
+    "adverb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "takes",
+    "verb"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "no",
+    "adverb"
+   ],
+   [
+    "matter",
+    "noun"
+   ],
+   [
+    "how",
+    "adverb"
+   ],
+   [
+    "long",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] We · [[Verb:]] must finish · [[Adverb:]] tonight",
+   "[[Clause 2 (adverbial (concession: however)):]] — [[Adverb:]] however long · [[Subject:]] it · [[Verb:]] takes · [[Indirect object:]] us"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1 (adverbial (time: whenever)):]] Whenever it rains — [[indicative]]",
+   "[[Clause 2 (main):]] my roof leaks — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (adverbial (time: whenever)):]] Whenever it rains — [[internal (the energy never leaves the subject): raining]]",
+   "[[Clause 2 (main):]] my roof leaks — [[internal (the energy never leaves the subject): leaking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (adverbial (time: whenever)):]] Whenever it rains — [[habitual]]",
+   "[[Clause 2 (main):]] my roof leaks — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (adverbial (time: whenever)):]] Whenever it rains",
+   "[[Clause 2 (main):]] my roof leaks"
+  ],
+  "pos": [
+   [
+    "Whenever",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "rains",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "roof",
+    "noun"
+   ],
+   [
+    "leaks",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (adverbial (time: whenever)):]] — [[Conjunction:]] Whenever · [[Subject:]] it · [[Verb:]] rains",
+   "[[Clause 2 (main):]] — [[Subject:]] my roof · [[Verb:]] leaks"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1 (main):]] A box of dangerous drugs has been removed from the hospital dispensary — [[indicative]]",
+   "[[Clause 2 (main):]] Will whoever took it please return it immediately? — [[optative (a polite request)]]",
+   "[[Clause 3 (nominal (whoever)):]] whoever took it — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] A box of dangerous drugs has been removed from the hospital dispensary — [[passive (energy from outside changes the subject physically or in status): being removed]]",
+   "[[Clause 2 (main):]] Will whoever took it please return it immediately? — [[receptive (energy from outside reaches the subject): a request to the person addressed]]",
+   "[[Clause 3 (nominal (whoever)):]] whoever took it — [[active (the energy leaves the subject): taking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] A box of dangerous drugs has been removed from the hospital dispensary — [[perfect]]",
+   "[[Clause 2 (main):]] Will whoever took it please return it immediately? — [[prospective]]",
+   "[[Clause 3 (nominal (whoever)):]] whoever took it — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] A box of dangerous drugs has been removed from the hospital dispensary",
+   "[[Clause 2 (main):]] Will whoever took it please return it immediately?",
+   "[[Clause 3 (nominal (whoever)):]] whoever took it"
+  ],
+  "pos": [
+   [
+    "Announcement",
+    "noun"
+   ],
+   [
+    "A",
+    "article"
+   ],
+   [
+    "box",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "dangerous",
+    "adjective"
+   ],
+   [
+    "drugs",
+    "noun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "removed",
+    "verb"
+   ],
+   [
+    "from",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "hospital",
+    "noun"
+   ],
+   [
+    "dispensary",
+    "noun"
+   ],
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "whoever",
+    "noun (infinitive)"
+   ],
+   [
+    "took",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "please",
+    "adverb"
+   ],
+   [
+    "return",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "immediately",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] A box of dangerous drugs · [[Verb:]] has been removed · [[Adverb:]] from the hospital dispensary",
+   "[[Clause 2 (main):]] — [[Verb:]] Will return · [[Subject:]] whoever took it · [[Adverb:]] please · [[Direct object:]] it · [[Adverb:]] immediately",
+   "[[Clause 3 (nominal (whoever)):]] — [[Subject:]] whoever · [[Verb:]] took · [[Direct object:]] it"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1 (main):]] Mothers in this district are not letting their children out alone — [[indicative, here negated]]",
+   "[[Clause 2 (adverbial (time: till)):]] till whoever committed these murders has been arrested — [[subjunctive (unverified: the future)]]",
+   "[[Clause 3 (nominal (whoever)):]] whoever committed these murders — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Mothers in this district are not letting their children out alone — [[active (the energy leaves the subject): letting]]",
+   "[[Clause 2 (adverbial (time: till)):]] till whoever committed these murders has been arrested — [[passive (energy from outside changes the subject physically or in status): being arrested]]",
+   "[[Clause 3 (nominal (whoever)):]] whoever committed these murders — [[active (the energy leaves the subject): committing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Mothers in this district are not letting their children out alone — [[situational]]",
+   "[[Clause 2 (adverbial (time: till)):]] till whoever committed these murders has been arrested — [[prospective]]",
+   "[[Clause 3 (nominal (whoever)):]] whoever committed these murders — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Mothers in this district are not letting their children out alone",
+   "[[Clause 2 (adverbial (time: till)):]] till whoever committed these murders has been arrested",
+   "[[Clause 3 (nominal (whoever)):]] whoever committed these murders"
+  ],
+  "pos": [
+   [
+    "Mothers",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "district",
+    "noun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "letting",
+    "participle"
+   ],
+   [
+    "their",
+    "pronoun"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "out",
+    "adverb"
+   ],
+   [
+    "alone",
+    "adverb"
+   ],
+   [
+    "till",
+    "conjunction"
+   ],
+   [
+    "whoever",
+    "pronoun"
+   ],
+   [
+    "committed",
+    "verb"
+   ],
+   [
+    "these",
+    "determiner"
+   ],
+   [
+    "murders",
+    "noun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "arrested",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] Mothers in this district · [[Verb:]] are not letting · [[Direct object:]] their children · [[Adverb:]] out alone",
+   "[[Clause 2 (adverbial (time: till)):]] — [[Conjunction:]] till · [[Subject:]] whoever committed these murders · [[Verb:]] has been arrested",
+   "[[Clause 3 (nominal (whoever)):]] — [[Subject:]] whoever · [[Verb:]] committed · [[Direct object:]] these murders"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1 (main):]] He started half an hour ago — [[indicative]]",
+   "[[Clause 2 (main):]] and his car is faster than yours — [[indicative]]",
+   "[[Clause 3 (adverbial (concession: however)):]] However fast you drive — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 4 (main):]] you won't catch him up — [[subjunctive (unverified: the future), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He started half an hour ago — [[active (the energy leaves the subject): starting]]",
+   "[[Clause 2 (main):]] and his car is faster than yours — [[internal (the energy never leaves the subject): speed]]",
+   "[[Clause 3 (adverbial (concession: however)):]] However fast you drive — [[active (the energy leaves the subject): driving]]",
+   "[[Clause 4 (main):]] you won't catch him up — [[active (the energy leaves the subject): catching up]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He started half an hour ago — [[synoptic past]]",
+   "[[Clause 2 (main):]] and his car is faster than yours — [[situational]]",
+   "[[Clause 3 (adverbial (concession: however)):]] However fast you drive — [[prospective]]",
+   "[[Clause 4 (main):]] you won't catch him up — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He started half an hour ago",
+   "[[Clause 2 (main):]] and his car is faster than yours",
+   "[[Clause 3 (adverbial (concession: however)):]] However fast you drive",
+   "[[Clause 4 (main):]] you won't catch him up"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "started",
+    "verb"
+   ],
+   [
+    "half",
+    "noun"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "hour",
+    "noun"
+   ],
+   [
+    "ago",
+    "adverb"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "car",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "faster",
+    "adjective"
+   ],
+   [
+    "than",
+    "conjunction"
+   ],
+   [
+    "yours",
+    "pronoun"
+   ],
+   [
+    "However",
+    "adverb"
+   ],
+   [
+    "fast",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "drive",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "catch",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "up",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] started · [[Adverb:]] half an hour ago",
+   "[[Clause 2 (main):]] — [[Conjunction:]] and · [[Subject:]] his car · [[Copular verb:]] is · [[Subject predicative:]] faster than yours",
+   "[[Clause 3 (adverbial (concession: however)):]] — [[Adverb:]] However fast · [[Subject:]] you · [[Verb:]] drive",
+   "[[Clause 4 (main):]] — [[Subject:]] you · [[Verb:]] won't catch up · [[Direct object:]] him"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1 (main):]] You can do whatever you like in the evenings — [[subjunctive (unverified: a suggestion), here negated]]",
+   "[[Clause 2 (nominal (whatever)):]] whatever you like — [[indicative]]",
+   "[[Clause 3 (main):]] but I have to go home to my wife — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] You can do whatever you like in the evenings — [[active (the energy leaves the subject): doing]]",
+   "[[Clause 2 (nominal (whatever)):]] whatever you like — [[internal (the energy never leaves the subject): liking]]",
+   "[[Clause 3 (main):]] but I have to go home to my wife — [[active (the energy leaves the subject): going]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] You can do whatever you like in the evenings — [[habitual]]",
+   "[[Clause 2 (nominal (whatever)):]] whatever you like — [[situational]]",
+   "[[Clause 3 (main):]] but I have to go home to my wife — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] You can do whatever you like in the evenings",
+   "[[Clause 2 (nominal (whatever)):]] whatever you like",
+   "[[Clause 3 (main):]] but I have to go home to my wife"
+  ],
+  "pos": [
+   [
+    "Married",
+    "participle"
+   ],
+   [
+    "man",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "bachelor",
+    "noun"
+   ],
+   [
+    "friend",
+    "noun"
+   ],
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "can",
+    "verb"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "whatever",
+    "pronoun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "like",
+    "verb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "evenings",
+    "noun"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "go",
+    "noun (infinitive)"
+   ],
+   [
+    "home",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "wife",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] You · [[Verb:]] can do · [[Direct object:]] whatever you like · [[Adverb:]] in the evenings",
+   "[[Clause 2 (nominal (whatever)):]] — [[Direct object:]] whatever · [[Subject:]] you · [[Verb:]] like",
+   "[[Clause 3 (main):]] — [[Conjunction:]] but · [[Subject:]] I · [[Verb:]] have to go · [[Adverb:]] home · [[Adverb:]] to my wife"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1 (adverbial (time: whenever)):]] Whenever my neighbour is cooking — [[indicative]]",
+   "[[Clause 2 (main):]] there is a smell of burning — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (adverbial (time: whenever)):]] Whenever my neighbour is cooking — [[active (the energy leaves the subject): cooking]]",
+   "[[Clause 2 (main):]] there is a smell of burning — [[internal (the energy never leaves the subject): existence]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (adverbial (time: whenever)):]] Whenever my neighbour is cooking — [[habitual]]",
+   "[[Clause 2 (main):]] there is a smell of burning — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (adverbial (time: whenever)):]] Whenever my neighbour is cooking",
+   "[[Clause 2 (main):]] there is a smell of burning"
+  ],
+  "pos": [
+   [
+    "Whenever",
+    "conjunction"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "neighbour",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "cooking",
+    "participle"
+   ],
+   [
+    "there",
+    "adverb"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "smell",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "burning",
+    "noun (gerund)"
+   ],
+   [
+    "every",
+    "determiner"
+   ],
+   [
+    "time",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (adverbial (time: whenever)):]] — [[Conjunction:]] Whenever · [[Subject:]] my neighbour · [[Verb:]] is cooking",
+   "[[Clause 2 (main):]] — [[Adverb:]] there · [[Verb:]] is · [[Subject:]] a smell of burning"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1 (main):]] I hope — [[indicative]]",
+   "[[Clause 2 (nominal (that)):]] that whoever left this rubbish here is going to clear it away — [[subjunctive (unverified: the future)]]",
+   "[[Clause 3 (nominal (whoever)):]] whoever left this rubbish here — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] I hope — [[internal (the energy never leaves the subject): hoping]]",
+   "[[Clause 2 (nominal (that)):]] that whoever left this rubbish here is going to clear it away — [[active (the energy leaves the subject): clearing away]]",
+   "[[Clause 3 (nominal (whoever)):]] whoever left this rubbish here — [[active (the energy leaves the subject): leaving]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] I hope — [[situational]]",
+   "[[Clause 2 (nominal (that)):]] that whoever left this rubbish here is going to clear it away — [[prospective]]",
+   "[[Clause 3 (nominal (whoever)):]] whoever left this rubbish here — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] I hope",
+   "[[Clause 2 (nominal (that)):]] that whoever left this rubbish here is going to clear it away",
+   "[[Clause 3 (nominal (whoever)):]] whoever left this rubbish here"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "hope",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "whoever",
+    "pronoun"
+   ],
+   [
+    "left",
+    "verb"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "rubbish",
+    "noun"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "clear",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "away",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] I · [[Verb:]] hope",
+   "[[Clause 2 (nominal (that)):]] — [[Conjunction:]] that · [[Subject:]] whoever left this rubbish here · [[Verb:]] is going to clear away · [[Direct object:]] it",
+   "[[Clause 3 (nominal (whoever)):]] — [[Subject:]] whoever · [[Verb:]] left · [[Direct object:]] this rubbish · [[Adverb:]] here"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1 (main):]] We each draw a card — [[indicative]]",
+   "[[Clause 2 (main):]] and whichever of us has the lowest card does the washing up — [[indicative]]",
+   "[[Clause 3 (nominal (whichever)):]] whichever of us has the lowest card — [[indicative]]",
+   "[[Clause 4 (nominal (whoever)):]] Or whoever has the lowest card — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] We each draw a card — [[active (the energy leaves the subject): drawing]]",
+   "[[Clause 2 (main):]] and whichever of us has the lowest card does the washing up — [[active (the energy leaves the subject): washing up]]",
+   "[[Clause 3 (nominal (whichever)):]] whichever of us has the lowest card — [[internal (the energy never leaves the subject): having]]",
+   "[[Clause 4 (nominal (whoever)):]] Or whoever has the lowest card — [[internal (the energy never leaves the subject): having]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] We each draw a card — [[habitual]]",
+   "[[Clause 2 (main):]] and whichever of us has the lowest card does the washing up — [[habitual]]",
+   "[[Clause 3 (nominal (whichever)):]] whichever of us has the lowest card — [[habitual]]",
+   "[[Clause 4 (nominal (whoever)):]] Or whoever has the lowest card — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] We each draw a card",
+   "[[Clause 2 (main):]] and whichever of us has the lowest card does the washing up",
+   "[[Clause 3 (nominal (whichever)):]] whichever of us has the lowest card",
+   "[[Clause 4 (nominal (whoever)):]] Or whoever has the lowest card"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "each",
+    "pronoun"
+   ],
+   [
+    "draw",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "card",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "whichever",
+    "pronoun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "lowest",
+    "adjective"
+   ],
+   [
+    "card",
+    "noun"
+   ],
+   [
+    "does",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "washing",
+    "noun (gerund)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "Or",
+    "conjunction"
+   ],
+   [
+    "whoever",
+    "pronoun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "lowest",
+    "adjective"
+   ],
+   [
+    "card",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] We each · [[Verb:]] draw · [[Direct object:]] a card",
+   "[[Clause 2 (main):]] — [[Conjunction:]] and · [[Subject:]] whichever of us has the lowest card · [[Verb:]] does · [[Direct object:]] the washing up",
+   "[[Clause 3 (nominal (whichever)):]] — [[Subject:]] whichever of us · [[Verb:]] has · [[Direct object:]] the lowest card",
+   "[[Clause 4 (nominal (whoever)):]] — [[Conjunction:]] Or · [[Subject:]] whoever · [[Verb:]] has · [[Direct object:]] the lowest card"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1 (protasis):]] If I say — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 2 (direct speech):]] Heads, I win; tails, you lose — [[indicative]]",
+   "[[Clause 3 (apodosis):]] I will win — [[subjunctive (unverified: the future)]]",
+   "[[Clause 4 (adverbial (concession: whatever)):]] whatever happens — [[subjunctive (unverified: a condition)]]",
+   "[[Clause 5 (main):]] Or I will win — [[subjunctive (unverified: the future)]]",
+   "[[Clause 6 (adverbial (concession: whichever)):]] whichever way the coin falls — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (protasis):]] If I say — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 2 (direct speech):]] Heads, I win; tails, you lose — [[active (the energy leaves the subject): winning]]",
+   "[[Clause 3 (apodosis):]] I will win — [[active (the energy leaves the subject): winning]]",
+   "[[Clause 4 (adverbial (concession: whatever)):]] whatever happens — [[internal (the energy never leaves the subject): happening]]",
+   "[[Clause 5 (main):]] Or I will win — [[active (the energy leaves the subject): winning]]",
+   "[[Clause 6 (adverbial (concession: whichever)):]] whichever way the coin falls — [[internal (the energy never leaves the subject): falling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (protasis):]] If I say — [[prospective]]",
+   "[[Clause 2 (direct speech):]] Heads, I win; tails, you lose — [[habitual]]",
+   "[[Clause 3 (apodosis):]] I will win — [[prospective]]",
+   "[[Clause 4 (adverbial (concession: whatever)):]] whatever happens — [[prospective]]",
+   "[[Clause 5 (main):]] Or I will win — [[prospective]]",
+   "[[Clause 6 (adverbial (concession: whichever)):]] whichever way the coin falls — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (protasis):]] If I say",
+   "[[Clause 2 (direct speech):]] Heads, I win; tails, you lose",
+   "[[Clause 3 (apodosis):]] I will win",
+   "[[Clause 4 (adverbial (concession: whatever)):]] whatever happens",
+   "[[Clause 5 (main):]] Or I will win",
+   "[[Clause 6 (adverbial (concession: whichever)):]] whichever way the coin falls"
+  ],
+  "pos": [
+   [
+    "If",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "say",
+    "verb"
+   ],
+   [
+    "Heads",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "win",
+    "verb"
+   ],
+   [
+    "tails",
+    "noun"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "lose",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "win",
+    "noun (infinitive)"
+   ],
+   [
+    "whatever",
+    "pronoun"
+   ],
+   [
+    "happens",
+    "verb"
+   ],
+   [
+    "Or",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "win",
+    "noun (infinitive)"
+   ],
+   [
+    "whichever",
+    "pronoun"
+   ],
+   [
+    "way",
+    "noun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "coin",
+    "noun"
+   ],
+   [
+    "falls",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (protasis):]] — [[Conjunction:]] If · [[Subject:]] I · [[Verb:]] say",
+   "[[Clause 2 (direct speech):]] — [[Subject:]] I · [[Verb:]] win · [[Subject:]] you · [[Verb:]] lose",
+   "[[Clause 3 (apodosis):]] — [[Subject:]] I · [[Verb:]] will win",
+   "[[Clause 4 (adverbial (concession: whatever)):]] — [[Subject:]] whatever · [[Verb:]] happens",
+   "[[Clause 5 (main):]] — [[Conjunction:]] Or · [[Subject:]] I · [[Verb:]] will win",
+   "[[Clause 6 (adverbial (concession: whichever)):]] — [[Adverb:]] whichever way · [[Subject:]] the coin · [[Verb:]] falls"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1 (nominal (whoever)):]] Whoever used the bathroom last — [[indicative]]",
+   "[[Clause 2 (main):]] Whoever used the bathroom last forgot to clean the bath — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (nominal (whoever)):]] Whoever used the bathroom last — [[active (the energy leaves the subject): using]]",
+   "[[Clause 2 (main):]] Whoever used the bathroom last forgot to clean the bath — [[active (the energy leaves the subject): forgetting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (nominal (whoever)):]] Whoever used the bathroom last — [[synoptic past]]",
+   "[[Clause 2 (main):]] Whoever used the bathroom last forgot to clean the bath — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (nominal (whoever)):]] Whoever used the bathroom last",
+   "[[Clause 2 (main):]] Whoever used the bathroom last forgot to clean the bath"
+  ],
+  "pos": [
+   [
+    "Whoever",
+    "pronoun"
+   ],
+   [
+    "used",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "bathroom",
+    "noun"
+   ],
+   [
+    "last",
+    "adverb"
+   ],
+   [
+    "forgot",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "clean",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "bath",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (nominal (whoever)):]] — [[Subject:]] Whoever · [[Verb:]] used · [[Direct object:]] the bathroom · [[Adverb:]] last",
+   "[[Clause 2 (main):]] — [[Subject:]] Whoever used the bathroom last · [[Verb:]] forgot · [[Direct object:]] to clean the bath"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "whatever",
+   "hvad ... end"
+  ],
+  [
+   "do",
+   "gøre"
+  ],
+  [
+   "mention",
+   "nævne"
+  ],
+  [
+   "name",
+   "navn"
+  ],
+  [
+   "particularly",
+   "især"
+  ]
+ ],
+ "2": [
+  [
+   "live",
+   "bo"
+  ],
+  [
+   "wherever",
+   "hvor ... end"
+  ],
+  [
+   "care",
+   "være ligeglad"
+  ]
+ ],
+ "3": [
+  [
+   "look out of the window",
+   "kigge ud ad vinduet"
+  ],
+  [
+   "van",
+   "varevogn"
+  ],
+  [
+   "station wagon",
+   "stationcar"
+  ],
+  [
+   "parking ticket",
+   "parkeringsbøde"
+  ]
+ ],
+ "4": [
+  [
+   "never",
+   "aldrig"
+  ],
+  [
+   "escape",
+   "slippe væk"
+  ],
+  [
+   "find",
+   "finde"
+  ],
+  [
+   "hide yourself",
+   "gemme dig"
+  ],
+  [
+   "no matter where",
+   "lige meget hvor"
+  ]
+ ],
+ "5": [
+  [
+   "whichever of you",
+   "hvem af jer der end"
+  ],
+  [
+   "break",
+   "smadre"
+  ],
+  [
+   "window",
+   "rude"
+  ],
+  [
+   "pay for",
+   "betale for"
+  ]
+ ],
+ "6": [
+  [
+   "whoever",
+   "hvem der end"
+  ]
+ ],
+ "7": [
+  [
+   "lift",
+   "elevator"
+  ],
+  [
+   "work",
+   "virke"
+  ],
+  [
+   "perfectly",
+   "perfekt"
+  ],
+  [
+   "whenever",
+   "hver gang"
+  ],
+  [
+   "doors",
+   "døre"
+  ],
+  [
+   "stick",
+   "sætte sig fast"
+  ]
+ ],
+ "8": [
+  [
+   "I'd rather",
+   "jeg vil hellere"
+  ],
+  [
+   "room of my own",
+   "eget værelse"
+  ],
+  [
+   "however small",
+   "hvor lille det end er"
+  ],
+  [
+   "share",
+   "dele"
+  ]
+ ],
+ "9": [
+  [
+   "tell",
+   "fortælle"
+  ],
+  [
+   "lend",
+   "låne"
+  ],
+  [
+   "five hundred pounds",
+   "500 pund"
+  ],
+  [
+   "pull your leg",
+   "tage gas på dig"
+  ]
+ ],
+ "10": [
+  [
+   "type",
+   "skrive på maskine"
+  ],
+  [
+   "send",
+   "sende"
+  ],
+  [
+   "like† this",
+   "sådan† her"
+  ],
+  [
+   "whichever",
+   "hvad ... end"
+  ]
+ ],
+ "11": [
+  [
+   "be wanted on the phone",
+   "der er telefon til en"
+  ],
+  [
+   "ask",
+   "bede"
+  ],
+  [
+   "leave his number",
+   "lægge sit nummer"
+  ],
+  [
+   "ring back",
+   "ringe tilbage"
+  ],
+  [
+   "in half an hour",
+   "om en halv time"
+  ]
+ ],
+ "12": [
+  [
+   "however rich",
+   "hvor rig ... end"
+  ],
+  [
+   "buy",
+   "købe"
+  ],
+  [
+   "happiness",
+   "lykke"
+  ]
+ ],
+ "13": [
+  [
+   "phrenologist",
+   "frenolog"
+  ]
+ ],
+ "14": [
+  [
+   "finish",
+   "blive færdig"
+  ],
+  [
+   "tonight",
+   "i aften"
+  ],
+  [
+   "however long",
+   "hvor lang tid ... end"
+  ],
+  [
+   "take",
+   "tage"
+  ]
+ ],
+ "15": [
+  [
+   "rain",
+   "regne"
+  ],
+  [
+   "roof",
+   "tag"
+  ],
+  [
+   "leak",
+   "være utæt"
+  ]
+ ],
+ "16": [
+  [
+   "announcement",
+   "meddelelse"
+  ],
+  [
+   "box",
+   "æske"
+  ],
+  [
+   "dangerous drugs",
+   "farlig medicin"
+  ],
+  [
+   "remove",
+   "fjerne"
+  ],
+  [
+   "dispensary",
+   "apotek"
+  ],
+  [
+   "return",
+   "levere tilbage"
+  ],
+  [
+   "immediately",
+   "med det samme"
+  ]
+ ],
+ "17": [
+  [
+   "mothers",
+   "mødre"
+  ],
+  [
+   "district",
+   "kvarter"
+  ],
+  [
+   "let out",
+   "lade gå ud"
+  ],
+  [
+   "alone",
+   "alene"
+  ],
+  [
+   "till",
+   "før"
+  ],
+  [
+   "commit",
+   "begå"
+  ],
+  [
+   "murders",
+   "mord"
+  ],
+  [
+   "arrest",
+   "anholde"
+  ]
+ ],
+ "18": [
+  [
+   "start",
+   "køre"
+  ],
+  [
+   "ago",
+   "siden"
+  ],
+  [
+   "faster",
+   "hurtigere"
+  ],
+  [
+   "however fast",
+   "hvor hurtigt ... end"
+  ],
+  [
+   "drive",
+   "køre"
+  ],
+  [
+   "catch up",
+   "indhente"
+  ]
+ ],
+ "19": [
+  [
+   "married man",
+   "gift mand"
+  ],
+  [
+   "bachelor friend",
+   "ungkarleven"
+  ],
+  [
+   "in the evenings",
+   "om aftenen"
+  ],
+  [
+   "go home",
+   "gå hjem"
+  ],
+  [
+   "wife",
+   "kone"
+  ]
+ ],
+ "20": [
+  [
+   "neighbour",
+   "nabo"
+  ],
+  [
+   "cook",
+   "lave mad"
+  ],
+  [
+   "smell of burning",
+   "brændt lugt"
+  ]
+ ],
+ "21": [
+  [
+   "hope",
+   "håbe"
+  ],
+  [
+   "leave",
+   "efterlade"
+  ],
+  [
+   "rubbish",
+   "affald"
+  ],
+  [
+   "clear away",
+   "fjerne"
+  ]
+ ],
+ "22": [
+  [
+   "draw",
+   "trække"
+  ],
+  [
+   "card",
+   "kort"
+  ],
+  [
+   "lowest",
+   "laveste"
+  ],
+  [
+   "washing up",
+   "opvask"
+  ]
+ ],
+ "23": [
+  [
+   "heads",
+   "plat"
+  ],
+  [
+   "tails",
+   "krone"
+  ],
+  [
+   "win",
+   "vinde"
+  ],
+  [
+   "lose",
+   "tabe"
+  ],
+  [
+   "happen",
+   "ske"
+  ],
+  [
+   "way",
+   "vej"
+  ],
+  [
+   "coin",
+   "mønt"
+  ],
+  [
+   "fall",
+   "falde"
+  ]
+ ],
+ "24": [
+  [
+   "use",
+   "bruge"
+  ],
+  [
+   "bathroom",
+   "badeværelse"
+  ],
+  [
+   "last",
+   "sidst"
+  ],
+  [
+   "forget",
+   "glemme"
+  ],
+  [
+   "clean",
+   "gøre rent"
+  ],
+  [
+   "bath",
+   "badekar"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Danish: hvad ... end, hvem ... end, hvor ... end, hvor + adjective + end, hver gang."
+      ] : [
+        "whatever, whoever, whichever, wherever, whenever, however mean no matter what / who / which / where / when / how, or anything that / anyone who / any place where / every time that.",
+        "whichever is used for a choice from a known, limited group; however is followed by an adjective or adverb (however small, however fast)."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>whatever, whenever, whoever etc.</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>whatever, whenever, whoever etc.</h1>
+<p class="sub">Whatever you do, don't mention my name., in English and in Danish</p>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Meaning</span></h3>
+    <p class="ex">no matter what / who / which / where / when / how</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Example</span></h3>
+    <p class="ex">Whatever you do, don't mention my name.</p>
+  </div>
+</div>
+<h2>The six words</h2>
+<table>
+  <tr><th>word</th><th>meaning</th><th>example</th></tr>
+  <tr><td><span style="color:#1d4ed8">whatever</span></td><td>no matter what; anything that</td><td><span style="color:#1d4ed8">Whatever you do, don't mention my name. You can do whatever you like.</span></td></tr>
+  <tr><td><span style="color:#1d4ed8">whoever</span></td><td>no matter who; the person who</td><td><span style="color:#1d4ed8">Whoever broke this window will have to pay for it. Ask whoever it is to leave his number.</span></td></tr>
+  <tr><td><span style="color:#1d4ed8">whichever</span></td><td>no matter which; the one that (a choice from a known group)</td><td><span style="color:#1d4ed8">Whichever of you broke this window will have to pay for it.</span></td></tr>
+  <tr><td><span style="color:#1d4ed8">wherever</span></td><td>no matter where; in any place</td><td><span style="color:#1d4ed8">He'll find you wherever you hide. He lives in Wick, wherever that is.</span></td></tr>
+  <tr><td><span style="color:#1d4ed8">whenever</span></td><td>every time that; no matter when</td><td><span style="color:#1d4ed8">Whenever it rains, my roof leaks.</span></td></tr>
+  <tr><td><span style="color:#1d4ed8">however</span></td><td>no matter how + adjective / adverb</td><td><span style="color:#1d4ed8">However rich you are, you can't buy happiness.</span></td></tr>
+</table>
+<h2>whoever or whichever?</h2>
+<p>whichever is used when there is a choice from a known, limited group: <span style="color:#1d4ed8">Whichever of you broke this window</span>; whoever when there is not: <span style="color:#1d4ed8">Whoever broke this window</span>.</p>
+<h2>however + adjective / adverb</h2>
+<p><span style="color:#1d4ed8">however small</span>, <span style="color:#1d4ed8">however fast you drive</span>, <span style="color:#1d4ed8">however long it takes</span>.</p>
+<h2>... that is</h2>
+<p>wherever that is / whatever that is shows that the speaker does not know (and may not care): <span style="color:#1d4ed8">He lives in Wick, wherever that is.</span> <span style="color:#1d4ed8">He's a phrenologist, whatever that is.</span></p>
+<h2>Danish</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>Whatever you do, don't mention my name.</td><td>Hvad du end gør, så nævn ikke mit navn.</td></tr>
+  <tr><td>Whoever broke this window will have to pay for it.</td><td>Den, der har smadret ruden, skal betale for den.</td></tr>
+  <tr><td>However rich you are, you can't buy happiness.</td><td>Hvor rig du end er, kan du ikke købe lykke.</td></tr>
+  <tr><td>Whenever it rains, my roof leaks.</td><td>Hver gang det regner, er mit tag utæt.</td></tr>
+  <tr><td>He'll find you wherever you hide.</td><td>Han finder dig, hvor du end gemmer dig.</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> Danish often uses a clause with skulle (<span style="color:#1d4ed8">sagde til hende, at hun skulle ...</span>) or a preposition + at (<span style="color:#1d4ed8">bad hende om at, advarede dem mod at, rådede ham til at</span>). English uses the person directly + to + infinitive, with no preposition: <span style="color:#1d4ed8">He told her to ..., He asked her to ..., I warned them not to ...</span></div>
+
+</main>
+</body>
+</html>
+<h2>Voluntary and involuntary meanings †</h2>
+<p>A verb can have a voluntary meaning (something we do or choose to do) or an involuntary meaning (something that happens to us or is simply so: a state). In these exercises a dagger † marks every involuntary meaning, so that you get used to noticing it.</p>
+<table>
+  <tr><th>Involuntary †</th><th>Voluntary</th></tr>
+  <tr><td><span class="ex" style="color:#1f5fbf">I have† a dog.</span> (possession)</td><td><span style="color:#1f5fbf">I have a bath every morning.</span> (an action)</td></tr>
+  <tr><td><span style="color:#1f5fbf">I see† the sea.</span> (my eyes perceive it)</td><td><span style="color:#1f5fbf">I am seeing Tom tomorrow.</span> (meeting)</td></tr>
+  <tr><td><span style="color:#1f5fbf">I think† it is cheap.</span> (= believe)</td><td><span style="color:#1f5fbf">I am thinking about the problem.</span></td></tr>
+  <tr><td><span style="color:#1f5fbf">The milk smells† sour.</span></td><td><span style="color:#1f5fbf">She is smelling the milk.</span></td></tr>
+</table>
+<p>Typical involuntary meanings: have (possession), have got, want, like, love, dislike, need, know, believe, understand, remember, mean, mind, seem, cost, hear, see (perceive), think (= believe), expect (= suppose), belong, owe, matter.</p>
+<div class="note"><b>Why it matters.</b> Involuntary meanings are not used in the continuous tenses: "I know† him", never "I am knowing him". The same verb with a voluntary meaning can be continuous: "We are having dinner."</div>
+
+
+
+</script>
+<script type="text/html" id="theorySrc2">
+<h1>whatever, whenever, whoever osv.</h1>
+<p class="sub">Whatever you do, don't mention my name., på engelsk og på dansk</p>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Betydning</span></h3>
+    <p class="ex">lige meget hvad / hvem / hvilken / hvor / hvornår / hvordan</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Eksempel</span></h3>
+    <p class="ex">Hvad du end gør, så nævn ikke mit navn.</p>
+  </div>
+</div>
+<h2>De seks ord</h2>
+<table>
+  <tr><th>ord</th><th>betydning</th><th>eksempel</th></tr>
+  <tr><td><span style="color:#1d4ed8">whatever</span></td><td>lige meget hvad; alt hvad</td><td><span style="color:#1d4ed8">Whatever you do, don't mention my name. You can do whatever you like.</span></td></tr>
+  <tr><td><span style="color:#1d4ed8">whoever</span></td><td>lige meget hvem; den, der</td><td><span style="color:#1d4ed8">Whoever broke this window will have to pay for it. Ask whoever it is to leave his number.</span></td></tr>
+  <tr><td><span style="color:#1d4ed8">whichever</span></td><td>lige meget hvilken; den, der (et valg i en kendt gruppe)</td><td><span style="color:#1d4ed8">Whichever of you broke this window will have to pay for it.</span></td></tr>
+  <tr><td><span style="color:#1d4ed8">wherever</span></td><td>lige meget hvor</td><td><span style="color:#1d4ed8">He'll find you wherever you hide. He lives in Wick, wherever that is.</span></td></tr>
+  <tr><td><span style="color:#1d4ed8">whenever</span></td><td>hver gang; lige meget hvornår</td><td><span style="color:#1d4ed8">Whenever it rains, my roof leaks.</span></td></tr>
+  <tr><td><span style="color:#1d4ed8">however</span></td><td>lige meget hvor + tillægsord / biord</td><td><span style="color:#1d4ed8">However rich you are, you can't buy happiness.</span></td></tr>
+</table>
+<h2>whoever eller whichever?</h2>
+<p>whichever bruges, når der er et valg i en kendt, begrænset gruppe: <span style="color:#1d4ed8">Whichever of you broke this window</span>; whoever, når der ikke er det: <span style="color:#1d4ed8">Whoever broke this window</span>.</p>
+<h2>however + tillægsord / biord</h2>
+<p><span style="color:#1d4ed8">however small</span>, <span style="color:#1d4ed8">however fast you drive</span>, <span style="color:#1d4ed8">however long it takes</span>.</p>
+<h2>... that is</h2>
+<p>wherever that is / whatever that is viser, at den talende ikke ved det (og måske er ligeglad): <span style="color:#1d4ed8">He lives in Wick, wherever that is.</span> <span style="color:#1d4ed8">He's a phrenologist, whatever that is.</span></p>
+<h2>Dansk</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>Whatever you do, don't mention my name.</td><td>Hvad du end gør, så nævn ikke mit navn.</td></tr>
+  <tr><td>Whoever broke this window will have to pay for it.</td><td>Den, der har smadret ruden, skal betale for den.</td></tr>
+  <tr><td>However rich you are, you can't buy happiness.</td><td>Hvor rig du end er, kan du ikke købe lykke.</td></tr>
+  <tr><td>Whenever it rains, my roof leaks.</td><td>Hver gang det regner, er mit tag utæt.</td></tr>
+  <tr><td>He'll find you wherever you hide.</td><td>Han finder dig, hvor du end gemmer dig.</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Dansk bruger ofte en ledsætning med skulle (<span style="color:#1d4ed8">sagde til hende, at hun skulle ...</span>) eller et forholdsord + at (<span style="color:#1d4ed8">bad hende om at, advarede dem mod at, rådede ham til at</span>). Engelsk bruger personen direkte + to + navnemåde uden forholdsord: <span style="color:#1d4ed8">He told her to ..., He asked her to ..., I warned them not to ...</span></div>
+<h2>Viljebestemte og ufrivillige betydninger †</h2>
+<p>Et udsagnsord kan have en viljebestemt betydning (noget vi gør eller vælger at gøre) eller en ufrivillig betydning (noget der sker for os eller bare er sådan: en tilstand). I disse øvelser markerer en dolk † hver ufrivillig betydning, så du vænner dig til at lægge mærke til den.</p>
+<table>
+  <tr><th>Ufrivillig †</th><th>Viljebestemt</th></tr>
+  <tr><td><span style="color:#1f5fbf">Jeg har† en hund.</span> (besiddelse)</td><td><span style="color:#1f5fbf">Jeg tager et bad hver morgen.</span> (en handling)</td></tr>
+  <tr><td><span style="color:#1f5fbf">Jeg ser† havet.</span> (øjnene opfatter det)</td><td><span style="color:#1f5fbf">Jeg ser Tom i morgen.</span> (et møde)</td></tr>
+  <tr><td><span style="color:#1f5fbf">Jeg tror†, det er billigt.</span></td><td><span style="color:#1f5fbf">Jeg tænker over problemet.</span></td></tr>
+  <tr><td><span style="color:#1f5fbf">Mælken lugter† surt.</span></td><td><span style="color:#1f5fbf">Hun lugter til mælken.</span></td></tr>
+</table>
+<p>Typiske ufrivillige betydninger: have (besiddelse), ville have, kunne lide, elske, have brug for, vide, kende, tro, forstå, huske, mene, have noget imod, synes, koste, høre, se (opfatte), behøve, trænge til.</p>
+<div class="note"><b>Hvorfor det er vigtigt.</b> På engelsk bruges ufrivillige betydninger ikke i de udvidede tider (continuous): "I know† him", aldrig "I am knowing him". Det samme udsagnsord med en viljebestemt betydning kan godt stå i continuous: "We are having dinner."</div>
+
+
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "___ you do, don't mention my name. (I particularly don't want† you to.)", "full": "Whatever you do, don't mention my name. (I particularly don't want† you to.)", "opts": [["Whatever", "Whoever", "However"]], "ok": [[0]], "why": ["[[(a) Whatever:]] whatever = no matter what / anything that (whatever you do, whatever it is, do whatever you like, whatever happens). Used for things."]}, "2": {"gap": "He lives in Wick, ___ that is. (I don't know† and don't much care.)", "full": "He lives in Wick, wherever that is. (I don't know† and don't much care.)", "opts": [["wherever", "whatever", "whenever"]], "ok": [[0]], "why": ["[[(a) wherever:]] wherever = no matter where / in any place (he'll find you wherever you hide; Wick, wherever that is)."]}, "3": {"gap": "— Ann (looking out of the window): Bill's van –\n— Tom: It isn't a van, it's a station wagon.\n— Ann: Well, ___ it is, it's just been given a parking ticket!", "full": "— Ann (looking out of the window): Bill's van –\n— Tom: It isn't a van, it's a station wagon.\n— Ann: Well, whatever it is, it's just been given a parking ticket!", "opts": [["whatever", "whoever", "wherever"]], "ok": [[0]], "why": ["[[(a) whatever:]] whatever = no matter what / anything that (whatever you do, whatever it is, do whatever you like, whatever happens). Used for things."]}, "4": {"gap": "You'll never escape. He'll find you, ___ you hide yourself. (no matter where)", "full": "You'll never escape. He'll find you, wherever you hide yourself. (no matter where)", "opts": [["wherever", "whenever", "whatever"]], "ok": [[0]], "why": ["[[(a) wherever:]] wherever = no matter where / in any place (he'll find you wherever you hide; Wick, wherever that is)."]}, "5": {"gap": "___ of you broke this window will have to pay for it.", "full": "Whichever of you broke this window will have to pay for it.", "opts": [["Whichever", "Whoever", "Whatever"]], "ok": [[0]], "why": ["[[(a) Whichever:]] whichever = no matter which / the one that, used when there is a choice from a known, limited group (whichever of you, whichever you like of the two, whichever way the coin falls)."]}, "6": {"gap": "___ broke this window will have to pay for it.", "full": "Whoever broke this window will have to pay for it.", "opts": [["Whoever", "Whichever", "Whatever"]], "ok": [[0]], "why": ["[[(a) Whoever:]] whoever = the person who / no matter who (whoever broke this window, ask whoever it is). Used for people when there is no choice from a known group."]}, "7": {"gap": "The lift works perfectly for Tom, but ___ I use it, the doors stick. (every time)", "full": "The lift works perfectly for Tom, but whenever I use it, the doors stick. (every time)", "opts": [["whenever", "wherever", "however"]], "ok": [[0]], "why": ["[[(a) whenever:]] whenever = every time that / no matter when (whenever I use it, whenever it rains)."]}, "8": {"gap": "I'd rather have† a room of my own, ___ small, than share with someone.", "full": "I'd rather have† a room of my own, however small, than share with someone.", "opts": [["however", "whatever", "whichever"]], "ok": [[0]], "why": ["[[(a) however:]] however + adjective / adverb = no matter how (however rich you are, however small, however fast you drive, however long it takes)."]}, "9": {"gap": "___ told you I'd lend you five hundred pounds was pulling your leg.", "full": "Whoever told you I'd lend you five hundred pounds was pulling your leg.", "opts": [["Whoever", "Whatever", "Whichever"]], "ok": [[0]], "why": ["[[(a) Whoever:]] whoever = the person who / no matter who (whoever broke this window, ask whoever it is). Used for people when there is no choice from a known group."]}, "10": {"gap": "— Shall I type it or send it like this?\n— ___ you like†.", "full": "— Shall I type it or send it like this?\n— Whichever you like†.", "opts": [["Whichever", "Whatever", "Whoever", "Wherever"]], "ok": [[0, 1]], "why": ["[[(a) Whichever / Whatever:]] whichever = no matter which / the one that, used when there is a choice from a known, limited group (whichever of you, whichever you like of the two, whichever way the coin falls)."]}, "11": {"gap": "— You're wanted on the phone!\n— I can't come now. Ask ___ it is to leave his number and I'll ring him back in half an hour.", "full": "— You're wanted on the phone!\n— I can't come now. Ask whoever it is to leave his number and I'll ring him back in half an hour.", "opts": [["whoever", "whatever", "whichever"]], "ok": [[0]], "why": ["[[(a) whoever:]] whoever = the person who / no matter who (whoever broke this window, ask whoever it is). Used for people when there is no choice from a known group."]}, "12": {"gap": "___ rich you are you can't buy happiness.", "full": "However rich you are you can't buy happiness.", "opts": [["However", "Whatever", "Whenever"]], "ok": [[0]], "why": ["[[(a) However:]] however + adjective / adverb = no matter how (however rich you are, however small, however fast you drive, however long it takes)."]}, "13": {"gap": "He's a phrenologist, ___ that is. (I don't know†.)", "full": "He's a phrenologist, whatever that is. (I don't know†.)", "opts": [["whatever", "whoever", "however"]], "ok": [[0]], "why": ["[[(a) whatever:]] whatever = no matter what / anything that (whatever you do, whatever it is, do whatever you like, whatever happens). Used for things."]}, "14": {"gap": "We must finish tonight, ___ long it takes us. (no matter how long)", "full": "We must finish tonight, however long it takes us. (no matter how long)", "opts": [["however", "whatever", "whenever"]], "ok": [[0]], "why": ["[[(a) however:]] however + adjective / adverb = no matter how (however rich you are, however small, however fast you drive, however long it takes)."]}, "15": {"gap": "___ it rains, my roof leaks.", "full": "Whenever it rains, my roof leaks.", "opts": [["Whenever", "Wherever", "Whatever"]], "ok": [[0]], "why": ["[[(a) Whenever:]] whenever = every time that / no matter when (whenever I use it, whenever it rains)."]}, "16": {"gap": "Announcement: A box of dangerous drugs has been removed from the hospital dispensary. Will ___ took it please return it immediately?", "full": "Announcement: A box of dangerous drugs has been removed from the hospital dispensary. Will whoever took it please return it immediately?", "opts": [["whoever", "whatever", "whichever"]], "ok": [[0]], "why": ["[[(a) whoever:]] whoever = the person who / no matter who (whoever broke this window, ask whoever it is). Used for people when there is no choice from a known group."]}, "17": {"gap": "Mothers in this district are not letting their children out alone till ___ committed these murders has been arrested.", "full": "Mothers in this district are not letting their children out alone till whoever committed these murders has been arrested.", "opts": [["whoever", "whatever", "whichever"]], "ok": [[0]], "why": ["[[(a) whoever:]] whoever = the person who / no matter who (whoever broke this window, ask whoever it is). Used for people when there is no choice from a known group."]}, "18": {"gap": "He started half an hour ago and his car is faster than yours. ___ fast you drive, you won't catch him up.", "full": "He started half an hour ago and his car is faster than yours. However fast you drive, you won't catch him up.", "opts": [["However", "Whatever", "Whenever"]], "ok": [[0]], "why": ["[[(a) However:]] however + adjective / adverb = no matter how (however rich you are, however small, however fast you drive, however long it takes)."]}, "19": {"gap": "Married man (to bachelor friend): You can do ___ you like† in the evenings but I have to go home to my wife.", "full": "Married man (to bachelor friend): You can do whatever you like† in the evenings but I have to go home to my wife.", "opts": [["whatever", "whoever", "whichever"]], "ok": [[0]], "why": ["[[(a) whatever:]] whatever = no matter what / anything that (whatever you do, whatever it is, do whatever you like, whatever happens). Used for things."]}, "20": {"gap": "___ my neighbour is cooking there is a smell of burning. (every time)", "full": "Whenever my neighbour is cooking there is a smell of burning. (every time)", "opts": [["Whenever", "Wherever", "However"]], "ok": [[0]], "why": ["[[(a) Whenever:]] whenever = every time that / no matter when (whenever I use it, whenever it rains)."]}, "21": {"gap": "I hope that ___ left this rubbish here is going to clear it away.", "full": "I hope that whoever left this rubbish here is going to clear it away.", "opts": [["whoever", "whatever", "whichever"]], "ok": [[0]], "why": ["[[(a) whoever:]] whoever = the person who / no matter who (whoever broke this window, ask whoever it is). Used for people when there is no choice from a known group."]}, "22": {"gap": "We each draw a card and ___ of us has† the lowest card does the washing up. Or ___ has† the lowest card.", "full": "We each draw a card and whichever of us has† the lowest card does the washing up. Or whoever has† the lowest card.", "opts": [["whichever", "whatever", "whenever"], ["whoever", "whatever", "wherever"]], "ok": [[0], [0]], "why": ["[[(a) whichever:]] whichever = no matter which / the one that, used when there is a choice from a known, limited group (whichever of you, whichever you like of the two, whichever way the coin falls).", "[[(b) whoever:]] whoever = the person who / no matter who (whoever broke this window, ask whoever it is). Used for people when there is no choice from a known group."]}, "23": {"gap": "If I say, \"Heads, I win; tails, you lose,\" I will win ___ happens. Or I will win ___ way the coin falls.", "full": "If I say, \"Heads, I win; tails, you lose,\" I will win whatever happens. Or I will win whichever way the coin falls.", "opts": [["whatever", "whoever", "whenever"], ["whichever", "whatever", "wherever"]], "ok": [[0], [0]], "why": ["[[(a) whatever:]] whatever = no matter what / anything that (whatever you do, whatever it is, do whatever you like, whatever happens). Used for things.", "[[(b) whichever:]] whichever = no matter which / the one that, used when there is a choice from a known, limited group (whichever of you, whichever you like of the two, whichever way the coin falls)."]}, "24": {"gap": "___ used the bathroom last forgot† to clean the bath.", "full": "Whoever used the bathroom last forgot† to clean the bath.", "opts": [["Whoever", "Whatever", "Whichever"]], "ok": [[0]], "why": ["[[(a) Whoever:]] whoever = the person who / no matter who (whoever broke this window, ask whoever it is). Used for people when there is no choice from a known group."]}}, "da": {"1": {"gap": "___ gør, så nævn ikke mit navn. (Det vil† jeg især ikke have, at du gør.)", "full": "Hvad du end gør, så nævn ikke mit navn. (Det vil† jeg især ikke have, at du gør.)", "opts": [["Hvad du end", "Hvem du end", "Hvor du end"]], "ok": [[0]], "why": ["[[(a) Hvad du end:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "2": {"gap": "Han bor i Wick, ___. (Det ved† jeg ikke, og jeg er også ligeglad.)", "full": "Han bor i Wick, hvor det så end er. (Det ved† jeg ikke, og jeg er også ligeglad.)", "opts": [["hvor det så end er", "hvad det så end er", "når det så end er"]], "ok": [[0]], "why": ["[[(a) hvor det så end er:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "3": {"gap": "— Ann (kigger ud ad vinduet): Bills varevogn –\n— Tom: Det er ikke en varevogn, det er en stationcar.\n— Ann: Nå, ___, så har den lige fået en parkeringsbøde!", "full": "— Ann (kigger ud ad vinduet): Bills varevogn –\n— Tom: Det er ikke en varevogn, det er en stationcar.\n— Ann: Nå, hvad det end er, så har den lige fået en parkeringsbøde!", "opts": [["hvad det end er", "hvem det end er", "hvor det end er"]], "ok": [[0]], "why": ["[[(a) hvad det end er:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "4": {"gap": "Du slipper aldrig væk. Han finder dig, ___ gemmer dig. (lige meget hvor)", "full": "Du slipper aldrig væk. Han finder dig, hvor du end gemmer dig. (lige meget hvor)", "opts": [["hvor du end", "når du end", "hvad du end"]], "ok": [[0]], "why": ["[[(a) hvor du end:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "5": {"gap": "___ har smadret den her rude, skal betale for den.", "full": "Hvem af jer der end har smadret den her rude, skal betale for den.", "opts": [["Hvem af jer der end", "Hvad af jer der end", "Hvor af jer der end"]], "ok": [[0]], "why": ["[[(a) Hvem af jer der end:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "6": {"gap": "___ har smadret den her rude, skal betale for den.", "full": "Hvem der end har smadret den her rude, skal betale for den.", "opts": [["Hvem der end", "Hvad der end", "Hvilken der end"]], "ok": [[0]], "why": ["[[(a) Hvem der end:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "7": {"gap": "Elevatoren virker perfekt for Tom, men ___ jeg bruger den, sætter dørene sig fast. (hver gang)", "full": "Elevatoren virker perfekt for Tom, men hver gang jeg bruger den, sætter dørene sig fast. (hver gang)", "opts": [["hver gang", "hvor end", "hvordan end"]], "ok": [[0]], "why": ["[[(a) hver gang:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "8": {"gap": "Jeg vil hellere have† mit eget værelse, ___, end dele med nogen.", "full": "Jeg vil hellere have† mit eget værelse, hvor lille det end er, end dele med nogen.", "opts": [["hvor lille det end er", "hvad lille det end er", "hvilket lille det end er"]], "ok": [[0]], "why": ["[[(a) hvor lille det end er:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "9": {"gap": "___ fortalte dig, at jeg ville låne dig 500 pund, tog gas på dig.", "full": "Hvem der end fortalte dig, at jeg ville låne dig 500 pund, tog gas på dig.", "opts": [["Hvem der end", "Hvad der end", "Hvor der end"]], "ok": [[0]], "why": ["[[(a) Hvem der end:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "10": {"gap": "— Skal jeg skrive det på maskine eller sende det sådan her?\n— ___ foretrækker†.", "full": "— Skal jeg skrive det på maskine eller sende det sådan her?\n— Hvad du end foretrækker†.", "opts": [["Hvad du end", "Hvem du end", "Hvor du end"]], "ok": [[0]], "why": ["[[(a) Hvad du end:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "11": {"gap": "— Der er telefon til dig!\n— Jeg kan ikke komme nu. Bed ___, om at lægge sit nummer, så ringer jeg tilbage om en halv time.", "full": "— Der er telefon til dig!\n— Jeg kan ikke komme nu. Bed hvem det end er, om at lægge sit nummer, så ringer jeg tilbage om en halv time.", "opts": [["hvem det end er", "hvad det end er", "hvor det end er"]], "ok": [[0]], "why": ["[[(a) hvem det end er:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "12": {"gap": "___, kan du ikke købe lykke.", "full": "Hvor rig du end er, kan du ikke købe lykke.", "opts": [["Hvor rig du end er", "Hvad rig du end er", "Når rig du end er"]], "ok": [[0]], "why": ["[[(a) Hvor rig du end er:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "13": {"gap": "Han er frenolog, ___. (Det ved† jeg ikke.)", "full": "Han er frenolog, hvad det så end er. (Det ved† jeg ikke.)", "opts": [["hvad det så end er", "hvem det så end er", "hvordan det så end er"]], "ok": [[0]], "why": ["[[(a) hvad det så end er:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "14": {"gap": "Vi skal blive færdige i aften, ___ os. (lige meget hvor længe)", "full": "Vi skal blive færdige i aften, hvor lang tid det end tager os. (lige meget hvor længe)", "opts": [["hvor lang tid det end tager", "hvad lang tid det end tager", "når lang tid det end tager"]], "ok": [[0]], "why": ["[[(a) hvor lang tid det end tager:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "15": {"gap": "___ det regner, er mit tag utæt.", "full": "Hver gang det regner, er mit tag utæt.", "opts": [["Hver gang", "Hvor end", "Hvad end"]], "ok": [[0]], "why": ["[[(a) Hver gang:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "16": {"gap": "Meddelelse: En æske med farlig medicin er blevet fjernet fra hospitalets apotek. Vil ___ tog den, venligst levere den tilbage med det samme?", "full": "Meddelelse: En æske med farlig medicin er blevet fjernet fra hospitalets apotek. Vil den, der tog den, venligst levere den tilbage med det samme?", "opts": [["den, der", "det, der", "hvor der"]], "ok": [[0]], "why": ["[[(a) den, der:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "17": {"gap": "Mødrene i dette kvarter lader ikke deres børn gå ud alene, før ___ har begået disse mord, er blevet anholdt.", "full": "Mødrene i dette kvarter lader ikke deres børn gå ud alene, før den, der har begået disse mord, er blevet anholdt.", "opts": [["den, der", "det, der", "hvor der"]], "ok": [[0]], "why": ["[[(a) den, der:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "18": {"gap": "Han kørte for en halv time siden, og hans bil er hurtigere end din. ___ kører, indhenter du ham ikke.", "full": "Han kørte for en halv time siden, og hans bil er hurtigere end din. Hvor hurtigt du end kører, indhenter du ham ikke.", "opts": [["Hvor hurtigt du end", "Hvad hurtigt du end", "Når hurtigt du end"]], "ok": [[0]], "why": ["[[(a) Hvor hurtigt du end:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "19": {"gap": "Gift mand (til ungkarleven): Du kan gøre ___ vil† om aftenen, men jeg skal hjem til min kone.", "full": "Gift mand (til ungkarleven): Du kan gøre hvad du end vil† om aftenen, men jeg skal hjem til min kone.", "opts": [["hvad du end", "hvem du end", "hvor du end"]], "ok": [[0]], "why": ["[[(a) hvad du end:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "20": {"gap": "___ min nabo laver mad, lugter det brændt. (hver gang)", "full": "Hver gang min nabo laver mad, lugter det brændt. (hver gang)", "opts": [["Hver gang", "Hvor end", "Hvordan end"]], "ok": [[0]], "why": ["[[(a) Hver gang:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "21": {"gap": "Jeg håber, at ___ har efterladt dette affald her, vil fjerne det.", "full": "Jeg håber, at den, der har efterladt dette affald her, vil fjerne det.", "opts": [["den, der", "det, der", "hvor der"]], "ok": [[0]], "why": ["[[(a) den, der:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "22": {"gap": "Vi trækker hver et kort, og ___ har† det laveste kort, vasker op. Eller ___ har† det laveste kort.", "full": "Vi trækker hver et kort, og hvem af os der end har† det laveste kort, vasker op. Eller hvem der end har† det laveste kort.", "opts": [["hvem af os der end", "hvad af os der end", "hvor af os der end"], ["hvem der end", "hvad der end", "hvor der end"]], "ok": [[0], [0]], "why": ["[[(a) hvem af os der end:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who.", "[[(b) hvem der end:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "23": {"gap": "Hvis jeg siger: \"Plat, jeg vinder; krone, du taber,\" så vinder jeg, ___ sker. Eller jeg vinder, ___ mønten end falder.", "full": "Hvis jeg siger: \"Plat, jeg vinder; krone, du taber,\" så vinder jeg, hvad der end sker. Eller jeg vinder, hvilken vej mønten end falder.", "opts": [["hvad der end", "hvem der end", "når der end"], ["hvilken vej", "hvad vej", "hvem vej"]], "ok": [[0], [0]], "why": ["[[(a) hvad der end:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who.", "[[(b) hvilken vej:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}, "24": {"gap": "___ brugte badeværelset sidst, glemte† at gøre badekarret rent.", "full": "Den, der brugte badeværelset sidst, glemte† at gøre badekarret rent.", "opts": [["Den, der", "Det, der", "Hvor der"]], "ok": [[0]], "why": ["[[(a) Den, der:]] Danish: hvad / hvem / hvor / hvordan ... end; hver gang for whenever; den, der for whoever = the person who."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdefghijklmnop'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdefghijklmnop'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+<script>(function(){var h=document.querySelector('h1 .s');if(!h)return;function f(){if(h.querySelector('.blu'))return;var t=h.textContent,m=t.match(/^(.*\s)(to|at)$/);if(m){h.innerHTML='';h.appendChild(document.createTextNode(m[1]));var b=document.createElement('span');b.className='blu';b.style.color='#1d4ed8';b.textContent=m[2];h.appendChild(b);}}f();new MutationObserver(f).observe(h,{childList:true,characterData:true,subtree:true});})();</script>
+<script>
+// daggers † (involuntary meanings) are hidden until the Invol button is pressed
+(function () {
+  var _esc = esc;
+  esc = function (t) { return _esc(t).replace(/†/g, '<span class="dag">†</span>'); };
+  var _show = show;
+  show = function (el, ex) {
+    _show(el, ex);
+    if (el.innerHTML.indexOf('†') >= 0 && !el.querySelector('.dag')) el.innerHTML = el.innerHTML.replace(/†/g, '<span class="dag">†</span>');
+  };
+  window.toggleInvol = function () {
+    var on = document.body.classList.toggle('show-dag');
+    document.querySelectorAll('.involBtn').forEach(function (b) { b.classList.toggle('on', on); });
+  };
+  spans.forEach(function (el) { show(el, el.classList.contains('da')); });
+  if (openArea && selEl) showG(openArea, true);
+})();
+</script>
+</body>
+</html>
