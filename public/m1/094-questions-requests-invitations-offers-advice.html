@@ -1,0 +1,5346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions, requests, invitations, offers, advice</title>
+<meta property="og:title" content="Questions, requests, invitations, offers, advice">
+<meta property="og:description" content="Questions, requests, invitations, offers, advice. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose the correct form for each gap. Tap a sentence to select it. Tap again to see the translation. Hover over a sentence number to see the sentence in the other language. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="Questions, requests, invitations, offers, advice" data-dk="Spørgsmål, anmodninger, invitationer, tilbud, råd" data-gap="Questions, requests, invitations, offers, advice">Spørgsmål, anmodninger, invitationer, tilbud, råd</span></h1>
+  <div class="instrbox"><span class="s" data-da="Put the following into indirect speech. Treat Why don&#x27;t you ...? as advice." data-dk="Vælg den rigtige form." data-gap="Put the following into indirect speech. Treat Why don&#x27;t you ...? as advice.">Gengiv sætningerne i indirekte tale. Behandl Why don&#x27;t you ...? som et råd.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="&quot;Could you get there and back in one day?&quot; I asked.
+→ I asked ___ there and back in one day." data-da="&quot;Could you get there and back in one day?&quot; I asked.
+→ I asked if he could get there and back in one day.">&quot;Kan du nå derhen og tilbage på én dag?&quot; spurgte jeg.
+→ Jeg spurgte, om han kunne nå derhen og tilbage på én dag.</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="&quot;I can&#x27;t open this tin,&quot; said Ann. &quot;Shall I do it for you?&quot; said Tom.
+→ Ann said that she ___ open the tin ___ Tom ___ it for her." data-da="&quot;I can&#x27;t open this tin,&quot; said Ann. &quot;Shall I do it for you?&quot; said Tom.
+→ Ann said that she couldn&#x27;t open the tin and Tom offered to do it for her.">&quot;Jeg kan ikke åbne den her dåse,&quot; sagde Ann. &quot;Skal jeg gøre det for dig?&quot; sagde Tom.
+→ Ann sagde, at hun ikke kunne åbne dåsen, og Tom tilbød at gøre det for hende.</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="&quot;Could you translate this for me, please?&quot; I asked the official.
+→ I ___ it for me." data-da="&quot;Could you translate this for me, please?&quot; I asked the official.
+→ I asked the official to translate it for me.">&quot;Kunne De oversætte det her for mig?&quot; spurgte jeg embedsmanden.
+→ Jeg bad embedsmanden om at oversætte det for mig.</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="&quot;Shall we ever meet again?&quot; he wondered.
+→ He wondered ___ again." data-da="&quot;Shall we ever meet again?&quot; he wondered.
+→ He wondered whether they would ever meet again.">&quot;Mon vi nogensinde ses igen?&quot; tænkte han.
+→ Han spekulerede på, om de nogensinde ville ses igen.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="&quot;Will you be here tomorrow?&quot; she asked. &quot;Yes,&quot; I answered.
+→ She asked ___ ___ the next day ___ I said that I would." data-da="&quot;Will you be here tomorrow?&quot; she asked. &quot;Yes,&quot; I answered.
+→ She asked if I would be there the next day and I said that I would.">&quot;Er du her i morgen?&quot; spurgte hun. &quot;Ja,&quot; svarede jeg.
+→ Hun spurgte, om jeg ville være der dagen efter, og jeg sagde ja.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="&quot;Could I lose five kilos in a week?&quot; said the fat woman. &quot;No,&quot; said the doctor.
+→ The fat woman asked ___ five kilos in a week ___ the doctor said that she couldn&#x27;t." data-da="&quot;Could I lose five kilos in a week?&quot; said the fat woman. &quot;No,&quot; said the doctor.
+→ The fat woman asked if she could lose five kilos in a week and the doctor said that she couldn&#x27;t.">&quot;Kunne jeg tabe fem kilo på en uge?&quot; sagde den tykke kvinde. &quot;Nej,&quot; sagde lægen.
+→ Den tykke kvinde spurgte, om hun kunne tabe fem kilo på en uge, og lægen sagde nej.</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="&quot;Will you have a drink?&quot; he said.
+→ He ___." data-da="&quot;Will you have a drink?&quot; he said.
+→ He offered me a drink.">&quot;Vil du have en drink?&quot; sagde han.
+→ Han tilbød mig en drink.</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="&quot;Why don&#x27;t you install gas central heating?&quot; said the advertisement.
+→ The advertisement ___ gas central heating." data-da="&quot;Why don&#x27;t you install gas central heating?&quot; said the advertisement.
+→ The advertisement urged us to install gas central heating.">&quot;Hvorfor installerer du ikke gascentralvarme?&quot; stod der i reklamen.
+→ Reklamen opfordrede os til at installere gascentralvarme.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="&quot;Will you read this very carefully, please?&quot; he said to me.
+→ He ___ it very carefully." data-da="&quot;Will you read this very carefully, please?&quot; he said to me.
+→ He asked me to read it very carefully.">&quot;Vil du læse det her meget omhyggeligt?&quot; sagde han til mig.
+→ Han bad mig om at læse det meget omhyggeligt.</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="&quot;Shall I tell him what happened?&quot; she asked me.
+→ She asked me ___ him what ___." data-da="&quot;Shall I tell him what happened?&quot; she asked me.
+→ She asked me if she should tell him what had happened.">&quot;Skal jeg fortælle ham, hvad der skete?&quot; spurgte hun mig.
+→ Hun spurgte mig, om hun skulle fortælle ham, hvad der var sket.</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="&quot;Wouldn&#x27;t you like to look ten years younger?&quot; said the hairdresser.
+→ The hairdresser asked me ___ to look ten years younger." data-da="&quot;Wouldn&#x27;t you like to look ten years younger?&quot; said the hairdresser.
+→ The hairdresser asked me if I wouldn&#x27;t like to look ten years younger.">&quot;Kunne du ikke tænke dig at se ti år yngre ud?&quot; sagde frisøren.
+→ Frisøren spurgte mig, om jeg ikke kunne tænke mig at se ti år yngre ud.</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="&quot;I&#x27;m going to Brighton tomorrow,&quot; said Ann.
+&quot;So am I,&quot; said Tom. &quot;Would you like a lift?&quot;
+→ Ann said that she ___ to Brighton the next day. Tom said he ___ too ___ ___." data-da="&quot;I&#x27;m going to Brighton tomorrow,&quot; said Ann.
+&quot;So am I,&quot; said Tom. &quot;Would you like a lift?&quot;
+→ Ann said that she was going to Brighton the next day. Tom said he was too and offered her a lift.">&quot;Jeg tager til Brighton i morgen,&quot; sagde Ann.
+&quot;Det gør jeg også,&quot; sagde Tom. &quot;Vil du have et lift?&quot;
+→ Ann sagde, at hun skulle til Brighton dagen efter. Tom sagde, at det skulle han også, og tilbød hende et lift.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="&quot;Can I have a sweet?&quot; said the small boy.
+→ The small boy asked ___ a sweet." data-da="&quot;Can I have a sweet?&quot; said the small boy.
+→ The small boy asked if he could have a sweet.">&quot;Må jeg få et stykke slik?&quot; sagde den lille dreng.
+→ Den lille dreng spurgte, om han måtte få et stykke slik.</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="&quot;Can we stay up till the end of the programme?&quot; said the children.
+→ The children asked ___ up till the end of the programme." data-da="&quot;Can we stay up till the end of the programme?&quot; said the children.
+→ The children asked if they could stay up till the end of the programme.">&quot;Må vi blive oppe til programmet er slut?&quot; sagde børnene.
+→ Børnene spurgte, om de måtte blive oppe, til programmet var slut.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="&quot;Could I have the weekend off?&quot; he asked his boss.
+→ He asked his boss ___ the weekend off." data-da="&quot;Could I have the weekend off?&quot; he asked his boss.
+→ He asked his boss if he could have the weekend off.">&quot;Kunne jeg få weekenden fri?&quot; spurgte han sin chef.
+→ Han spurgte sin chef, om han kunne få weekenden fri.</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="&quot;Could I leave early on Friday?&quot; he said.
+→ He asked ___ early on Friday." data-da="&quot;Could I leave early on Friday?&quot; he said.
+→ He asked if he could leave early on Friday.">&quot;Kunne jeg gå tidligt på fredag?&quot; sagde han.
+→ Han spurgte, om han kunne gå tidligt om fredagen.</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="&quot;Why don&#x27;t you like pop music?&quot; the teenagers asked him.
+→ The teenagers asked him ___ pop music." data-da="&quot;Why don&#x27;t you like pop music?&quot; the teenagers asked him.
+→ The teenagers asked him why he didn&#x27;t like pop music.">&quot;Hvorfor kan du ikke lide popmusik?&quot; spurgte teenagerne ham.
+→ Teenagerne spurgte ham, hvorfor han ikke kunne lide popmusik.</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="&quot;Why don&#x27;t you take up the oboe again?&quot; said my friends.
+→ My friends ___ the oboe again." data-da="&quot;Why don&#x27;t you take up the oboe again?&quot; said my friends.
+→ My friends advised me to take up the oboe again.">&quot;Hvorfor begynder du ikke at spille obo igen?&quot; sagde mine venner.
+→ Mine venner rådede mig til at begynde at spille obo igen.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="&quot;Where shall I hang my new picture?&quot; he said. &quot;Would it look well over the mantelpiece?&quot;
+→ He asked ___ his new picture ___ ___ well over the mantelpiece." data-da="&quot;Where shall I hang my new picture?&quot; he said. &quot;Would it look well over the mantelpiece?&quot;
+→ He asked where he should hang his new picture and whether it would look well over the mantelpiece.">&quot;Hvor skal jeg hænge mit nye billede?&quot; sagde han. &quot;Ville det se godt ud over kaminhylden?&quot;
+→ Han spurgte, hvor han skulle hænge sit nye billede, og om det ville se godt ud over kaminhylden.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="&quot;What shall I do if the car won&#x27;t start?&quot; I said.
+→ I asked ___ if the car ___ start." data-da="&quot;What shall I do if the car won&#x27;t start?&quot; I said.
+→ I asked what I should do if the car wouldn&#x27;t start.">&quot;Hvad skal jeg gøre, hvis bilen ikke vil starte?&quot; sagde jeg.
+→ Jeg spurgte, hvad jeg skulle gøre, hvis bilen ikke ville starte.</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="&quot;Have you got enough money? Shall I lend you some?&quot; said my friend.
+→ My friend asked ___ enough money ___ ___ me some." data-da="&quot;Have you got enough money? Shall I lend you some?&quot; said my friend.
+→ My friend asked if I had got enough money and offered to lend me some.">&quot;Har du penge nok? Skal jeg låne dig nogle?&quot; sagde min ven.
+→ Min ven spurgte, om jeg havde penge nok, og tilbød at låne mig nogle.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="&quot;Will you be able to guide me or shall I bring a map?&quot; I asked.
+→ I asked ___ able to guide me or ___ a map." data-da="&quot;Will you be able to guide me or shall I bring a map?&quot; I asked.
+→ I asked if he would be able to guide me or if I should bring a map.">&quot;Kan du vise mig vej, eller skal jeg tage et kort med?&quot; spurgte jeg.
+→ Jeg spurgte, om han ville kunne vise mig vej, eller om jeg skulle tage et kort med.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="&quot;You won&#x27;t forget to shut the door, will you?&quot; she said.
+→ She ___ the door." data-da="&quot;You won&#x27;t forget to shut the door, will you?&quot; she said.
+→ She reminded me to shut the door.">&quot;Du glemmer ikke at lukke døren, vel?&quot; sagde hun.
+→ Hun mindede mig om at lukke døren.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="&quot;Would you like to see over the house?&quot; I asked her.
+→ I ___ over the house." data-da="&quot;Would you like to see over the house?&quot; I asked her.
+→ I invited her to see over the house.">&quot;Kunne du tænke dig at se huset?&quot; spurgte jeg hende.
+→ Jeg inviterede hende til at se huset.</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="&quot;Would you like to peel the potatoes?&quot; said Ann, handing me a knife.
+→ Ann handed me a knife ___ ___ the potatoes." data-da="&quot;Would you like to peel the potatoes?&quot; said Ann, handing me a knife.
+→ Ann handed me a knife and asked me to peel the potatoes.">&quot;Vil du skrælle kartoflerne?&quot; sagde Ann og rakte mig en kniv.
+→ Ann rakte mig en kniv og bad mig om at skrælle kartoflerne.</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="&quot;I&#x27;ve got two tickets. Would you like to come with me?&quot; he said.
+→ He said that he ___ two tickets ___ ___ with him." data-da="&quot;I&#x27;ve got two tickets. Would you like to come with me?&quot; he said.
+→ He said that he had got two tickets and invited me to come with him.">&quot;Jeg har to billetter. Vil du med?&quot; sagde han.
+→ Han sagde, at han havde to billetter, og inviterede mig til at komme med.</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="&quot;Can you use a word processor?&quot; he asked. &quot;No,&quot; I said.
+→ He asked ___ a word processor ___ I said that I couldn&#x27;t." data-da="&quot;Can you use a word processor?&quot; he asked. &quot;No,&quot; I said.
+→ He asked if I could use a word processor and I said that I couldn&#x27;t.">&quot;Kan du bruge et tekstbehandlingsprogram?&quot; spurgte han. &quot;Nej,&quot; sagde jeg.
+→ Han spurgte, om jeg kunne bruge et tekstbehandlingsprogram, og jeg sagde nej.</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="&quot;Would you mind living by yourself for six months?&quot; they asked.
+→ They asked ___ living by myself for six months." data-da="&quot;Would you mind living by yourself for six months?&quot; they asked.
+→ They asked if I would mind living by myself for six months.">&quot;Ville du have noget imod at bo alene i seks måneder?&quot; spurgte de.
+→ De spurgte, om jeg ville have noget imod at bo alene i seks måneder.</span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="&quot;Would you mind paying cash?&quot; said my landlady when I took out my cheque-book.
+→ When I took out my cheque-book my landlady ___ cash." data-da="&quot;Would you mind paying cash?&quot; said my landlady when I took out my cheque-book.
+→ When I took out my cheque-book my landlady asked me to pay cash.">&quot;Vil De være så venlig at betale kontant?&quot; sagde min værtinde, da jeg tog mit checkhæfte frem.
+→ Da jeg tog mit checkhæfte frem, bad min værtinde mig om at betale kontant.</span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="&quot;Why don&#x27;t you trust him?&quot; I asked Ann.
+&quot;I never trust left-handed men,&quot; she answered.
+→ I asked Ann ___ him ___ she said that she never ___ left-handed men." data-da="&quot;Why don&#x27;t you trust him?&quot; I asked Ann.
+&quot;I never trust left-handed men,&quot; she answered.
+→ I asked Ann why she didn&#x27;t trust him and she said that she never trusted left-handed men.">&quot;Hvorfor stoler du ikke på ham?&quot; spurgte jeg Ann.
+&quot;Jeg stoler aldrig på venstrehåndede mænd,&quot; svarede hun.
+→ Jeg spurgte Ann, hvorfor hun ikke stolede på ham, og hun sagde, at hun aldrig stolede på venstrehåndede mænd.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Could you get there and back in one day? — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (main):]] I asked — [[indicative]]",
+   "[[Clause 3 (nominal (if)):]] if he could get there and back in one day — [[subjunctive (unverified: a suggestion), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Could you get there and back in one day? — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 2 (main):]] I asked — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 3 (nominal (if)):]] if he could get there and back in one day — [[active (the energy leaves the subject): getting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Could you get there and back in one day? — [[situational]]",
+   "[[Clause 2 (main):]] I asked — [[synoptic past]]",
+   "[[Clause 3 (nominal (if)):]] if he could get there and back in one day — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Could you get there and back in one day?",
+   "[[Clause 2 (main):]] I asked",
+   "[[Clause 3 (nominal (if)):]] if he could get there and back in one day"
+  ],
+  "pos": [
+   [
+    "Could",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "there",
+    "adverb"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "back",
+    "adverb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "one",
+    "adjective"
+   ],
+   [
+    "day",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "there",
+    "adverb"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "back",
+    "adverb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "one",
+    "adjective"
+   ],
+   [
+    "day",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] asked",
+   "[[Clause 3 (nominal (if)):]] — [[Conjunction:]] if · [[Subject:]] he · [[Verb:]] could get · [[Adverb:]] there and back · [[Adverb:]] in one day"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] I can't open this tin — [[indicative, here negated]]",
+   "[[Clause 2 (direct speech):]] Shall I do it for you? — [[optative (an offer)]]",
+   "[[Clause 3 (main):]] Ann said — [[indicative]]",
+   "[[Clause 4 (nominal (that)):]] that she couldn't open the tin — [[indicative, here negated]]",
+   "[[Clause 5 (main):]] and Tom offered to do it for her — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] I can't open this tin — [[active (the energy leaves the subject): opening]]",
+   "[[Clause 2 (direct speech):]] Shall I do it for you? — [[active (the energy leaves the subject): offering]]",
+   "[[Clause 3 (main):]] Ann said — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 4 (nominal (that)):]] that she couldn't open the tin — [[active (the energy leaves the subject): opening]]",
+   "[[Clause 5 (main):]] and Tom offered to do it for her — [[active (the energy leaves the subject): offering]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] I can't open this tin — [[situational]]",
+   "[[Clause 2 (direct speech):]] Shall I do it for you? — [[prospective]]",
+   "[[Clause 3 (main):]] Ann said — [[synoptic past]]",
+   "[[Clause 4 (nominal (that)):]] that she couldn't open the tin — [[synoptic past]]",
+   "[[Clause 5 (main):]] and Tom offered to do it for her — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] I can't open this tin",
+   "[[Clause 2 (direct speech):]] Shall I do it for you?",
+   "[[Clause 3 (main):]] Ann said",
+   "[[Clause 4 (nominal (that)):]] that she couldn't open the tin",
+   "[[Clause 5 (main):]] and Tom offered to do it for her"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "ca",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "open",
+    "noun (infinitive)"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "tin",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "Shall",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "open",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "tin",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "offered",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "her",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 3 (main):]] — [[Subject:]] Ann · [[Verb:]] said",
+   "[[Clause 4 (nominal (that)):]] — [[Conjunction:]] that · [[Subject:]] she · [[Verb:]] couldn't open · [[Direct object:]] the tin",
+   "[[Clause 5 (main):]] — [[Conjunction:]] and · [[Subject:]] Tom · [[Verb:]] offered · [[Direct object:]] to do it for her"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Could you translate this for me, please? — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] I asked the official to translate it for me — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Could you translate this for me, please? — [[receptive (energy from outside reaches the subject): a request to the person addressed]]",
+   "[[Clause 2 (main):]] I asked the official to translate it for me — [[active (the energy leaves the subject): asking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Could you translate this for me, please? — [[prospective]]",
+   "[[Clause 2 (main):]] I asked the official to translate it for me — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Could you translate this for me, please?",
+   "[[Clause 2 (main):]] I asked the official to translate it for me"
+  ],
+  "pos": [
+   [
+    "Could",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "translate",
+    "noun (infinitive)"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "please",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "official",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "official",
+    "noun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "translate",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] asked · [[Direct object:]] the official · [[Object predicative:]] to translate it for me"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Shall we ever meet again? — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (main):]] He wondered — [[indicative]]",
+   "[[Clause 3 (nominal (whether)):]] whether they would ever meet again — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Shall we ever meet again? — [[middle (the energy leaves the subject and returns to it): meeting]]",
+   "[[Clause 2 (main):]] He wondered — [[internal (the energy never leaves the subject): wondering]]",
+   "[[Clause 3 (nominal (whether)):]] whether they would ever meet again — [[middle (the energy leaves the subject and returns to it): meeting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Shall we ever meet again? — [[prospective]]",
+   "[[Clause 2 (main):]] He wondered — [[synoptic past]]",
+   "[[Clause 3 (nominal (whether)):]] whether they would ever meet again — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Shall we ever meet again?",
+   "[[Clause 2 (main):]] He wondered",
+   "[[Clause 3 (nominal (whether)):]] whether they would ever meet again"
+  ],
+  "pos": [
+   [
+    "Shall",
+    "verb"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "ever",
+    "adverb"
+   ],
+   [
+    "meet",
+    "noun (infinitive)"
+   ],
+   [
+    "again",
+    "adverb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "wondered",
+    "verb"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "wondered",
+    "verb"
+   ],
+   [
+    "whether",
+    "conjunction"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "ever",
+    "adverb"
+   ],
+   [
+    "meet",
+    "noun"
+   ],
+   [
+    "again",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Verb:]] wondered",
+   "[[Clause 3 (nominal (whether)):]] — [[Conjunction:]] whether · [[Subject:]] they · [[Adverb:]] ever · [[Verb:]] would meet · [[Adverb:]] again"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Will you be here tomorrow? — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (direct speech):]] Yes — [[indicative]]",
+   "[[Clause 3 (main):]] She asked — [[indicative]]",
+   "[[Clause 4 (nominal (if)):]] if I would be there the next day — [[subjunctive (unverified: the future)]]",
+   "[[Clause 5 (main):]] and I said — [[indicative]]",
+   "[[Clause 6 (nominal (that)):]] that I would — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Will you be here tomorrow? — [[internal (the energy never leaves the subject): presence]]",
+   "[[Clause 2 (direct speech):]] Yes — [[active (the energy leaves the subject): answering]]",
+   "[[Clause 3 (main):]] She asked — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 4 (nominal (if)):]] if I would be there the next day — [[internal (the energy never leaves the subject): presence]]",
+   "[[Clause 5 (main):]] and I said — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 6 (nominal (that)):]] that I would — [[internal (the energy never leaves the subject): presence]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Will you be here tomorrow? — [[prospective]]",
+   "[[Clause 2 (direct speech):]] Yes — [[situational]]",
+   "[[Clause 3 (main):]] She asked — [[synoptic past]]",
+   "[[Clause 4 (nominal (if)):]] if I would be there the next day — [[prospective]]",
+   "[[Clause 5 (main):]] and I said — [[synoptic past]]",
+   "[[Clause 6 (nominal (that)):]] that I would — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Will you be here tomorrow?",
+   "[[Clause 2 (direct speech):]] Yes",
+   "[[Clause 3 (main):]] She asked",
+   "[[Clause 4 (nominal (if)):]] if I would be there the next day",
+   "[[Clause 5 (main):]] and I said",
+   "[[Clause 6 (nominal (that)):]] that I would"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "here",
+    "adverb"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "Yes",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "answered",
+    "verb"
+   ],
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "there",
+    "adverb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "next",
+    "adjective"
+   ],
+   [
+    "day",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 3 (main):]] — [[Subject:]] She · [[Verb:]] asked",
+   "[[Clause 4 (nominal (if)):]] — [[Conjunction:]] if · [[Subject:]] I · [[Copular verb:]] would be · [[Adverb:]] there · [[Adverb:]] the next day",
+   "[[Clause 5 (main):]] — [[Conjunction:]] and · [[Subject:]] I · [[Verb:]] said",
+   "[[Clause 6 (nominal (that)):]] — [[Conjunction:]] that · [[Subject:]] I · [[Copular verb:]] would"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Could I lose five kilos in a week? — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (direct speech):]] No — [[indicative, here negated]]",
+   "[[Clause 3 (main):]] The fat woman asked — [[indicative]]",
+   "[[Clause 4 (nominal (if)):]] if she could lose five kilos in a week — [[subjunctive (unverified: a suggestion), here negated]]",
+   "[[Clause 5 (main):]] and the doctor said — [[indicative]]",
+   "[[Clause 6 (nominal (that)):]] that she couldn't — [[subjunctive (unverified: a suggestion)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Could I lose five kilos in a week? — [[internal (the energy never leaves the subject): losing weight]]",
+   "[[Clause 2 (direct speech):]] No — [[active (the energy leaves the subject): answering]]",
+   "[[Clause 3 (main):]] The fat woman asked — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 4 (nominal (if)):]] if she could lose five kilos in a week — [[internal (the energy never leaves the subject): losing weight]]",
+   "[[Clause 5 (main):]] and the doctor said — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 6 (nominal (that)):]] that she couldn't — [[internal (the energy never leaves the subject): losing weight]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Could I lose five kilos in a week? — [[prospective]]",
+   "[[Clause 2 (direct speech):]] No — [[situational]]",
+   "[[Clause 3 (main):]] The fat woman asked — [[synoptic past]]",
+   "[[Clause 4 (nominal (if)):]] if she could lose five kilos in a week — [[prospective]]",
+   "[[Clause 5 (main):]] and the doctor said — [[synoptic past]]",
+   "[[Clause 6 (nominal (that)):]] that she couldn't — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Could I lose five kilos in a week?",
+   "[[Clause 2 (direct speech):]] No",
+   "[[Clause 3 (main):]] The fat woman asked",
+   "[[Clause 4 (nominal (if)):]] if she could lose five kilos in a week",
+   "[[Clause 5 (main):]] and the doctor said",
+   "[[Clause 6 (nominal (that)):]] that she couldn't"
+  ],
+  "pos": [
+   [
+    "Could",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "lose",
+    "noun (infinitive)"
+   ],
+   [
+    "five",
+    "adjective (numerical)"
+   ],
+   [
+    "kilos",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "week",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "fat",
+    "adjective"
+   ],
+   [
+    "woman",
+    "noun"
+   ],
+   [
+    "No",
+    "adverb"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "doctor",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "fat",
+    "adjective"
+   ],
+   [
+    "woman",
+    "noun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "lose",
+    "noun (infinitive)"
+   ],
+   [
+    "five",
+    "adjective (numerical)"
+   ],
+   [
+    "kilos",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "week",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "doctor",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 3 (main):]] — [[Subject:]] The fat woman · [[Verb:]] asked",
+   "[[Clause 4 (nominal (if)):]] — [[Conjunction:]] if · [[Subject:]] she · [[Verb:]] could lose · [[Direct object:]] five kilos · [[Adverb:]] in a week",
+   "[[Clause 5 (main):]] — [[Conjunction:]] and · [[Subject:]] the doctor · [[Verb:]] said",
+   "[[Clause 6 (nominal (that)):]] — [[Conjunction:]] that · [[Subject:]] she · [[Verb:]] couldn't"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Will you have a drink? — [[optative (an offer)]]",
+   "[[Clause 2 (main):]] He offered me a drink — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Will you have a drink? — [[receptive (energy from outside reaches the subject): an offer to the person addressed]]",
+   "[[Clause 2 (main):]] He offered me a drink — [[active (the energy leaves the subject): offering]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Will you have a drink? — [[prospective]]",
+   "[[Clause 2 (main):]] He offered me a drink — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Will you have a drink?",
+   "[[Clause 2 (main):]] He offered me a drink"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "drink",
+    "noun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "offered",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "drink",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Verb:]] offered · [[Indirect object:]] me · [[Direct object:]] a drink"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Why don't you install gas central heating? — [[optative (a wish)]]",
+   "[[Clause 2 (main):]] The advertisement urged us to install gas central heating — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Why don't you install gas central heating? — [[receptive (energy from outside reaches the subject): advice to the reader]]",
+   "[[Clause 2 (main):]] The advertisement urged us to install gas central heating — [[active (the energy leaves the subject): urging]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Why don't you install gas central heating? — [[prospective]]",
+   "[[Clause 2 (main):]] The advertisement urged us to install gas central heating — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Why don't you install gas central heating?",
+   "[[Clause 2 (main):]] The advertisement urged us to install gas central heating"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "install",
+    "noun (infinitive)"
+   ],
+   [
+    "gas",
+    "noun"
+   ],
+   [
+    "central",
+    "adjective"
+   ],
+   [
+    "heating",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "advertisement",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "advertisement",
+    "noun"
+   ],
+   [
+    "urged",
+    "verb"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "install",
+    "noun (infinitive)"
+   ],
+   [
+    "gas",
+    "noun"
+   ],
+   [
+    "central",
+    "adjective"
+   ],
+   [
+    "heating",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The advertisement · [[Verb:]] urged · [[Direct object:]] us · [[Object predicative:]] to install gas central heating"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Will you read this very carefully, please? — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] He asked me to read it very carefully — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Will you read this very carefully, please? — [[receptive (energy from outside reaches the subject): a request to the person addressed]]",
+   "[[Clause 2 (main):]] He asked me to read it very carefully — [[active (the energy leaves the subject): asking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Will you read this very carefully, please? — [[prospective]]",
+   "[[Clause 2 (main):]] He asked me to read it very carefully — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Will you read this very carefully, please?",
+   "[[Clause 2 (main):]] He asked me to read it very carefully"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "read",
+    "noun (infinitive)"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "carefully",
+    "adverb"
+   ],
+   [
+    "please",
+    "adverb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "read",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "very",
+    "adverb"
+   ],
+   [
+    "carefully",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Verb:]] asked · [[Direct object:]] me · [[Object predicative:]] to read it very carefully"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Shall I tell him what happened? — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (main):]] She asked me — [[indicative]]",
+   "[[Clause 3 (nominal (if)):]] if she should tell him — [[subjunctive (unverified: an obligation)]]",
+   "[[Clause 4 (nominal (question word)):]] what had happened — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Shall I tell him what happened? — [[active (the energy leaves the subject): telling]]",
+   "[[Clause 2 (main):]] She asked me — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 3 (nominal (if)):]] if she should tell him — [[active (the energy leaves the subject): telling]]",
+   "[[Clause 4 (nominal (question word)):]] what had happened — [[internal (the energy never leaves the subject): happening]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Shall I tell him what happened? — [[prospective]]",
+   "[[Clause 2 (main):]] She asked me — [[synoptic past]]",
+   "[[Clause 3 (nominal (if)):]] if she should tell him — [[prospective]]",
+   "[[Clause 4 (nominal (question word)):]] what had happened — [[pluperfect]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Shall I tell him what happened?",
+   "[[Clause 2 (main):]] She asked me",
+   "[[Clause 3 (nominal (if)):]] if she should tell him",
+   "[[Clause 4 (nominal (question word)):]] what had happened"
+  ],
+  "pos": [
+   [
+    "Shall",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "tell",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "happened",
+    "verb"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "tell",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "happened",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] She · [[Verb:]] asked · [[Indirect object:]] me",
+   "[[Clause 3 (nominal (if)):]] — [[Conjunction:]] if · [[Subject:]] she · [[Verb:]] should tell · [[Indirect object:]] him",
+   "[[Clause 4 (nominal (question word)):]] — [[Subject:]] what · [[Verb:]] had happened"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Wouldn't you like to look ten years younger? — [[indicative, inquisitive (a question), here negated]]",
+   "[[Clause 2 (main):]] The hairdresser asked me — [[indicative]]",
+   "[[Clause 3 (nominal (if)):]] if I wouldn't like to look ten years younger — [[subjunctive (unverified: the future), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Wouldn't you like to look ten years younger? — [[internal (the energy never leaves the subject): liking]]",
+   "[[Clause 2 (main):]] The hairdresser asked me — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 3 (nominal (if)):]] if I wouldn't like to look ten years younger — [[internal (the energy never leaves the subject): liking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Wouldn't you like to look ten years younger? — [[prospective]]",
+   "[[Clause 2 (main):]] The hairdresser asked me — [[synoptic past]]",
+   "[[Clause 3 (nominal (if)):]] if I wouldn't like to look ten years younger — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Wouldn't you like to look ten years younger?",
+   "[[Clause 2 (main):]] The hairdresser asked me",
+   "[[Clause 3 (nominal (if)):]] if I wouldn't like to look ten years younger"
+  ],
+  "pos": [
+   [
+    "Would",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "look",
+    "noun (infinitive)"
+   ],
+   [
+    "ten",
+    "adjective (numerical)"
+   ],
+   [
+    "years",
+    "noun"
+   ],
+   [
+    "younger",
+    "adjective"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "hairdresser",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "hairdresser",
+    "noun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "look",
+    "noun (infinitive)"
+   ],
+   [
+    "ten",
+    "adjective (numerical)"
+   ],
+   [
+    "years",
+    "noun"
+   ],
+   [
+    "younger",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The hairdresser · [[Verb:]] asked · [[Indirect object:]] me",
+   "[[Clause 3 (nominal (if)):]] — [[Conjunction:]] if · [[Subject:]] I · [[Verb:]] wouldn't like · [[Direct object:]] to look ten years younger"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] I'm going to Brighton tomorrow — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (direct speech):]] So am I — [[subjunctive (unverified: the future)]]",
+   "[[Clause 3 (direct speech):]] Would you like a lift? — [[optative (an offer)]]",
+   "[[Clause 4 (main):]] Ann said — [[indicative]]",
+   "[[Clause 5 (nominal (that)):]] that she was going to Brighton the next day — [[subjunctive (unverified: the future)]]",
+   "[[Clause 6 (main):]] Tom said — [[indicative]]",
+   "[[Clause 7 (nominal (that)):]] he was too — [[subjunctive (unverified: the future)]]",
+   "[[Clause 8 (main):]] and offered her a lift — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] I'm going to Brighton tomorrow — [[active (the energy leaves the subject): going]]",
+   "[[Clause 2 (direct speech):]] So am I — [[active (the energy leaves the subject): going]]",
+   "[[Clause 3 (direct speech):]] Would you like a lift? — [[receptive (energy from outside reaches the subject): an offer to the person addressed]]",
+   "[[Clause 4 (main):]] Ann said — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 5 (nominal (that)):]] that she was going to Brighton the next day — [[active (the energy leaves the subject): going]]",
+   "[[Clause 6 (main):]] Tom said — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 7 (nominal (that)):]] he was too — [[active (the energy leaves the subject): going]]",
+   "[[Clause 8 (main):]] and offered her a lift — [[active (the energy leaves the subject): offering]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] I'm going to Brighton tomorrow — [[prospective]]",
+   "[[Clause 2 (direct speech):]] So am I — [[prospective]]",
+   "[[Clause 3 (direct speech):]] Would you like a lift? — [[prospective]]",
+   "[[Clause 4 (main):]] Ann said — [[synoptic past]]",
+   "[[Clause 5 (nominal (that)):]] that she was going to Brighton the next day — [[prospective]]",
+   "[[Clause 6 (main):]] Tom said — [[synoptic past]]",
+   "[[Clause 7 (nominal (that)):]] he was too — [[prospective]]",
+   "[[Clause 8 (main):]] and offered her a lift — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] I'm going to Brighton tomorrow",
+   "[[Clause 2 (direct speech):]] So am I",
+   "[[Clause 3 (direct speech):]] Would you like a lift?",
+   "[[Clause 4 (main):]] Ann said",
+   "[[Clause 5 (nominal (that)):]] that she was going to Brighton the next day",
+   "[[Clause 6 (main):]] Tom said",
+   "[[Clause 7 (nominal (that)):]] he was too",
+   "[[Clause 8 (main):]] and offered her a lift"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'m",
+    "verb"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "Brighton",
+    "noun"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "So",
+    "adverb"
+   ],
+   [
+    "am",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "Would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "lift",
+    "noun"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "going",
+    "participle"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "Brighton",
+    "noun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "next",
+    "adjective"
+   ],
+   [
+    "day",
+    "noun"
+   ],
+   [
+    "Tom",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "too",
+    "adverb"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "offered",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "lift",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 3 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 4 (main):]] — [[Subject:]] Ann · [[Verb:]] said",
+   "[[Clause 5 (nominal (that)):]] — [[Conjunction:]] that · [[Subject:]] she · [[Verb:]] was going · [[Adverb:]] to Brighton · [[Adverb:]] the next day",
+   "[[Clause 6 (main):]] — [[Subject:]] Tom · [[Verb:]] said",
+   "[[Clause 7 (nominal (that)):]] — [[Subject:]] he · [[Verb:]] was · [[Adverb:]] too",
+   "[[Clause 8 (main):]] — [[Conjunction:]] and · [[Verb:]] offered · [[Indirect object:]] her · [[Direct object:]] a lift"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Can I have a sweet? — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] The small boy asked — [[indicative]]",
+   "[[Clause 3 (nominal (if)):]] if he could have a sweet — [[subjunctive (unverified: a suggestion), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Can I have a sweet? — [[receptive (energy from outside reaches the subject): permission asked for]]",
+   "[[Clause 2 (main):]] The small boy asked — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 3 (nominal (if)):]] if he could have a sweet — [[receptive (energy from outside reaches the subject): permission]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Can I have a sweet? — [[prospective]]",
+   "[[Clause 2 (main):]] The small boy asked — [[synoptic past]]",
+   "[[Clause 3 (nominal (if)):]] if he could have a sweet — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Can I have a sweet?",
+   "[[Clause 2 (main):]] The small boy asked",
+   "[[Clause 3 (nominal (if)):]] if he could have a sweet"
+  ],
+  "pos": [
+   [
+    "Can",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "sweet",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "small",
+    "adjective"
+   ],
+   [
+    "boy",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "small",
+    "adjective"
+   ],
+   [
+    "boy",
+    "noun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "sweet",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The small boy · [[Verb:]] asked",
+   "[[Clause 3 (nominal (if)):]] — [[Conjunction:]] if · [[Subject:]] he · [[Verb:]] could have · [[Direct object:]] a sweet"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Can we stay up till the end of the programme? — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] The children asked — [[indicative]]",
+   "[[Clause 3 (nominal (if)):]] if they could stay up till the end of the programme — [[subjunctive (unverified: a suggestion), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Can we stay up till the end of the programme? — [[receptive (energy from outside reaches the subject): permission asked for]]",
+   "[[Clause 2 (main):]] The children asked — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 3 (nominal (if)):]] if they could stay up till the end of the programme — [[internal (the energy never leaves the subject): staying up]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Can we stay up till the end of the programme? — [[prospective]]",
+   "[[Clause 2 (main):]] The children asked — [[synoptic past]]",
+   "[[Clause 3 (nominal (if)):]] if they could stay up till the end of the programme — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Can we stay up till the end of the programme?",
+   "[[Clause 2 (main):]] The children asked",
+   "[[Clause 3 (nominal (if)):]] if they could stay up till the end of the programme"
+  ],
+  "pos": [
+   [
+    "Can",
+    "verb"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "stay",
+    "noun (infinitive)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "till",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "end",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "programme",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "stay",
+    "noun (infinitive)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "till",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "end",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "programme",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The children · [[Verb:]] asked",
+   "[[Clause 3 (nominal (if)):]] — [[Conjunction:]] if · [[Subject:]] they · [[Verb:]] could stay up · [[Adverb:]] till the end of the programme"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Could I have the weekend off? — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] He asked his boss — [[indicative]]",
+   "[[Clause 3 (nominal (if)):]] if he could have the weekend off — [[subjunctive (unverified: a suggestion), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Could I have the weekend off? — [[receptive (energy from outside reaches the subject): permission asked for]]",
+   "[[Clause 2 (main):]] He asked his boss — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 3 (nominal (if)):]] if he could have the weekend off — [[receptive (energy from outside reaches the subject): permission]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Could I have the weekend off? — [[prospective]]",
+   "[[Clause 2 (main):]] He asked his boss — [[synoptic past]]",
+   "[[Clause 3 (nominal (if)):]] if he could have the weekend off — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Could I have the weekend off?",
+   "[[Clause 2 (main):]] He asked his boss",
+   "[[Clause 3 (nominal (if)):]] if he could have the weekend off"
+  ],
+  "pos": [
+   [
+    "Could",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "weekend",
+    "noun"
+   ],
+   [
+    "off",
+    "adverb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "boss",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "boss",
+    "noun"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "weekend",
+    "noun"
+   ],
+   [
+    "off",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Verb:]] asked · [[Indirect object:]] his boss",
+   "[[Clause 3 (nominal (if)):]] — [[Conjunction:]] if · [[Subject:]] he · [[Verb:]] could have · [[Direct object:]] the weekend · [[Adverb:]] off"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Could I leave early on Friday? — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] He asked — [[indicative]]",
+   "[[Clause 3 (nominal (if)):]] if he could leave early on Friday — [[subjunctive (unverified: a suggestion), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Could I leave early on Friday? — [[receptive (energy from outside reaches the subject): permission asked for]]",
+   "[[Clause 2 (main):]] He asked — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 3 (nominal (if)):]] if he could leave early on Friday — [[active (the energy leaves the subject): leaving]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Could I leave early on Friday? — [[prospective]]",
+   "[[Clause 2 (main):]] He asked — [[synoptic past]]",
+   "[[Clause 3 (nominal (if)):]] if he could leave early on Friday — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Could I leave early on Friday?",
+   "[[Clause 2 (main):]] He asked",
+   "[[Clause 3 (nominal (if)):]] if he could leave early on Friday"
+  ],
+  "pos": [
+   [
+    "Could",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "leave",
+    "noun (infinitive)"
+   ],
+   [
+    "early",
+    "adverb"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "Friday",
+    "noun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "leave",
+    "noun (infinitive)"
+   ],
+   [
+    "early",
+    "adverb"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "Friday",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Verb:]] asked",
+   "[[Clause 3 (nominal (if)):]] — [[Conjunction:]] if · [[Subject:]] he · [[Verb:]] could leave · [[Adverb:]] early · [[Adverb:]] on Friday"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Why don't you like pop music? — [[indicative, inquisitive (a question), here negated]]",
+   "[[Clause 2 (main):]] The teenagers asked him — [[indicative]]",
+   "[[Clause 3 (nominal (question word)):]] why he didn't like pop music — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Why don't you like pop music? — [[internal (the energy never leaves the subject): liking]]",
+   "[[Clause 2 (main):]] The teenagers asked him — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 3 (nominal (question word)):]] why he didn't like pop music — [[internal (the energy never leaves the subject): liking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Why don't you like pop music? — [[habitual]]",
+   "[[Clause 2 (main):]] The teenagers asked him — [[synoptic past]]",
+   "[[Clause 3 (nominal (question word)):]] why he didn't like pop music — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Why don't you like pop music?",
+   "[[Clause 2 (main):]] The teenagers asked him",
+   "[[Clause 3 (nominal (question word)):]] why he didn't like pop music"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "pop",
+    "noun"
+   ],
+   [
+    "music",
+    "noun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "teenagers",
+    "noun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "teenagers",
+    "noun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "why",
+    "adverb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "pop",
+    "noun"
+   ],
+   [
+    "music",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The teenagers · [[Verb:]] asked · [[Indirect object:]] him",
+   "[[Clause 3 (nominal (question word)):]] — [[Adverb:]] why · [[Subject:]] he · [[Verb:]] didn't like · [[Direct object:]] pop music"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Why don't you take up the oboe again? — [[optative (a wish)]]",
+   "[[Clause 2 (main):]] My friends advised me to take up the oboe again — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Why don't you take up the oboe again? — [[receptive (energy from outside reaches the subject): advice to the person addressed]]",
+   "[[Clause 2 (main):]] My friends advised me to take up the oboe again — [[active (the energy leaves the subject): advising]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Why don't you take up the oboe again? — [[prospective]]",
+   "[[Clause 2 (main):]] My friends advised me to take up the oboe again — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Why don't you take up the oboe again?",
+   "[[Clause 2 (main):]] My friends advised me to take up the oboe again"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "take",
+    "noun (infinitive)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "oboe",
+    "noun"
+   ],
+   [
+    "again",
+    "adverb"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "friends",
+    "noun"
+   ],
+   [
+    "My",
+    "pronoun"
+   ],
+   [
+    "friends",
+    "noun"
+   ],
+   [
+    "advised",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "take",
+    "noun (infinitive)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "oboe",
+    "noun"
+   ],
+   [
+    "again",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] My friends · [[Verb:]] advised · [[Direct object:]] me · [[Object predicative:]] to take up the oboe again"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Where shall I hang my new picture? — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (direct speech):]] Would it look well over the mantelpiece? — [[indicative, inquisitive (a question)]]",
+   "[[Clause 3 (main):]] He asked — [[indicative]]",
+   "[[Clause 4 (nominal (question word)):]] where he should hang his new picture — [[subjunctive (unverified: an obligation)]]",
+   "[[Clause 5 (nominal (whether)):]] and whether it would look well over the mantelpiece — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Where shall I hang my new picture? — [[active (the energy leaves the subject): hanging]]",
+   "[[Clause 2 (direct speech):]] Would it look well over the mantelpiece? — [[internal (the energy never leaves the subject): a look]]",
+   "[[Clause 3 (main):]] He asked — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 4 (nominal (question word)):]] where he should hang his new picture — [[active (the energy leaves the subject): hanging]]",
+   "[[Clause 5 (nominal (whether)):]] and whether it would look well over the mantelpiece — [[internal (the energy never leaves the subject): a look]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Where shall I hang my new picture? — [[prospective]]",
+   "[[Clause 2 (direct speech):]] Would it look well over the mantelpiece? — [[prospective]]",
+   "[[Clause 3 (main):]] He asked — [[synoptic past]]",
+   "[[Clause 4 (nominal (question word)):]] where he should hang his new picture — [[prospective]]",
+   "[[Clause 5 (nominal (whether)):]] and whether it would look well over the mantelpiece — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Where shall I hang my new picture?",
+   "[[Clause 2 (direct speech):]] Would it look well over the mantelpiece?",
+   "[[Clause 3 (main):]] He asked",
+   "[[Clause 4 (nominal (question word)):]] where he should hang his new picture",
+   "[[Clause 5 (nominal (whether)):]] and whether it would look well over the mantelpiece"
+  ],
+  "pos": [
+   [
+    "Where",
+    "adverb"
+   ],
+   [
+    "shall",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "hang",
+    "noun (infinitive)"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "new",
+    "adjective"
+   ],
+   [
+    "picture",
+    "noun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "Would",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "look",
+    "noun (infinitive)"
+   ],
+   [
+    "well",
+    "adverb"
+   ],
+   [
+    "over",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "mantelpiece",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "where",
+    "adverb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "hang",
+    "noun (infinitive)"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "new",
+    "adjective"
+   ],
+   [
+    "picture",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "whether",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "look",
+    "noun (infinitive)"
+   ],
+   [
+    "well",
+    "adverb"
+   ],
+   [
+    "over",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "mantelpiece",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 3 (main):]] — [[Subject:]] He · [[Verb:]] asked",
+   "[[Clause 4 (nominal (question word)):]] — [[Adverb:]] where · [[Subject:]] he · [[Verb:]] should hang · [[Direct object:]] his new picture",
+   "[[Clause 5 (nominal (whether)):]] — [[Conjunction:]] and whether · [[Subject:]] it · [[Verb:]] would look · [[Adverb:]] well · [[Adverb:]] over the mantelpiece"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] What shall I do if the car won't start? — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (main):]] I asked — [[indicative]]",
+   "[[Clause 3 (nominal (question word)):]] what I should do — [[subjunctive (unverified: an obligation)]]",
+   "[[Clause 4 (protasis):]] if the car wouldn't start — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] What shall I do if the car won't start? — [[active (the energy leaves the subject): doing]]",
+   "[[Clause 2 (main):]] I asked — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 3 (nominal (question word)):]] what I should do — [[active (the energy leaves the subject): doing]]",
+   "[[Clause 4 (protasis):]] if the car wouldn't start — [[internal (the energy never leaves the subject): starting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] What shall I do if the car won't start? — [[prospective]]",
+   "[[Clause 2 (main):]] I asked — [[synoptic past]]",
+   "[[Clause 3 (nominal (question word)):]] what I should do — [[prospective]]",
+   "[[Clause 4 (protasis):]] if the car wouldn't start — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] What shall I do if the car won't start?",
+   "[[Clause 2 (main):]] I asked",
+   "[[Clause 3 (nominal (question word)):]] what I should do",
+   "[[Clause 4 (protasis):]] if the car wouldn't start"
+  ],
+  "pos": [
+   [
+    "What",
+    "pronoun"
+   ],
+   [
+    "shall",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "car",
+    "noun"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "start",
+    "noun (infinitive)"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "what",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "car",
+    "noun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "start",
+    "noun (infinitive)"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] asked",
+   "[[Clause 3 (nominal (question word)):]] — [[Direct object:]] what · [[Subject:]] I · [[Verb:]] should do",
+   "[[Clause 4 (protasis):]] — [[Conjunction:]] if · [[Subject:]] the car · [[Verb:]] wouldn't start"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Have you got enough money? — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (direct speech):]] Shall I lend you some? — [[optative (an offer)]]",
+   "[[Clause 3 (main):]] My friend asked — [[indicative]]",
+   "[[Clause 4 (nominal (if)):]] if I had got enough money — [[indicative]]",
+   "[[Clause 5 (main):]] and offered to lend me some — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Have you got enough money? — [[internal (the energy never leaves the subject): having]]",
+   "[[Clause 2 (direct speech):]] Shall I lend you some? — [[active (the energy leaves the subject): offering]]",
+   "[[Clause 3 (main):]] My friend asked — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 4 (nominal (if)):]] if I had got enough money — [[internal (the energy never leaves the subject): having]]",
+   "[[Clause 5 (main):]] and offered to lend me some — [[active (the energy leaves the subject): offering]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Have you got enough money? — [[perfect]]",
+   "[[Clause 2 (direct speech):]] Shall I lend you some? — [[prospective]]",
+   "[[Clause 3 (main):]] My friend asked — [[synoptic past]]",
+   "[[Clause 4 (nominal (if)):]] if I had got enough money — [[pluperfect]]",
+   "[[Clause 5 (main):]] and offered to lend me some — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Have you got enough money?",
+   "[[Clause 2 (direct speech):]] Shall I lend you some?",
+   "[[Clause 3 (main):]] My friend asked",
+   "[[Clause 4 (nominal (if)):]] if I had got enough money",
+   "[[Clause 5 (main):]] and offered to lend me some"
+  ],
+  "pos": [
+   [
+    "Have",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "got",
+    "verb"
+   ],
+   [
+    "enough",
+    "determiner"
+   ],
+   [
+    "money",
+    "noun"
+   ],
+   [
+    "Shall",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "lend",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "some",
+    "determiner"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "friend",
+    "noun"
+   ],
+   [
+    "My",
+    "pronoun"
+   ],
+   [
+    "friend",
+    "noun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "got",
+    "participle"
+   ],
+   [
+    "enough",
+    "determiner"
+   ],
+   [
+    "money",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "offered",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "lend",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "some",
+    "determiner"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 3 (main):]] — [[Subject:]] My friend · [[Verb:]] asked",
+   "[[Clause 4 (nominal (if)):]] — [[Conjunction:]] if · [[Subject:]] I · [[Verb:]] had got · [[Direct object:]] enough money",
+   "[[Clause 5 (main):]] — [[Conjunction:]] and · [[Verb:]] offered · [[Direct object:]] to lend me some"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Will you be able to guide me or shall I bring a map? — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (main):]] I asked — [[indicative]]",
+   "[[Clause 3 (nominal (if)):]] if he would be able to guide me — [[subjunctive (unverified: the future)]]",
+   "[[Clause 4 (nominal (if)):]] or if I should bring a map — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Will you be able to guide me or shall I bring a map? — [[active (the energy leaves the subject): guiding]]",
+   "[[Clause 2 (main):]] I asked — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 3 (nominal (if)):]] if he would be able to guide me — [[active (the energy leaves the subject): guiding]]",
+   "[[Clause 4 (nominal (if)):]] or if I should bring a map — [[active (the energy leaves the subject): bringing]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Will you be able to guide me or shall I bring a map? — [[prospective]]",
+   "[[Clause 2 (main):]] I asked — [[synoptic past]]",
+   "[[Clause 3 (nominal (if)):]] if he would be able to guide me — [[prospective]]",
+   "[[Clause 4 (nominal (if)):]] or if I should bring a map — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Will you be able to guide me or shall I bring a map?",
+   "[[Clause 2 (main):]] I asked",
+   "[[Clause 3 (nominal (if)):]] if he would be able to guide me",
+   "[[Clause 4 (nominal (if)):]] or if I should bring a map"
+  ],
+  "pos": [
+   [
+    "Will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "able",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "guide",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "or",
+    "conjunction"
+   ],
+   [
+    "shall",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "bring",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "map",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "able",
+    "adjective"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "guide",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "or",
+    "conjunction"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "bring",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "map",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] asked",
+   "[[Clause 3 (nominal (if)):]] — [[Conjunction:]] if · [[Subject:]] he · [[Copular verb:]] would be · [[Subject predicative:]] able to guide me",
+   "[[Clause 4 (nominal (if)):]] — [[Conjunction:]] or if · [[Subject:]] I · [[Verb:]] should bring · [[Direct object:]] a map"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] You won't forget to shut the door, will you? — [[subjunctive (unverified: the future), here negated]]",
+   "[[Clause 2 (main):]] She reminded me to shut the door — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] You won't forget to shut the door, will you? — [[receptive (energy from outside reaches the subject): a reminder to the person addressed]]",
+   "[[Clause 2 (main):]] She reminded me to shut the door — [[active (the energy leaves the subject): reminding]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] You won't forget to shut the door, will you? — [[prospective]]",
+   "[[Clause 2 (main):]] She reminded me to shut the door — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] You won't forget to shut the door, will you?",
+   "[[Clause 2 (main):]] She reminded me to shut the door"
+  ],
+  "pos": [
+   [
+    "You",
+    "pronoun"
+   ],
+   [
+    "wo",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "forget",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "shut",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "door",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "reminded",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "shut",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "door",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] She · [[Verb:]] reminded · [[Direct object:]] me · [[Object predicative:]] to shut the door"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Would you like to see over the house? — [[optative (an invitation)]]",
+   "[[Clause 2 (main):]] I invited her to see over the house — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Would you like to see over the house? — [[receptive (energy from outside reaches the subject): an invitation to the person addressed]]",
+   "[[Clause 2 (main):]] I invited her to see over the house — [[active (the energy leaves the subject): inviting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Would you like to see over the house? — [[prospective]]",
+   "[[Clause 2 (main):]] I invited her to see over the house — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Would you like to see over the house?",
+   "[[Clause 2 (main):]] I invited her to see over the house"
+  ],
+  "pos": [
+   [
+    "Would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "see",
+    "noun (infinitive)"
+   ],
+   [
+    "over",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "house",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "invited",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "see",
+    "noun (infinitive)"
+   ],
+   [
+    "over",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "house",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] invited · [[Direct object:]] her · [[Object predicative:]] to see over the house"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Would you like to peel the potatoes? — [[optative (a polite request)]]",
+   "[[Clause 2 (main):]] Ann handed me a knife — [[indicative]]",
+   "[[Clause 3 (main):]] and asked me to peel the potatoes — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Would you like to peel the potatoes? — [[receptive (energy from outside reaches the subject): a request to the person addressed]]",
+   "[[Clause 2 (main):]] Ann handed me a knife — [[active (the energy leaves the subject): handing]]",
+   "[[Clause 3 (main):]] and asked me to peel the potatoes — [[active (the energy leaves the subject): asking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Would you like to peel the potatoes? — [[prospective]]",
+   "[[Clause 2 (main):]] Ann handed me a knife — [[synoptic past]]",
+   "[[Clause 3 (main):]] and asked me to peel the potatoes — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Would you like to peel the potatoes?",
+   "[[Clause 2 (main):]] Ann handed me a knife",
+   "[[Clause 3 (main):]] and asked me to peel the potatoes"
+  ],
+  "pos": [
+   [
+    "Would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "peel",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "potatoes",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "handing",
+    "participle"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "knife",
+    "noun"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "handed",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "knife",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "peel",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "potatoes",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] Ann · [[Verb:]] handed · [[Indirect object:]] me · [[Direct object:]] a knife",
+   "[[Clause 3 (main):]] — [[Conjunction:]] and · [[Verb:]] asked · [[Direct object:]] me · [[Object predicative:]] to peel the potatoes"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] I've got two tickets. — [[indicative]]",
+   "[[Clause 2 (direct speech):]] Would you like to come with me? — [[optative (an invitation)]]",
+   "[[Clause 3 (main):]] He said — [[indicative]]",
+   "[[Clause 4 (nominal (that)):]] that he had got two tickets — [[indicative]]",
+   "[[Clause 5 (main):]] and invited me to come with him — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] I've got two tickets. — [[internal (the energy never leaves the subject): having]]",
+   "[[Clause 2 (direct speech):]] Would you like to come with me? — [[receptive (energy from outside reaches the subject): an invitation to the person addressed]]",
+   "[[Clause 3 (main):]] He said — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 4 (nominal (that)):]] that he had got two tickets — [[internal (the energy never leaves the subject): having]]",
+   "[[Clause 5 (main):]] and invited me to come with him — [[active (the energy leaves the subject): inviting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] I've got two tickets. — [[perfect]]",
+   "[[Clause 2 (direct speech):]] Would you like to come with me? — [[prospective]]",
+   "[[Clause 3 (main):]] He said — [[synoptic past]]",
+   "[[Clause 4 (nominal (that)):]] that he had got two tickets — [[pluperfect]]",
+   "[[Clause 5 (main):]] and invited me to come with him — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] I've got two tickets.",
+   "[[Clause 2 (direct speech):]] Would you like to come with me?",
+   "[[Clause 3 (main):]] He said",
+   "[[Clause 4 (nominal (that)):]] that he had got two tickets",
+   "[[Clause 5 (main):]] and invited me to come with him"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "'ve",
+    "verb"
+   ],
+   [
+    "got",
+    "verb"
+   ],
+   [
+    "two",
+    "adjective (numerical)"
+   ],
+   [
+    "tickets",
+    "noun"
+   ],
+   [
+    "Would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "like",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "got",
+    "participle"
+   ],
+   [
+    "two",
+    "adjective (numerical)"
+   ],
+   [
+    "tickets",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "invited",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "come",
+    "noun (infinitive)"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "him",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 3 (main):]] — [[Subject:]] He · [[Verb:]] said",
+   "[[Clause 4 (nominal (that)):]] — [[Conjunction:]] that · [[Subject:]] he · [[Verb:]] had got · [[Direct object:]] two tickets",
+   "[[Clause 5 (main):]] — [[Conjunction:]] and · [[Verb:]] invited · [[Direct object:]] me · [[Object predicative:]] to come with him"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Can you use a word processor? — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (direct speech):]] No — [[indicative, here negated]]",
+   "[[Clause 3 (main):]] He asked — [[indicative]]",
+   "[[Clause 4 (nominal (if)):]] if I could use a word processor — [[indicative]]",
+   "[[Clause 5 (main):]] and I said — [[indicative]]",
+   "[[Clause 6 (nominal (that)):]] that I couldn't — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Can you use a word processor? — [[active (the energy leaves the subject): using]]",
+   "[[Clause 2 (direct speech):]] No — [[active (the energy leaves the subject): answering]]",
+   "[[Clause 3 (main):]] He asked — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 4 (nominal (if)):]] if I could use a word processor — [[active (the energy leaves the subject): using]]",
+   "[[Clause 5 (main):]] and I said — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 6 (nominal (that)):]] that I couldn't — [[active (the energy leaves the subject): using]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Can you use a word processor? — [[situational]]",
+   "[[Clause 2 (direct speech):]] No — [[situational]]",
+   "[[Clause 3 (main):]] He asked — [[synoptic past]]",
+   "[[Clause 4 (nominal (if)):]] if I could use a word processor — [[situational]]",
+   "[[Clause 5 (main):]] and I said — [[synoptic past]]",
+   "[[Clause 6 (nominal (that)):]] that I couldn't — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Can you use a word processor?",
+   "[[Clause 2 (direct speech):]] No",
+   "[[Clause 3 (main):]] He asked",
+   "[[Clause 4 (nominal (if)):]] if I could use a word processor",
+   "[[Clause 5 (main):]] and I said",
+   "[[Clause 6 (nominal (that)):]] that I couldn't"
+  ],
+  "pos": [
+   [
+    "Can",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "use",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "word",
+    "noun"
+   ],
+   [
+    "processor",
+    "noun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "No",
+    "adverb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "use",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "word",
+    "noun"
+   ],
+   [
+    "processor",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 3 (main):]] — [[Subject:]] He · [[Verb:]] asked",
+   "[[Clause 4 (nominal (if)):]] — [[Conjunction:]] if · [[Subject:]] I · [[Verb:]] could use · [[Direct object:]] a word processor",
+   "[[Clause 5 (main):]] — [[Conjunction:]] and · [[Subject:]] I · [[Verb:]] said",
+   "[[Clause 6 (nominal (that)):]] — [[Conjunction:]] that · [[Subject:]] I · [[Verb:]] couldn't"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Would you mind living by yourself for six months? — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (main):]] They asked — [[indicative]]",
+   "[[Clause 3 (nominal (if)):]] if I would mind living by myself for six months — [[subjunctive (unverified: a condition)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Would you mind living by yourself for six months? — [[internal (the energy never leaves the subject): minding]]",
+   "[[Clause 2 (main):]] They asked — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 3 (nominal (if)):]] if I would mind living by myself for six months — [[internal (the energy never leaves the subject): minding]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Would you mind living by yourself for six months? — [[prospective]]",
+   "[[Clause 2 (main):]] They asked — [[synoptic past]]",
+   "[[Clause 3 (nominal (if)):]] if I would mind living by myself for six months — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Would you mind living by yourself for six months?",
+   "[[Clause 2 (main):]] They asked",
+   "[[Clause 3 (nominal (if)):]] if I would mind living by myself for six months"
+  ],
+  "pos": [
+   [
+    "Would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "mind",
+    "noun (infinitive)"
+   ],
+   [
+    "living",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "yourself",
+    "pronoun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "six",
+    "adjective (numerical)"
+   ],
+   [
+    "months",
+    "noun"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "if",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "would",
+    "verb"
+   ],
+   [
+    "mind",
+    "noun (infinitive)"
+   ],
+   [
+    "living",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "myself",
+    "pronoun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "six",
+    "adjective (numerical)"
+   ],
+   [
+    "months",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] They · [[Verb:]] asked",
+   "[[Clause 3 (nominal (if)):]] — [[Conjunction:]] if · [[Subject:]] I · [[Verb:]] would mind · [[Direct object:]] living by myself · [[Adverb:]] for six months"
+  ]
+ },
+ "29": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Would you mind paying cash? — [[optative (a polite request)]]",
+   "[[Clause 2 (adverbial (time: when)):]] When I took out my cheque-book — [[indicative]]",
+   "[[Clause 3 (main):]] my landlady asked me to pay cash — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Would you mind paying cash? — [[receptive (energy from outside reaches the subject): a request to the person addressed]]",
+   "[[Clause 2 (adverbial (time: when)):]] When I took out my cheque-book — [[active (the energy leaves the subject): taking out]]",
+   "[[Clause 3 (main):]] my landlady asked me to pay cash — [[active (the energy leaves the subject): asking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Would you mind paying cash? — [[prospective]]",
+   "[[Clause 2 (adverbial (time: when)):]] When I took out my cheque-book — [[synoptic past]]",
+   "[[Clause 3 (main):]] my landlady asked me to pay cash — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Would you mind paying cash?",
+   "[[Clause 2 (adverbial (time: when)):]] When I took out my cheque-book",
+   "[[Clause 3 (main):]] my landlady asked me to pay cash"
+  ],
+  "pos": [
+   [
+    "Would",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "mind",
+    "noun (infinitive)"
+   ],
+   [
+    "paying",
+    "participle"
+   ],
+   [
+    "cash",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "landlady",
+    "noun"
+   ],
+   [
+    "when",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "took",
+    "verb"
+   ],
+   [
+    "out",
+    "adverb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "cheque-book",
+    "noun"
+   ],
+   [
+    "When",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "took",
+    "verb"
+   ],
+   [
+    "out",
+    "adverb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "cheque-book",
+    "noun"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "landlady",
+    "noun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "pay",
+    "noun (infinitive)"
+   ],
+   [
+    "cash",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (adverbial (time: when)):]] — [[Conjunction:]] When · [[Subject:]] I · [[Verb:]] took out · [[Direct object:]] my cheque-book",
+   "[[Clause 3 (main):]] — [[Subject:]] my landlady · [[Verb:]] asked · [[Direct object:]] me · [[Object predicative:]] to pay cash"
+  ]
+ },
+ "30": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Why don't you trust him? — [[indicative, inquisitive (a question), here negated]]",
+   "[[Clause 2 (direct speech):]] I never trust left-handed men — [[indicative, here negated]]",
+   "[[Clause 3 (main):]] I asked Ann — [[indicative]]",
+   "[[Clause 4 (nominal (question word)):]] why she didn't trust him — [[indicative, here negated]]",
+   "[[Clause 5 (main):]] and she said — [[indicative]]",
+   "[[Clause 6 (nominal (that)):]] that she never trusted left-handed men — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Why don't you trust him? — [[internal (the energy never leaves the subject): trusting]]",
+   "[[Clause 2 (direct speech):]] I never trust left-handed men — [[internal (the energy never leaves the subject): trusting]]",
+   "[[Clause 3 (main):]] I asked Ann — [[active (the energy leaves the subject): asking]]",
+   "[[Clause 4 (nominal (question word)):]] why she didn't trust him — [[internal (the energy never leaves the subject): trusting]]",
+   "[[Clause 5 (main):]] and she said — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 6 (nominal (that)):]] that she never trusted left-handed men — [[internal (the energy never leaves the subject): trusting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Why don't you trust him? — [[habitual]]",
+   "[[Clause 2 (direct speech):]] I never trust left-handed men — [[habitual]]",
+   "[[Clause 3 (main):]] I asked Ann — [[synoptic past]]",
+   "[[Clause 4 (nominal (question word)):]] why she didn't trust him — [[habitual]]",
+   "[[Clause 5 (main):]] and she said — [[synoptic past]]",
+   "[[Clause 6 (nominal (that)):]] that she never trusted left-handed men — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Why don't you trust him?",
+   "[[Clause 2 (direct speech):]] I never trust left-handed men",
+   "[[Clause 3 (main):]] I asked Ann",
+   "[[Clause 4 (nominal (question word)):]] why she didn't trust him",
+   "[[Clause 5 (main):]] and she said",
+   "[[Clause 6 (nominal (that)):]] that she never trusted left-handed men"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "trust",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "never",
+    "adverb"
+   ],
+   [
+    "trust",
+    "verb"
+   ],
+   [
+    "left-handed",
+    "adjective"
+   ],
+   [
+    "men",
+    "noun"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "answered",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "why",
+    "adverb"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "trust",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "never",
+    "adverb"
+   ],
+   [
+    "trusted",
+    "verb"
+   ],
+   [
+    "left-handed",
+    "adjective"
+   ],
+   [
+    "men",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 3 (main):]] — [[Subject:]] I · [[Verb:]] asked · [[Indirect object:]] Ann",
+   "[[Clause 4 (nominal (question word)):]] — [[Adverb:]] why · [[Subject:]] she · [[Verb:]] didn't trust · [[Direct object:]] him",
+   "[[Clause 5 (main):]] — [[Conjunction:]] and · [[Subject:]] she · [[Verb:]] said",
+   "[[Clause 6 (nominal (that)):]] — [[Conjunction:]] that · [[Subject:]] she · [[Adverb:]] never · [[Verb:]] trusted · [[Direct object:]] left-handed men"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "get there",
+   "nå derhen"
+  ],
+  [
+   "and back",
+   "og tilbage"
+  ],
+  [
+   "in one day",
+   "på én dag"
+  ]
+ ],
+ "2": [
+  [
+   "open",
+   "åbne"
+  ],
+  [
+   "tin",
+   "dåse"
+  ],
+  [
+   "shall I",
+   "skal jeg"
+  ],
+  [
+   "offer",
+   "tilbyde"
+  ]
+ ],
+ "3": [
+  [
+   "translate",
+   "oversætte"
+  ],
+  [
+   "official",
+   "embedsmand"
+  ]
+ ],
+ "4": [
+  [
+   "shall we",
+   "mon vi"
+  ],
+  [
+   "ever",
+   "nogensinde"
+  ],
+  [
+   "meet again",
+   "ses igen"
+  ],
+  [
+   "wonder",
+   "spekulere på"
+  ]
+ ],
+ "5": [
+  [
+   "tomorrow",
+   "i morgen"
+  ],
+  [
+   "the next day",
+   "dagen efter"
+  ],
+  [
+   "answer",
+   "svare"
+  ]
+ ],
+ "6": [
+  [
+   "lose",
+   "tabe"
+  ],
+  [
+   "five kilos",
+   "fem kilo"
+  ],
+  [
+   "in a week",
+   "på en uge"
+  ],
+  [
+   "fat",
+   "tyk"
+  ],
+  [
+   "doctor",
+   "læge"
+  ]
+ ],
+ "7": [
+  [
+   "have a drink",
+   "få en drink"
+  ]
+ ],
+ "8": [
+  [
+   "install",
+   "installere"
+  ],
+  [
+   "gas central heating",
+   "gascentralvarme"
+  ],
+  [
+   "advertisement",
+   "reklame"
+  ],
+  [
+   "urge",
+   "opfordre"
+  ]
+ ],
+ "9": [
+  [
+   "read",
+   "læse"
+  ],
+  [
+   "very carefully",
+   "meget omhyggeligt"
+  ]
+ ],
+ "10": [
+  [
+   "tell",
+   "fortælle"
+  ],
+  [
+   "happen",
+   "ske"
+  ]
+ ],
+ "11": [
+  [
+   "look",
+   "se ud"
+  ],
+  [
+   "ten years younger",
+   "ti år yngre"
+  ],
+  [
+   "hairdresser",
+   "frisør"
+  ]
+ ],
+ "12": [
+  [
+   "Brighton",
+   "Brighton"
+  ],
+  [
+   "so am I",
+   "det gør jeg også"
+  ],
+  [
+   "lift",
+   "lift"
+  ]
+ ],
+ "13": [
+  [
+   "sweet",
+   "stykke slik"
+  ],
+  [
+   "small boy",
+   "lille dreng"
+  ]
+ ],
+ "14": [
+  [
+   "stay up",
+   "blive oppe"
+  ],
+  [
+   "till",
+   "til"
+  ],
+  [
+   "the end of the programme",
+   "programmets slutning"
+  ],
+  [
+   "children",
+   "børn"
+  ]
+ ],
+ "15": [
+  [
+   "weekend off",
+   "weekenden fri"
+  ],
+  [
+   "boss",
+   "chef"
+  ]
+ ],
+ "16": [
+  [
+   "leave",
+   "gå"
+  ],
+  [
+   "early",
+   "tidligt"
+  ],
+  [
+   "Friday",
+   "fredag"
+  ]
+ ],
+ "17": [
+  [
+   "like",
+   "kunne lide"
+  ],
+  [
+   "pop music",
+   "popmusik"
+  ],
+  [
+   "teenagers",
+   "teenagere"
+  ]
+ ],
+ "18": [
+  [
+   "take up",
+   "begynde på"
+  ],
+  [
+   "oboe",
+   "obo"
+  ],
+  [
+   "again",
+   "igen"
+  ],
+  [
+   "friends",
+   "venner"
+  ],
+  [
+   "advise",
+   "råde"
+  ]
+ ],
+ "19": [
+  [
+   "hang",
+   "hænge"
+  ],
+  [
+   "new picture",
+   "nyt billede"
+  ],
+  [
+   "look well",
+   "se godt ud"
+  ],
+  [
+   "mantelpiece",
+   "kaminhylde"
+  ]
+ ],
+ "20": [
+  [
+   "start",
+   "starte"
+  ],
+  [
+   "car",
+   "bil"
+  ]
+ ],
+ "21": [
+  [
+   "enough money",
+   "penge nok"
+  ],
+  [
+   "lend",
+   "låne"
+  ]
+ ],
+ "22": [
+  [
+   "be able to",
+   "kunne"
+  ],
+  [
+   "guide",
+   "vise vej"
+  ],
+  [
+   "bring",
+   "tage med"
+  ],
+  [
+   "map",
+   "kort"
+  ]
+ ],
+ "23": [
+  [
+   "forget",
+   "glemme"
+  ],
+  [
+   "shut",
+   "lukke"
+  ],
+  [
+   "door",
+   "dør"
+  ],
+  [
+   "remind",
+   "minde om"
+  ]
+ ],
+ "24": [
+  [
+   "see over",
+   "se"
+  ],
+  [
+   "house",
+   "hus"
+  ],
+  [
+   "invite",
+   "invitere"
+  ]
+ ],
+ "25": [
+  [
+   "peel",
+   "skrælle"
+  ],
+  [
+   "potatoes",
+   "kartofler"
+  ],
+  [
+   "hand",
+   "række"
+  ],
+  [
+   "knife",
+   "kniv"
+  ]
+ ],
+ "26": [
+  [
+   "tickets",
+   "billetter"
+  ],
+  [
+   "come with",
+   "komme med"
+  ]
+ ],
+ "27": [
+  [
+   "use",
+   "bruge"
+  ],
+  [
+   "word processor",
+   "tekstbehandlingsprogram"
+  ]
+ ],
+ "28": [
+  [
+   "mind",
+   "have noget imod"
+  ],
+  [
+   "live",
+   "bo"
+  ],
+  [
+   "by yourself",
+   "alene"
+  ],
+  [
+   "six months",
+   "seks måneder"
+  ]
+ ],
+ "29": [
+  [
+   "pay cash",
+   "betale kontant"
+  ],
+  [
+   "landlady",
+   "værtinde"
+  ],
+  [
+   "take out",
+   "tage frem"
+  ],
+  [
+   "cheque-book",
+   "checkhæfte"
+  ]
+ ],
+ "30": [
+  [
+   "trust",
+   "stole på"
+  ],
+  [
+   "never",
+   "aldrig"
+  ],
+  [
+   "left-handed",
+   "venstrehåndet"
+  ],
+  [
+   "men",
+   "mænd"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Danish: spurgte, om ...; bad X om at ...; inviterede X til at ...; tilbød (X) ...; rådede X til at ..."
+      ] : [
+        "Questions, requests, invitations, offers and advice each have their own reporting form: asked if ..., asked + person + to ..., invited + person + to ..., offered (to) ..., advised + person + to ...",
+        "Why don't you ...? is treated here as advice (advised / urged + person + to-infinitive), except where it is an ordinary question about a reason (17, 30): asked why he didn't ..."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questions, requests, invitations, offers, advice</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Questions, requests, invitations, offers, advice</h1>
+<p class="sub">He told me to go away., in English and in Danish</p>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Direct</span></h3>
+    <p class="ex">He said, "Go away."</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Indirect</span></h3>
+    <p class="ex">He told me (Tom / us / them) to go away.</p>
+  </div>
+</div>
+<h2>The pattern</h2>
+<p><span style="color:#1d4ed8">tell, ask, order, beg, advise, urge, warn, remind</span> + person + <span style="color:#1d4ed8">to</span> + infinitive. The person addressed is often not mentioned in a direct command, but must be mentioned in an indirect command.</p>
+<table>
+  <tr><th>direct</th><th>indirect</th></tr>
+  <tr><td>"Switch off the TV," he said to her.</td><td>He told her to switch off the TV.</td></tr>
+  <tr><td>"Please fill up this form."</td><td>The secretary asked me to fill up the form.</td></tr>
+  <tr><td>"Don't watch horror movies," I warned them.</td><td>I warned them not to watch horror movies.</td></tr>
+  <tr><td>"Buy a new car," I advised him.</td><td>I advised him to buy a new car.</td></tr>
+  <tr><td>"Open the safe!"</td><td>The raiders ordered the clerk to open the safe.</td></tr>
+  <tr><td>"Remember to write to your mother."</td><td>I reminded them to write to their mother.</td></tr>
+</table>
+<h2>Negative</h2>
+<p><span style="color:#1d4ed8">not to</span>: <span style="color:#1d4ed8">I warned them not to watch late-night horror movies.</span> Not <span style="color:#1d4ed8">to not watch</span> or <span style="color:#1d4ed8">don't watch</span>.</p>
+<h2>Choosing the verb</h2>
+<p><span style="color:#1d4ed8">ask</span> for requests (please), <span style="color:#1d4ed8">beg</span> for urgent requests, <span style="color:#1d4ed8">order</span> for orders, <span style="color:#1d4ed8">advise</span> for advice, <span style="color:#1d4ed8">warn</span> for warnings, <span style="color:#1d4ed8">remind</span> for remember to ..., <span style="color:#1d4ed8">urge</span> for do + imperative (Do sing it again!).</p>
+<h2>Supplying the person</h2>
+<p>The person addressed must be supplied: <span style="color:#1d4ed8">He said, "Get out of my way." = He told me to get out of his way.</span> <span style="color:#1d4ed8">"Search the house," said the police sergeant. = The police sergeant told his men to search the house.</span></p>
+<p>Two commands are joined with and: <span style="color:#1d4ed8">Her solicitor told Mrs Pitt not to worry about anything and to leave it all to him.</span> Don't forget to ... is often reported with remind: <span style="color:#1d4ed8">Mary reminded her brother to feed the goldfish.</span></p>
+<h2>Questions and Shall I ...?</h2>
+<table>
+  <tr><th>direct</th><th>indirect</th></tr>
+  <tr><td>Could you get there in one day?</td><td>I asked if he could get there in one day.</td></tr>
+  <tr><td>Shall I do it for you? (offer)</td><td>He offered to do it for her.</td></tr>
+  <tr><td>Shall I tell him? / Where shall I hang it? (advice)</td><td>She asked if she should tell him. / He asked where he should hang it.</td></tr>
+  <tr><td>Shall we ever meet again? (future)</td><td>He wondered whether they would ever meet again.</td></tr>
+  <tr><td>Can I have a sweet?</td><td>He asked if he could have a sweet.</td></tr>
+</table>
+<p>Indirect questions have statement order and no question mark: <span style="color:#1d4ed8">asked if he could</span>, not <span style="color:#1d4ed8">asked could he</span>.</p>
+<p><span style="color:#1d4ed8">Why don't you ...?</span> can be advice or an ordinary question. As advice: <span style="color:#1d4ed8">My friends advised me to take up the oboe again.</span> As a question about a reason: <span style="color:#1d4ed8">The teenagers asked him why he didn't like pop music.</span></p>
+<h2>Which verb?</h2>
+<table>
+  <tr><th>direct</th><th>indirect</th></tr>
+  <tr><td>Would you like to have lunch with me?</td><td>He invited me to have lunch with him.</td></tr>
+  <tr><td>Would you like a cigarette?</td><td>He offered me a cigarette.</td></tr>
+  <tr><td>I'll wait for you.</td><td>She offered to wait for me.</td></tr>
+  <tr><td>Would you mind not smoking?</td><td>She asked them not to smoke.</td></tr>
+  <tr><td>You'd better ... / Why don't you ...? / If I were you ...</td><td>He advised me to ...</td></tr>
+  <tr><td>Remember to ...</td><td>He reminded me to ...</td></tr>
+  <tr><td>Don't ... (danger)</td><td>He warned me not to ...</td></tr>
+  <tr><td>You must see this!</td><td>They urged me to see it.</td></tr>
+</table>
+<p><span style="color:#1d4ed8">offer</span> + to-infinitive has no person: <span style="color:#1d4ed8">She offered to wait for me</span>, not <span style="color:#1d4ed8">offered me to wait</span>.</p>
+<h2>Joining the sentences</h2>
+<p><span style="color:#1d4ed8">as</span> (= because) for a reason: <span style="color:#1d4ed8">He told us to make good use of our time as we wouldn't get such an opportunity again.</span></p>
+<p><span style="color:#1d4ed8">and</span> for a second command or a statement: <span style="color:#1d4ed8">He said that he couldn't open it and told Peter to have a try.</span></p>
+<p><span style="color:#1d4ed8">but</span> for a contrast: <span style="color:#1d4ed8">The advertisement told readers not to wait till the next day but to post the coupon at once.</span></p>
+<h2>Danish</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>He told her to switch off the TV.</td><td>Han sagde til hende, at hun skulle slukke for fjernsynet.</td></tr>
+  <tr><td>I asked Mary to lend me her pen.</td><td>Jeg bad Mary om at låne mig sin kuglepen.</td></tr>
+  <tr><td>I warned them not to watch ...</td><td>Jeg advarede dem mod at se ...</td></tr>
+  <tr><td>I advised him to buy a new car.</td><td>Jeg rådede ham til at købe en ny bil.</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> Danish often uses a clause with skulle (<span style="color:#1d4ed8">sagde til hende, at hun skulle ...</span>) or a preposition + at (<span style="color:#1d4ed8">bad hende om at, advarede dem mod at, rådede ham til at</span>). English uses the person directly + to + infinitive, with no preposition: <span style="color:#1d4ed8">He told her to ..., He asked her to ..., I warned them not to ...</span></div>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+<h1>Spørgsmål, anmodninger, invitationer, tilbud, råd</h1>
+<p class="sub">He told me to go away., på engelsk og på dansk</p>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Direkte</span></h3>
+    <p class="ex">He said, "Go away."</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Indirekte</span></h3>
+    <p class="ex">He told me (Tom / us / them) to go away.</p>
+  </div>
+</div>
+<h2>Mønstret</h2>
+<p><span style="color:#1d4ed8">tell, ask, order, beg, advise, urge, warn, remind</span> + person + <span style="color:#1d4ed8">to</span> + navnemåde. Den tiltalte nævnes ofte ikke i en direkte befaling, men skal nævnes i en indirekte.</p>
+<table>
+  <tr><th>direkte</th><th>indirekte</th></tr>
+  <tr><td>"Switch off the TV," he said to her.</td><td>He told her to switch off the TV.</td></tr>
+  <tr><td>"Please fill up this form."</td><td>The secretary asked me to fill up the form.</td></tr>
+  <tr><td>"Don't watch horror movies," I warned them.</td><td>I warned them not to watch horror movies.</td></tr>
+  <tr><td>"Buy a new car," I advised him.</td><td>I advised him to buy a new car.</td></tr>
+  <tr><td>"Open the safe!"</td><td>The raiders ordered the clerk to open the safe.</td></tr>
+  <tr><td>"Remember to write to your mother."</td><td>I reminded them to write to their mother.</td></tr>
+</table>
+<h2>Nægtende</h2>
+<p><span style="color:#1d4ed8">not to</span>: <span style="color:#1d4ed8">I warned them not to watch late-night horror movies.</span> Ikke <span style="color:#1d4ed8">to not watch</span> eller <span style="color:#1d4ed8">don't watch</span>.</p>
+<h2>Valg af verbum</h2>
+<p><span style="color:#1d4ed8">ask</span> for anmodninger (please), <span style="color:#1d4ed8">beg</span> for indtrængende bønner, <span style="color:#1d4ed8">order</span> for ordrer, <span style="color:#1d4ed8">advise</span> for råd, <span style="color:#1d4ed8">warn</span> for advarsler, <span style="color:#1d4ed8">remind</span> for remember to ..., <span style="color:#1d4ed8">urge</span> for do + bydemåde (Do sing it again!).</p>
+<h2>Indsætte personen</h2>
+<p>Den tiltalte skal indsættes: <span style="color:#1d4ed8">He said, "Get out of my way." = He told me to get out of his way.</span> <span style="color:#1d4ed8">"Search the house," said the police sergeant. = The police sergeant told his men to search the house.</span></p>
+<p>To befalinger forbindes med and: <span style="color:#1d4ed8">Her solicitor told Mrs Pitt not to worry about anything and to leave it all to him.</span> Don't forget to ... gengives ofte med remind: <span style="color:#1d4ed8">Mary reminded her brother to feed the goldfish.</span></p>
+<h2>Spørgsmål og Shall I ...?</h2>
+<table>
+  <tr><th>direkte</th><th>indirekte</th></tr>
+  <tr><td>Could you get there in one day?</td><td>I asked if he could get there in one day.</td></tr>
+  <tr><td>Shall I do it for you? (offer)</td><td>He offered to do it for her.</td></tr>
+  <tr><td>Shall I tell him? / Where shall I hang it? (advice)</td><td>She asked if she should tell him. / He asked where he should hang it.</td></tr>
+  <tr><td>Shall we ever meet again? (future)</td><td>He wondered whether they would ever meet again.</td></tr>
+  <tr><td>Can I have a sweet?</td><td>He asked if he could have a sweet.</td></tr>
+</table>
+<p>Indirekte spørgsmål har ligefrem ordstilling og intet spørgsmålstegn: <span style="color:#1d4ed8">asked if he could</span>, ikke <span style="color:#1d4ed8">asked could he</span>.</p>
+<p><span style="color:#1d4ed8">Why don't you ...?</span> kan være et råd eller et almindeligt spørgsmål. Som råd: <span style="color:#1d4ed8">My friends advised me to take up the oboe again.</span> Som spørgsmål om en grund: <span style="color:#1d4ed8">The teenagers asked him why he didn't like pop music.</span></p>
+<h2>Hvilket verbum?</h2>
+<table>
+  <tr><th>direkte</th><th>indirekte</th></tr>
+  <tr><td>Would you like to have lunch with me?</td><td>He invited me to have lunch with him.</td></tr>
+  <tr><td>Would you like a cigarette?</td><td>He offered me a cigarette.</td></tr>
+  <tr><td>I'll wait for you.</td><td>She offered to wait for me.</td></tr>
+  <tr><td>Would you mind not smoking?</td><td>She asked them not to smoke.</td></tr>
+  <tr><td>You'd better ... / Why don't you ...? / If I were you ...</td><td>He advised me to ...</td></tr>
+  <tr><td>Remember to ...</td><td>He reminded me to ...</td></tr>
+  <tr><td>Don't ... (danger)</td><td>He warned me not to ...</td></tr>
+  <tr><td>You must see this!</td><td>They urged me to see it.</td></tr>
+</table>
+<p><span style="color:#1d4ed8">offer</span> + to + navnemåde har ingen person: <span style="color:#1d4ed8">She offered to wait for me</span>, ikke <span style="color:#1d4ed8">offered me to wait</span>.</p>
+<h2>Sætningerne forbindes</h2>
+<p><span style="color:#1d4ed8">as</span> (= fordi) for en grund: <span style="color:#1d4ed8">He told us to make good use of our time as we wouldn't get such an opportunity again.</span></p>
+<p><span style="color:#1d4ed8">and</span> for en anden befaling eller et udsagn: <span style="color:#1d4ed8">He said that he couldn't open it and told Peter to have a try.</span></p>
+<p><span style="color:#1d4ed8">but</span> for en modsætning: <span style="color:#1d4ed8">The advertisement told readers not to wait till the next day but to post the coupon at once.</span></p>
+<h2>Dansk</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>He told her to switch off the TV.</td><td>Han sagde til hende, at hun skulle slukke for fjernsynet.</td></tr>
+  <tr><td>I asked Mary to lend me her pen.</td><td>Jeg bad Mary om at låne mig sin kuglepen.</td></tr>
+  <tr><td>I warned them not to watch ...</td><td>Jeg advarede dem mod at se ...</td></tr>
+  <tr><td>I advised him to buy a new car.</td><td>Jeg rådede ham til at købe en ny bil.</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Dansk bruger ofte en ledsætning med skulle (<span style="color:#1d4ed8">sagde til hende, at hun skulle ...</span>) eller et forholdsord + at (<span style="color:#1d4ed8">bad hende om at, advarede dem mod at, rådede ham til at</span>). Engelsk bruger personen direkte + to + navnemåde uden forholdsord: <span style="color:#1d4ed8">He told her to ..., He asked her to ..., I warned them not to ...</span></div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "\"Could you get there and back in one day?\" I asked.\n→ I asked ___ there and back in one day.", "full": "\"Could you get there and back in one day?\" I asked.\n→ I asked if he could get there and back in one day.", "opts": [["if he could get", "could he get", "if could he get"]], "ok": [[0]], "why": ["[[(a) if he could get:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't)."]}, "2": {"gap": "\"I can't open this tin,\" said Ann. \"Shall I do it for you?\" said Tom.\n→ Ann said that she ___ open the tin ___ Tom ___ it for her.", "full": "\"I can't open this tin,\" said Ann. \"Shall I do it for you?\" said Tom.\n→ Ann said that she couldn't open the tin and Tom offered to do it for her.", "opts": [["couldn't", "can't", "hadn't"], ["and", "but", "as"], ["offered to do", "offered her to do", "asked if he shall do"]], "ok": [[0], [0], [0]], "why": ["[[(a) couldn't:]] Tenses, pronouns and time words change as in statements (can't → couldn't, this → the, here → there, tomorrow → the next day).", "[[(b) and:]] Join the sentences: and for a second question, statement or offer, but for a contrast, as for a reason.", "[[(c) offered to do:]] Shall I ...? offering help → offered to + infinitive (no person). Shall I / we ...? asking for advice or instruction → asked if / what / where ... should + infinitive. Shall we ...? about the future → would."]}, "3": {"gap": "\"Could you translate this for me, please?\" I asked the official.\n→ I ___ it for me.", "full": "\"Could you translate this for me, please?\" I asked the official.\n→ I asked the official to translate it for me.", "opts": [["asked the official to translate", "asked to the official to translate", "asked the official translate"]], "ok": [[0]], "why": ["[[(a) asked the official to translate:]] Request (Could you / Will you / Would you mind ...?) → asked + person + to-infinitive. Would you like / Will you have + noun → offered + person + noun. Would you like to ...? → invited + person + to-infinitive. Why don't you ...? as advice → advised / urged + person + to-infinitive. You won't forget ...? → reminded + person + to-infinitive."]}, "4": {"gap": "\"Shall we ever meet again?\" he wondered.\n→ He wondered ___ again.", "full": "\"Shall we ever meet again?\" he wondered.\n→ He wondered whether they would ever meet again.", "opts": [["whether they would ever meet", "would they ever meet", "whether would they ever meet"]], "ok": [[0]], "why": ["[[(a) whether they would ever meet:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't)."]}, "5": {"gap": "\"Will you be here tomorrow?\" she asked. \"Yes,\" I answered.\n→ She asked ___ ___ the next day ___ I said that I would.", "full": "\"Will you be here tomorrow?\" she asked. \"Yes,\" I answered.\n→ She asked if I would be there the next day and I said that I would.", "opts": [["if I would be", "would I be", "if would I be"], ["there", "here", "then"], ["and", "but", "as"]], "ok": [[0], [0], [0]], "why": ["[[(a) if I would be:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't).", "[[(b) there:]] Tenses, pronouns and time words change as in statements (can't → couldn't, this → the, here → there, tomorrow → the next day).", "[[(c) and:]] Join the sentences: and for a second question, statement or offer, but for a contrast, as for a reason."]}, "6": {"gap": "\"Could I lose five kilos in a week?\" said the fat woman. \"No,\" said the doctor.\n→ The fat woman asked ___ five kilos in a week ___ the doctor said that she couldn't.", "full": "\"Could I lose five kilos in a week?\" said the fat woman. \"No,\" said the doctor.\n→ The fat woman asked if she could lose five kilos in a week and the doctor said that she couldn't.", "opts": [["if she could lose", "could she lose", "if could she lose"], ["and", "but", "as"]], "ok": [[0], [0]], "why": ["[[(a) if she could lose:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't).", "[[(b) and:]] Join the sentences: and for a second question, statement or offer, but for a contrast, as for a reason."]}, "7": {"gap": "\"Will you have a drink?\" he said.\n→ He ___.", "full": "\"Will you have a drink?\" he said.\n→ He offered me a drink.", "opts": [["offered me a drink", "offered to me a drink", "invited me a drink"]], "ok": [[0]], "why": ["[[(a) offered me a drink:]] Request (Could you / Will you / Would you mind ...?) → asked + person + to-infinitive. Would you like / Will you have + noun → offered + person + noun. Would you like to ...? → invited + person + to-infinitive. Why don't you ...? as advice → advised / urged + person + to-infinitive. You won't forget ...? → reminded + person + to-infinitive."]}, "8": {"gap": "\"Why don't you install gas central heating?\" said the advertisement.\n→ The advertisement ___ gas central heating.", "full": "\"Why don't you install gas central heating?\" said the advertisement.\n→ The advertisement urged us to install gas central heating.", "opts": [["urged us to install", "urged us install", "urged to us to install"]], "ok": [[0]], "why": ["[[(a) urged us to install:]] Request (Could you / Will you / Would you mind ...?) → asked + person + to-infinitive. Would you like / Will you have + noun → offered + person + noun. Would you like to ...? → invited + person + to-infinitive. Why don't you ...? as advice → advised / urged + person + to-infinitive. You won't forget ...? → reminded + person + to-infinitive."]}, "9": {"gap": "\"Will you read this very carefully, please?\" he said to me.\n→ He ___ it very carefully.", "full": "\"Will you read this very carefully, please?\" he said to me.\n→ He asked me to read it very carefully.", "opts": [["asked me to read", "asked me read", "asked to me to read"]], "ok": [[0]], "why": ["[[(a) asked me to read:]] Request (Could you / Will you / Would you mind ...?) → asked + person + to-infinitive. Would you like / Will you have + noun → offered + person + noun. Would you like to ...? → invited + person + to-infinitive. Why don't you ...? as advice → advised / urged + person + to-infinitive. You won't forget ...? → reminded + person + to-infinitive."]}, "10": {"gap": "\"Shall I tell him what happened?\" she asked me.\n→ She asked me ___ him what ___.", "full": "\"Shall I tell him what happened?\" she asked me.\n→ She asked me if she should tell him what had happened.", "opts": [["if she should tell", "if she shall tell", "should she tell"], ["had happened", "happened", "has happened"]], "ok": [[0], [0]], "why": ["[[(a) if she should tell:]] Shall I ...? offering help → offered to + infinitive (no person). Shall I / we ...? asking for advice or instruction → asked if / what / where ... should + infinitive. Shall we ...? about the future → would.", "[[(b) had happened:]] Tenses, pronouns and time words change as in statements (can't → couldn't, this → the, here → there, tomorrow → the next day)."]}, "11": {"gap": "\"Wouldn't you like to look ten years younger?\" said the hairdresser.\n→ The hairdresser asked me ___ to look ten years younger.", "full": "\"Wouldn't you like to look ten years younger?\" said the hairdresser.\n→ The hairdresser asked me if I wouldn't like to look ten years younger.", "opts": [["if I wouldn't like", "wouldn't I like", "if wouldn't I like"]], "ok": [[0]], "why": ["[[(a) if I wouldn't like:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't)."]}, "12": {"gap": "\"I'm going to Brighton tomorrow,\" said Ann.\n\"So am I,\" said Tom. \"Would you like a lift?\"\n→ Ann said that she ___ to Brighton the next day. Tom said he ___ too ___ ___.", "full": "\"I'm going to Brighton tomorrow,\" said Ann.\n\"So am I,\" said Tom. \"Would you like a lift?\"\n→ Ann said that she was going to Brighton the next day. Tom said he was too and offered her a lift.", "opts": [["was going", "is going", "went"], ["was", "is", "did"], ["and", "but", "as"], ["offered her a lift", "offered to her a lift", "invited her a lift"]], "ok": [[0], [0], [0], [0]], "why": ["[[(a) was going:]] Tenses, pronouns and time words change as in statements (can't → couldn't, this → the, here → there, tomorrow → the next day).", "[[(b) was:]] Tenses, pronouns and time words change as in statements (can't → couldn't, this → the, here → there, tomorrow → the next day).", "[[(c) and:]] Join the sentences: and for a second question, statement or offer, but for a contrast, as for a reason.", "[[(d) offered her a lift:]] Request (Could you / Will you / Would you mind ...?) → asked + person + to-infinitive. Would you like / Will you have + noun → offered + person + noun. Would you like to ...? → invited + person + to-infinitive. Why don't you ...? as advice → advised / urged + person + to-infinitive. You won't forget ...? → reminded + person + to-infinitive."]}, "13": {"gap": "\"Can I have a sweet?\" said the small boy.\n→ The small boy asked ___ a sweet.", "full": "\"Can I have a sweet?\" said the small boy.\n→ The small boy asked if he could have a sweet.", "opts": [["if he could have", "could he have", "if could he have"]], "ok": [[0]], "why": ["[[(a) if he could have:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't)."]}, "14": {"gap": "\"Can we stay up till the end of the programme?\" said the children.\n→ The children asked ___ up till the end of the programme.", "full": "\"Can we stay up till the end of the programme?\" said the children.\n→ The children asked if they could stay up till the end of the programme.", "opts": [["if they could stay", "could they stay", "if could they stay"]], "ok": [[0]], "why": ["[[(a) if they could stay:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't)."]}, "15": {"gap": "\"Could I have the weekend off?\" he asked his boss.\n→ He asked his boss ___ the weekend off.", "full": "\"Could I have the weekend off?\" he asked his boss.\n→ He asked his boss if he could have the weekend off.", "opts": [["if he could have", "could he have", "if could he have"]], "ok": [[0]], "why": ["[[(a) if he could have:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't)."]}, "16": {"gap": "\"Could I leave early on Friday?\" he said.\n→ He asked ___ early on Friday.", "full": "\"Could I leave early on Friday?\" he said.\n→ He asked if he could leave early on Friday.", "opts": [["if he could leave", "could he leave", "if could he leave"]], "ok": [[0]], "why": ["[[(a) if he could leave:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't)."]}, "17": {"gap": "\"Why don't you like pop music?\" the teenagers asked him.\n→ The teenagers asked him ___ pop music.", "full": "\"Why don't you like pop music?\" the teenagers asked him.\n→ The teenagers asked him why he didn't like pop music.", "opts": [["why he didn't like", "why didn't he like", "why he doesn't like"]], "ok": [[0]], "why": ["[[(a) why he didn't like:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't)."]}, "18": {"gap": "\"Why don't you take up the oboe again?\" said my friends.\n→ My friends ___ the oboe again.", "full": "\"Why don't you take up the oboe again?\" said my friends.\n→ My friends advised me to take up the oboe again.", "opts": [["advised me to take up", "advised me take up", "advised to me to take up"]], "ok": [[0]], "why": ["[[(a) advised me to take up:]] Request (Could you / Will you / Would you mind ...?) → asked + person + to-infinitive. Would you like / Will you have + noun → offered + person + noun. Would you like to ...? → invited + person + to-infinitive. Why don't you ...? as advice → advised / urged + person + to-infinitive. You won't forget ...? → reminded + person + to-infinitive."]}, "19": {"gap": "\"Where shall I hang my new picture?\" he said. \"Would it look well over the mantelpiece?\"\n→ He asked ___ his new picture ___ ___ well over the mantelpiece.", "full": "\"Where shall I hang my new picture?\" he said. \"Would it look well over the mantelpiece?\"\n→ He asked where he should hang his new picture and whether it would look well over the mantelpiece.", "opts": [["where he should hang", "where should he hang", "where he shall hang"], ["and", "but", "as"], ["whether it would look", "would it look", "whether would it look"]], "ok": [[0], [0], [0]], "why": ["[[(a) where he should hang:]] Shall I ...? offering help → offered to + infinitive (no person). Shall I / we ...? asking for advice or instruction → asked if / what / where ... should + infinitive. Shall we ...? about the future → would.", "[[(b) and:]] Join the sentences: and for a second question, statement or offer, but for a contrast, as for a reason.", "[[(c) whether it would look:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't)."]}, "20": {"gap": "\"What shall I do if the car won't start?\" I said.\n→ I asked ___ if the car ___ start.", "full": "\"What shall I do if the car won't start?\" I said.\n→ I asked what I should do if the car wouldn't start.", "opts": [["what I should do", "what should I do", "what I shall do"], ["wouldn't", "won't", "didn't"]], "ok": [[0], [0]], "why": ["[[(a) what I should do:]] Shall I ...? offering help → offered to + infinitive (no person). Shall I / we ...? asking for advice or instruction → asked if / what / where ... should + infinitive. Shall we ...? about the future → would.", "[[(b) wouldn't:]] Tenses, pronouns and time words change as in statements (can't → couldn't, this → the, here → there, tomorrow → the next day)."]}, "21": {"gap": "\"Have you got enough money? Shall I lend you some?\" said my friend.\n→ My friend asked ___ enough money ___ ___ me some.", "full": "\"Have you got enough money? Shall I lend you some?\" said my friend.\n→ My friend asked if I had got enough money and offered to lend me some.", "opts": [["if I had got", "had I got", "if had I got"], ["and", "but", "as"], ["offered to lend", "offered me to lend", "asked if he shall lend"]], "ok": [[0], [0], [0]], "why": ["[[(a) if I had got:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't).", "[[(b) and:]] Join the sentences: and for a second question, statement or offer, but for a contrast, as for a reason.", "[[(c) offered to lend:]] Shall I ...? offering help → offered to + infinitive (no person). Shall I / we ...? asking for advice or instruction → asked if / what / where ... should + infinitive. Shall we ...? about the future → would."]}, "22": {"gap": "\"Will you be able to guide me or shall I bring a map?\" I asked.\n→ I asked ___ able to guide me or ___ a map.", "full": "\"Will you be able to guide me or shall I bring a map?\" I asked.\n→ I asked if he would be able to guide me or if I should bring a map.", "opts": [["if he would be", "would he be", "if would he be"], ["if I should bring", "if I shall bring", "should I bring"]], "ok": [[0], [0]], "why": ["[[(a) if he would be:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't).", "[[(b) if I should bring:]] Shall I ...? offering help → offered to + infinitive (no person). Shall I / we ...? asking for advice or instruction → asked if / what / where ... should + infinitive. Shall we ...? about the future → would."]}, "23": {"gap": "\"You won't forget to shut the door, will you?\" she said.\n→ She ___ the door.", "full": "\"You won't forget to shut the door, will you?\" she said.\n→ She reminded me to shut the door.", "opts": [["reminded me to shut", "reminded me shut", "reminded to me to shut"]], "ok": [[0]], "why": ["[[(a) reminded me to shut:]] Request (Could you / Will you / Would you mind ...?) → asked + person + to-infinitive. Would you like / Will you have + noun → offered + person + noun. Would you like to ...? → invited + person + to-infinitive. Why don't you ...? as advice → advised / urged + person + to-infinitive. You won't forget ...? → reminded + person + to-infinitive."]}, "24": {"gap": "\"Would you like to see over the house?\" I asked her.\n→ I ___ over the house.", "full": "\"Would you like to see over the house?\" I asked her.\n→ I invited her to see over the house.", "opts": [["invited her to see", "invited her see", "invited to her to see"]], "ok": [[0]], "why": ["[[(a) invited her to see:]] Request (Could you / Will you / Would you mind ...?) → asked + person + to-infinitive. Would you like / Will you have + noun → offered + person + noun. Would you like to ...? → invited + person + to-infinitive. Why don't you ...? as advice → advised / urged + person + to-infinitive. You won't forget ...? → reminded + person + to-infinitive."]}, "25": {"gap": "\"Would you like to peel the potatoes?\" said Ann, handing me a knife.\n→ Ann handed me a knife ___ ___ the potatoes.", "full": "\"Would you like to peel the potatoes?\" said Ann, handing me a knife.\n→ Ann handed me a knife and asked me to peel the potatoes.", "opts": [["and", "but", "as"], ["asked me to peel", "invited me to peel", "asked me peel"]], "ok": [[0], [0]], "why": ["[[(a) and:]] Join the sentences: and for a second question, statement or offer, but for a contrast, as for a reason.", "[[(b) asked me to peel:]] Request (Could you / Will you / Would you mind ...?) → asked + person + to-infinitive. Would you like / Will you have + noun → offered + person + noun. Would you like to ...? → invited + person + to-infinitive. Why don't you ...? as advice → advised / urged + person + to-infinitive. You won't forget ...? → reminded + person + to-infinitive."]}, "26": {"gap": "\"I've got two tickets. Would you like to come with me?\" he said.\n→ He said that he ___ two tickets ___ ___ with him.", "full": "\"I've got two tickets. Would you like to come with me?\" he said.\n→ He said that he had got two tickets and invited me to come with him.", "opts": [["had got", "has got", "have got"], ["and", "but", "as"], ["invited me to come", "offered me to come", "invited me coming"]], "ok": [[0], [0], [0]], "why": ["[[(a) had got:]] Tenses, pronouns and time words change as in statements (can't → couldn't, this → the, here → there, tomorrow → the next day).", "[[(b) and:]] Join the sentences: and for a second question, statement or offer, but for a contrast, as for a reason.", "[[(c) invited me to come:]] Request (Could you / Will you / Would you mind ...?) → asked + person + to-infinitive. Would you like / Will you have + noun → offered + person + noun. Would you like to ...? → invited + person + to-infinitive. Why don't you ...? as advice → advised / urged + person + to-infinitive. You won't forget ...? → reminded + person + to-infinitive."]}, "27": {"gap": "\"Can you use a word processor?\" he asked. \"No,\" I said.\n→ He asked ___ a word processor ___ I said that I couldn't.", "full": "\"Can you use a word processor?\" he asked. \"No,\" I said.\n→ He asked if I could use a word processor and I said that I couldn't.", "opts": [["if I could use", "could I use", "if could I use"], ["and", "but", "as"]], "ok": [[0], [0]], "why": ["[[(a) if I could use:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't).", "[[(b) and:]] Join the sentences: and for a second question, statement or offer, but for a contrast, as for a reason."]}, "28": {"gap": "\"Would you mind living by yourself for six months?\" they asked.\n→ They asked ___ living by myself for six months.", "full": "\"Would you mind living by yourself for six months?\" they asked.\n→ They asked if I would mind living by myself for six months.", "opts": [["if I would mind", "would I mind", "if would I mind"]], "ok": [[0]], "why": ["[[(a) if I would mind:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't)."]}, "29": {"gap": "\"Would you mind paying cash?\" said my landlady when I took out my cheque-book.\n→ When I took out my cheque-book my landlady ___ cash.", "full": "\"Would you mind paying cash?\" said my landlady when I took out my cheque-book.\n→ When I took out my cheque-book my landlady asked me to pay cash.", "opts": [["asked me to pay", "asked me pay", "asked me paying"]], "ok": [[0]], "why": ["[[(a) asked me to pay:]] Request (Could you / Will you / Would you mind ...?) → asked + person + to-infinitive. Would you like / Will you have + noun → offered + person + noun. Would you like to ...? → invited + person + to-infinitive. Why don't you ...? as advice → advised / urged + person + to-infinitive. You won't forget ...? → reminded + person + to-infinitive."]}, "30": {"gap": "\"Why don't you trust him?\" I asked Ann.\n\"I never trust left-handed men,\" she answered.\n→ I asked Ann ___ him ___ she said that she never ___ left-handed men.", "full": "\"Why don't you trust him?\" I asked Ann.\n\"I never trust left-handed men,\" she answered.\n→ I asked Ann why she didn't trust him and she said that she never trusted left-handed men.", "opts": [["why she didn't trust", "why didn't she trust", "why she doesn't trust"], ["and", "but", "as"], ["trusted", "trusts", "had trusted"]], "ok": [[0], [0], [0]], "why": ["[[(a) why she didn't trust:]] Indirect question: asked / wondered + if / whether (yes/no question) or the question word, then statement order (subject before verb), no question mark; tenses move back (can → could, will → would, don't → didn't).", "[[(b) and:]] Join the sentences: and for a second question, statement or offer, but for a contrast, as for a reason.", "[[(c) trusted:]] Tenses, pronouns and time words change as in statements (can't → couldn't, this → the, here → there, tomorrow → the next day)."]}}, "da": {"1": {"gap": "\"Kan du nå derhen og tilbage på én dag?\" spurgte jeg.\n→ Jeg spurgte, ___ derhen og tilbage på én dag.", "full": "\"Kan du nå derhen og tilbage på én dag?\" spurgte jeg.\n→ Jeg spurgte, om han kunne nå derhen og tilbage på én dag.", "opts": [["om han kunne nå", "kunne han nå", "om kunne han nå"]], "ok": [[0]], "why": ["[[(a) om han kunne nå:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "2": {"gap": "\"Jeg kan ikke åbne den her dåse,\" sagde Ann. \"Skal jeg gøre det for dig?\" sagde Tom.\n→ Ann sagde, at hun ikke kunne åbne dåsen, og Tom ___ det for hende.", "full": "\"Jeg kan ikke åbne den her dåse,\" sagde Ann. \"Skal jeg gøre det for dig?\" sagde Tom.\n→ Ann sagde, at hun ikke kunne åbne dåsen, og Tom tilbød at gøre det for hende.", "opts": [["tilbød at gøre", "tilbød hende at gøre", "tilbød gøre"]], "ok": [[0]], "why": ["[[(a) tilbød at gøre:]] Danish: tilbød at + infinitive."]}, "3": {"gap": "\"Kunne De oversætte det her for mig?\" spurgte jeg embedsmanden.\n→ Jeg bad embedsmanden ___ det for mig.", "full": "\"Kunne De oversætte det her for mig?\" spurgte jeg embedsmanden.\n→ Jeg bad embedsmanden om at oversætte det for mig.", "opts": [["om at oversætte", "oversætte at", "om oversætte"]], "ok": [[0]], "why": ["[[(a) om at oversætte:]] Danish: bad / mindede X om at + infinitive."]}, "4": {"gap": "\"Mon vi nogensinde ses igen?\" tænkte han.\n→ Han spekulerede på, ___ igen.", "full": "\"Mon vi nogensinde ses igen?\" tænkte han.\n→ Han spekulerede på, om de nogensinde ville ses igen.", "opts": [["om de nogensinde ville ses", "ville de nogensinde ses", "om ville de nogensinde ses"]], "ok": [[0]], "why": ["[[(a) om de nogensinde ville ses:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "5": {"gap": "\"Er du her i morgen?\" spurgte hun. \"Ja,\" svarede jeg.\n→ Hun spurgte, ___ der dagen efter, og jeg sagde ja.", "full": "\"Er du her i morgen?\" spurgte hun. \"Ja,\" svarede jeg.\n→ Hun spurgte, om jeg ville være der dagen efter, og jeg sagde ja.", "opts": [["om jeg ville være", "ville jeg være", "om ville jeg være"]], "ok": [[0]], "why": ["[[(a) om jeg ville være:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "6": {"gap": "\"Kunne jeg tabe fem kilo på en uge?\" sagde den tykke kvinde. \"Nej,\" sagde lægen.\n→ Den tykke kvinde spurgte, ___ fem kilo på en uge, og lægen sagde nej.", "full": "\"Kunne jeg tabe fem kilo på en uge?\" sagde den tykke kvinde. \"Nej,\" sagde lægen.\n→ Den tykke kvinde spurgte, om hun kunne tabe fem kilo på en uge, og lægen sagde nej.", "opts": [["om hun kunne tabe", "kunne hun tabe", "om kunne hun tabe"]], "ok": [[0]], "why": ["[[(a) om hun kunne tabe:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "7": {"gap": "\"Vil du have en drink?\" sagde han.\n→ Han ___.", "full": "\"Vil du have en drink?\" sagde han.\n→ Han tilbød mig en drink.", "opts": [["tilbød mig en drink", "tilbød til mig en drink", "inviterede mig en drink"]], "ok": [[0]], "why": ["[[(a) tilbød mig en drink:]] Danish: tilbød X + noun."]}, "8": {"gap": "\"Hvorfor installerer du ikke gascentralvarme?\" stod der i reklamen.\n→ Reklamen opfordrede os ___ gascentralvarme.", "full": "\"Hvorfor installerer du ikke gascentralvarme?\" stod der i reklamen.\n→ Reklamen opfordrede os til at installere gascentralvarme.", "opts": [["til at installere", "at installere til", "til installere"]], "ok": [[0]], "why": ["[[(a) til at installere:]] Danish: rådede / opfordrede / inviterede X til at + infinitive."]}, "9": {"gap": "\"Vil du læse det her meget omhyggeligt?\" sagde han til mig.\n→ Han bad mig ___ det meget omhyggeligt.", "full": "\"Vil du læse det her meget omhyggeligt?\" sagde han til mig.\n→ Han bad mig om at læse det meget omhyggeligt.", "opts": [["om at læse", "læse at", "om læse"]], "ok": [[0]], "why": ["[[(a) om at læse:]] Danish: bad / mindede X om at + infinitive."]}, "10": {"gap": "\"Skal jeg fortælle ham, hvad der skete?\" spurgte hun mig.\n→ Hun spurgte mig, ___ ham, hvad der var sket.", "full": "\"Skal jeg fortælle ham, hvad der skete?\" spurgte hun mig.\n→ Hun spurgte mig, om hun skulle fortælle ham, hvad der var sket.", "opts": [["om hun skulle fortælle", "skulle hun fortælle", "om skulle hun fortælle"]], "ok": [[0]], "why": ["[[(a) om hun skulle fortælle:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "11": {"gap": "\"Kunne du ikke tænke dig at se ti år yngre ud?\" sagde frisøren.\n→ Frisøren spurgte mig, ___ mig at se ti år yngre ud.", "full": "\"Kunne du ikke tænke dig at se ti år yngre ud?\" sagde frisøren.\n→ Frisøren spurgte mig, om jeg ikke kunne tænke mig at se ti år yngre ud.", "opts": [["om jeg ikke kunne tænke", "kunne jeg ikke tænke", "om kunne jeg ikke tænke"]], "ok": [[0]], "why": ["[[(a) om jeg ikke kunne tænke:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "12": {"gap": "\"Jeg tager til Brighton i morgen,\" sagde Ann.\n\"Det gør jeg også,\" sagde Tom. \"Vil du have et lift?\"\n→ Ann sagde, at hun skulle til Brighton dagen efter. Tom sagde, at det skulle han også, og ___.", "full": "\"Jeg tager til Brighton i morgen,\" sagde Ann.\n\"Det gør jeg også,\" sagde Tom. \"Vil du have et lift?\"\n→ Ann sagde, at hun skulle til Brighton dagen efter. Tom sagde, at det skulle han også, og tilbød hende et lift.", "opts": [["tilbød hende et lift", "tilbød til hende et lift", "inviterede hende et lift"]], "ok": [[0]], "why": ["[[(a) tilbød hende et lift:]] Danish: tilbød X + noun."]}, "13": {"gap": "\"Må jeg få et stykke slik?\" sagde den lille dreng.\n→ Den lille dreng spurgte, ___ et stykke slik.", "full": "\"Må jeg få et stykke slik?\" sagde den lille dreng.\n→ Den lille dreng spurgte, om han måtte få et stykke slik.", "opts": [["om han måtte få", "måtte han få", "om måtte han få"]], "ok": [[0]], "why": ["[[(a) om han måtte få:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "14": {"gap": "\"Må vi blive oppe til programmet er slut?\" sagde børnene.\n→ Børnene spurgte, ___ oppe, til programmet var slut.", "full": "\"Må vi blive oppe til programmet er slut?\" sagde børnene.\n→ Børnene spurgte, om de måtte blive oppe, til programmet var slut.", "opts": [["om de måtte blive", "måtte de blive", "om måtte de blive"]], "ok": [[0]], "why": ["[[(a) om de måtte blive:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "15": {"gap": "\"Kunne jeg få weekenden fri?\" spurgte han sin chef.\n→ Han spurgte sin chef, ___ weekenden fri.", "full": "\"Kunne jeg få weekenden fri?\" spurgte han sin chef.\n→ Han spurgte sin chef, om han kunne få weekenden fri.", "opts": [["om han kunne få", "kunne han få", "om kunne han få"]], "ok": [[0]], "why": ["[[(a) om han kunne få:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "16": {"gap": "\"Kunne jeg gå tidligt på fredag?\" sagde han.\n→ Han spurgte, ___ tidligt om fredagen.", "full": "\"Kunne jeg gå tidligt på fredag?\" sagde han.\n→ Han spurgte, om han kunne gå tidligt om fredagen.", "opts": [["om han kunne gå", "kunne han gå", "om kunne han gå"]], "ok": [[0]], "why": ["[[(a) om han kunne gå:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "17": {"gap": "\"Hvorfor kan du ikke lide popmusik?\" spurgte teenagerne ham.\n→ Teenagerne spurgte ham, ___ popmusik.", "full": "\"Hvorfor kan du ikke lide popmusik?\" spurgte teenagerne ham.\n→ Teenagerne spurgte ham, hvorfor han ikke kunne lide popmusik.", "opts": [["hvorfor han ikke kunne lide", "hvorfor kunne han ikke lide", "hvorfor han kan ikke lide"]], "ok": [[0]], "why": ["[[(a) hvorfor han ikke kunne lide:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "18": {"gap": "\"Hvorfor begynder du ikke at spille obo igen?\" sagde mine venner.\n→ Mine venner rådede mig ___ at spille obo igen.", "full": "\"Hvorfor begynder du ikke at spille obo igen?\" sagde mine venner.\n→ Mine venner rådede mig til at begynde at spille obo igen.", "opts": [["til at begynde", "at begynde til", "til begynde"]], "ok": [[0]], "why": ["[[(a) til at begynde:]] Danish: rådede / opfordrede / inviterede X til at + infinitive."]}, "19": {"gap": "\"Hvor skal jeg hænge mit nye billede?\" sagde han. \"Ville det se godt ud over kaminhylden?\"\n→ Han spurgte, ___ sit nye billede, og om det ville se godt ud over kaminhylden.", "full": "\"Hvor skal jeg hænge mit nye billede?\" sagde han. \"Ville det se godt ud over kaminhylden?\"\n→ Han spurgte, hvor han skulle hænge sit nye billede, og om det ville se godt ud over kaminhylden.", "opts": [["hvor han skulle hænge", "hvor skulle han hænge", "hvor han skal hænge"]], "ok": [[0]], "why": ["[[(a) hvor han skulle hænge:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "20": {"gap": "\"Hvad skal jeg gøre, hvis bilen ikke vil starte?\" sagde jeg.\n→ Jeg spurgte, ___, hvis bilen ikke ville starte.", "full": "\"Hvad skal jeg gøre, hvis bilen ikke vil starte?\" sagde jeg.\n→ Jeg spurgte, hvad jeg skulle gøre, hvis bilen ikke ville starte.", "opts": [["hvad jeg skulle gøre", "hvad skulle jeg gøre", "hvad jeg skal gøre"]], "ok": [[0]], "why": ["[[(a) hvad jeg skulle gøre:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "21": {"gap": "\"Har du penge nok? Skal jeg låne dig nogle?\" sagde min ven.\n→ Min ven spurgte, ___ penge nok, og tilbød at låne mig nogle.", "full": "\"Har du penge nok? Skal jeg låne dig nogle?\" sagde min ven.\n→ Min ven spurgte, om jeg havde penge nok, og tilbød at låne mig nogle.", "opts": [["om jeg havde", "havde jeg", "om havde jeg"]], "ok": [[0]], "why": ["[[(a) om jeg havde:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "22": {"gap": "\"Kan du vise mig vej, eller skal jeg tage et kort med?\" spurgte jeg.\n→ Jeg spurgte, ___ vise mig vej, eller om jeg skulle tage et kort med.", "full": "\"Kan du vise mig vej, eller skal jeg tage et kort med?\" spurgte jeg.\n→ Jeg spurgte, om han ville kunne vise mig vej, eller om jeg skulle tage et kort med.", "opts": [["om han ville kunne", "ville han kunne", "om ville han kunne"]], "ok": [[0]], "why": ["[[(a) om han ville kunne:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "23": {"gap": "\"Du glemmer ikke at lukke døren, vel?\" sagde hun.\n→ Hun mindede mig ___ døren.", "full": "\"Du glemmer ikke at lukke døren, vel?\" sagde hun.\n→ Hun mindede mig om at lukke døren.", "opts": [["om at lukke", "lukke at", "om lukke"]], "ok": [[0]], "why": ["[[(a) om at lukke:]] Danish: bad / mindede X om at + infinitive."]}, "24": {"gap": "\"Kunne du tænke dig at se huset?\" spurgte jeg hende.\n→ Jeg inviterede hende ___ huset.", "full": "\"Kunne du tænke dig at se huset?\" spurgte jeg hende.\n→ Jeg inviterede hende til at se huset.", "opts": [["til at se", "at se til", "til se"]], "ok": [[0]], "why": ["[[(a) til at se:]] Danish: rådede / opfordrede / inviterede X til at + infinitive."]}, "25": {"gap": "\"Vil du skrælle kartoflerne?\" sagde Ann og rakte mig en kniv.\n→ Ann rakte mig en kniv og bad mig ___ kartoflerne.", "full": "\"Vil du skrælle kartoflerne?\" sagde Ann og rakte mig en kniv.\n→ Ann rakte mig en kniv og bad mig om at skrælle kartoflerne.", "opts": [["om at skrælle", "skrælle at", "om skrælle"]], "ok": [[0]], "why": ["[[(a) om at skrælle:]] Danish: bad / mindede X om at + infinitive."]}, "26": {"gap": "\"Jeg har to billetter. Vil du med?\" sagde han.\n→ Han sagde, at han havde to billetter, og inviterede mig ___ med.", "full": "\"Jeg har to billetter. Vil du med?\" sagde han.\n→ Han sagde, at han havde to billetter, og inviterede mig til at komme med.", "opts": [["til at komme", "at komme til", "til komme"]], "ok": [[0]], "why": ["[[(a) til at komme:]] Danish: rådede / opfordrede / inviterede X til at + infinitive."]}, "27": {"gap": "\"Kan du bruge et tekstbehandlingsprogram?\" spurgte han. \"Nej,\" sagde jeg.\n→ Han spurgte, ___ et tekstbehandlingsprogram, og jeg sagde nej.", "full": "\"Kan du bruge et tekstbehandlingsprogram?\" spurgte han. \"Nej,\" sagde jeg.\n→ Han spurgte, om jeg kunne bruge et tekstbehandlingsprogram, og jeg sagde nej.", "opts": [["om jeg kunne bruge", "kunne jeg bruge", "om kunne jeg bruge"]], "ok": [[0]], "why": ["[[(a) om jeg kunne bruge:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "28": {"gap": "\"Ville du have noget imod at bo alene i seks måneder?\" spurgte de.\n→ De spurgte, ___ noget imod at bo alene i seks måneder.", "full": "\"Ville du have noget imod at bo alene i seks måneder?\" spurgte de.\n→ De spurgte, om jeg ville have noget imod at bo alene i seks måneder.", "opts": [["om jeg ville have", "ville jeg have", "om ville jeg have"]], "ok": [[0]], "why": ["[[(a) om jeg ville have:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}, "29": {"gap": "\"Vil De være så venlig at betale kontant?\" sagde min værtinde, da jeg tog mit checkhæfte frem.\n→ Da jeg tog mit checkhæfte frem, bad min værtinde mig ___ kontant.", "full": "\"Vil De være så venlig at betale kontant?\" sagde min værtinde, da jeg tog mit checkhæfte frem.\n→ Da jeg tog mit checkhæfte frem, bad min værtinde mig om at betale kontant.", "opts": [["om at betale", "betale at", "om betale"]], "ok": [[0]], "why": ["[[(a) om at betale:]] Danish: bad / mindede X om at + infinitive."]}, "30": {"gap": "\"Hvorfor stoler du ikke på ham?\" spurgte jeg Ann.\n\"Jeg stoler aldrig på venstrehåndede mænd,\" svarede hun.\n→ Jeg spurgte Ann, ___ på ham, og hun sagde, at hun aldrig stolede på venstrehåndede mænd.", "full": "\"Hvorfor stoler du ikke på ham?\" spurgte jeg Ann.\n\"Jeg stoler aldrig på venstrehåndede mænd,\" svarede hun.\n→ Jeg spurgte Ann, hvorfor hun ikke stolede på ham, og hun sagde, at hun aldrig stolede på venstrehåndede mænd.", "opts": [["hvorfor hun ikke stolede", "hvorfor stolede hun ikke", "hvorfor hun stoler ikke"]], "ok": [[0]], "why": ["[[(a) hvorfor hun ikke stolede:]] Danish: spurgte, om / hvad / hvor / hvorfor + ligefrem ordstilling (subject before verb), tense moved back."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdefghijklmnop'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdefghijklmnop'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+<script>(function(){var h=document.querySelector('h1 .s');if(!h)return;function f(){if(h.querySelector('.blu'))return;var t=h.textContent,m=t.match(/^(.*\s)(to|at)$/);if(m){h.innerHTML='';h.appendChild(document.createTextNode(m[1]));var b=document.createElement('span');b.className='blu';b.style.color='#1d4ed8';b.textContent=m[2];h.appendChild(b);}}f();new MutationObserver(f).observe(h,{childList:true,characterData:true,subtree:true});})();</script>
+</body>
+</html>

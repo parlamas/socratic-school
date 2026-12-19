@@ -1,0 +1,4317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indirect commands 2</title>
+<meta property="og:title" content="Indirect commands 2">
+<meta property="og:description" content="Indirect commands 2. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose the correct form for each gap. Tap a sentence to select it. Tap again to see the translation. Hover over a sentence number to see the sentence in the other language. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="Indirect commands 2" data-dk="Indirekte befalinger 2" data-gap="Indirect commands 2">Indirekte befalinger 2</span></h1>
+  <div class="instrbox"><span class="s" data-da="Put the following into indirect speech. In most cases the person addressed must be supplied." data-dk="Vælg den rigtige form." data-gap="Put the following into indirect speech. In most cases the person addressed must be supplied.">Lav de direkte befalinger om til indirekte; den tiltalte skal nævnes.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="He said, &quot;Get out of my way.&quot;
+→ He ___ out of ___ way." data-da="He said, &quot;Get out of my way.&quot;
+→ He told me to get out of his way.">Han sagde: &quot;Gå af vejen for mig.&quot;
+→ Han sagde til mig, at jeg skulle gå af vejen for ham.</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="&quot;Climb in through the window,&quot; he ordered.
+→ He ___ in through the window." data-da="&quot;Climb in through the window,&quot; he ordered.
+→ He ordered us to climb in through the window.">&quot;Kravl ind gennem vinduet,&quot; beordrede han.
+→ Han beordrede os til at kravle ind gennem vinduet.</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="&quot;Please pay at the desk,&quot; said the assistant.
+→ The assistant ___ at the desk." data-da="&quot;Please pay at the desk,&quot; said the assistant.
+→ The assistant asked me to pay at the desk.">&quot;Betal venligst ved skranken,&quot; sagde ekspedienten.
+→ Ekspedienten bad mig om at betale ved skranken.</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="&quot;Open your bag, please,&quot; said the store detective.
+→ The store detective ___ ___ bag." data-da="&quot;Open your bag, please,&quot; said the store detective.
+→ The store detective asked me to open my bag.">&quot;Åbn venligst Deres taske,&quot; sagde butiksdetektiven.
+→ Butiksdetektiven bad mig om at åbne min taske.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="&quot;Don&#x27;t worry about anything, Mrs Pitt,&quot; said her solicitor. &quot;Leave it all to me.&quot;
+→ Her solicitor ___ about anything and ___ it all to ___." data-da="&quot;Don&#x27;t worry about anything, Mrs Pitt,&quot; said her solicitor. &quot;Leave it all to me.&quot;
+→ Her solicitor told Mrs Pitt not to worry about anything and to leave it all to him.">&quot;Tænk ikke på noget, fru Pitt,&quot; sagde hendes advokat. &quot;Overlad det hele til mig.&quot;
+→ Hendes advokat sagde til fru Pitt, at hun ikke skulle bekymre sig om noget og overlade det hele til ham.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="&quot;Don&#x27;t use bent coins in a slot machine,&quot; I warned him.
+→ I ___ bent coins in a slot machine." data-da="&quot;Don&#x27;t use bent coins in a slot machine,&quot; I warned him.
+→ I warned him not to use bent coins in a slot machine.">&quot;Brug ikke bøjede mønter i en automat,&quot; advarede jeg ham.
+→ Jeg advarede ham mod at bruge bøjede mønter i en automat.</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="&quot;Follow that car,&quot; the detective said to the taxi-driver.
+→ The detective ___ that car." data-da="&quot;Follow that car,&quot; the detective said to the taxi-driver.
+→ The detective told the taxi-driver to follow that car.">&quot;Følg efter den bil,&quot; sagde detektiven til taxachaufføren.
+→ Detektiven sagde til taxachaufføren, at han skulle følge efter den bil.</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="&quot;Wash it in lukewarm water,&quot; recommended the assistant.
+→ The assistant ___ it in lukewarm water." data-da="&quot;Wash it in lukewarm water,&quot; recommended the assistant.
+→ The assistant recommended me to wash it in lukewarm water.">&quot;Vask den i lunkent vand,&quot; anbefalede ekspedienten.
+→ Ekspedienten anbefalede mig at vaske den i lunkent vand.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="&quot;Have confidence in me,&quot; urged the doctor.
+→ The doctor ___ confidence in ___." data-da="&quot;Have confidence in me,&quot; urged the doctor.
+→ The doctor urged me to have confidence in him.">&quot;Hav tillid til mig,&quot; opfordrede lægen.
+→ Lægen opfordrede mig til at have tillid til ham.</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="&quot;Take me up to the 33rd floor,&quot; he said to the liftman.
+→ He ___ ___ up to the 33rd floor." data-da="&quot;Take me up to the 33rd floor,&quot; he said to the liftman.
+→ He told the liftman to take him up to the 33rd floor.">&quot;Kør mig op til 33. etage,&quot; sagde han til elevatorføreren.
+→ Han sagde til elevatorføreren, at han skulle køre ham op til 33. etage.</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="&quot;Read the notice about life-saving equipment,&quot; advised the air-hostess.
+→ The air-hostess ___ the notice about life-saving equipment." data-da="&quot;Read the notice about life-saving equipment,&quot; advised the air-hostess.
+→ The air-hostess advised us to read the notice about life-saving equipment.">&quot;Læs opslaget om redningsudstyr,&quot; rådede stewardessen.
+→ Stewardessen rådede os til at læse opslaget om redningsudstyr.</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="&quot;Always cook with butter,&quot; said her mother, &quot;never use margarine.&quot;
+→ Her mother ___ with butter and ___ margarine." data-da="&quot;Always cook with butter,&quot; said her mother, &quot;never use margarine.&quot;
+→ Her mother told her always to cook with butter and never to use margarine.">&quot;Steg altid i smør,&quot; sagde hendes mor, &quot;brug aldrig margarine.&quot;
+→ Hendes mor sagde til hende, at hun altid skulle stege i smør og aldrig bruge margarine.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="&quot;Don&#x27;t argue with your father,&quot; I said.
+→ I ___ with ___ father." data-da="&quot;Don&#x27;t argue with your father,&quot; I said.
+→ I told him not to argue with his father.">&quot;Diskutér ikke med din far,&quot; sagde jeg.
+→ Jeg sagde til ham, at han ikke skulle diskutere med sin far.</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="&quot;Remember to prune the roses,&quot; said my aunt.
+→ My aunt ___ the roses." data-da="&quot;Remember to prune the roses,&quot; said my aunt.
+→ My aunt reminded me to prune the roses.">&quot;Husk at beskære roserne,&quot; sagde min tante.
+→ Min tante mindede mig om at beskære roserne.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="&quot;Wait for me at the bridge,&quot; said the young man.
+→ The young man ___ for ___ at the bridge." data-da="&quot;Wait for me at the bridge,&quot; said the young man.
+→ The young man asked her to wait for him at the bridge.">&quot;Vent på mig ved broen,&quot; sagde den unge mand.
+→ Den unge mand bad hende om at vente på ham ved broen.</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="&quot;Don&#x27;t eat too much starch,&quot; I advised her, &quot;and avoid fried food.&quot;
+→ I ___ too much starch and ___ fried food." data-da="&quot;Don&#x27;t eat too much starch,&quot; I advised her, &quot;and avoid fried food.&quot;
+→ I advised her not to eat too much starch and to avoid fried food.">&quot;Spis ikke for meget stivelse,&quot; rådede jeg hende, &quot;og undgå stegt mad.&quot;
+→ Jeg rådede hende til ikke at spise for meget stivelse og til at undgå stegt mad.</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="&quot;Don&#x27;t say anything to make her angry,&quot; said my father.
+→ My father ___ anything to make her angry." data-da="&quot;Don&#x27;t say anything to make her angry,&quot; said my father.
+→ My father told me not to say anything to make her angry.">&quot;Sig ikke noget, der kan gøre hende vred,&quot; sagde min far.
+→ Min far sagde til mig, at jeg ikke skulle sige noget, der kunne gøre hende vred.</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="Notice: &quot;Please do not ask at the desk for change for telephone calls.&quot;
+→ The notice ___ at the desk for change for telephone calls." data-da="Notice: &quot;Please do not ask at the desk for change for telephone calls.&quot;
+→ The notice asked people not to ask at the desk for change for telephone calls.">Opslag: &quot;Spørg venligst ikke i skranken om småpenge til telefonen.&quot;
+→ Opslaget bad folk om ikke at spørge i skranken om småpenge til telefonen.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="&quot;Don&#x27;t forget to feed the goldfish,&quot; Mary said to her brother.
+→ Mary ___ the goldfish." data-da="&quot;Don&#x27;t forget to feed the goldfish,&quot; Mary said to her brother.
+→ Mary reminded her brother to feed the goldfish.">&quot;Glem ikke at fodre guldfiskene,&quot; sagde Mary til sin bror.
+→ Mary mindede sin bror om at fodre guldfiskene.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="&quot;Cross the line by the footbridge,&quot; said the porter.
+→ The porter ___ the line by the footbridge." data-da="&quot;Cross the line by the footbridge,&quot; said the porter.
+→ The porter told us to cross the line by the footbridge.">&quot;Gå over sporet ad gangbroen,&quot; sagde portøren.
+→ Portøren sagde til os, at vi skulle gå over sporet ad gangbroen.</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="&quot;Write to me as often as you can,&quot; said his wife.
+→ His wife ___ to ___ as often as he ___." data-da="&quot;Write to me as often as you can,&quot; said his wife.
+→ His wife asked him to write to her as often as he could.">&quot;Skriv til mig, så tit du kan,&quot; sagde hans kone.
+→ Hans kone bad ham om at skrive til hende, så tit han kunne.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="&quot;Put your pistol on the table,&quot; said the crook.
+→ The crook ___ ___ pistol on the table." data-da="&quot;Put your pistol on the table,&quot; said the crook.
+→ The crook told him to put his pistol on the table.">&quot;Læg din pistol på bordet,&quot; sagde skurken.
+→ Skurken sagde til ham, at han skulle lægge sin pistol på bordet.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="&quot;Please book me a seat in a non-smoker,&quot; said the traveller.
+→ The traveller ___ ___ a seat in a non-smoker." data-da="&quot;Please book me a seat in a non-smoker,&quot; said the traveller.
+→ The traveller asked the clerk to book him a seat in a non-smoker.">&quot;Bestil venligst en plads til mig i en ikkeryger,&quot; sagde den rejsende.
+→ Den rejsende bad ekspedienten om at bestille en plads til ham i en ikkeryger.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="&quot;Don&#x27;t forget your sandwiches,&quot; said his mother.
+→ His mother ___ ___ sandwiches." data-da="&quot;Don&#x27;t forget your sandwiches,&quot; said his mother.
+→ His mother told him not to forget his sandwiches.">&quot;Glem ikke dine sandwich,&quot; sagde hans mor.
+→ Hans mor sagde til ham, at han ikke skulle glemme sine sandwich.</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="&quot;Don&#x27;t go near the water, children,&quot; she said.
+→ She ___ near the water." data-da="&quot;Don&#x27;t go near the water, children,&quot; she said.
+→ She told the children not to go near the water.">&quot;Gå ikke hen til vandet, børn,&quot; sagde hun.
+→ Hun sagde til børnene, at de ikke skulle gå hen til vandet.</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="&quot;Search the house,&quot; said the police sergeant.
+→ The police sergeant ___ the house." data-da="&quot;Search the house,&quot; said the police sergeant.
+→ The police sergeant told his men to search the house.">&quot;Gennemsøg huset,&quot; sagde politisergenten.
+→ Politisergenten sagde til sine folk, at de skulle gennemsøge huset.</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="&quot;Don&#x27;t make mountains out of molehills,&quot; he said.
+→ He ___ mountains out of molehills." data-da="&quot;Don&#x27;t make mountains out of molehills,&quot; he said.
+→ He told me not to make mountains out of molehills.">&quot;Gør ikke en myg til en elefant,&quot; sagde han.
+→ Han sagde til mig, at jeg ikke skulle gøre en myg til en elefant.</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="&quot;Put down that gun. It&#x27;s loaded,&quot; she warned.
+→ She ___ down that gun because it ___ loaded." data-da="&quot;Put down that gun. It&#x27;s loaded,&quot; she warned.
+→ She warned him to put down that gun because it was loaded.">&quot;Læg det gevær fra dig. Det er ladt,&quot; advarede hun.
+→ Hun advarede ham om at lægge geværet fra sig, fordi det var ladt.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] He said, Get out of my way. — [[imperative]]",
+   "[[Clause 2 (main):]] He told me to get out of his way — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] He said, Get out of my way. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] He told me to get out of his way — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] He said, Get out of my way. — [[prospective]]",
+   "[[Clause 2 (main):]] He told me to get out of his way — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] He said, Get out of my way.",
+   "[[Clause 2 (main):]] He told me to get out of his way"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "Get",
+    "verb"
+   ],
+   [
+    "out",
+    "adverb"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "way",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "get",
+    "noun (infinitive)"
+   ],
+   [
+    "out",
+    "adverb"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "way",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Verb:]] told · [[Direct object:]] me · [[Object predicative:]] to get out of his way"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Climb in through the window, he ordered. — [[imperative]]",
+   "[[Clause 2 (main):]] He ordered us to climb in through the window — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Climb in through the window, he ordered. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] He ordered us to climb in through the window — [[active (the energy leaves the subject): ordering]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Climb in through the window, he ordered. — [[prospective]]",
+   "[[Clause 2 (main):]] He ordered us to climb in through the window — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Climb in through the window, he ordered.",
+   "[[Clause 2 (main):]] He ordered us to climb in through the window"
+  ],
+  "pos": [
+   [
+    "Climb",
+    "verb (imperative)"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "through",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "window",
+    "noun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "ordered",
+    "verb"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "ordered",
+    "verb"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "climb",
+    "noun (infinitive)"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "through",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "window",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Verb:]] ordered · [[Direct object:]] us · [[Object predicative:]] to climb in through the window"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Please pay at the desk, said the assistant. — [[imperative]]",
+   "[[Clause 2 (main):]] The assistant asked me to pay at the desk — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Please pay at the desk, said the assistant. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] The assistant asked me to pay at the desk — [[active (the energy leaves the subject): asking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Please pay at the desk, said the assistant. — [[prospective]]",
+   "[[Clause 2 (main):]] The assistant asked me to pay at the desk — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Please pay at the desk, said the assistant.",
+   "[[Clause 2 (main):]] The assistant asked me to pay at the desk"
+  ],
+  "pos": [
+   [
+    "Please",
+    "adverb"
+   ],
+   [
+    "pay",
+    "verb (imperative)"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "desk",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "assistant",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "assistant",
+    "noun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "pay",
+    "noun (infinitive)"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "desk",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The assistant · [[Verb:]] asked · [[Direct object:]] me · [[Object predicative:]] to pay at the desk"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Open your bag, please, said the store detective. — [[imperative]]",
+   "[[Clause 2 (main):]] The store detective asked me to open my bag — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Open your bag, please, said the store detective. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] The store detective asked me to open my bag — [[active (the energy leaves the subject): asking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Open your bag, please, said the store detective. — [[prospective]]",
+   "[[Clause 2 (main):]] The store detective asked me to open my bag — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Open your bag, please, said the store detective.",
+   "[[Clause 2 (main):]] The store detective asked me to open my bag"
+  ],
+  "pos": [
+   [
+    "Open",
+    "verb (imperative)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "bag",
+    "noun"
+   ],
+   [
+    "please",
+    "adverb"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "store",
+    "noun"
+   ],
+   [
+    "detective",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "store",
+    "noun"
+   ],
+   [
+    "detective",
+    "noun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "open",
+    "noun (infinitive)"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "bag",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The store detective · [[Verb:]] asked · [[Direct object:]] me · [[Object predicative:]] to open my bag"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Don't worry about anything, Mrs Pitt, said her solicitor. Leave it all to me. — [[imperative, here negated]]",
+   "[[Clause 2 (main):]] Her solicitor told Mrs Pitt not to worry about anything and to leave it all to him — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Don't worry about anything, Mrs Pitt, said her solicitor. Leave it all to me. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] Her solicitor told Mrs Pitt not to worry about anything and to leave it all to him — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Don't worry about anything, Mrs Pitt, said her solicitor. Leave it all to me. — [[prospective]]",
+   "[[Clause 2 (main):]] Her solicitor told Mrs Pitt not to worry about anything and to leave it all to him — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Don't worry about anything, Mrs Pitt, said her solicitor. Leave it all to me.",
+   "[[Clause 2 (main):]] Her solicitor told Mrs Pitt not to worry about anything and to leave it all to him"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb (imperative)"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "worry",
+    "noun (infinitive)"
+   ],
+   [
+    "about",
+    "preposition"
+   ],
+   [
+    "anything",
+    "pronoun"
+   ],
+   [
+    "Mrs",
+    "noun"
+   ],
+   [
+    "Pitt",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "solicitor",
+    "noun"
+   ],
+   [
+    "Leave",
+    "verb (imperative)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "all",
+    "pronoun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "Her",
+    "pronoun"
+   ],
+   [
+    "solicitor",
+    "noun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "Mrs",
+    "noun"
+   ],
+   [
+    "Pitt",
+    "noun"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "worry",
+    "noun (infinitive)"
+   ],
+   [
+    "about",
+    "preposition"
+   ],
+   [
+    "anything",
+    "pronoun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "leave",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "all",
+    "pronoun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "him",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] Her solicitor · [[Verb:]] told · [[Direct object:]] Mrs Pitt · [[Object predicative:]] not to worry about anything and to leave it all to him"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Don't use bent coins in a slot machine, I warned him. — [[imperative, here negated]]",
+   "[[Clause 2 (main):]] I warned him not to use bent coins in a slot machine — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Don't use bent coins in a slot machine, I warned him. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] I warned him not to use bent coins in a slot machine — [[active (the energy leaves the subject): warning]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Don't use bent coins in a slot machine, I warned him. — [[prospective]]",
+   "[[Clause 2 (main):]] I warned him not to use bent coins in a slot machine — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Don't use bent coins in a slot machine, I warned him.",
+   "[[Clause 2 (main):]] I warned him not to use bent coins in a slot machine"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb (imperative)"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "use",
+    "noun (infinitive)"
+   ],
+   [
+    "bent",
+    "adjective"
+   ],
+   [
+    "coins",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "slot",
+    "noun"
+   ],
+   [
+    "machine",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "warned",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "warned",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "use",
+    "noun (infinitive)"
+   ],
+   [
+    "bent",
+    "adjective"
+   ],
+   [
+    "coins",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "slot",
+    "noun"
+   ],
+   [
+    "machine",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] warned · [[Direct object:]] him · [[Object predicative:]] not to use bent coins in a slot machine"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Follow that car, the detective said to the taxi-driver. — [[imperative]]",
+   "[[Clause 2 (main):]] The detective told the taxi-driver to follow that car — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Follow that car, the detective said to the taxi-driver. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] The detective told the taxi-driver to follow that car — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Follow that car, the detective said to the taxi-driver. — [[prospective]]",
+   "[[Clause 2 (main):]] The detective told the taxi-driver to follow that car — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Follow that car, the detective said to the taxi-driver.",
+   "[[Clause 2 (main):]] The detective told the taxi-driver to follow that car"
+  ],
+  "pos": [
+   [
+    "Follow",
+    "verb (imperative)"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "car",
+    "noun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "detective",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "taxi-driver",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "detective",
+    "noun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "taxi-driver",
+    "noun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "follow",
+    "noun (infinitive)"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "car",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The detective · [[Verb:]] told · [[Direct object:]] the taxi-driver · [[Object predicative:]] to follow that car"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Wash it in lukewarm water, recommended the assistant. — [[imperative]]",
+   "[[Clause 2 (main):]] The assistant recommended me to wash it in lukewarm water — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Wash it in lukewarm water, recommended the assistant. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] The assistant recommended me to wash it in lukewarm water — [[active (the energy leaves the subject): recommending]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Wash it in lukewarm water, recommended the assistant. — [[prospective]]",
+   "[[Clause 2 (main):]] The assistant recommended me to wash it in lukewarm water — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Wash it in lukewarm water, recommended the assistant.",
+   "[[Clause 2 (main):]] The assistant recommended me to wash it in lukewarm water"
+  ],
+  "pos": [
+   [
+    "Wash",
+    "verb (imperative)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "lukewarm",
+    "adjective"
+   ],
+   [
+    "water",
+    "noun"
+   ],
+   [
+    "recommended",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "assistant",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "assistant",
+    "noun"
+   ],
+   [
+    "recommended",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "wash",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "lukewarm",
+    "adjective"
+   ],
+   [
+    "water",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The assistant · [[Verb:]] recommended · [[Direct object:]] me · [[Object predicative:]] to wash it in lukewarm water"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Have confidence in me, urged the doctor. — [[imperative]]",
+   "[[Clause 2 (main):]] The doctor urged me to have confidence in him — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Have confidence in me, urged the doctor. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] The doctor urged me to have confidence in him — [[active (the energy leaves the subject): urging]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Have confidence in me, urged the doctor. — [[prospective]]",
+   "[[Clause 2 (main):]] The doctor urged me to have confidence in him — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Have confidence in me, urged the doctor.",
+   "[[Clause 2 (main):]] The doctor urged me to have confidence in him"
+  ],
+  "pos": [
+   [
+    "Have",
+    "verb (imperative)"
+   ],
+   [
+    "confidence",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "urged",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "doctor",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "doctor",
+    "noun"
+   ],
+   [
+    "urged",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "confidence",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "him",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The doctor · [[Verb:]] urged · [[Direct object:]] me · [[Object predicative:]] to have confidence in him"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Take me up to the 33rd floor, he said to the liftman. — [[imperative]]",
+   "[[Clause 2 (main):]] He told the liftman to take him up to the 33rd floor — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Take me up to the 33rd floor, he said to the liftman. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] He told the liftman to take him up to the 33rd floor — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Take me up to the 33rd floor, he said to the liftman. — [[prospective]]",
+   "[[Clause 2 (main):]] He told the liftman to take him up to the 33rd floor — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Take me up to the 33rd floor, he said to the liftman.",
+   "[[Clause 2 (main):]] He told the liftman to take him up to the 33rd floor"
+  ],
+  "pos": [
+   [
+    "Take",
+    "verb (imperative)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "33",
+    "noun"
+   ],
+   [
+    "rd",
+    "noun"
+   ],
+   [
+    "floor",
+    "noun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "liftman",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "liftman",
+    "noun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "take",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "33",
+    "noun"
+   ],
+   [
+    "rd",
+    "noun"
+   ],
+   [
+    "floor",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Verb:]] told · [[Direct object:]] the liftman · [[Object predicative:]] to take him up to the 33rd floor"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Read the notice about life-saving equipment, advised the air-hostess. — [[imperative]]",
+   "[[Clause 2 (main):]] The air-hostess advised us to read the notice about life-saving equipment — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Read the notice about life-saving equipment, advised the air-hostess. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] The air-hostess advised us to read the notice about life-saving equipment — [[active (the energy leaves the subject): advising]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Read the notice about life-saving equipment, advised the air-hostess. — [[prospective]]",
+   "[[Clause 2 (main):]] The air-hostess advised us to read the notice about life-saving equipment — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Read the notice about life-saving equipment, advised the air-hostess.",
+   "[[Clause 2 (main):]] The air-hostess advised us to read the notice about life-saving equipment"
+  ],
+  "pos": [
+   [
+    "Read",
+    "verb (imperative)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "notice",
+    "noun"
+   ],
+   [
+    "about",
+    "preposition"
+   ],
+   [
+    "life-saving",
+    "adjective"
+   ],
+   [
+    "equipment",
+    "noun"
+   ],
+   [
+    "advised",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "air-hostess",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "air-hostess",
+    "noun"
+   ],
+   [
+    "advised",
+    "verb"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "read",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "notice",
+    "noun"
+   ],
+   [
+    "about",
+    "preposition"
+   ],
+   [
+    "life-saving",
+    "adjective"
+   ],
+   [
+    "equipment",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The air-hostess · [[Verb:]] advised · [[Direct object:]] us · [[Object predicative:]] to read the notice about life-saving equipment"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Always cook with butter, said her mother, never use margarine. — [[imperative]]",
+   "[[Clause 2 (main):]] Her mother told her always to cook with butter and never to use margarine — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Always cook with butter, said her mother, never use margarine. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] Her mother told her always to cook with butter and never to use margarine — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Always cook with butter, said her mother, never use margarine. — [[prospective]]",
+   "[[Clause 2 (main):]] Her mother told her always to cook with butter and never to use margarine — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Always cook with butter, said her mother, never use margarine.",
+   "[[Clause 2 (main):]] Her mother told her always to cook with butter and never to use margarine"
+  ],
+  "pos": [
+   [
+    "Always",
+    "adverb"
+   ],
+   [
+    "cook",
+    "verb (imperative)"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "butter",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "mother",
+    "noun"
+   ],
+   [
+    "never",
+    "adverb"
+   ],
+   [
+    "use",
+    "verb (imperative)"
+   ],
+   [
+    "margarine",
+    "noun"
+   ],
+   [
+    "Her",
+    "pronoun"
+   ],
+   [
+    "mother",
+    "noun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "always",
+    "adverb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "cook",
+    "noun (infinitive)"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "butter",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "never",
+    "adverb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "use",
+    "noun (infinitive)"
+   ],
+   [
+    "margarine",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] Her mother · [[Verb:]] told · [[Direct object:]] her · [[Adverb:]] always · [[Object predicative:]] to cook with butter · [[Conjunction:]] and · [[Adverb:]] never · [[Object predicative:]] to use margarine"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Don't argue with your father, I said. — [[imperative, here negated]]",
+   "[[Clause 2 (main):]] I told him not to argue with his father — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Don't argue with your father, I said. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] I told him not to argue with his father — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Don't argue with your father, I said. — [[prospective]]",
+   "[[Clause 2 (main):]] I told him not to argue with his father — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Don't argue with your father, I said.",
+   "[[Clause 2 (main):]] I told him not to argue with his father"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb (imperative)"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "argue",
+    "noun (infinitive)"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "father",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "argue",
+    "noun (infinitive)"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "father",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] told · [[Direct object:]] him · [[Object predicative:]] not to argue with his father"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Remember to prune the roses, said my aunt. — [[imperative]]",
+   "[[Clause 2 (main):]] My aunt reminded me to prune the roses — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Remember to prune the roses, said my aunt. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] My aunt reminded me to prune the roses — [[active (the energy leaves the subject): reminding]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Remember to prune the roses, said my aunt. — [[prospective]]",
+   "[[Clause 2 (main):]] My aunt reminded me to prune the roses — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Remember to prune the roses, said my aunt.",
+   "[[Clause 2 (main):]] My aunt reminded me to prune the roses"
+  ],
+  "pos": [
+   [
+    "Remember",
+    "verb (imperative)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "prune",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "roses",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "aunt",
+    "noun"
+   ],
+   [
+    "My",
+    "pronoun"
+   ],
+   [
+    "aunt",
+    "noun"
+   ],
+   [
+    "reminded",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "prune",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "roses",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] My aunt · [[Verb:]] reminded · [[Direct object:]] me · [[Object predicative:]] to prune the roses"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Wait for me at the bridge, said the young man. — [[imperative]]",
+   "[[Clause 2 (main):]] The young man asked her to wait for him at the bridge — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Wait for me at the bridge, said the young man. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] The young man asked her to wait for him at the bridge — [[active (the energy leaves the subject): asking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Wait for me at the bridge, said the young man. — [[prospective]]",
+   "[[Clause 2 (main):]] The young man asked her to wait for him at the bridge — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Wait for me at the bridge, said the young man.",
+   "[[Clause 2 (main):]] The young man asked her to wait for him at the bridge"
+  ],
+  "pos": [
+   [
+    "Wait",
+    "verb (imperative)"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "bridge",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "young",
+    "adjective"
+   ],
+   [
+    "man",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "young",
+    "adjective"
+   ],
+   [
+    "man",
+    "noun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "wait",
+    "noun (infinitive)"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "bridge",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The young man · [[Verb:]] asked · [[Direct object:]] her · [[Object predicative:]] to wait for him at the bridge"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Don't eat too much starch, I advised her, and avoid fried food. — [[imperative, here negated]]",
+   "[[Clause 2 (main):]] I advised her not to eat too much starch and to avoid fried food — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Don't eat too much starch, I advised her, and avoid fried food. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] I advised her not to eat too much starch and to avoid fried food — [[active (the energy leaves the subject): advising]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Don't eat too much starch, I advised her, and avoid fried food. — [[prospective]]",
+   "[[Clause 2 (main):]] I advised her not to eat too much starch and to avoid fried food — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Don't eat too much starch, I advised her, and avoid fried food.",
+   "[[Clause 2 (main):]] I advised her not to eat too much starch and to avoid fried food"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb (imperative)"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "eat",
+    "noun (infinitive)"
+   ],
+   [
+    "too",
+    "adverb"
+   ],
+   [
+    "much",
+    "adverb"
+   ],
+   [
+    "starch",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "advised",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "avoid",
+    "verb (imperative)"
+   ],
+   [
+    "fried",
+    "adjective"
+   ],
+   [
+    "food",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "advised",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "eat",
+    "noun (infinitive)"
+   ],
+   [
+    "too",
+    "adverb"
+   ],
+   [
+    "much",
+    "adverb"
+   ],
+   [
+    "starch",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "avoid",
+    "noun (infinitive)"
+   ],
+   [
+    "fried",
+    "adjective"
+   ],
+   [
+    "food",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] advised · [[Direct object:]] her · [[Object predicative:]] not to eat too much starch and to avoid fried food"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Don't say anything to make her angry, said my father. — [[imperative, here negated]]",
+   "[[Clause 2 (main):]] My father told me not to say anything to make her angry — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Don't say anything to make her angry, said my father. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] My father told me not to say anything to make her angry — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Don't say anything to make her angry, said my father. — [[prospective]]",
+   "[[Clause 2 (main):]] My father told me not to say anything to make her angry — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Don't say anything to make her angry, said my father.",
+   "[[Clause 2 (main):]] My father told me not to say anything to make her angry"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb (imperative)"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "say",
+    "noun (infinitive)"
+   ],
+   [
+    "anything",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "make",
+    "noun (infinitive)"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "angry",
+    "adjective"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "father",
+    "noun"
+   ],
+   [
+    "My",
+    "pronoun"
+   ],
+   [
+    "father",
+    "noun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "say",
+    "noun (infinitive)"
+   ],
+   [
+    "anything",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "make",
+    "noun (infinitive)"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "angry",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] My father · [[Verb:]] told · [[Direct object:]] me · [[Object predicative:]] not to say anything to make her angry"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Notice: Please do not ask at the desk for change for telephone calls. — [[imperative]]",
+   "[[Clause 2 (main):]] The notice asked people not to ask at the desk for change for telephone calls — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Notice: Please do not ask at the desk for change for telephone calls. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] The notice asked people not to ask at the desk for change for telephone calls — [[active (the energy leaves the subject): asking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Notice: Please do not ask at the desk for change for telephone calls. — [[prospective]]",
+   "[[Clause 2 (main):]] The notice asked people not to ask at the desk for change for telephone calls — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Notice: Please do not ask at the desk for change for telephone calls.",
+   "[[Clause 2 (main):]] The notice asked people not to ask at the desk for change for telephone calls"
+  ],
+  "pos": [
+   [
+    "Notice",
+    "noun"
+   ],
+   [
+    "Please",
+    "adverb"
+   ],
+   [
+    "do",
+    "verb (imperative)"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "ask",
+    "noun (infinitive)"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "desk",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "change",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "telephone",
+    "noun"
+   ],
+   [
+    "calls",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "notice",
+    "noun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "people",
+    "noun"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "ask",
+    "noun (infinitive)"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "desk",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "change",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "telephone",
+    "noun"
+   ],
+   [
+    "calls",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The notice · [[Verb:]] asked · [[Direct object:]] people · [[Object predicative:]] not to ask at the desk for change for telephone calls"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Don't forget to feed the goldfish, Mary said to her brother. — [[imperative, here negated]]",
+   "[[Clause 2 (main):]] Mary reminded her brother to feed the goldfish — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Don't forget to feed the goldfish, Mary said to her brother. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] Mary reminded her brother to feed the goldfish — [[active (the energy leaves the subject): reminding]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Don't forget to feed the goldfish, Mary said to her brother. — [[prospective]]",
+   "[[Clause 2 (main):]] Mary reminded her brother to feed the goldfish — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Don't forget to feed the goldfish, Mary said to her brother.",
+   "[[Clause 2 (main):]] Mary reminded her brother to feed the goldfish"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb (imperative)"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "forget",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "feed",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "goldfish",
+    "noun"
+   ],
+   [
+    "Mary",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "brother",
+    "noun"
+   ],
+   [
+    "Mary",
+    "noun"
+   ],
+   [
+    "reminded",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "brother",
+    "noun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "feed",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "goldfish",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] Mary · [[Verb:]] reminded · [[Direct object:]] her brother · [[Object predicative:]] to feed the goldfish"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Cross the line by the footbridge, said the porter. — [[imperative]]",
+   "[[Clause 2 (main):]] The porter told us to cross the line by the footbridge — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Cross the line by the footbridge, said the porter. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] The porter told us to cross the line by the footbridge — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Cross the line by the footbridge, said the porter. — [[prospective]]",
+   "[[Clause 2 (main):]] The porter told us to cross the line by the footbridge — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Cross the line by the footbridge, said the porter.",
+   "[[Clause 2 (main):]] The porter told us to cross the line by the footbridge"
+  ],
+  "pos": [
+   [
+    "Cross",
+    "verb (imperative)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "line",
+    "noun"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "footbridge",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "porter",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "porter",
+    "noun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "cross",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "line",
+    "noun"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "footbridge",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The porter · [[Verb:]] told · [[Direct object:]] us · [[Object predicative:]] to cross the line by the footbridge"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Write to me as often as you can, said his wife. — [[imperative]]",
+   "[[Clause 2 (main):]] His wife asked him to write to her as often as he could — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Write to me as often as you can, said his wife. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] His wife asked him to write to her as often as he could — [[active (the energy leaves the subject): asking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Write to me as often as you can, said his wife. — [[prospective]]",
+   "[[Clause 2 (main):]] His wife asked him to write to her as often as he could — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Write to me as often as you can, said his wife.",
+   "[[Clause 2 (main):]] His wife asked him to write to her as often as he could"
+  ],
+  "pos": [
+   [
+    "Write",
+    "verb (imperative)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "often",
+    "adverb"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "can",
+    "verb"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "wife",
+    "noun"
+   ],
+   [
+    "His",
+    "pronoun"
+   ],
+   [
+    "wife",
+    "noun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "write",
+    "noun (infinitive)"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "often",
+    "adverb"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] His wife · [[Verb:]] asked · [[Direct object:]] him · [[Object predicative:]] to write to her as often as he could"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Put your pistol on the table, said the crook. — [[imperative]]",
+   "[[Clause 2 (main):]] The crook told him to put his pistol on the table — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Put your pistol on the table, said the crook. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] The crook told him to put his pistol on the table — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Put your pistol on the table, said the crook. — [[prospective]]",
+   "[[Clause 2 (main):]] The crook told him to put his pistol on the table — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Put your pistol on the table, said the crook.",
+   "[[Clause 2 (main):]] The crook told him to put his pistol on the table"
+  ],
+  "pos": [
+   [
+    "Put",
+    "verb (imperative)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "pistol",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "table",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "crook",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "crook",
+    "noun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "put",
+    "noun (infinitive)"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "pistol",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "table",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The crook · [[Verb:]] told · [[Direct object:]] him · [[Object predicative:]] to put his pistol on the table"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Please book me a seat in a non-smoker, said the traveller. — [[imperative]]",
+   "[[Clause 2 (main):]] The traveller asked the clerk to book him a seat in a non-smoker — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Please book me a seat in a non-smoker, said the traveller. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] The traveller asked the clerk to book him a seat in a non-smoker — [[active (the energy leaves the subject): asking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Please book me a seat in a non-smoker, said the traveller. — [[prospective]]",
+   "[[Clause 2 (main):]] The traveller asked the clerk to book him a seat in a non-smoker — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Please book me a seat in a non-smoker, said the traveller.",
+   "[[Clause 2 (main):]] The traveller asked the clerk to book him a seat in a non-smoker"
+  ],
+  "pos": [
+   [
+    "Please",
+    "adverb"
+   ],
+   [
+    "book",
+    "verb (imperative)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "seat",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "non-smoker",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "traveller",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "traveller",
+    "noun"
+   ],
+   [
+    "asked",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "clerk",
+    "noun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "book",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "seat",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "non-smoker",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The traveller · [[Verb:]] asked · [[Direct object:]] the clerk · [[Object predicative:]] to book him a seat in a non-smoker"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Don't forget your sandwiches, said his mother. — [[imperative, here negated]]",
+   "[[Clause 2 (main):]] His mother told him not to forget his sandwiches — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Don't forget your sandwiches, said his mother. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] His mother told him not to forget his sandwiches — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Don't forget your sandwiches, said his mother. — [[prospective]]",
+   "[[Clause 2 (main):]] His mother told him not to forget his sandwiches — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Don't forget your sandwiches, said his mother.",
+   "[[Clause 2 (main):]] His mother told him not to forget his sandwiches"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb (imperative)"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "forget",
+    "noun (infinitive)"
+   ],
+   [
+    "your",
+    "pronoun"
+   ],
+   [
+    "sandwiches",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "mother",
+    "noun"
+   ],
+   [
+    "His",
+    "pronoun"
+   ],
+   [
+    "mother",
+    "noun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "forget",
+    "noun (infinitive)"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "sandwiches",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] His mother · [[Verb:]] told · [[Direct object:]] him · [[Object predicative:]] not to forget his sandwiches"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Don't go near the water, children, she said. — [[imperative, here negated]]",
+   "[[Clause 2 (main):]] She told the children not to go near the water — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Don't go near the water, children, she said. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] She told the children not to go near the water — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Don't go near the water, children, she said. — [[prospective]]",
+   "[[Clause 2 (main):]] She told the children not to go near the water — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Don't go near the water, children, she said.",
+   "[[Clause 2 (main):]] She told the children not to go near the water"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb (imperative)"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "go",
+    "noun (infinitive)"
+   ],
+   [
+    "near",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "water",
+    "noun"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "go",
+    "noun (infinitive)"
+   ],
+   [
+    "near",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "water",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] She · [[Verb:]] told · [[Direct object:]] the children · [[Object predicative:]] not to go near the water"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Search the house, said the police sergeant. — [[imperative]]",
+   "[[Clause 2 (main):]] The police sergeant told his men to search the house — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Search the house, said the police sergeant. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] The police sergeant told his men to search the house — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Search the house, said the police sergeant. — [[prospective]]",
+   "[[Clause 2 (main):]] The police sergeant told his men to search the house — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Search the house, said the police sergeant.",
+   "[[Clause 2 (main):]] The police sergeant told his men to search the house"
+  ],
+  "pos": [
+   [
+    "Search",
+    "verb (imperative)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "house",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "police",
+    "noun"
+   ],
+   [
+    "sergeant",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "police",
+    "noun"
+   ],
+   [
+    "sergeant",
+    "noun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "men",
+    "noun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "search",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "house",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] The police sergeant · [[Verb:]] told · [[Direct object:]] his men · [[Object predicative:]] to search the house"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Don't make mountains out of molehills, he said. — [[imperative, here negated]]",
+   "[[Clause 2 (main):]] He told me not to make mountains out of molehills — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Don't make mountains out of molehills, he said. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] He told me not to make mountains out of molehills — [[active (the energy leaves the subject): telling]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Don't make mountains out of molehills, he said. — [[prospective]]",
+   "[[Clause 2 (main):]] He told me not to make mountains out of molehills — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Don't make mountains out of molehills, he said.",
+   "[[Clause 2 (main):]] He told me not to make mountains out of molehills"
+  ],
+  "pos": [
+   [
+    "Do",
+    "verb (imperative)"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "make",
+    "noun (infinitive)"
+   ],
+   [
+    "mountains",
+    "noun"
+   ],
+   [
+    "out",
+    "adverb"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "molehills",
+    "noun"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "make",
+    "noun (infinitive)"
+   ],
+   [
+    "mountains",
+    "noun"
+   ],
+   [
+    "out",
+    "adverb"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "molehills",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Verb:]] told · [[Direct object:]] me · [[Object predicative:]] not to make mountains out of molehills"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Put down that gun. It's loaded, she warned. — [[imperative]]",
+   "[[Clause 2 (main):]] She warned him to put down that gun because it was loaded — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Put down that gun. It's loaded, she warned. — [[receptive (energy from outside reaches the subject): a command to the person addressed]]",
+   "[[Clause 2 (main):]] She warned him to put down that gun because it was loaded — [[active (the energy leaves the subject): warning]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Put down that gun. It's loaded, she warned. — [[prospective]]",
+   "[[Clause 2 (main):]] She warned him to put down that gun because it was loaded — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Put down that gun. It's loaded, she warned.",
+   "[[Clause 2 (main):]] She warned him to put down that gun because it was loaded"
+  ],
+  "pos": [
+   [
+    "Put",
+    "verb (imperative)"
+   ],
+   [
+    "down",
+    "adverb"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "gun",
+    "noun"
+   ],
+   [
+    "It's",
+    "pronoun + verb (it is)"
+   ],
+   [
+    "loaded",
+    "participle"
+   ],
+   [
+    "she",
+    "pronoun"
+   ],
+   [
+    "warned",
+    "verb"
+   ],
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "warned",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "put",
+    "noun (infinitive)"
+   ],
+   [
+    "down",
+    "adverb"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "gun",
+    "noun"
+   ],
+   [
+    "because",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "loaded",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] She · [[Verb:]] warned · [[Direct object:]] him · [[Object predicative:]] to put down that gun because it was loaded"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "get out of my way",
+   "gå af vejen for mig"
+  ]
+ ],
+ "2": [
+  [
+   "climb in",
+   "kravle ind"
+  ],
+  [
+   "window",
+   "vindue"
+  ],
+  [
+   "order",
+   "beordre"
+  ]
+ ],
+ "3": [
+  [
+   "please",
+   "venligst"
+  ],
+  [
+   "pay",
+   "betale"
+  ],
+  [
+   "desk",
+   "skranke"
+  ],
+  [
+   "assistant",
+   "ekspedient"
+  ]
+ ],
+ "4": [
+  [
+   "open",
+   "åbne"
+  ],
+  [
+   "bag",
+   "taske"
+  ],
+  [
+   "store detective",
+   "butiksdetektiv"
+  ]
+ ],
+ "5": [
+  [
+   "worry about",
+   "bekymre sig om"
+  ],
+  [
+   "anything",
+   "noget"
+  ],
+  [
+   "leave to",
+   "overlade til"
+  ],
+  [
+   "solicitor",
+   "advokat"
+  ]
+ ],
+ "6": [
+  [
+   "use",
+   "bruge"
+  ],
+  [
+   "bent",
+   "bøjet"
+  ],
+  [
+   "coins",
+   "mønter"
+  ],
+  [
+   "slot machine",
+   "automat"
+  ]
+ ],
+ "7": [
+  [
+   "follow",
+   "følge efter"
+  ],
+  [
+   "car",
+   "bil"
+  ],
+  [
+   "taxi-driver",
+   "taxachauffør"
+  ]
+ ],
+ "8": [
+  [
+   "wash",
+   "vaske"
+  ],
+  [
+   "lukewarm",
+   "lunken"
+  ],
+  [
+   "water",
+   "vand"
+  ],
+  [
+   "recommend",
+   "anbefale"
+  ]
+ ],
+ "9": [
+  [
+   "have confidence in",
+   "have tillid til"
+  ],
+  [
+   "urge",
+   "opfordre"
+  ],
+  [
+   "doctor",
+   "læge"
+  ]
+ ],
+ "10": [
+  [
+   "take up",
+   "køre op"
+  ],
+  [
+   "floor",
+   "etage"
+  ],
+  [
+   "liftman",
+   "elevatorfører"
+  ]
+ ],
+ "11": [
+  [
+   "read",
+   "læse"
+  ],
+  [
+   "notice",
+   "opslag"
+  ],
+  [
+   "life-saving equipment",
+   "redningsudstyr"
+  ],
+  [
+   "air-hostess",
+   "stewardesse"
+  ]
+ ],
+ "12": [
+  [
+   "always",
+   "altid"
+  ],
+  [
+   "cook",
+   "stege"
+  ],
+  [
+   "butter",
+   "smør"
+  ],
+  [
+   "never",
+   "aldrig"
+  ],
+  [
+   "margarine",
+   "margarine"
+  ]
+ ],
+ "13": [
+  [
+   "argue",
+   "diskutere"
+  ],
+  [
+   "father",
+   "far"
+  ]
+ ],
+ "14": [
+  [
+   "remember",
+   "huske"
+  ],
+  [
+   "prune",
+   "beskære"
+  ],
+  [
+   "roses",
+   "roser"
+  ],
+  [
+   "aunt",
+   "tante"
+  ]
+ ],
+ "15": [
+  [
+   "wait for",
+   "vente på"
+  ],
+  [
+   "bridge",
+   "bro"
+  ],
+  [
+   "young man",
+   "ung mand"
+  ]
+ ],
+ "16": [
+  [
+   "eat",
+   "spise"
+  ],
+  [
+   "starch",
+   "stivelse"
+  ],
+  [
+   "avoid",
+   "undgå"
+  ],
+  [
+   "fried food",
+   "stegt mad"
+  ]
+ ],
+ "17": [
+  [
+   "say",
+   "sige"
+  ],
+  [
+   "anything",
+   "noget"
+  ],
+  [
+   "make angry",
+   "gøre vred"
+  ]
+ ],
+ "18": [
+  [
+   "ask for",
+   "spørge om"
+  ],
+  [
+   "desk",
+   "skranke"
+  ],
+  [
+   "change",
+   "småpenge"
+  ],
+  [
+   "telephone calls",
+   "telefonopkald"
+  ]
+ ],
+ "19": [
+  [
+   "forget",
+   "glemme"
+  ],
+  [
+   "feed",
+   "fodre"
+  ],
+  [
+   "goldfish",
+   "guldfisk"
+  ],
+  [
+   "brother",
+   "bror"
+  ]
+ ],
+ "20": [
+  [
+   "cross",
+   "gå over"
+  ],
+  [
+   "line",
+   "spor"
+  ],
+  [
+   "footbridge",
+   "gangbro"
+  ],
+  [
+   "porter",
+   "portør"
+  ]
+ ],
+ "21": [
+  [
+   "write to",
+   "skrive til"
+  ],
+  [
+   "as often as",
+   "så tit som"
+  ],
+  [
+   "wife",
+   "kone"
+  ]
+ ],
+ "22": [
+  [
+   "put",
+   "lægge"
+  ],
+  [
+   "pistol",
+   "pistol"
+  ],
+  [
+   "table",
+   "bord"
+  ],
+  [
+   "crook",
+   "skurk"
+  ]
+ ],
+ "23": [
+  [
+   "book",
+   "bestille"
+  ],
+  [
+   "seat",
+   "plads"
+  ],
+  [
+   "non-smoker",
+   "ikkeryger"
+  ],
+  [
+   "traveller",
+   "rejsende"
+  ]
+ ],
+ "24": [
+  [
+   "forget",
+   "glemme"
+  ],
+  [
+   "sandwiches",
+   "sandwich"
+  ]
+ ],
+ "25": [
+  [
+   "go near",
+   "gå hen til"
+  ],
+  [
+   "water",
+   "vand"
+  ],
+  [
+   "children",
+   "børn"
+  ]
+ ],
+ "26": [
+  [
+   "search",
+   "gennemsøge"
+  ],
+  [
+   "house",
+   "hus"
+  ],
+  [
+   "police sergeant",
+   "politisergent"
+  ]
+ ],
+ "27": [
+  [
+   "make mountains out of molehills",
+   "gøre en myg til en elefant"
+  ]
+ ],
+ "28": [
+  [
+   "put down",
+   "lægge fra sig"
+  ],
+  [
+   "gun",
+   "gevær"
+  ],
+  [
+   "loaded",
+   "ladt"
+  ],
+  [
+   "warn",
+   "advare"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Danish: sagde til ham, at han skulle ..., bad ham om at ..., advarede ham mod at ..., rådede ham til at ..."
+      ] : [
+        "Indirect commands: tell / ask / order / beg / advise / warn / remind / urge + person + (not) to + infinitive.",
+        "The person addressed must be mentioned: He said, \"Go away.\" = He told me to go away."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indirect commands 2</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Indirect commands 2</h1>
+<p class="sub">He told me to go away., in English and in Danish</p>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Direct</span></h3>
+    <p class="ex">He said, "Go away."</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Indirect</span></h3>
+    <p class="ex">He told me (Tom / us / them) to go away.</p>
+  </div>
+</div>
+<h2>The pattern</h2>
+<p><span style="color:#1d4ed8">tell, ask, order, beg, advise, urge, warn, remind</span> + person + <span style="color:#1d4ed8">to</span> + infinitive. The person addressed is often not mentioned in a direct command, but must be mentioned in an indirect command.</p>
+<table>
+  <tr><th>direct</th><th>indirect</th></tr>
+  <tr><td>"Switch off the TV," he said to her.</td><td>He told her to switch off the TV.</td></tr>
+  <tr><td>"Please fill up this form."</td><td>The secretary asked me to fill up the form.</td></tr>
+  <tr><td>"Don't watch horror movies," I warned them.</td><td>I warned them not to watch horror movies.</td></tr>
+  <tr><td>"Buy a new car," I advised him.</td><td>I advised him to buy a new car.</td></tr>
+  <tr><td>"Open the safe!"</td><td>The raiders ordered the clerk to open the safe.</td></tr>
+  <tr><td>"Remember to write to your mother."</td><td>I reminded them to write to their mother.</td></tr>
+</table>
+<h2>Negative</h2>
+<p><span style="color:#1d4ed8">not to</span>: <span style="color:#1d4ed8">I warned them not to watch late-night horror movies.</span> Not <span style="color:#1d4ed8">to not watch</span> or <span style="color:#1d4ed8">don't watch</span>.</p>
+<h2>Choosing the verb</h2>
+<p><span style="color:#1d4ed8">ask</span> for requests (please), <span style="color:#1d4ed8">beg</span> for urgent requests, <span style="color:#1d4ed8">order</span> for orders, <span style="color:#1d4ed8">advise</span> for advice, <span style="color:#1d4ed8">warn</span> for warnings, <span style="color:#1d4ed8">remind</span> for remember to ..., <span style="color:#1d4ed8">urge</span> for do + imperative (Do sing it again!).</p>
+<h2>Supplying the person</h2>
+<p>The person addressed must be supplied: <span style="color:#1d4ed8">He said, "Get out of my way." = He told me to get out of his way.</span> <span style="color:#1d4ed8">"Search the house," said the police sergeant. = The police sergeant told his men to search the house.</span></p>
+<p>Two commands are joined with and: <span style="color:#1d4ed8">Her solicitor told Mrs Pitt not to worry about anything and to leave it all to him.</span> Don't forget to ... is often reported with remind: <span style="color:#1d4ed8">Mary reminded her brother to feed the goldfish.</span></p>
+<h2>Danish</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>He told her to switch off the TV.</td><td>Han sagde til hende, at hun skulle slukke for fjernsynet.</td></tr>
+  <tr><td>I asked Mary to lend me her pen.</td><td>Jeg bad Mary om at låne mig sin kuglepen.</td></tr>
+  <tr><td>I warned them not to watch ...</td><td>Jeg advarede dem mod at se ...</td></tr>
+  <tr><td>I advised him to buy a new car.</td><td>Jeg rådede ham til at købe en ny bil.</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> Danish often uses a clause with skulle (<span style="color:#1d4ed8">sagde til hende, at hun skulle ...</span>) or a preposition + at (<span style="color:#1d4ed8">bad hende om at, advarede dem mod at, rådede ham til at</span>). English uses the person directly + to + infinitive, with no preposition: <span style="color:#1d4ed8">He told her to ..., He asked her to ..., I warned them not to ...</span></div>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+<h1>Indirekte befalinger 2</h1>
+<p class="sub">He told me to go away., på engelsk og på dansk</p>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Direkte</span></h3>
+    <p class="ex">He said, "Go away."</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Indirekte</span></h3>
+    <p class="ex">He told me (Tom / us / them) to go away.</p>
+  </div>
+</div>
+<h2>Mønstret</h2>
+<p><span style="color:#1d4ed8">tell, ask, order, beg, advise, urge, warn, remind</span> + person + <span style="color:#1d4ed8">to</span> + navnemåde. Den tiltalte nævnes ofte ikke i en direkte befaling, men skal nævnes i en indirekte.</p>
+<table>
+  <tr><th>direkte</th><th>indirekte</th></tr>
+  <tr><td>"Switch off the TV," he said to her.</td><td>He told her to switch off the TV.</td></tr>
+  <tr><td>"Please fill up this form."</td><td>The secretary asked me to fill up the form.</td></tr>
+  <tr><td>"Don't watch horror movies," I warned them.</td><td>I warned them not to watch horror movies.</td></tr>
+  <tr><td>"Buy a new car," I advised him.</td><td>I advised him to buy a new car.</td></tr>
+  <tr><td>"Open the safe!"</td><td>The raiders ordered the clerk to open the safe.</td></tr>
+  <tr><td>"Remember to write to your mother."</td><td>I reminded them to write to their mother.</td></tr>
+</table>
+<h2>Nægtende</h2>
+<p><span style="color:#1d4ed8">not to</span>: <span style="color:#1d4ed8">I warned them not to watch late-night horror movies.</span> Ikke <span style="color:#1d4ed8">to not watch</span> eller <span style="color:#1d4ed8">don't watch</span>.</p>
+<h2>Valg af verbum</h2>
+<p><span style="color:#1d4ed8">ask</span> for anmodninger (please), <span style="color:#1d4ed8">beg</span> for indtrængende bønner, <span style="color:#1d4ed8">order</span> for ordrer, <span style="color:#1d4ed8">advise</span> for råd, <span style="color:#1d4ed8">warn</span> for advarsler, <span style="color:#1d4ed8">remind</span> for remember to ..., <span style="color:#1d4ed8">urge</span> for do + bydemåde (Do sing it again!).</p>
+<h2>Indsætte personen</h2>
+<p>Den tiltalte skal indsættes: <span style="color:#1d4ed8">He said, "Get out of my way." = He told me to get out of his way.</span> <span style="color:#1d4ed8">"Search the house," said the police sergeant. = The police sergeant told his men to search the house.</span></p>
+<p>To befalinger forbindes med and: <span style="color:#1d4ed8">Her solicitor told Mrs Pitt not to worry about anything and to leave it all to him.</span> Don't forget to ... gengives ofte med remind: <span style="color:#1d4ed8">Mary reminded her brother to feed the goldfish.</span></p>
+<h2>Dansk</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>He told her to switch off the TV.</td><td>Han sagde til hende, at hun skulle slukke for fjernsynet.</td></tr>
+  <tr><td>I asked Mary to lend me her pen.</td><td>Jeg bad Mary om at låne mig sin kuglepen.</td></tr>
+  <tr><td>I warned them not to watch ...</td><td>Jeg advarede dem mod at se ...</td></tr>
+  <tr><td>I advised him to buy a new car.</td><td>Jeg rådede ham til at købe en ny bil.</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Dansk bruger ofte en ledsætning med skulle (<span style="color:#1d4ed8">sagde til hende, at hun skulle ...</span>) eller et forholdsord + at (<span style="color:#1d4ed8">bad hende om at, advarede dem mod at, rådede ham til at</span>). Engelsk bruger personen direkte + to + navnemåde uden forholdsord: <span style="color:#1d4ed8">He told her to ..., He asked her to ..., I warned them not to ...</span></div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "He said, \"Get out of my way.\"\n→ He ___ out of ___ way.", "full": "He said, \"Get out of my way.\"\n→ He told me to get out of his way.", "opts": [["told me to get", "told to me to get", "told me get"], ["his", "my", "your"]], "ok": [[0], [0]], "why": ["[[(a) told me to get:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive.", "[[(b) his:]] Tenses and pronouns in the rest of the sentence change as in statements (everything you hear → everything I heard; your → his / her / their)."]}, "2": {"gap": "\"Climb in through the window,\" he ordered.\n→ He ___ in through the window.", "full": "\"Climb in through the window,\" he ordered.\n→ He ordered us to climb in through the window.", "opts": [["ordered us to climb", "ordered to us to climb", "ordered us climb"]], "ok": [[0]], "why": ["[[(a) ordered us to climb:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive."]}, "3": {"gap": "\"Please pay at the desk,\" said the assistant.\n→ The assistant ___ at the desk.", "full": "\"Please pay at the desk,\" said the assistant.\n→ The assistant asked me to pay at the desk.", "opts": [["asked me to pay", "asked to me to pay", "asked me pay"]], "ok": [[0]], "why": ["[[(a) asked me to pay:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive."]}, "4": {"gap": "\"Open your bag, please,\" said the store detective.\n→ The store detective ___ ___ bag.", "full": "\"Open your bag, please,\" said the store detective.\n→ The store detective asked me to open my bag.", "opts": [["asked me to open", "asked to me to open", "asked me open"], ["my", "your", "his"]], "ok": [[0], [0]], "why": ["[[(a) asked me to open:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive.", "[[(b) my:]] Tenses and pronouns in the rest of the sentence change as in statements (everything you hear → everything I heard; your → his / her / their)."]}, "5": {"gap": "\"Don't worry about anything, Mrs Pitt,\" said her solicitor. \"Leave it all to me.\"\n→ Her solicitor ___ about anything and ___ it all to ___.", "full": "\"Don't worry about anything, Mrs Pitt,\" said her solicitor. \"Leave it all to me.\"\n→ Her solicitor told Mrs Pitt not to worry about anything and to leave it all to him.", "opts": [["told Mrs Pitt not to worry", "told Mrs Pitt to not worry", "told Mrs Pitt don't worry"], ["to leave", "leave", "leaving"], ["him", "me", "her"]], "ok": [[0], [0], [0]], "why": ["[[(a) told Mrs Pitt not to worry:]] Negative command: verb + person + not to + infinitive (warned them not to watch). not comes before to.", "[[(b) to leave:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive.", "[[(c) him:]] Tenses and pronouns in the rest of the sentence change as in statements (everything you hear → everything I heard; your → his / her / their)."]}, "6": {"gap": "\"Don't use bent coins in a slot machine,\" I warned him.\n→ I ___ bent coins in a slot machine.", "full": "\"Don't use bent coins in a slot machine,\" I warned him.\n→ I warned him not to use bent coins in a slot machine.", "opts": [["warned him not to use", "warned him to not use", "warned him don't use"]], "ok": [[0]], "why": ["[[(a) warned him not to use:]] Negative command: verb + person + not to + infinitive (warned them not to watch). not comes before to."]}, "7": {"gap": "\"Follow that car,\" the detective said to the taxi-driver.\n→ The detective ___ that car.", "full": "\"Follow that car,\" the detective said to the taxi-driver.\n→ The detective told the taxi-driver to follow that car.", "opts": [["told the taxi-driver to follow", "told to the taxi-driver to follow", "told the taxi-driver follow"]], "ok": [[0]], "why": ["[[(a) told the taxi-driver to follow:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive."]}, "8": {"gap": "\"Wash it in lukewarm water,\" recommended the assistant.\n→ The assistant ___ it in lukewarm water.", "full": "\"Wash it in lukewarm water,\" recommended the assistant.\n→ The assistant recommended me to wash it in lukewarm water.", "opts": [["recommended me to wash", "recommended to me to wash", "recommended me wash"]], "ok": [[0]], "why": ["[[(a) recommended me to wash:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive."]}, "9": {"gap": "\"Have confidence in me,\" urged the doctor.\n→ The doctor ___ confidence in ___.", "full": "\"Have confidence in me,\" urged the doctor.\n→ The doctor urged me to have confidence in him.", "opts": [["urged me to have", "urged to me to have", "urged me have"], ["him", "me", "her"]], "ok": [[0], [0]], "why": ["[[(a) urged me to have:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive.", "[[(b) him:]] Tenses and pronouns in the rest of the sentence change as in statements (everything you hear → everything I heard; your → his / her / their)."]}, "10": {"gap": "\"Take me up to the 33rd floor,\" he said to the liftman.\n→ He ___ ___ up to the 33rd floor.", "full": "\"Take me up to the 33rd floor,\" he said to the liftman.\n→ He told the liftman to take him up to the 33rd floor.", "opts": [["told the liftman to take", "told to the liftman to take", "told the liftman take"], ["him", "me", "them"]], "ok": [[0], [0]], "why": ["[[(a) told the liftman to take:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive.", "[[(b) him:]] Tenses and pronouns in the rest of the sentence change as in statements (everything you hear → everything I heard; your → his / her / their)."]}, "11": {"gap": "\"Read the notice about life-saving equipment,\" advised the air-hostess.\n→ The air-hostess ___ the notice about life-saving equipment.", "full": "\"Read the notice about life-saving equipment,\" advised the air-hostess.\n→ The air-hostess advised us to read the notice about life-saving equipment.", "opts": [["advised us to read", "advised to us to read", "advised us read"]], "ok": [[0]], "why": ["[[(a) advised us to read:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive."]}, "12": {"gap": "\"Always cook with butter,\" said her mother, \"never use margarine.\"\n→ Her mother ___ with butter and ___ margarine.", "full": "\"Always cook with butter,\" said her mother, \"never use margarine.\"\n→ Her mother told her always to cook with butter and never to use margarine.", "opts": [["told her always to cook", "told her to always cooking", "said her always to cook"], ["never to use", "to never using", "never use"]], "ok": [[0], [0]], "why": ["[[(a) told her always to cook:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive.", "[[(b) never to use:]] Negative command: verb + person + not to + infinitive (warned them not to watch). not comes before to."]}, "13": {"gap": "\"Don't argue with your father,\" I said.\n→ I ___ with ___ father.", "full": "\"Don't argue with your father,\" I said.\n→ I told him not to argue with his father.", "opts": [["told him not to argue", "told him to not argue", "told him don't argue"], ["his", "your", "my"]], "ok": [[0], [0]], "why": ["[[(a) told him not to argue:]] Negative command: verb + person + not to + infinitive (warned them not to watch). not comes before to.", "[[(b) his:]] Tenses and pronouns in the rest of the sentence change as in statements (everything you hear → everything I heard; your → his / her / their)."]}, "14": {"gap": "\"Remember to prune the roses,\" said my aunt.\n→ My aunt ___ the roses.", "full": "\"Remember to prune the roses,\" said my aunt.\n→ My aunt reminded me to prune the roses.", "opts": [["reminded me to prune", "reminded to me to prune", "reminded me prune"]], "ok": [[0]], "why": ["[[(a) reminded me to prune:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive."]}, "15": {"gap": "\"Wait for me at the bridge,\" said the young man.\n→ The young man ___ for ___ at the bridge.", "full": "\"Wait for me at the bridge,\" said the young man.\n→ The young man asked her to wait for him at the bridge.", "opts": [["asked her to wait", "asked to her to wait", "asked her wait"], ["him", "me", "her"]], "ok": [[0], [0]], "why": ["[[(a) asked her to wait:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive.", "[[(b) him:]] Tenses and pronouns in the rest of the sentence change as in statements (everything you hear → everything I heard; your → his / her / their)."]}, "16": {"gap": "\"Don't eat too much starch,\" I advised her, \"and avoid fried food.\"\n→ I ___ too much starch and ___ fried food.", "full": "\"Don't eat too much starch,\" I advised her, \"and avoid fried food.\"\n→ I advised her not to eat too much starch and to avoid fried food.", "opts": [["advised her not to eat", "advised her to not eat", "advised her don't eat"], ["to avoid", "avoid", "avoiding"]], "ok": [[0], [0]], "why": ["[[(a) advised her not to eat:]] Negative command: verb + person + not to + infinitive (warned them not to watch). not comes before to.", "[[(b) to avoid:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive."]}, "17": {"gap": "\"Don't say anything to make her angry,\" said my father.\n→ My father ___ anything to make her angry.", "full": "\"Don't say anything to make her angry,\" said my father.\n→ My father told me not to say anything to make her angry.", "opts": [["told me not to say", "told me to not say", "told me don't say"]], "ok": [[0]], "why": ["[[(a) told me not to say:]] Negative command: verb + person + not to + infinitive (warned them not to watch). not comes before to."]}, "18": {"gap": "Notice: \"Please do not ask at the desk for change for telephone calls.\"\n→ The notice ___ at the desk for change for telephone calls.", "full": "Notice: \"Please do not ask at the desk for change for telephone calls.\"\n→ The notice asked people not to ask at the desk for change for telephone calls.", "opts": [["asked people not to ask", "asked people to not ask", "asked people don't ask"]], "ok": [[0]], "why": ["[[(a) asked people not to ask:]] Negative command: verb + person + not to + infinitive (warned them not to watch). not comes before to."]}, "19": {"gap": "\"Don't forget to feed the goldfish,\" Mary said to her brother.\n→ Mary ___ the goldfish.", "full": "\"Don't forget to feed the goldfish,\" Mary said to her brother.\n→ Mary reminded her brother to feed the goldfish.", "opts": [["reminded her brother to feed", "reminded to her brother to feed", "reminded her brother feed"]], "ok": [[0]], "why": ["[[(a) reminded her brother to feed:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive."]}, "20": {"gap": "\"Cross the line by the footbridge,\" said the porter.\n→ The porter ___ the line by the footbridge.", "full": "\"Cross the line by the footbridge,\" said the porter.\n→ The porter told us to cross the line by the footbridge.", "opts": [["told us to cross", "told to us to cross", "told us cross"]], "ok": [[0]], "why": ["[[(a) told us to cross:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive."]}, "21": {"gap": "\"Write to me as often as you can,\" said his wife.\n→ His wife ___ to ___ as often as he ___.", "full": "\"Write to me as often as you can,\" said his wife.\n→ His wife asked him to write to her as often as he could.", "opts": [["asked him to write", "asked to him to write", "asked him write"], ["her", "me", "him"], ["could", "can", "could have"]], "ok": [[0], [0], [0]], "why": ["[[(a) asked him to write:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive.", "[[(b) her:]] Tenses and pronouns in the rest of the sentence change as in statements (everything you hear → everything I heard; your → his / her / their).", "[[(c) could:]] Tenses and pronouns in the rest of the sentence change as in statements (everything you hear → everything I heard; your → his / her / their)."]}, "22": {"gap": "\"Put your pistol on the table,\" said the crook.\n→ The crook ___ ___ pistol on the table.", "full": "\"Put your pistol on the table,\" said the crook.\n→ The crook told him to put his pistol on the table.", "opts": [["told him to put", "told to him to put", "told him put"], ["his", "your", "my"]], "ok": [[0], [0]], "why": ["[[(a) told him to put:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive.", "[[(b) his:]] Tenses and pronouns in the rest of the sentence change as in statements (everything you hear → everything I heard; your → his / her / their)."]}, "23": {"gap": "\"Please book me a seat in a non-smoker,\" said the traveller.\n→ The traveller ___ ___ a seat in a non-smoker.", "full": "\"Please book me a seat in a non-smoker,\" said the traveller.\n→ The traveller asked the clerk to book him a seat in a non-smoker.", "opts": [["asked the clerk to book", "asked to the clerk to book", "asked the clerk book"], ["him", "me", "her"]], "ok": [[0], [0]], "why": ["[[(a) asked the clerk to book:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive.", "[[(b) him:]] Tenses and pronouns in the rest of the sentence change as in statements (everything you hear → everything I heard; your → his / her / their)."]}, "24": {"gap": "\"Don't forget your sandwiches,\" said his mother.\n→ His mother ___ ___ sandwiches.", "full": "\"Don't forget your sandwiches,\" said his mother.\n→ His mother told him not to forget his sandwiches.", "opts": [["told him not to forget", "told him to not forget", "told him don't forget"], ["his", "your", "her"]], "ok": [[0], [0]], "why": ["[[(a) told him not to forget:]] Negative command: verb + person + not to + infinitive (warned them not to watch). not comes before to.", "[[(b) his:]] Tenses and pronouns in the rest of the sentence change as in statements (everything you hear → everything I heard; your → his / her / their)."]}, "25": {"gap": "\"Don't go near the water, children,\" she said.\n→ She ___ near the water.", "full": "\"Don't go near the water, children,\" she said.\n→ She told the children not to go near the water.", "opts": [["told the children not to go", "told the children to not go", "told the children don't go"]], "ok": [[0]], "why": ["[[(a) told the children not to go:]] Negative command: verb + person + not to + infinitive (warned them not to watch). not comes before to."]}, "26": {"gap": "\"Search the house,\" said the police sergeant.\n→ The police sergeant ___ the house.", "full": "\"Search the house,\" said the police sergeant.\n→ The police sergeant told his men to search the house.", "opts": [["told his men to search", "told to his men to search", "told his men search"]], "ok": [[0]], "why": ["[[(a) told his men to search:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive."]}, "27": {"gap": "\"Don't make mountains out of molehills,\" he said.\n→ He ___ mountains out of molehills.", "full": "\"Don't make mountains out of molehills,\" he said.\n→ He told me not to make mountains out of molehills.", "opts": [["told me not to make", "told me to not make", "told me don't make"]], "ok": [[0]], "why": ["[[(a) told me not to make:]] Negative command: verb + person + not to + infinitive (warned them not to watch). not comes before to."]}, "28": {"gap": "\"Put down that gun. It's loaded,\" she warned.\n→ She ___ down that gun because it ___ loaded.", "full": "\"Put down that gun. It's loaded,\" she warned.\n→ She warned him to put down that gun because it was loaded.", "opts": [["warned him to put", "warned to him to put", "warned him put"], ["was", "is", "had been"]], "ok": [[0], [0]], "why": ["[[(a) warned him to put:]] Indirect command: tell / ask / order / beg / advise / urge / warn / remind + person + to-infinitive. The person addressed must be mentioned; never say to + person + to-infinitive, never tell + bare infinitive.", "[[(b) was:]] Tenses and pronouns in the rest of the sentence change as in statements (everything you hear → everything I heard; your → his / her / their)."]}}, "da": {"1": {"gap": "Han sagde: \"Gå af vejen for mig.\"\n→ Han sagde til mig, ___ af vejen for ham.", "full": "Han sagde: \"Gå af vejen for mig.\"\n→ Han sagde til mig, at jeg skulle gå af vejen for ham.", "opts": [["at jeg skulle gå", "at jeg gå", "mig at gå"]], "ok": [[0]], "why": ["[[(a) at jeg skulle gå:]] Danish: sagde til X, at X skulle + infinitive."]}, "2": {"gap": "\"Kravl ind gennem vinduet,\" beordrede han.\n→ Han beordrede os ___ ind gennem vinduet.", "full": "\"Kravl ind gennem vinduet,\" beordrede han.\n→ Han beordrede os til at kravle ind gennem vinduet.", "opts": [["til at kravle", "at kravle til", "til kravle"]], "ok": [[0]], "why": ["[[(a) til at kravle:]] Danish: rådede / beordrede / opfordrede X til at + infinitive."]}, "3": {"gap": "\"Betal venligst ved skranken,\" sagde ekspedienten.\n→ Ekspedienten bad mig ___ ved skranken.", "full": "\"Betal venligst ved skranken,\" sagde ekspedienten.\n→ Ekspedienten bad mig om at betale ved skranken.", "opts": [["om at betale", "betale at", "om betale"]], "ok": [[0]], "why": ["[[(a) om at betale:]] Danish: bad / bønfaldt / mindede X om at + infinitive."]}, "4": {"gap": "\"Åbn venligst Deres taske,\" sagde butiksdetektiven.\n→ Butiksdetektiven bad mig ___ min taske.", "full": "\"Åbn venligst Deres taske,\" sagde butiksdetektiven.\n→ Butiksdetektiven bad mig om at åbne min taske.", "opts": [["om at åbne", "åbne at", "om åbne"]], "ok": [[0]], "why": ["[[(a) om at åbne:]] Danish: bad / bønfaldt / mindede X om at + infinitive."]}, "5": {"gap": "\"Tænk ikke på noget, fru Pitt,\" sagde hendes advokat. \"Overlad det hele til mig.\"\n→ Hendes advokat sagde til fru Pitt, ___ sig om noget og overlade det hele til ham.", "full": "\"Tænk ikke på noget, fru Pitt,\" sagde hendes advokat. \"Overlad det hele til mig.\"\n→ Hendes advokat sagde til fru Pitt, at hun ikke skulle bekymre sig om noget og overlade det hele til ham.", "opts": [["at hun ikke skulle bekymre", "at hun skulle ikke bekymre", "hende ikke at bekymre"]], "ok": [[0]], "why": ["[[(a) at hun ikke skulle bekymre:]] Danish: sagde til X, at X skulle + infinitive."]}, "6": {"gap": "\"Brug ikke bøjede mønter i en automat,\" advarede jeg ham.\n→ Jeg advarede ham ___ bøjede mønter i en automat.", "full": "\"Brug ikke bøjede mønter i en automat,\" advarede jeg ham.\n→ Jeg advarede ham mod at bruge bøjede mønter i en automat.", "opts": [["mod at bruge", "om ikke bruge", "mod bruge"]], "ok": [[0]], "why": ["[[(a) mod at bruge:]] Danish: advarede X mod at + infinitive."]}, "7": {"gap": "\"Følg efter den bil,\" sagde detektiven til taxachaufføren.\n→ Detektiven sagde til taxachaufføren, ___ efter den bil.", "full": "\"Følg efter den bil,\" sagde detektiven til taxachaufføren.\n→ Detektiven sagde til taxachaufføren, at han skulle følge efter den bil.", "opts": [["at han skulle følge", "at han følge", "ham at følge"]], "ok": [[0]], "why": ["[[(a) at han skulle følge:]] Danish: sagde til X, at X skulle + infinitive."]}, "8": {"gap": "\"Vask den i lunkent vand,\" anbefalede ekspedienten.\n→ Ekspedienten anbefalede mig ___ den i lunkent vand.", "full": "\"Vask den i lunkent vand,\" anbefalede ekspedienten.\n→ Ekspedienten anbefalede mig at vaske den i lunkent vand.", "opts": [["at vaske", "vaske at", "til vaske"]], "ok": [[0]], "why": ["[[(a) at vaske:]] Danish: anbefalede X at + infinitive."]}, "9": {"gap": "\"Hav tillid til mig,\" opfordrede lægen.\n→ Lægen opfordrede mig ___ tillid til ham.", "full": "\"Hav tillid til mig,\" opfordrede lægen.\n→ Lægen opfordrede mig til at have tillid til ham.", "opts": [["til at have", "at have til", "til have"]], "ok": [[0]], "why": ["[[(a) til at have:]] Danish: rådede / beordrede / opfordrede X til at + infinitive."]}, "10": {"gap": "\"Kør mig op til 33. etage,\" sagde han til elevatorføreren.\n→ Han sagde til elevatorføreren, ___ ham op til 33. etage.", "full": "\"Kør mig op til 33. etage,\" sagde han til elevatorføreren.\n→ Han sagde til elevatorføreren, at han skulle køre ham op til 33. etage.", "opts": [["at han skulle køre", "at han køre", "ham at køre"]], "ok": [[0]], "why": ["[[(a) at han skulle køre:]] Danish: sagde til X, at X skulle + infinitive."]}, "11": {"gap": "\"Læs opslaget om redningsudstyr,\" rådede stewardessen.\n→ Stewardessen rådede os ___ opslaget om redningsudstyr.", "full": "\"Læs opslaget om redningsudstyr,\" rådede stewardessen.\n→ Stewardessen rådede os til at læse opslaget om redningsudstyr.", "opts": [["til at læse", "at læse til", "til læse"]], "ok": [[0]], "why": ["[[(a) til at læse:]] Danish: rådede / beordrede / opfordrede X til at + infinitive."]}, "12": {"gap": "\"Steg altid i smør,\" sagde hendes mor, \"brug aldrig margarine.\"\n→ Hendes mor sagde til hende, ___ i smør og aldrig bruge margarine.", "full": "\"Steg altid i smør,\" sagde hendes mor, \"brug aldrig margarine.\"\n→ Hendes mor sagde til hende, at hun altid skulle stege i smør og aldrig bruge margarine.", "opts": [["at hun altid skulle stege", "at hun skulle altid stege", "hende altid at stege"]], "ok": [[0]], "why": ["[[(a) at hun altid skulle stege:]] Danish: sagde til X, at X skulle + infinitive."]}, "13": {"gap": "\"Diskutér ikke med din far,\" sagde jeg.\n→ Jeg sagde til ham, ___ med sin far.", "full": "\"Diskutér ikke med din far,\" sagde jeg.\n→ Jeg sagde til ham, at han ikke skulle diskutere med sin far.", "opts": [["at han ikke skulle diskutere", "at han skulle ikke diskutere", "ham ikke at diskutere"]], "ok": [[0]], "why": ["[[(a) at han ikke skulle diskutere:]] Danish: sagde til X, at X skulle + infinitive."]}, "14": {"gap": "\"Husk at beskære roserne,\" sagde min tante.\n→ Min tante mindede mig ___ roserne.", "full": "\"Husk at beskære roserne,\" sagde min tante.\n→ Min tante mindede mig om at beskære roserne.", "opts": [["om at beskære", "beskære at", "om beskære"]], "ok": [[0]], "why": ["[[(a) om at beskære:]] Danish: bad / bønfaldt / mindede X om at + infinitive."]}, "15": {"gap": "\"Vent på mig ved broen,\" sagde den unge mand.\n→ Den unge mand bad hende ___ på ham ved broen.", "full": "\"Vent på mig ved broen,\" sagde den unge mand.\n→ Den unge mand bad hende om at vente på ham ved broen.", "opts": [["om at vente", "vente at", "om vente"]], "ok": [[0]], "why": ["[[(a) om at vente:]] Danish: bad / bønfaldt / mindede X om at + infinitive."]}, "16": {"gap": "\"Spis ikke for meget stivelse,\" rådede jeg hende, \"og undgå stegt mad.\"\n→ Jeg rådede hende ___ for meget stivelse og til at undgå stegt mad.", "full": "\"Spis ikke for meget stivelse,\" rådede jeg hende, \"og undgå stegt mad.\"\n→ Jeg rådede hende til ikke at spise for meget stivelse og til at undgå stegt mad.", "opts": [["til ikke at spise", "til at ikke spise", "ikke til at spise"]], "ok": [[0]], "why": ["[[(a) til ikke at spise:]] Danish: rådede / beordrede / opfordrede X til at + infinitive."]}, "17": {"gap": "\"Sig ikke noget, der kan gøre hende vred,\" sagde min far.\n→ Min far sagde til mig, ___ noget, der kunne gøre hende vred.", "full": "\"Sig ikke noget, der kan gøre hende vred,\" sagde min far.\n→ Min far sagde til mig, at jeg ikke skulle sige noget, der kunne gøre hende vred.", "opts": [["at jeg ikke skulle sige", "at jeg skulle ikke sige", "mig ikke at sige"]], "ok": [[0]], "why": ["[[(a) at jeg ikke skulle sige:]] Danish: sagde til X, at X skulle + infinitive."]}, "18": {"gap": "Opslag: \"Spørg venligst ikke i skranken om småpenge til telefonen.\"\n→ Opslaget bad folk ___ i skranken om småpenge til telefonen.", "full": "Opslag: \"Spørg venligst ikke i skranken om småpenge til telefonen.\"\n→ Opslaget bad folk om ikke at spørge i skranken om småpenge til telefonen.", "opts": [["om ikke at spørge", "om at ikke spørge", "ikke om at spørge"]], "ok": [[0]], "why": ["[[(a) om ikke at spørge:]] Danish: bad / bønfaldt / mindede X om at + infinitive."]}, "19": {"gap": "\"Glem ikke at fodre guldfiskene,\" sagde Mary til sin bror.\n→ Mary mindede sin bror ___ guldfiskene.", "full": "\"Glem ikke at fodre guldfiskene,\" sagde Mary til sin bror.\n→ Mary mindede sin bror om at fodre guldfiskene.", "opts": [["om at fodre", "fodre at", "om fodre"]], "ok": [[0]], "why": ["[[(a) om at fodre:]] Danish: bad / bønfaldt / mindede X om at + infinitive."]}, "20": {"gap": "\"Gå over sporet ad gangbroen,\" sagde portøren.\n→ Portøren sagde til os, ___ over sporet ad gangbroen.", "full": "\"Gå over sporet ad gangbroen,\" sagde portøren.\n→ Portøren sagde til os, at vi skulle gå over sporet ad gangbroen.", "opts": [["at vi skulle gå", "at vi gå", "os at gå"]], "ok": [[0]], "why": ["[[(a) at vi skulle gå:]] Danish: sagde til X, at X skulle + infinitive."]}, "21": {"gap": "\"Skriv til mig, så tit du kan,\" sagde hans kone.\n→ Hans kone bad ham ___ til hende, så tit han kunne.", "full": "\"Skriv til mig, så tit du kan,\" sagde hans kone.\n→ Hans kone bad ham om at skrive til hende, så tit han kunne.", "opts": [["om at skrive", "skrive at", "om skrive"]], "ok": [[0]], "why": ["[[(a) om at skrive:]] Danish: bad / bønfaldt / mindede X om at + infinitive."]}, "22": {"gap": "\"Læg din pistol på bordet,\" sagde skurken.\n→ Skurken sagde til ham, ___ sin pistol på bordet.", "full": "\"Læg din pistol på bordet,\" sagde skurken.\n→ Skurken sagde til ham, at han skulle lægge sin pistol på bordet.", "opts": [["at han skulle lægge", "at han lægge", "ham at lægge"]], "ok": [[0]], "why": ["[[(a) at han skulle lægge:]] Danish: sagde til X, at X skulle + infinitive."]}, "23": {"gap": "\"Bestil venligst en plads til mig i en ikkeryger,\" sagde den rejsende.\n→ Den rejsende bad ekspedienten ___ en plads til ham i en ikkeryger.", "full": "\"Bestil venligst en plads til mig i en ikkeryger,\" sagde den rejsende.\n→ Den rejsende bad ekspedienten om at bestille en plads til ham i en ikkeryger.", "opts": [["om at bestille", "bestille at", "om bestille"]], "ok": [[0]], "why": ["[[(a) om at bestille:]] Danish: bad / bønfaldt / mindede X om at + infinitive."]}, "24": {"gap": "\"Glem ikke dine sandwich,\" sagde hans mor.\n→ Hans mor sagde til ham, ___ sine sandwich.", "full": "\"Glem ikke dine sandwich,\" sagde hans mor.\n→ Hans mor sagde til ham, at han ikke skulle glemme sine sandwich.", "opts": [["at han ikke skulle glemme", "at han skulle ikke glemme", "ham ikke at glemme"]], "ok": [[0]], "why": ["[[(a) at han ikke skulle glemme:]] Danish: sagde til X, at X skulle + infinitive."]}, "25": {"gap": "\"Gå ikke hen til vandet, børn,\" sagde hun.\n→ Hun sagde til børnene, ___ hen til vandet.", "full": "\"Gå ikke hen til vandet, børn,\" sagde hun.\n→ Hun sagde til børnene, at de ikke skulle gå hen til vandet.", "opts": [["at de ikke skulle gå", "at de skulle ikke gå", "dem ikke at gå"]], "ok": [[0]], "why": ["[[(a) at de ikke skulle gå:]] Danish: sagde til X, at X skulle + infinitive."]}, "26": {"gap": "\"Gennemsøg huset,\" sagde politisergenten.\n→ Politisergenten sagde til sine folk, ___ huset.", "full": "\"Gennemsøg huset,\" sagde politisergenten.\n→ Politisergenten sagde til sine folk, at de skulle gennemsøge huset.", "opts": [["at de skulle gennemsøge", "at de gennemsøge", "dem at gennemsøge"]], "ok": [[0]], "why": ["[[(a) at de skulle gennemsøge:]] Danish: sagde til X, at X skulle + infinitive."]}, "27": {"gap": "\"Gør ikke en myg til en elefant,\" sagde han.\n→ Han sagde til mig, ___ en myg til en elefant.", "full": "\"Gør ikke en myg til en elefant,\" sagde han.\n→ Han sagde til mig, at jeg ikke skulle gøre en myg til en elefant.", "opts": [["at jeg ikke skulle gøre", "at jeg skulle ikke gøre", "mig ikke at gøre"]], "ok": [[0]], "why": ["[[(a) at jeg ikke skulle gøre:]] Danish: sagde til X, at X skulle + infinitive."]}, "28": {"gap": "\"Læg det gevær fra dig. Det er ladt,\" advarede hun.\n→ Hun advarede ham ___ geværet fra sig, fordi det var ladt.", "full": "\"Læg det gevær fra dig. Det er ladt,\" advarede hun.\n→ Hun advarede ham om at lægge geværet fra sig, fordi det var ladt.", "opts": [["om at lægge", "lægge at", "om lægge"]], "ok": [[0]], "why": ["[[(a) om at lægge:]] Danish: bad / bønfaldt / mindede X om at + infinitive."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdefghijklmnop'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdefghijklmnop'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+<script>(function(){var h=document.querySelector('h1 .s');if(!h)return;function f(){if(h.querySelector('.blu'))return;var t=h.textContent,m=t.match(/^(.*\s)(to|at)$/);if(m){h.innerHTML='';h.appendChild(document.createTextNode(m[1]));var b=document.createElement('span');b.className='blu';b.style.color='#1d4ed8';b.textContent=m[2];h.appendChild(b);}}f();new MutationObserver(f).observe(h,{childList:true,characterData:true,subtree:true});})();</script>
+</body>
+</html>

@@ -1,0 +1,4264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The passive 2</title>
+<meta property="og:title" content="The passive 2">
+<meta property="og:description" content="The passive 2. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose the correct passive form for each gap. Tap a sentence to select it. Tap again to see the translation. Hover over a sentence number to see the sentence in the other language. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="The passive 2" data-dk="Passiv 2" data-gap="The passive 2">Passiv 2</span></h1>
+  <div class="instrbox"><span class="s" data-da="Put the following into the passive, mentioning the agent where necessary. With an indirect and a direct object, the indirect object becomes the subject. After recommend / suggest, use should be + past participle." data-dk="Vælg den rigtige passive form." data-gap="Put the following into the passive, mentioning the agent where necessary. With an indirect and a direct object, the indirect object becomes the subject. After recommend / suggest, use should be + past participle.">Sæt følgende i passiv, og nævn den handlende, hvor det er nødvendigt.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="They feed the seals at the zoo twice a day.
+→ The seals at the zoo ___ twice a day." data-da="They feed the seals at the zoo twice a day.
+→ The seals at the zoo are fed twice a day.">De fodrer sælerne i zoo to gange om dagen.
+→ Sælerne i zoo fodres to gange om dagen.</span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="Who wrote it?
+→ ___?" data-da="Who wrote it?
+→ Who was it written by?">Hvem skrev den?
+→ Hvem blev den skrevet af?</span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="Compare clothes which we have washed with clothes which any other laundry has washed.
+→ Compare clothes which ___ with clothes which ___." data-da="Compare clothes which we have washed with clothes which any other laundry has washed.
+→ Compare clothes which have been washed by us with clothes which have been washed by any other laundry.">Sammenlign tøj, som vi har vasket, med tøj, som ethvert andet vaskeri har vasket.
+→ Sammenlign tøj, som er blevet vasket af os, med tøj, som er blevet vasket af ethvert andet vaskeri.</span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="He expected us to offer him the job.
+→ He expected ___ the job." data-da="He expected us to offer him the job.
+→ He expected to be offered the job.">Han forventede, at vi ville tilbyde ham jobbet.
+→ Han forventede at få tilbudt jobbet.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="They showed her the easiest way to do it.
+→ ___ the easiest way to do it." data-da="They showed her the easiest way to do it.
+→ She was shown the easiest way to do it.">De viste hende den letteste måde at gøre det på.
+→ Hun blev vist den letteste måde at gøre det på.</span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="Lightning struck the old oak.
+→ The old oak ___." data-da="Lightning struck the old oak.
+→ The old oak was struck by lightning.">Lynet slog ned i den gamle eg.
+→ Den gamle eg blev ramt af lynet.</span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="Titian couldn&#x27;t have painted it as people didn&#x27;t wear that style of dress till after his death.
+→ It ___ as that style of dress ___ till after his death." data-da="Titian couldn&#x27;t have painted it as people didn&#x27;t wear that style of dress till after his death.
+→ It couldn&#x27;t have been painted by Titian as that style of dress wasn&#x27;t worn till after his death.">Tizian kan ikke have malet det, da man ikke bar den slags dragt før efter hans død.
+→ Det kan ikke være malet af Tizian, da den slags dragt ikke blev båret før efter hans død.</span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="A jellyfish stung her.
+→ She ___." data-da="A jellyfish stung her.
+→ She was stung by a jellyfish.">En vandmand brændte hende.
+→ Hun blev brændt af en vandmand.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="The author has written a special edition for children.
+→ A special edition for children ___." data-da="The author has written a special edition for children.
+→ A special edition for children has been written by the author.">Forfatteren har skrevet en særudgave for børn.
+→ Der er blevet skrevet en særudgave for børn af forfatteren.</span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="Judges used to carry sweet herbs as a protection against jail-fever.
+→ Sweet herbs ___ as a protection against jail-fever." data-da="Judges used to carry sweet herbs as a protection against jail-fever.
+→ Sweet herbs used to be carried by judges as a protection against jail-fever.">Dommere plejede at bære duftende urter som beskyttelse mod fængselsfeber.
+→ Duftende urter blev tidligere båret af dommere som beskyttelse mod fængselsfeber.</span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="What did he write it with?
+— He wrote it with a matchstick dipped in blood.
+→ What ___?
+— It ___ dipped in blood." data-da="What did he write it with?
+— He wrote it with a matchstick dipped in blood.
+→ What was it written with?
+— It was written with a matchstick dipped in blood.">Hvad skrev han det med?
+— Han skrev det med en tændstik dyppet i blod.
+→ Hvad blev det skrevet med?
+— Det blev skrevet med en tændstik dyppet i blod.</span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="An uneasy silence succeeded the shot.
+→ The shot ___." data-da="An uneasy silence succeeded the shot.
+→ The shot was succeeded by an uneasy silence.">En ubehagelig tavshed fulgte efter skuddet.
+→ Skuddet blev efterfulgt af en ubehagelig tavshed.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="Did the idea interest you?
+→ ___?" data-da="Did the idea interest you?
+→ Were you interested in the idea?">Interesserede idéen dig?
+→ Var du interesseret i idéen?</span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="The lawyer gave him the details of his uncle&#x27;s will.
+→ ___ the details of his uncle&#x27;s will by the lawyer." data-da="The lawyer gave him the details of his uncle&#x27;s will.
+→ He was given the details of his uncle&#x27;s will by the lawyer.">Advokaten gav ham enkelthederne i hans onkels testamente.
+→ Han fik enkelthederne i sin onkels testamente af advokaten.</span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="Beavers make these dams.
+→ These dams ___." data-da="Beavers make these dams.
+→ These dams are made by beavers.">Bævere bygger disse dæmninger.
+→ Disse dæmninger bygges af bævere.</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="They used to start these engines by hand. Now they start them by electricity.
+→ These engines ___ by hand. Now they ___ by electricity." data-da="They used to start these engines by hand. Now they start them by electricity.
+→ These engines used to be started by hand. Now they are started by electricity.">Man plejede at starte disse motorer med håndkraft. Nu starter man dem med elektricitet.
+→ Disse motorer blev tidligere startet med håndkraft. Nu startes de med elektricitet.</span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="Most people opposed this.
+→ This ___." data-da="Most people opposed this.
+→ This was opposed by most people.">De fleste mennesker var imod dette.
+→ Dette blev modarbejdet af de fleste.</span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="Students are doing a lot of the work.
+→ A lot of the work ___." data-da="Students are doing a lot of the work.
+→ A lot of the work is being done by students.">Studerende udfører meget af arbejdet.
+→ Meget af arbejdet bliver udført af studerende.</span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="The Prime Minister was to have opened the dry dock.
+→ The dry dock ___." data-da="The Prime Minister was to have opened the dry dock.
+→ The dry dock was to have been opened by the Prime Minister.">Statsministeren skulle have åbnet tørdokken.
+→ Tørdokken skulle have været åbnet af statsministeren.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="They recommended opening new factories in the depressed area.
+→ They recommended that new factories ___ in the depressed area." data-da="They recommended opening new factories in the depressed area.
+→ They recommended that new factories should be opened in the depressed area.">De anbefalede at åbne nye fabrikker i det kriseramte område.
+→ De anbefalede, at der blev åbnet nye fabrikker i det kriseramte område.</span></p>
+  <p class="item"><span class="s" data-k="21" data-gap="The closure of the workshops will make a lot of men redundant.
+→ A lot of men ___ by the closure of the workshops." data-da="The closure of the workshops will make a lot of men redundant.
+→ A lot of men will be made redundant by the closure of the workshops.">Lukningen af værkstederne vil gøre mange mænd arbejdsløse.
+→ Mange mænd vil blive gjort arbejdsløse af lukningen af værkstederne.</span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="Anyone with the smallest intelligence could understand these instructions.
+→ These instructions ___ by anyone with the smallest intelligence." data-da="Anyone with the smallest intelligence could understand these instructions.
+→ These instructions could be understood by anyone with the smallest intelligence.">Enhver med den mindste intelligens kunne forstå disse instruktioner.
+→ Disse instruktioner kunne forstås af enhver med den mindste intelligens.</span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="We will not admit children under sixteen.
+→ Children under sixteen ___." data-da="We will not admit children under sixteen.
+→ Children under sixteen will not be admitted.">Vi vil ikke lukke børn under seksten ind.
+→ Børn under seksten vil ikke blive lukket ind.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="Boys of sixteen to eighteen are to man this training ship.
+→ This training ship ___ by boys of sixteen to eighteen." data-da="Boys of sixteen to eighteen are to man this training ship.
+→ This training ship is to be manned by boys of sixteen to eighteen.">Drenge på seksten til atten skal bemande dette skoleskib.
+→ Dette skoleskib skal bemandes af drenge på seksten til atten.</span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="A rainstorm flooded the gypsies&#x27; camp.
+→ The gypsies&#x27; camp ___." data-da="A rainstorm flooded the gypsies&#x27; camp.
+→ The gypsies&#x27; camp was flooded by a rainstorm.">Et skybrud oversvømmede sigøjnernes lejr.
+→ Sigøjnernes lejr blev oversvømmet af et skybrud.</span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="The howling of wolves kept him awake all night.
+→ He ___ all night by the howling of wolves." data-da="The howling of wolves kept him awake all night.
+→ He was kept awake all night by the howling of wolves.">Ulvenes hylen holdt ham vågen hele natten.
+→ Han blev holdt vågen hele natten af ulvenes hylen.</span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="They suggested making the tests easier.
+→ They suggested that the tests ___ easier." data-da="They suggested making the tests easier.
+→ They suggested that the tests should be made easier.">De foreslog at gøre prøverne lettere.
+→ De foreslog, at prøverne blev gjort lettere.</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="Children couldn&#x27;t have done all this damage.
+→ All this damage ___." data-da="Children couldn&#x27;t have done all this damage.
+→ All this damage couldn&#x27;t have been done by children.">Børn kan ikke have forvoldt al denne skade.
+→ Al denne skade kan ikke være forvoldt af børn.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1 (main):]] They feed the seals at the zoo twice a day — [[indicative]]",
+   "[[Clause 2 (main):]] The seals at the zoo are fed twice a day — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] They feed the seals at the zoo twice a day — [[active (the energy leaves the subject): feeding]]",
+   "[[Clause 2 (main):]] The seals at the zoo are fed twice a day — [[passive (energy from outside changes the subject physically or in status): someone feeds them]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] They feed the seals at the zoo twice a day — [[habitual]]",
+   "[[Clause 2 (main):]] The seals at the zoo are fed twice a day — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] They feed the seals at the zoo twice a day",
+   "[[Clause 2 (main):]] The seals at the zoo are fed twice a day"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "feed",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "seals",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "zoo",
+    "noun"
+   ],
+   [
+    "twice",
+    "adverb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "day",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "seals",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "zoo",
+    "noun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "fed",
+    "participle"
+   ],
+   [
+    "twice",
+    "adverb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "day",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] They · [[Verb:]] feed · [[Direct object:]] the seals at the zoo · [[Adverb:]] twice a day",
+   "[[Clause 2 (main):]] — [[Subject:]] The seals at the zoo · [[Verb:]] are fed · [[Adverb:]] twice a day"
+  ]
+ },
+ "2": {
+  "mood": [
+   "[[Clause 1 (main):]] Who wrote it — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (main):]] Who was it written by — [[indicative, inquisitive (a question)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Who wrote it — [[active (the energy leaves the subject): writing]]",
+   "[[Clause 2 (main):]] Who was it written by — [[passive (energy from outside changes the subject physically or in status): someone wrote it]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Who wrote it — [[synoptic past]]",
+   "[[Clause 2 (main):]] Who was it written by — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Who wrote it",
+   "[[Clause 2 (main):]] Who was it written by"
+  ],
+  "pos": [
+   [
+    "Who",
+    "pronoun"
+   ],
+   [
+    "wrote",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "Who",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "written",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] Who · [[Verb:]] wrote · [[Direct object:]] it",
+   "[[Clause 2 (main):]] — [[Adverb:]] Who … by · [[Verb:]] was … written · [[Subject:]] it"
+  ]
+ },
+ "3": {
+  "mood": [
+   "[[Clause 1 (main):]] Compare clothes with clothes — [[imperative]]",
+   "[[Clause 2 (adjectival (relative: which)):]] which we have washed — [[indicative]]",
+   "[[Clause 3 (adjectival (relative: which)):]] which any other laundry has washed — [[indicative]]",
+   "[[Clause 4 (adjectival (relative: which)):]] which have been washed by us — [[indicative]]",
+   "[[Clause 5 (adjectival (relative: which)):]] which have been washed by any other laundry — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Compare clothes with clothes — [[receptive (energy from outside reaches the subject): an instruction to you]]",
+   "[[Clause 2 (adjectival (relative: which)):]] which we have washed — [[active (the energy leaves the subject): washing]]",
+   "[[Clause 3 (adjectival (relative: which)):]] which any other laundry has washed — [[active (the energy leaves the subject): washing]]",
+   "[[Clause 4 (adjectival (relative: which)):]] which have been washed by us — [[passive (energy from outside changes the subject physically or in status): we washed them]]",
+   "[[Clause 5 (adjectival (relative: which)):]] which have been washed by any other laundry — [[passive (energy from outside changes the subject physically or in status): a laundry washed them]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Compare clothes with clothes — [[prospective]]",
+   "[[Clause 2 (adjectival (relative: which)):]] which we have washed — [[perfect]]",
+   "[[Clause 3 (adjectival (relative: which)):]] which any other laundry has washed — [[perfect]]",
+   "[[Clause 4 (adjectival (relative: which)):]] which have been washed by us — [[perfect]]",
+   "[[Clause 5 (adjectival (relative: which)):]] which have been washed by any other laundry — [[perfect]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Compare clothes with clothes",
+   "[[Clause 2 (adjectival (relative: which)):]] which we have washed",
+   "[[Clause 3 (adjectival (relative: which)):]] which any other laundry has washed",
+   "[[Clause 4 (adjectival (relative: which)):]] which have been washed by us",
+   "[[Clause 5 (adjectival (relative: which)):]] which have been washed by any other laundry"
+  ],
+  "pos": [
+   [
+    "Compare",
+    "verb (imperative)"
+   ],
+   [
+    "clothes",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "washed",
+    "participle"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "clothes",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "other",
+    "adjective"
+   ],
+   [
+    "laundry",
+    "noun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "washed",
+    "participle"
+   ],
+   [
+    "Compare",
+    "verb (imperative)"
+   ],
+   [
+    "clothes",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "washed",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "clothes",
+    "noun"
+   ],
+   [
+    "which",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "washed",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "other",
+    "adjective"
+   ],
+   [
+    "laundry",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Compare · [[Direct object:]] clothes · [[Adverb:]] with clothes",
+   "[[Clause 2 (adjectival (relative: which)):]] — [[Direct object:]] which · [[Subject:]] we · [[Verb:]] have washed",
+   "[[Clause 3 (adjectival (relative: which)):]] — [[Direct object:]] which · [[Subject:]] any other laundry · [[Verb:]] has washed",
+   "[[Clause 4 (adjectival (relative: which)):]] — [[Subject:]] which · [[Verb:]] have been washed · [[Adverb:]] by us",
+   "[[Clause 5 (adjectival (relative: which)):]] — [[Subject:]] which · [[Verb:]] have been washed · [[Adverb:]] by any other laundry"
+  ]
+ },
+ "4": {
+  "mood": [
+   "[[Clause 1 (main):]] He expected us to offer him the job — [[indicative]]",
+   "[[Clause 2 (main):]] He expected to be offered the job — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] He expected us to offer him the job — [[internal (the energy never leaves the subject): an expectation]]",
+   "[[Clause 2 (main):]] He expected to be offered the job — [[internal (the energy never leaves the subject): an expectation]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] He expected us to offer him the job — [[synoptic past]]",
+   "[[Clause 2 (main):]] He expected to be offered the job — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] He expected us to offer him the job",
+   "[[Clause 2 (main):]] He expected to be offered the job"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "expected",
+    "verb"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "offer",
+    "noun (infinitive)"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "job",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "expected",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "offered",
+    "participle"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "job",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] He · [[Verb:]] expected · [[Direct object:]] us · [[Object predicative:]] to offer him the job",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Verb:]] expected · [[Direct object:]] to be offered the job"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1 (main):]] They showed her the easiest way to do it — [[indicative]]",
+   "[[Clause 2 (main):]] She was shown the easiest way to do it — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] They showed her the easiest way to do it — [[active (the energy leaves the subject): showing]]",
+   "[[Clause 2 (main):]] She was shown the easiest way to do it — [[passive (energy from outside changes the subject physically or in status): someone showed her]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] They showed her the easiest way to do it — [[synoptic past]]",
+   "[[Clause 2 (main):]] She was shown the easiest way to do it — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] They showed her the easiest way to do it",
+   "[[Clause 2 (main):]] She was shown the easiest way to do it"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "showed",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "easiest",
+    "adjective"
+   ],
+   [
+    "way",
+    "noun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "shown",
+    "participle"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "easiest",
+    "adjective"
+   ],
+   [
+    "way",
+    "noun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] They · [[Verb:]] showed · [[Indirect object:]] her · [[Direct object:]] the easiest way to do it",
+   "[[Clause 2 (main):]] — [[Subject:]] She · [[Verb:]] was shown · [[Direct object:]] the easiest way to do it"
+  ]
+ },
+ "6": {
+  "mood": [
+   "[[Clause 1 (main):]] Lightning struck the old oak — [[indicative]]",
+   "[[Clause 2 (main):]] The old oak was struck by lightning — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Lightning struck the old oak — [[active (the energy leaves the subject): striking]]",
+   "[[Clause 2 (main):]] The old oak was struck by lightning — [[passive (energy from outside changes the subject physically or in status): lightning struck it]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Lightning struck the old oak — [[synoptic past]]",
+   "[[Clause 2 (main):]] The old oak was struck by lightning — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Lightning struck the old oak",
+   "[[Clause 2 (main):]] The old oak was struck by lightning"
+  ],
+  "pos": [
+   [
+    "Lightning",
+    "noun"
+   ],
+   [
+    "struck",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "old",
+    "adjective"
+   ],
+   [
+    "oak",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "old",
+    "adjective"
+   ],
+   [
+    "oak",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "struck",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "lightning",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] Lightning · [[Verb:]] struck · [[Direct object:]] the old oak",
+   "[[Clause 2 (main):]] — [[Subject:]] The old oak · [[Verb:]] was struck · [[Adverb:]] by lightning"
+  ]
+ },
+ "7": {
+  "mood": [
+   "[[Clause 1 (main, a deduction):]] Titian couldn't have painted it — [[subjunctive (unverified: what should happen)]]",
+   "[[Clause 2 (adverbial (cause: as)):]] as people didn't wear that style of dress till after his death — [[indicative, here negated]]",
+   "[[Clause 3 (main, a deduction):]] It couldn't have been painted by Titian — [[subjunctive (unverified: what should happen)]]",
+   "[[Clause 4 (adverbial (cause: as)):]] as that style of dress wasn't worn till after his death — [[indicative, here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a deduction):]] Titian couldn't have painted it — [[active (the energy leaves the subject): painting]]",
+   "[[Clause 2 (adverbial (cause: as)):]] as people didn't wear that style of dress till after his death — [[middle (the energy leaves the subject and returns to it): wearing]]",
+   "[[Clause 3 (main, a deduction):]] It couldn't have been painted by Titian — [[passive (energy from outside changes the subject physically or in status): Titian painted it]]",
+   "[[Clause 4 (adverbial (cause: as)):]] as that style of dress wasn't worn till after his death — [[passive (energy from outside changes the subject physically or in status): people wore it]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a deduction):]] Titian couldn't have painted it — [[perfect (past)]]",
+   "[[Clause 2 (adverbial (cause: as)):]] as people didn't wear that style of dress till after his death — [[synoptic past]]",
+   "[[Clause 3 (main, a deduction):]] It couldn't have been painted by Titian — [[perfect (past)]]",
+   "[[Clause 4 (adverbial (cause: as)):]] as that style of dress wasn't worn till after his death — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a deduction):]] Titian couldn't have painted it",
+   "[[Clause 2 (adverbial (cause: as)):]] as people didn't wear that style of dress till after his death",
+   "[[Clause 3 (main, a deduction):]] It couldn't have been painted by Titian",
+   "[[Clause 4 (adverbial (cause: as)):]] as that style of dress wasn't worn till after his death"
+  ],
+  "pos": [
+   [
+    "Titian",
+    "noun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "painted",
+    "participle"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "people",
+    "noun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "wear",
+    "noun (infinitive)"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "style",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "dress",
+    "noun"
+   ],
+   [
+    "till",
+    "preposition"
+   ],
+   [
+    "after",
+    "preposition"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "death",
+    "noun"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "painted",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "Titian",
+    "noun"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "style",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "dress",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "worn",
+    "participle"
+   ],
+   [
+    "till",
+    "preposition"
+   ],
+   [
+    "after",
+    "preposition"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "death",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a deduction):]] — [[Subject:]] Titian · [[Verb:]] could … have painted · [[Adverb:]] n't · [[Direct object:]] it",
+   "[[Clause 2 (adverbial (cause: as)):]] — [[Conjunction:]] as · [[Subject:]] people · [[Verb:]] did … wear · [[Adverb:]] n't · [[Direct object:]] that style of dress · [[Adverb:]] till after his death",
+   "[[Clause 3 (main, a deduction):]] — [[Subject:]] It · [[Verb:]] could … have been painted · [[Adverb:]] n't · [[Adverb:]] by Titian",
+   "[[Clause 4 (adverbial (cause: as)):]] — [[Conjunction:]] as · [[Subject:]] that style of dress · [[Verb:]] was … worn · [[Adverb:]] n't · [[Adverb:]] till after his death"
+  ]
+ },
+ "8": {
+  "mood": [
+   "[[Clause 1 (main):]] A jellyfish stung her — [[indicative]]",
+   "[[Clause 2 (main):]] She was stung by a jellyfish — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] A jellyfish stung her — [[active (the energy leaves the subject): stinging]]",
+   "[[Clause 2 (main):]] She was stung by a jellyfish — [[passive (energy from outside changes the subject physically or in status): a jellyfish stung her]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] A jellyfish stung her — [[synoptic past]]",
+   "[[Clause 2 (main):]] She was stung by a jellyfish — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] A jellyfish stung her",
+   "[[Clause 2 (main):]] She was stung by a jellyfish"
+  ],
+  "pos": [
+   [
+    "A",
+    "article"
+   ],
+   [
+    "jellyfish",
+    "noun"
+   ],
+   [
+    "stung",
+    "verb"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "stung",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "jellyfish",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] A jellyfish · [[Verb:]] stung · [[Direct object:]] her",
+   "[[Clause 2 (main):]] — [[Subject:]] She · [[Verb:]] was stung · [[Adverb:]] by a jellyfish"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1 (main):]] The author has written a special edition for children — [[indicative]]",
+   "[[Clause 2 (main):]] A special edition for children has been written by the author — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The author has written a special edition for children — [[active (the energy leaves the subject): writing]]",
+   "[[Clause 2 (main):]] A special edition for children has been written by the author — [[passive (energy from outside changes the subject physically or in status): the author wrote it]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The author has written a special edition for children — [[perfect (a result now)]]",
+   "[[Clause 2 (main):]] A special edition for children has been written by the author — [[perfect (a result now)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The author has written a special edition for children",
+   "[[Clause 2 (main):]] A special edition for children has been written by the author"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "author",
+    "noun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "written",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "special",
+    "adjective"
+   ],
+   [
+    "edition",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "A",
+    "article"
+   ],
+   [
+    "special",
+    "adjective"
+   ],
+   [
+    "edition",
+    "noun"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "written",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "author",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] The author · [[Verb:]] has written · [[Direct object:]] a special edition for children",
+   "[[Clause 2 (main):]] — [[Subject:]] A special edition for children · [[Verb:]] has been written · [[Adverb:]] by the author"
+  ]
+ },
+ "10": {
+  "mood": [
+   "[[Clause 1 (main):]] Judges used to carry sweet herbs as a protection against jail-fever — [[indicative]]",
+   "[[Clause 2 (main):]] Sweet herbs used to be carried by judges as a protection against jail-fever — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Judges used to carry sweet herbs as a protection against jail-fever — [[active (the energy leaves the subject): carrying]]",
+   "[[Clause 2 (main):]] Sweet herbs used to be carried by judges as a protection against jail-fever — [[passive (energy from outside changes the subject physically or in status): judges carried them]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Judges used to carry sweet herbs as a protection against jail-fever — [[habitual (past)]]",
+   "[[Clause 2 (main):]] Sweet herbs used to be carried by judges as a protection against jail-fever — [[habitual (past)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Judges used to carry sweet herbs as a protection against jail-fever",
+   "[[Clause 2 (main):]] Sweet herbs used to be carried by judges as a protection against jail-fever"
+  ],
+  "pos": [
+   [
+    "Judges",
+    "noun"
+   ],
+   [
+    "used",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "carry",
+    "noun (infinitive)"
+   ],
+   [
+    "sweet",
+    "adjective"
+   ],
+   [
+    "herbs",
+    "noun"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "protection",
+    "noun"
+   ],
+   [
+    "against",
+    "preposition"
+   ],
+   [
+    "jail-fever",
+    "noun"
+   ],
+   [
+    "Sweet",
+    "adjective"
+   ],
+   [
+    "herbs",
+    "noun"
+   ],
+   [
+    "used",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "carried",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "judges",
+    "noun"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "protection",
+    "noun"
+   ],
+   [
+    "against",
+    "preposition"
+   ],
+   [
+    "jail-fever",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] Judges · [[Verb:]] used · [[Direct object:]] to carry sweet herbs · [[Adverb:]] as a protection against jail-fever",
+   "[[Clause 2 (main):]] — [[Subject:]] Sweet herbs · [[Verb:]] used · [[Direct object:]] to be carried · [[Adverb:]] by judges · [[Adverb:]] as a protection against jail-fever"
+  ]
+ },
+ "11": {
+  "mood": [
+   "[[Clause 1 (main):]] What did he write it with — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (main):]] He wrote it with a matchstick dipped in blood — [[indicative]]",
+   "[[Clause 3 (main):]] What was it written with — [[indicative, inquisitive (a question)]]",
+   "[[Clause 4 (main):]] It was written with a matchstick dipped in blood — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] What did he write it with — [[active (the energy leaves the subject): writing]]",
+   "[[Clause 2 (main):]] He wrote it with a matchstick dipped in blood — [[active (the energy leaves the subject): writing]]",
+   "[[Clause 3 (main):]] What was it written with — [[passive (energy from outside changes the subject physically or in status): he wrote it]]",
+   "[[Clause 4 (main):]] It was written with a matchstick dipped in blood — [[passive (energy from outside changes the subject physically or in status): he wrote it]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] What did he write it with — [[synoptic past]]",
+   "[[Clause 2 (main):]] He wrote it with a matchstick dipped in blood — [[synoptic past]]",
+   "[[Clause 3 (main):]] What was it written with — [[synoptic past]]",
+   "[[Clause 4 (main):]] It was written with a matchstick dipped in blood — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] What did he write it with",
+   "[[Clause 2 (main):]] He wrote it with a matchstick dipped in blood",
+   "[[Clause 3 (main):]] What was it written with",
+   "[[Clause 4 (main):]] It was written with a matchstick dipped in blood"
+  ],
+  "pos": [
+   [
+    "What",
+    "pronoun"
+   ],
+   [
+    "did",
+    "verb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "write",
+    "noun (infinitive)"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "wrote",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "matchstick",
+    "noun"
+   ],
+   [
+    "dipped",
+    "participle"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "blood",
+    "noun"
+   ],
+   [
+    "What",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "written",
+    "participle"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "written",
+    "participle"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "matchstick",
+    "noun"
+   ],
+   [
+    "dipped",
+    "participle"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "blood",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Adverb:]] What … with · [[Verb:]] did … write · [[Subject:]] he · [[Direct object:]] it",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Verb:]] wrote · [[Direct object:]] it · [[Adverb:]] with a matchstick dipped in blood",
+   "[[Clause 3 (main):]] — [[Adverb:]] What … with · [[Verb:]] was … written · [[Subject:]] it",
+   "[[Clause 4 (main):]] — [[Subject:]] It · [[Verb:]] was written · [[Adverb:]] with a matchstick dipped in blood"
+  ]
+ },
+ "12": {
+  "mood": [
+   "[[Clause 1 (main):]] An uneasy silence succeeded the shot — [[indicative]]",
+   "[[Clause 2 (main):]] The shot was succeeded by an uneasy silence — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] An uneasy silence succeeded the shot — [[internal (the energy never leaves the subject): following]]",
+   "[[Clause 2 (main):]] The shot was succeeded by an uneasy silence — [[passive (energy from outside changes the subject physically or in status): a silence followed it]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] An uneasy silence succeeded the shot — [[synoptic past]]",
+   "[[Clause 2 (main):]] The shot was succeeded by an uneasy silence — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] An uneasy silence succeeded the shot",
+   "[[Clause 2 (main):]] The shot was succeeded by an uneasy silence"
+  ],
+  "pos": [
+   [
+    "An",
+    "article"
+   ],
+   [
+    "uneasy",
+    "adjective"
+   ],
+   [
+    "silence",
+    "noun"
+   ],
+   [
+    "succeeded",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "shot",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "shot",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "succeeded",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "uneasy",
+    "adjective"
+   ],
+   [
+    "silence",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] An uneasy silence · [[Verb:]] succeeded · [[Direct object:]] the shot",
+   "[[Clause 2 (main):]] — [[Subject:]] The shot · [[Verb:]] was succeeded · [[Adverb:]] by an uneasy silence"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1 (main):]] Did the idea interest you — [[indicative, inquisitive (a question)]]",
+   "[[Clause 2 (main):]] Were you interested in the idea — [[indicative, inquisitive (a question)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Did the idea interest you — [[active (the energy leaves the subject): interesting]]",
+   "[[Clause 2 (main):]] Were you interested in the idea — [[internal (the energy never leaves the subject): interest]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Did the idea interest you — [[synoptic past]]",
+   "[[Clause 2 (main):]] Were you interested in the idea — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Did the idea interest you",
+   "[[Clause 2 (main):]] Were you interested in the idea"
+  ],
+  "pos": [
+   [
+    "Did",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "idea",
+    "noun"
+   ],
+   [
+    "interest",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "Were",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "interested",
+    "adjective"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "idea",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Verb:]] Did … interest · [[Subject:]] the idea · [[Direct object:]] you",
+   "[[Clause 2 (main):]] — [[Copular verb:]] Were · [[Subject:]] you · [[Subject predicative:]] interested · [[Adverb:]] in the idea"
+  ]
+ },
+ "14": {
+  "mood": [
+   "[[Clause 1 (main):]] The lawyer gave him the details of his uncle's will — [[indicative]]",
+   "[[Clause 2 (main):]] He was given the details of his uncle's will by the lawyer — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The lawyer gave him the details of his uncle's will — [[active (the energy leaves the subject): giving]]",
+   "[[Clause 2 (main):]] He was given the details of his uncle's will by the lawyer — [[passive (energy from outside changes the subject physically or in status): the lawyer gave them]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The lawyer gave him the details of his uncle's will — [[synoptic past]]",
+   "[[Clause 2 (main):]] He was given the details of his uncle's will by the lawyer — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The lawyer gave him the details of his uncle's will",
+   "[[Clause 2 (main):]] He was given the details of his uncle's will by the lawyer"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "lawyer",
+    "noun"
+   ],
+   [
+    "gave",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "details",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "uncle's",
+    "noun"
+   ],
+   [
+    "will",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "given",
+    "participle"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "details",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "his",
+    "pronoun"
+   ],
+   [
+    "uncle's",
+    "noun"
+   ],
+   [
+    "will",
+    "noun"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "lawyer",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] The lawyer · [[Verb:]] gave · [[Indirect object:]] him · [[Direct object:]] the details of his uncle's will",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Verb:]] was given · [[Direct object:]] the details of his uncle's will · [[Adverb:]] by the lawyer"
+  ]
+ },
+ "15": {
+  "mood": [
+   "[[Clause 1 (main):]] Beavers make these dams — [[indicative]]",
+   "[[Clause 2 (main):]] These dams are made by beavers — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Beavers make these dams — [[active (the energy leaves the subject): making]]",
+   "[[Clause 2 (main):]] These dams are made by beavers — [[passive (energy from outside changes the subject physically or in status): beavers make them]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Beavers make these dams — [[general]]",
+   "[[Clause 2 (main):]] These dams are made by beavers — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Beavers make these dams",
+   "[[Clause 2 (main):]] These dams are made by beavers"
+  ],
+  "pos": [
+   [
+    "Beavers",
+    "noun"
+   ],
+   [
+    "make",
+    "verb"
+   ],
+   [
+    "these",
+    "determiner"
+   ],
+   [
+    "dams",
+    "noun"
+   ],
+   [
+    "These",
+    "determiner"
+   ],
+   [
+    "dams",
+    "noun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "made",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "beavers",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] Beavers · [[Verb:]] make · [[Direct object:]] these dams",
+   "[[Clause 2 (main):]] — [[Subject:]] These dams · [[Verb:]] are made · [[Adverb:]] by beavers"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1 (main):]] They used to start these engines by hand — [[indicative]]",
+   "[[Clause 2 (main):]] Now they start them by electricity — [[indicative]]",
+   "[[Clause 3 (main):]] These engines used to be started by hand — [[indicative]]",
+   "[[Clause 4 (main):]] Now they are started by electricity — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] They used to start these engines by hand — [[active (the energy leaves the subject): starting]]",
+   "[[Clause 2 (main):]] Now they start them by electricity — [[active (the energy leaves the subject): starting]]",
+   "[[Clause 3 (main):]] These engines used to be started by hand — [[passive (energy from outside changes the subject physically or in status): someone started them]]",
+   "[[Clause 4 (main):]] Now they are started by electricity — [[passive (energy from outside changes the subject physically or in status): someone starts them]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] They used to start these engines by hand — [[habitual (past)]]",
+   "[[Clause 2 (main):]] Now they start them by electricity — [[habitual]]",
+   "[[Clause 3 (main):]] These engines used to be started by hand — [[habitual (past)]]",
+   "[[Clause 4 (main):]] Now they are started by electricity — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] They used to start these engines by hand",
+   "[[Clause 2 (main):]] Now they start them by electricity",
+   "[[Clause 3 (main):]] These engines used to be started by hand",
+   "[[Clause 4 (main):]] Now they are started by electricity"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "used",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "start",
+    "noun (infinitive)"
+   ],
+   [
+    "these",
+    "determiner"
+   ],
+   [
+    "engines",
+    "noun"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "hand",
+    "noun"
+   ],
+   [
+    "Now",
+    "adverb"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "start",
+    "verb"
+   ],
+   [
+    "them",
+    "pronoun"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "electricity",
+    "noun"
+   ],
+   [
+    "These",
+    "determiner"
+   ],
+   [
+    "engines",
+    "noun"
+   ],
+   [
+    "used",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "started",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "hand",
+    "noun"
+   ],
+   [
+    "Now",
+    "adverb"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "started",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "electricity",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] They · [[Verb:]] used · [[Direct object:]] to start these engines · [[Adverb:]] by hand",
+   "[[Clause 2 (main):]] — [[Adverb:]] Now · [[Subject:]] they · [[Verb:]] start · [[Direct object:]] them · [[Adverb:]] by electricity",
+   "[[Clause 3 (main):]] — [[Subject:]] These engines · [[Verb:]] used · [[Direct object:]] to be started · [[Adverb:]] by hand",
+   "[[Clause 4 (main):]] — [[Adverb:]] Now · [[Subject:]] they · [[Verb:]] are started · [[Adverb:]] by electricity"
+  ]
+ },
+ "17": {
+  "mood": [
+   "[[Clause 1 (main):]] Most people opposed this — [[indicative]]",
+   "[[Clause 2 (main):]] This was opposed by most people — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Most people opposed this — [[active (the energy leaves the subject): opposing]]",
+   "[[Clause 2 (main):]] This was opposed by most people — [[passive (energy from outside changes the subject physically or in status): people opposed it]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Most people opposed this — [[synoptic past]]",
+   "[[Clause 2 (main):]] This was opposed by most people — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Most people opposed this",
+   "[[Clause 2 (main):]] This was opposed by most people"
+  ],
+  "pos": [
+   [
+    "Most",
+    "determiner"
+   ],
+   [
+    "people",
+    "noun"
+   ],
+   [
+    "opposed",
+    "verb"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "This",
+    "determiner"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "opposed",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "most",
+    "determiner"
+   ],
+   [
+    "people",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] Most people · [[Verb:]] opposed · [[Direct object:]] this",
+   "[[Clause 2 (main):]] — [[Subject:]] This · [[Verb:]] was opposed · [[Adverb:]] by most people"
+  ]
+ },
+ "18": {
+  "mood": [
+   "[[Clause 1 (main):]] Students are doing a lot of the work — [[indicative]]",
+   "[[Clause 2 (main):]] A lot of the work is being done by students — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] Students are doing a lot of the work — [[active (the energy leaves the subject): doing]]",
+   "[[Clause 2 (main):]] A lot of the work is being done by students — [[passive (energy from outside changes the subject physically or in status): students do it]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] Students are doing a lot of the work — [[continuous (now)]]",
+   "[[Clause 2 (main):]] A lot of the work is being done by students — [[continuous (now)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] Students are doing a lot of the work",
+   "[[Clause 2 (main):]] A lot of the work is being done by students"
+  ],
+  "pos": [
+   [
+    "Students",
+    "noun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "doing",
+    "participle"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "lot",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "work",
+    "noun"
+   ],
+   [
+    "A",
+    "article"
+   ],
+   [
+    "lot",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "work",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "being",
+    "participle"
+   ],
+   [
+    "done",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "students",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] Students · [[Verb:]] are doing · [[Direct object:]] a lot of the work",
+   "[[Clause 2 (main):]] — [[Subject:]] A lot of the work · [[Verb:]] is being done · [[Adverb:]] by students"
+  ]
+ },
+ "19": {
+  "mood": [
+   "[[Clause 1 (main, a plan not carried out):]] The Prime Minister was to have opened the dry dock — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (main, a plan not carried out):]] The dry dock was to have been opened by the Prime Minister — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a plan not carried out):]] The Prime Minister was to have opened the dry dock — [[active (the energy leaves the subject): opening]]",
+   "[[Clause 2 (main, a plan not carried out):]] The dry dock was to have been opened by the Prime Minister — [[passive (energy from outside changes the subject physically or in status): the Prime Minister opens it]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a plan not carried out):]] The Prime Minister was to have opened the dry dock — [[perfect (past)]]",
+   "[[Clause 2 (main, a plan not carried out):]] The dry dock was to have been opened by the Prime Minister — [[perfect (past)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a plan not carried out):]] The Prime Minister was to have opened the dry dock",
+   "[[Clause 2 (main, a plan not carried out):]] The dry dock was to have been opened by the Prime Minister"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "Prime",
+    "adjective"
+   ],
+   [
+    "Minister",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "opened",
+    "participle"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "dry",
+    "adjective"
+   ],
+   [
+    "dock",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "dry",
+    "adjective"
+   ],
+   [
+    "dock",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "opened",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "Prime",
+    "adjective"
+   ],
+   [
+    "Minister",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a plan not carried out):]] — [[Subject:]] The Prime Minister · [[Verb:]] was to have opened · [[Direct object:]] the dry dock",
+   "[[Clause 2 (main, a plan not carried out):]] — [[Subject:]] The dry dock · [[Verb:]] was to have been opened · [[Adverb:]] by the Prime Minister"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1 (main):]] They recommended opening new factories in the depressed area — [[indicative]]",
+   "[[Clause 2 (main):]] They recommended — [[indicative]]",
+   "[[Clause 3 (nominal (that), a recommendation):]] that new factories should be opened in the depressed area — [[subjunctive (unverified: a suggestion)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] They recommended opening new factories in the depressed area — [[active (the energy leaves the subject): recommending]]",
+   "[[Clause 2 (main):]] They recommended — [[active (the energy leaves the subject): recommending]]",
+   "[[Clause 3 (nominal (that), a recommendation):]] that new factories should be opened in the depressed area — [[passive (energy from outside changes the subject physically or in status): someone opens them]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] They recommended opening new factories in the depressed area — [[synoptic past]]",
+   "[[Clause 2 (main):]] They recommended — [[synoptic past]]",
+   "[[Clause 3 (nominal (that), a recommendation):]] that new factories should be opened in the depressed area — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] They recommended opening new factories in the depressed area",
+   "[[Clause 2 (main):]] They recommended",
+   "[[Clause 3 (nominal (that), a recommendation):]] that new factories should be opened in the depressed area"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "recommended",
+    "verb"
+   ],
+   [
+    "opening",
+    "noun (gerund)"
+   ],
+   [
+    "new",
+    "adjective"
+   ],
+   [
+    "factories",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "depressed",
+    "adjective"
+   ],
+   [
+    "area",
+    "noun"
+   ],
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "recommended",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "new",
+    "adjective"
+   ],
+   [
+    "factories",
+    "noun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "opened",
+    "participle"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "depressed",
+    "adjective"
+   ],
+   [
+    "area",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] They · [[Verb:]] recommended · [[Direct object:]] opening new factories in the depressed area",
+   "[[Clause 2 (main):]] — [[Subject:]] They · [[Verb:]] recommended",
+   "[[Clause 3 (nominal (that), a recommendation):]] — [[Conjunction:]] that · [[Subject:]] new factories · [[Verb:]] should be opened · [[Adverb:]] in the depressed area"
+  ]
+ },
+ "21": {
+  "mood": [
+   "[[Clause 1 (main):]] The closure of the workshops will make a lot of men redundant — [[subjunctive (unverified: the future)]]",
+   "[[Clause 2 (main):]] A lot of men will be made redundant by the closure of the workshops — [[subjunctive (unverified: the future)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The closure of the workshops will make a lot of men redundant — [[active (the energy leaves the subject): making]]",
+   "[[Clause 2 (main):]] A lot of men will be made redundant by the closure of the workshops — [[passive (energy from outside changes the subject physically or in status): the closure makes them redundant]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The closure of the workshops will make a lot of men redundant — [[prospective]]",
+   "[[Clause 2 (main):]] A lot of men will be made redundant by the closure of the workshops — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The closure of the workshops will make a lot of men redundant",
+   "[[Clause 2 (main):]] A lot of men will be made redundant by the closure of the workshops"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "closure",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "workshops",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "make",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "lot",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "men",
+    "noun"
+   ],
+   [
+    "redundant",
+    "adjective"
+   ],
+   [
+    "A",
+    "article"
+   ],
+   [
+    "lot",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "men",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "made",
+    "participle"
+   ],
+   [
+    "redundant",
+    "adjective"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "closure",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "workshops",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] The closure of the workshops · [[Verb:]] will make · [[Direct object:]] a lot of men · [[Subject predicative:]] redundant",
+   "[[Clause 2 (main):]] — [[Subject:]] A lot of men · [[Verb:]] will be made · [[Subject predicative:]] redundant · [[Adverb:]] by the closure of the workshops"
+  ]
+ },
+ "22": {
+  "mood": [
+   "[[Clause 1 (main, possibility):]] Anyone with the smallest intelligence could understand these instructions — [[subjunctive (unverified: a suggestion), here negated]]",
+   "[[Clause 2 (main, possibility):]] These instructions could be understood by anyone with the smallest intelligence — [[subjunctive (unverified: a suggestion), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, possibility):]] Anyone with the smallest intelligence could understand these instructions — [[internal (the energy never leaves the subject): understanding]]",
+   "[[Clause 2 (main, possibility):]] These instructions could be understood by anyone with the smallest intelligence — [[passive (energy from outside changes the subject physically or in status): anyone understands them]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, possibility):]] Anyone with the smallest intelligence could understand these instructions — [[general]]",
+   "[[Clause 2 (main, possibility):]] These instructions could be understood by anyone with the smallest intelligence — [[general]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, possibility):]] Anyone with the smallest intelligence could understand these instructions",
+   "[[Clause 2 (main, possibility):]] These instructions could be understood by anyone with the smallest intelligence"
+  ],
+  "pos": [
+   [
+    "Anyone",
+    "pronoun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "smallest",
+    "adjective"
+   ],
+   [
+    "intelligence",
+    "noun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "understand",
+    "noun (infinitive)"
+   ],
+   [
+    "these",
+    "determiner"
+   ],
+   [
+    "instructions",
+    "noun"
+   ],
+   [
+    "These",
+    "determiner"
+   ],
+   [
+    "instructions",
+    "noun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "understood",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "anyone",
+    "pronoun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "smallest",
+    "adjective"
+   ],
+   [
+    "intelligence",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, possibility):]] — [[Subject:]] Anyone with the smallest intelligence · [[Verb:]] could understand · [[Direct object:]] these instructions",
+   "[[Clause 2 (main, possibility):]] — [[Subject:]] These instructions · [[Verb:]] could be understood · [[Adverb:]] by anyone with the smallest intelligence"
+  ]
+ },
+ "23": {
+  "mood": [
+   "[[Clause 1 (main):]] We will not admit children under sixteen — [[subjunctive (unverified: the future), here negated]]",
+   "[[Clause 2 (main):]] Children under sixteen will not be admitted — [[subjunctive (unverified: the future), here negated]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] We will not admit children under sixteen — [[active (the energy leaves the subject): admitting]]",
+   "[[Clause 2 (main):]] Children under sixteen will not be admitted — [[passive (energy from outside changes the subject physically or in status): someone admits them]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] We will not admit children under sixteen — [[prospective]]",
+   "[[Clause 2 (main):]] Children under sixteen will not be admitted — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] We will not admit children under sixteen",
+   "[[Clause 2 (main):]] Children under sixteen will not be admitted"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "admit",
+    "noun (infinitive)"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "under",
+    "preposition"
+   ],
+   [
+    "sixteen",
+    "noun"
+   ],
+   [
+    "Children",
+    "noun"
+   ],
+   [
+    "under",
+    "preposition"
+   ],
+   [
+    "sixteen",
+    "noun"
+   ],
+   [
+    "will",
+    "verb"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "admitted",
+    "participle"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] We · [[Verb:]] will … admit · [[Adverb:]] not · [[Direct object:]] children under sixteen",
+   "[[Clause 2 (main):]] — [[Subject:]] Children under sixteen · [[Verb:]] will … be admitted · [[Adverb:]] not"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1 (main, a plan):]] Boys of sixteen to eighteen are to man this training ship — [[subjunctive (unverified: an obligation)]]",
+   "[[Clause 2 (main, a plan):]] This training ship is to be manned by boys of sixteen to eighteen — [[subjunctive (unverified: an obligation)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a plan):]] Boys of sixteen to eighteen are to man this training ship — [[active (the energy leaves the subject): manning]]",
+   "[[Clause 2 (main, a plan):]] This training ship is to be manned by boys of sixteen to eighteen — [[passive (energy from outside changes the subject physically or in status): boys man it]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a plan):]] Boys of sixteen to eighteen are to man this training ship — [[prospective]]",
+   "[[Clause 2 (main, a plan):]] This training ship is to be manned by boys of sixteen to eighteen — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a plan):]] Boys of sixteen to eighteen are to man this training ship",
+   "[[Clause 2 (main, a plan):]] This training ship is to be manned by boys of sixteen to eighteen"
+  ],
+  "pos": [
+   [
+    "Boys",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "sixteen",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "eighteen",
+    "noun"
+   ],
+   [
+    "are",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "man",
+    "noun (infinitive)"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "training",
+    "noun"
+   ],
+   [
+    "ship",
+    "noun"
+   ],
+   [
+    "This",
+    "determiner"
+   ],
+   [
+    "training",
+    "noun"
+   ],
+   [
+    "ship",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "manned",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "boys",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "sixteen",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "eighteen",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a plan):]] — [[Subject:]] Boys of sixteen to eighteen · [[Verb:]] are · [[Direct object:]] to man this training ship",
+   "[[Clause 2 (main, a plan):]] — [[Subject:]] This training ship · [[Verb:]] is · [[Direct object:]] to be manned · [[Adverb:]] by boys of sixteen to eighteen"
+  ]
+ },
+ "25": {
+  "mood": [
+   "[[Clause 1 (main):]] A rainstorm flooded the gypsies' camp — [[indicative]]",
+   "[[Clause 2 (main):]] The gypsies' camp was flooded by a rainstorm — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] A rainstorm flooded the gypsies' camp — [[active (the energy leaves the subject): flooding]]",
+   "[[Clause 2 (main):]] The gypsies' camp was flooded by a rainstorm — [[passive (energy from outside changes the subject physically or in status): a rainstorm flooded it]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] A rainstorm flooded the gypsies' camp — [[synoptic past]]",
+   "[[Clause 2 (main):]] The gypsies' camp was flooded by a rainstorm — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] A rainstorm flooded the gypsies' camp",
+   "[[Clause 2 (main):]] The gypsies' camp was flooded by a rainstorm"
+  ],
+  "pos": [
+   [
+    "A",
+    "article"
+   ],
+   [
+    "rainstorm",
+    "noun"
+   ],
+   [
+    "flooded",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "gypsies",
+    "noun"
+   ],
+   [
+    "camp",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "gypsies",
+    "noun"
+   ],
+   [
+    "camp",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "flooded",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "rainstorm",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] A rainstorm · [[Verb:]] flooded · [[Direct object:]] the gypsies' camp",
+   "[[Clause 2 (main):]] — [[Subject:]] The gypsies' camp · [[Verb:]] was flooded · [[Adverb:]] by a rainstorm"
+  ]
+ },
+ "26": {
+  "mood": [
+   "[[Clause 1 (main):]] The howling of wolves kept him awake all night — [[indicative]]",
+   "[[Clause 2 (main):]] He was kept awake all night by the howling of wolves — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] The howling of wolves kept him awake all night — [[active (the energy leaves the subject): keeping]]",
+   "[[Clause 2 (main):]] He was kept awake all night by the howling of wolves — [[passive (energy from outside changes the subject physically or in status): the howling kept him awake]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] The howling of wolves kept him awake all night — [[synoptic past]]",
+   "[[Clause 2 (main):]] He was kept awake all night by the howling of wolves — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] The howling of wolves kept him awake all night",
+   "[[Clause 2 (main):]] He was kept awake all night by the howling of wolves"
+  ],
+  "pos": [
+   [
+    "The",
+    "article"
+   ],
+   [
+    "howling",
+    "noun (gerund)"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "wolves",
+    "noun"
+   ],
+   [
+    "kept",
+    "verb"
+   ],
+   [
+    "him",
+    "pronoun"
+   ],
+   [
+    "awake",
+    "adjective"
+   ],
+   [
+    "all",
+    "pronoun"
+   ],
+   [
+    "night",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "kept",
+    "participle"
+   ],
+   [
+    "awake",
+    "adjective"
+   ],
+   [
+    "all",
+    "pronoun"
+   ],
+   [
+    "night",
+    "noun"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "howling",
+    "noun (gerund)"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "wolves",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] The howling of wolves · [[Verb:]] kept · [[Direct object:]] him · [[Subject predicative:]] awake · [[Adverb:]] all night",
+   "[[Clause 2 (main):]] — [[Subject:]] He · [[Verb:]] was kept · [[Subject predicative:]] awake · [[Adverb:]] all night · [[Adverb:]] by the howling of wolves"
+  ]
+ },
+ "27": {
+  "mood": [
+   "[[Clause 1 (main):]] They suggested making the tests easier — [[indicative]]",
+   "[[Clause 2 (main):]] They suggested — [[indicative]]",
+   "[[Clause 3 (nominal (that), a suggestion):]] that the tests should be made easier — [[subjunctive (unverified: a suggestion)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main):]] They suggested making the tests easier — [[active (the energy leaves the subject): suggesting]]",
+   "[[Clause 2 (main):]] They suggested — [[active (the energy leaves the subject): suggesting]]",
+   "[[Clause 3 (nominal (that), a suggestion):]] that the tests should be made easier — [[passive (energy from outside changes the subject physically or in status): someone makes them easier]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main):]] They suggested making the tests easier — [[synoptic past]]",
+   "[[Clause 2 (main):]] They suggested — [[synoptic past]]",
+   "[[Clause 3 (nominal (that), a suggestion):]] that the tests should be made easier — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main):]] They suggested making the tests easier",
+   "[[Clause 2 (main):]] They suggested",
+   "[[Clause 3 (nominal (that), a suggestion):]] that the tests should be made easier"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "suggested",
+    "verb"
+   ],
+   [
+    "making",
+    "noun (gerund)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "tests",
+    "noun"
+   ],
+   [
+    "easier",
+    "adjective"
+   ],
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "suggested",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "tests",
+    "noun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "made",
+    "participle"
+   ],
+   [
+    "easier",
+    "adjective"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main):]] — [[Subject:]] They · [[Verb:]] suggested · [[Direct object:]] making the tests easier",
+   "[[Clause 2 (main):]] — [[Subject:]] They · [[Verb:]] suggested",
+   "[[Clause 3 (nominal (that), a suggestion):]] — [[Conjunction:]] that · [[Subject:]] the tests · [[Verb:]] should be made · [[Subject predicative:]] easier"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1 (main, a deduction):]] Children couldn't have done all this damage — [[subjunctive (unverified: what should happen)]]",
+   "[[Clause 2 (main, a deduction):]] All this damage couldn't have been done by children — [[subjunctive (unverified: what should happen)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (main, a deduction):]] Children couldn't have done all this damage — [[active (the energy leaves the subject): doing]]",
+   "[[Clause 2 (main, a deduction):]] All this damage couldn't have been done by children — [[passive (energy from outside changes the subject physically or in status): children did it]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (main, a deduction):]] Children couldn't have done all this damage — [[perfect (past)]]",
+   "[[Clause 2 (main, a deduction):]] All this damage couldn't have been done by children — [[perfect (past)]]"
+  ],
+  "clause": [
+   "[[Clause 1 (main, a deduction):]] Children couldn't have done all this damage",
+   "[[Clause 2 (main, a deduction):]] All this damage couldn't have been done by children"
+  ],
+  "pos": [
+   [
+    "Children",
+    "noun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "done",
+    "participle"
+   ],
+   [
+    "all",
+    "pronoun"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "damage",
+    "noun"
+   ],
+   [
+    "All",
+    "pronoun"
+   ],
+   [
+    "this",
+    "determiner"
+   ],
+   [
+    "damage",
+    "noun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "have",
+    "noun (infinitive)"
+   ],
+   [
+    "been",
+    "participle"
+   ],
+   [
+    "done",
+    "participle"
+   ],
+   [
+    "by",
+    "preposition"
+   ],
+   [
+    "children",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (main, a deduction):]] — [[Subject:]] Children · [[Verb:]] could … have done · [[Adverb:]] n't · [[Direct object:]] all this damage",
+   "[[Clause 2 (main, a deduction):]] — [[Subject:]] All this damage · [[Verb:]] could … have been done · [[Adverb:]] n't · [[Adverb:]] by children"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "feed",
+   "fodre"
+  ],
+  [
+   "seals",
+   "sæler"
+  ],
+  [
+   "zoo",
+   "zoo"
+  ],
+  [
+   "twice a day",
+   "to gange om dagen"
+  ]
+ ],
+ "2": [
+  [
+   "who",
+   "hvem"
+  ],
+  [
+   "write",
+   "skrive"
+  ]
+ ],
+ "3": [
+  [
+   "compare",
+   "sammenligne"
+  ],
+  [
+   "clothes",
+   "tøj"
+  ],
+  [
+   "wash",
+   "vaske"
+  ],
+  [
+   "laundry",
+   "vaskeri"
+  ]
+ ],
+ "4": [
+  [
+   "expect",
+   "forvente"
+  ],
+  [
+   "offer",
+   "tilbyde"
+  ],
+  [
+   "job",
+   "job"
+  ]
+ ],
+ "5": [
+  [
+   "show",
+   "vise"
+  ],
+  [
+   "easiest",
+   "letteste"
+  ],
+  [
+   "way",
+   "måde"
+  ]
+ ],
+ "6": [
+  [
+   "lightning",
+   "lyn"
+  ],
+  [
+   "strike",
+   "ramme, slå ned i"
+  ],
+  [
+   "old",
+   "gammel"
+  ],
+  [
+   "oak",
+   "eg"
+  ]
+ ],
+ "7": [
+  [
+   "Titian",
+   "Tizian"
+  ],
+  [
+   "paint",
+   "male"
+  ],
+  [
+   "wear",
+   "bære"
+  ],
+  [
+   "style of dress",
+   "slags dragt"
+  ],
+  [
+   "till after",
+   "før efter"
+  ],
+  [
+   "death",
+   "død"
+  ]
+ ],
+ "8": [
+  [
+   "jellyfish",
+   "vandmand"
+  ],
+  [
+   "sting",
+   "brænde"
+  ]
+ ],
+ "9": [
+  [
+   "author",
+   "forfatter"
+  ],
+  [
+   "special edition",
+   "særudgave"
+  ],
+  [
+   "children",
+   "børn"
+  ]
+ ],
+ "10": [
+  [
+   "judges",
+   "dommere"
+  ],
+  [
+   "used to",
+   "plejede at"
+  ],
+  [
+   "carry",
+   "bære"
+  ],
+  [
+   "sweet herbs",
+   "duftende urter"
+  ],
+  [
+   "protection",
+   "beskyttelse"
+  ],
+  [
+   "jail-fever",
+   "fængselsfeber"
+  ]
+ ],
+ "11": [
+  [
+   "write with",
+   "skrive med"
+  ],
+  [
+   "matchstick",
+   "tændstik"
+  ],
+  [
+   "dip",
+   "dyppe"
+  ],
+  [
+   "blood",
+   "blod"
+  ]
+ ],
+ "12": [
+  [
+   "uneasy",
+   "ubehagelig"
+  ],
+  [
+   "silence",
+   "tavshed"
+  ],
+  [
+   "succeed",
+   "følge efter"
+  ],
+  [
+   "shot",
+   "skud"
+  ]
+ ],
+ "13": [
+  [
+   "idea",
+   "idé"
+  ],
+  [
+   "interest",
+   "interessere"
+  ],
+  [
+   "be interested in",
+   "være interesseret i"
+  ]
+ ],
+ "14": [
+  [
+   "lawyer",
+   "advokat"
+  ],
+  [
+   "details",
+   "enkeltheder"
+  ],
+  [
+   "uncle",
+   "onkel"
+  ],
+  [
+   "will",
+   "testamente"
+  ]
+ ],
+ "15": [
+  [
+   "beavers",
+   "bævere"
+  ],
+  [
+   "make",
+   "bygge"
+  ],
+  [
+   "dams",
+   "dæmninger"
+  ]
+ ],
+ "16": [
+  [
+   "start",
+   "starte"
+  ],
+  [
+   "engines",
+   "motorer"
+  ],
+  [
+   "by hand",
+   "med håndkraft"
+  ],
+  [
+   "now",
+   "nu"
+  ],
+  [
+   "electricity",
+   "elektricitet"
+  ]
+ ],
+ "17": [
+  [
+   "most people",
+   "de fleste"
+  ],
+  [
+   "oppose",
+   "være imod, modarbejde"
+  ]
+ ],
+ "18": [
+  [
+   "students",
+   "studerende"
+  ],
+  [
+   "do",
+   "udføre"
+  ],
+  [
+   "a lot of",
+   "meget af"
+  ],
+  [
+   "work",
+   "arbejde"
+  ]
+ ],
+ "19": [
+  [
+   "Prime Minister",
+   "statsminister"
+  ],
+  [
+   "was to have",
+   "skulle have"
+  ],
+  [
+   "open",
+   "åbne"
+  ],
+  [
+   "dry dock",
+   "tørdok"
+  ]
+ ],
+ "20": [
+  [
+   "recommend",
+   "anbefale"
+  ],
+  [
+   "open",
+   "åbne"
+  ],
+  [
+   "factories",
+   "fabrikker"
+  ],
+  [
+   "depressed area",
+   "kriseramt område"
+  ]
+ ],
+ "21": [
+  [
+   "closure",
+   "lukning"
+  ],
+  [
+   "workshops",
+   "værksteder"
+  ],
+  [
+   "redundant",
+   "arbejdsløs"
+  ]
+ ],
+ "22": [
+  [
+   "anyone",
+   "enhver"
+  ],
+  [
+   "smallest",
+   "mindste"
+  ],
+  [
+   "intelligence",
+   "intelligens"
+  ],
+  [
+   "understand",
+   "forstå"
+  ],
+  [
+   "instructions",
+   "instruktioner"
+  ]
+ ],
+ "23": [
+  [
+   "admit",
+   "lukke ind"
+  ],
+  [
+   "children",
+   "børn"
+  ],
+  [
+   "under sixteen",
+   "under seksten"
+  ]
+ ],
+ "24": [
+  [
+   "boys",
+   "drenge"
+  ],
+  [
+   "sixteen",
+   "seksten"
+  ],
+  [
+   "eighteen",
+   "atten"
+  ],
+  [
+   "be to",
+   "skulle"
+  ],
+  [
+   "man",
+   "bemande"
+  ],
+  [
+   "training ship",
+   "skoleskib"
+  ]
+ ],
+ "25": [
+  [
+   "rainstorm",
+   "skybrud"
+  ],
+  [
+   "flood",
+   "oversvømme"
+  ],
+  [
+   "gypsies",
+   "sigøjnere"
+  ],
+  [
+   "camp",
+   "lejr"
+  ]
+ ],
+ "26": [
+  [
+   "howling",
+   "hylen"
+  ],
+  [
+   "wolves",
+   "ulve"
+  ],
+  [
+   "keep awake",
+   "holde vågen"
+  ],
+  [
+   "all night",
+   "hele natten"
+  ]
+ ],
+ "27": [
+  [
+   "suggest",
+   "foreslå"
+  ],
+  [
+   "make",
+   "gøre"
+  ],
+  [
+   "tests",
+   "prøver"
+  ],
+  [
+   "easier",
+   "lettere"
+  ]
+ ],
+ "28": [
+  [
+   "children",
+   "børn"
+  ],
+  [
+   "do damage",
+   "forvolde skade"
+  ],
+  [
+   "all this",
+   "al denne"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Danish: s-passive, blive + participle, or få for the person who receives something."
+      ] : [
+        "The agent (by + noun) is mentioned when it matters. With two objects the person becomes the subject (She was given a clock).",
+        "After recommend / suggest + gerund, the passive uses that ... should be + past participle."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The passive 2</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>The passive 2</h1>
+<p class="sub">is used, was switched on, is being pulled down, in English and in Danish</p>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Active</span></h3>
+    <p class="ex">Someone switched on a light.</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Passive</span></h3>
+    <p class="ex">A light was switched on.</p>
+  </div>
+</div>
+<h2>The form</h2>
+<p><span style="color:#1d4ed8">be</span> in the tense of the active verb + past participle. The object of the active verb becomes the subject.</p>
+<table>
+  <tr><th>tense</th><th>active</th><th>passive</th></tr>
+  <tr><td>simple present</td><td>We use this room.</td><td>This room is used.</td></tr>
+  <tr><td>present continuous</td><td>They are pulling down the theatre.</td><td>The theatre is being pulled down.</td></tr>
+  <tr><td>simple past</td><td>Someone switched on a light.</td><td>A light was switched on.</td></tr>
+  <tr><td>past continuous</td><td>They were starting a new system.</td><td>A new system was being started.</td></tr>
+  <tr><td>present perfect</td><td>Someone has told him.</td><td>He has been told.</td></tr>
+  <tr><td>past perfect</td><td>Somebody had slashed the picture.</td><td>The picture had been slashed.</td></tr>
+  <tr><td>future</td><td>Someone will serve refreshments.</td><td>Refreshments will be served.</td></tr>
+  <tr><td>modal</td><td>You should open the wine.</td><td>The wine should be opened.</td></tr>
+</table>
+<h2>The agent</h2>
+<p>The agent (<span style="color:#1d4ed8">by</span> + noun) is left out when it is unknown, unimportant or obvious (<span style="color:#1d4ed8">someone, people, they</span>). It is kept when it matters: <span style="color:#1d4ed8">All the shop windows were broken by the mob.</span></p>
+<h2>Two objects</h2>
+<p>With give, tell, ask the person usually becomes the subject: <span style="color:#1d4ed8">He was given two weeks. He has been told to report for duty. Each of us was asked about his movements.</span></p>
+<h2>Gerund after recommend / suggest</h2>
+<p><span style="color:#1d4ed8">They advised employing part-time workers.</span> = <span style="color:#1d4ed8">They advised that part-time workers should be employed.</span></p>
+<h2>Passive infinitives</h2>
+<p><span style="color:#1d4ed8">He expected to be offered the job. These engines used to be started by hand. The ship is to be manned by boys. The dry dock was to have been opened by the Prime Minister. It couldn't have been painted by Titian.</span></p>
+<h2>Danish</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>This room is used.</td><td>Dette værelse bruges.</td></tr>
+  <tr><td>A light was switched on.</td><td>Et lys blev tændt.</td></tr>
+  <tr><td>The picture had been slashed.</td><td>Maleriet var blevet flænget.</td></tr>
+  <tr><td>He was given two weeks.</td><td>Han fik to uger.</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> Danish has the s-passive (<span style="color:#1d4ed8">bruges, åbnes</span>) and blive + participle (<span style="color:#1d4ed8">blev tændt</span>), and often uses få where English has a passive with give or tell (<span style="color:#1d4ed8">Han fik to uger; han fik at vide</span>). English has only be + participle.</div>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+<h1>Passiv 2</h1>
+<p class="sub">is used, was switched on, is being pulled down, på engelsk og på dansk</p>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Aktiv</span></h3>
+    <p class="ex">Someone switched on a light.</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Passiv</span></h3>
+    <p class="ex">A light was switched on.</p>
+  </div>
+</div>
+<h2>Formen</h2>
+<p><span style="color:#1d4ed8">be</span> i det aktive verbums tid + datids tillægsform. Det aktive verbums genstand bliver grundled.</p>
+<table>
+  <tr><th>tid</th><th>aktiv</th><th>passiv</th></tr>
+  <tr><td>simple present</td><td>We use this room.</td><td>This room is used.</td></tr>
+  <tr><td>present continuous</td><td>They are pulling down the theatre.</td><td>The theatre is being pulled down.</td></tr>
+  <tr><td>simple past</td><td>Someone switched on a light.</td><td>A light was switched on.</td></tr>
+  <tr><td>past continuous</td><td>They were starting a new system.</td><td>A new system was being started.</td></tr>
+  <tr><td>present perfect</td><td>Someone has told him.</td><td>He has been told.</td></tr>
+  <tr><td>past perfect</td><td>Somebody had slashed the picture.</td><td>The picture had been slashed.</td></tr>
+  <tr><td>future</td><td>Someone will serve refreshments.</td><td>Refreshments will be served.</td></tr>
+  <tr><td>modal</td><td>You should open the wine.</td><td>The wine should be opened.</td></tr>
+</table>
+<h2>Den handlende</h2>
+<p>Den handlende (<span style="color:#1d4ed8">by</span> + navneord) udelades, når den er ukendt, uvigtig eller indlysende (<span style="color:#1d4ed8">someone, people, they</span>). Den beholdes, når den har betydning: <span style="color:#1d4ed8">All the shop windows were broken by the mob.</span></p>
+<h2>To genstande</h2>
+<p>Ved give, tell, ask bliver personen som regel grundled: <span style="color:#1d4ed8">He was given two weeks. He has been told to report for duty. Each of us was asked about his movements.</span></p>
+<h2>Gerundium efter recommend / suggest</h2>
+<p><span style="color:#1d4ed8">They advised employing part-time workers.</span> = <span style="color:#1d4ed8">They advised that part-time workers should be employed.</span></p>
+<h2>Passive navnemåder</h2>
+<p><span style="color:#1d4ed8">He expected to be offered the job. These engines used to be started by hand. The ship is to be manned by boys. The dry dock was to have been opened by the Prime Minister. It couldn't have been painted by Titian.</span></p>
+<h2>Dansk</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>This room is used.</td><td>Dette værelse bruges.</td></tr>
+  <tr><td>A light was switched on.</td><td>Et lys blev tændt.</td></tr>
+  <tr><td>The picture had been slashed.</td><td>Maleriet var blevet flænget.</td></tr>
+  <tr><td>He was given two weeks.</td><td>Han fik to uger.</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Dansk har s-passiv (<span style="color:#1d4ed8">bruges, åbnes</span>) og blive + tillægsform (<span style="color:#1d4ed8">blev tændt</span>), og bruger ofte få, hvor engelsk har passiv med give eller tell (<span style="color:#1d4ed8">Han fik to uger; han fik at vide</span>). Engelsk har kun be + tillægsform.</div>
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "They feed the seals at the zoo twice a day.\n→ The seals at the zoo ___ twice a day.", "full": "They feed the seals at the zoo twice a day.\n→ The seals at the zoo are fed twice a day.", "opts": [["are fed", "feed", "are feeding"]], "ok": [[0]], "why": ["[[(a) are fed:]] Present passive: am / is / are + past participle."]}, "2": {"gap": "Who wrote it?\n→ ___?", "full": "Who wrote it?\n→ Who was it written by?", "opts": [["Who was it written by", "Who wrote it by", "Who was it wrote by"]], "ok": [[0]], "why": ["[[(a) Who was it written by:]] The agent is mentioned with by when it is important or when the active subject is a definite noun (by lightning, by a jellyfish, by beavers). Who wrote it? = Who was it written by?"]}, "3": {"gap": "Compare clothes which we have washed with clothes which any other laundry has washed.\n→ Compare clothes which ___ with clothes which ___.", "full": "Compare clothes which we have washed with clothes which any other laundry has washed.\n→ Compare clothes which have been washed by us with clothes which have been washed by any other laundry.", "opts": [["have been washed by us", "have washed by us", "has been washed by we"], ["have been washed by any other laundry", "has washed by any other laundry", "have been washing by any other laundry"]], "ok": [[0], [0]], "why": ["[[(a) have been washed by us:]] The agent is mentioned with by when it is important or when the active subject is a definite noun (by lightning, by a jellyfish, by beavers). Who wrote it? = Who was it written by?", "[[(b) have been washed by any other laundry:]] The agent is mentioned with by when it is important or when the active subject is a definite noun (by lightning, by a jellyfish, by beavers). Who wrote it? = Who was it written by?"]}, "4": {"gap": "He expected us to offer him the job.\n→ He expected ___ the job.", "full": "He expected us to offer him the job.\n→ He expected to be offered the job.", "opts": [["to be offered", "to offer", "being offered"]], "ok": [[0]], "why": ["[[(a) to be offered:]] Passive infinitive: to be + past participle (He expected to be offered the job)."]}, "5": {"gap": "They showed her the easiest way to do it.\n→ ___ the easiest way to do it.", "full": "They showed her the easiest way to do it.\n→ She was shown the easiest way to do it.", "opts": [["She was shown", "She showed", "She was showing"]], "ok": [[0]], "why": ["[[(a) She was shown:]] With two objects, the indirect object (the person) becomes the subject: They showed her the way = She was shown the way."]}, "6": {"gap": "Lightning struck the old oak.\n→ The old oak ___.", "full": "Lightning struck the old oak.\n→ The old oak was struck by lightning.", "opts": [["was struck by lightning", "struck by lightning", "was striking by lightning"]], "ok": [[0]], "why": ["[[(a) was struck by lightning:]] The agent is mentioned with by when it is important or when the active subject is a definite noun (by lightning, by a jellyfish, by beavers). Who wrote it? = Who was it written by?"]}, "7": {"gap": "Titian couldn't have painted it as people didn't wear that style of dress till after his death.\n→ It ___ as that style of dress ___ till after his death.", "full": "Titian couldn't have painted it as people didn't wear that style of dress till after his death.\n→ It couldn't have been painted by Titian as that style of dress wasn't worn till after his death.", "opts": [["couldn't have been painted by Titian", "couldn't have painted by Titian", "couldn't be painted by Titian"], ["wasn't worn", "didn't wear", "wasn't wearing"]], "ok": [[0], [0]], "why": ["[[(a) couldn't have been painted by Titian:]] Modal + perfect passive infinitive: couldn't have been + past participle.", "[[(b) wasn't worn:]] Past passive: was / were + past participle (What was it written with?)."]}, "8": {"gap": "A jellyfish stung her.\n→ She ___.", "full": "A jellyfish stung her.\n→ She was stung by a jellyfish.", "opts": [["was stung by a jellyfish", "stung by a jellyfish", "was stinging by a jellyfish"]], "ok": [[0]], "why": ["[[(a) was stung by a jellyfish:]] The agent is mentioned with by when it is important or when the active subject is a definite noun (by lightning, by a jellyfish, by beavers). Who wrote it? = Who was it written by?"]}, "9": {"gap": "The author has written a special edition for children.\n→ A special edition for children ___.", "full": "The author has written a special edition for children.\n→ A special edition for children has been written by the author.", "opts": [["has been written by the author", "has written by the author", "has been writing by the author"]], "ok": [[0]], "why": ["[[(a) has been written by the author:]] The agent is mentioned with by when it is important or when the active subject is a definite noun (by lightning, by a jellyfish, by beavers). Who wrote it? = Who was it written by?"]}, "10": {"gap": "Judges used to carry sweet herbs as a protection against jail-fever.\n→ Sweet herbs ___ as a protection against jail-fever.", "full": "Judges used to carry sweet herbs as a protection against jail-fever.\n→ Sweet herbs used to be carried by judges as a protection against jail-fever.", "opts": [["used to be carried by judges", "used to carry by judges", "used to been carried by judges"]], "ok": [[0]], "why": ["[[(a) used to be carried by judges:]] The agent is mentioned with by when it is important or when the active subject is a definite noun (by lightning, by a jellyfish, by beavers). Who wrote it? = Who was it written by?"]}, "11": {"gap": "What did he write it with?\n— He wrote it with a matchstick dipped in blood.\n→ What ___?\n— It ___ dipped in blood.", "full": "What did he write it with?\n— He wrote it with a matchstick dipped in blood.\n→ What was it written with?\n— It was written with a matchstick dipped in blood.", "opts": [["was it written with", "did it write with", "was it writing with"], ["was written with a matchstick", "wrote with a matchstick", "was writing with a matchstick"]], "ok": [[0], [0]], "why": ["[[(a) was it written with:]] Past passive: was / were + past participle (What was it written with?).", "[[(b) was written with a matchstick:]] Past passive: was / were + past participle (What was it written with?)."]}, "12": {"gap": "An uneasy silence succeeded the shot.\n→ The shot ___.", "full": "An uneasy silence succeeded the shot.\n→ The shot was succeeded by an uneasy silence.", "opts": [["was succeeded by an uneasy silence", "succeeded by an uneasy silence", "was succeeding by an uneasy silence"]], "ok": [[0]], "why": ["[[(a) was succeeded by an uneasy silence:]] The agent is mentioned with by when it is important or when the active subject is a definite noun (by lightning, by a jellyfish, by beavers). Who wrote it? = Who was it written by?"]}, "13": {"gap": "Did the idea interest you?\n→ ___?", "full": "Did the idea interest you?\n→ Were you interested in the idea?", "opts": [["Were you interested in the idea", "Did you interest in the idea", "Were you interesting in the idea"]], "ok": [[0]], "why": ["[[(a) Were you interested in the idea:]] Some verbs take a preposition in the passive: interest → be interested in."]}, "14": {"gap": "The lawyer gave him the details of his uncle's will.\n→ ___ the details of his uncle's will by the lawyer.", "full": "The lawyer gave him the details of his uncle's will.\n→ He was given the details of his uncle's will by the lawyer.", "opts": [["He was given", "He gave", "He was giving"]], "ok": [[0]], "why": ["[[(a) He was given:]] With two objects, the indirect object (the person) becomes the subject: They showed her the way = She was shown the way."]}, "15": {"gap": "Beavers make these dams.\n→ These dams ___.", "full": "Beavers make these dams.\n→ These dams are made by beavers.", "opts": [["are made by beavers", "make by beavers", "are making by beavers"]], "ok": [[0]], "why": ["[[(a) are made by beavers:]] The agent is mentioned with by when it is important or when the active subject is a definite noun (by lightning, by a jellyfish, by beavers). Who wrote it? = Who was it written by?"]}, "16": {"gap": "They used to start these engines by hand. Now they start them by electricity.\n→ These engines ___ by hand. Now they ___ by electricity.", "full": "They used to start these engines by hand. Now they start them by electricity.\n→ These engines used to be started by hand. Now they are started by electricity.", "opts": [["used to be started", "used to start", "used to been started"], ["are started", "start", "are starting"]], "ok": [[0], [0]], "why": ["[[(a) used to be started:]] used to + passive infinitive: used to be started.", "[[(b) are started:]] Present passive: am / is / are + past participle."]}, "17": {"gap": "Most people opposed this.\n→ This ___.", "full": "Most people opposed this.\n→ This was opposed by most people.", "opts": [["was opposed by most people", "opposed by most people", "was opposing by most people"]], "ok": [[0]], "why": ["[[(a) was opposed by most people:]] The agent is mentioned with by when it is important or when the active subject is a definite noun (by lightning, by a jellyfish, by beavers). Who wrote it? = Who was it written by?"]}, "18": {"gap": "Students are doing a lot of the work.\n→ A lot of the work ___.", "full": "Students are doing a lot of the work.\n→ A lot of the work is being done by students.", "opts": [["is being done by students", "is doing by students", "is been done by students"]], "ok": [[0]], "why": ["[[(a) is being done by students:]] Continuous passive: is being + past participle."]}, "19": {"gap": "The Prime Minister was to have opened the dry dock.\n→ The dry dock ___.", "full": "The Prime Minister was to have opened the dry dock.\n→ The dry dock was to have been opened by the Prime Minister.", "opts": [["was to have been opened by the Prime Minister", "was to have opened by the Prime Minister", "was to be opened by the Prime Minister"]], "ok": [[0]], "why": ["[[(a) was to have been opened by the Prime Minister:]] be to + passive infinitive: is to be manned; was to have been opened (a plan not carried out)."]}, "20": {"gap": "They recommended opening new factories in the depressed area.\n→ They recommended that new factories ___ in the depressed area.", "full": "They recommended opening new factories in the depressed area.\n→ They recommended that new factories should be opened in the depressed area.", "opts": [["should be opened", "should open", "should been opened"]], "ok": [[0]], "why": ["[[(a) should be opened:]] The gerund after recommend / suggest is replaced in the passive by that ... should be + past participle."]}, "21": {"gap": "The closure of the workshops will make a lot of men redundant.\n→ A lot of men ___ by the closure of the workshops.", "full": "The closure of the workshops will make a lot of men redundant.\n→ A lot of men will be made redundant by the closure of the workshops.", "opts": [["will be made redundant", "will make redundant", "will been made redundant"]], "ok": [[0]], "why": ["[[(a) will be made redundant:]] Future passive: will be + past participle."]}, "22": {"gap": "Anyone with the smallest intelligence could understand these instructions.\n→ These instructions ___ by anyone with the smallest intelligence.", "full": "Anyone with the smallest intelligence could understand these instructions.\n→ These instructions could be understood by anyone with the smallest intelligence.", "opts": [["could be understood", "could understand", "could been understood"]], "ok": [[0]], "why": ["[[(a) could be understood:]] Modal + be + past participle (could be understood)."]}, "23": {"gap": "We will not admit children under sixteen.\n→ Children under sixteen ___.", "full": "We will not admit children under sixteen.\n→ Children under sixteen will not be admitted.", "opts": [["will not be admitted", "will not admit", "will not been admitted"]], "ok": [[0]], "why": ["[[(a) will not be admitted:]] Future passive: will be + past participle."]}, "24": {"gap": "Boys of sixteen to eighteen are to man this training ship.\n→ This training ship ___ by boys of sixteen to eighteen.", "full": "Boys of sixteen to eighteen are to man this training ship.\n→ This training ship is to be manned by boys of sixteen to eighteen.", "opts": [["is to be manned", "is to man", "is to been manned"]], "ok": [[0]], "why": ["[[(a) is to be manned:]] be to + passive infinitive: is to be manned; was to have been opened (a plan not carried out)."]}, "25": {"gap": "A rainstorm flooded the gypsies' camp.\n→ The gypsies' camp ___.", "full": "A rainstorm flooded the gypsies' camp.\n→ The gypsies' camp was flooded by a rainstorm.", "opts": [["was flooded by a rainstorm", "flooded by a rainstorm", "was flooding by a rainstorm"]], "ok": [[0]], "why": ["[[(a) was flooded by a rainstorm:]] The agent is mentioned with by when it is important or when the active subject is a definite noun (by lightning, by a jellyfish, by beavers). Who wrote it? = Who was it written by?"]}, "26": {"gap": "The howling of wolves kept him awake all night.\n→ He ___ all night by the howling of wolves.", "full": "The howling of wolves kept him awake all night.\n→ He was kept awake all night by the howling of wolves.", "opts": [["was kept awake", "kept awake", "was keeping awake"]], "ok": [[0]], "why": ["[[(a) was kept awake:]] The agent is mentioned with by when it is important or when the active subject is a definite noun (by lightning, by a jellyfish, by beavers). Who wrote it? = Who was it written by?"]}, "27": {"gap": "They suggested making the tests easier.\n→ They suggested that the tests ___ easier.", "full": "They suggested making the tests easier.\n→ They suggested that the tests should be made easier.", "opts": [["should be made", "should make", "should been made"]], "ok": [[0]], "why": ["[[(a) should be made:]] The gerund after recommend / suggest is replaced in the passive by that ... should be + past participle."]}, "28": {"gap": "Children couldn't have done all this damage.\n→ All this damage ___.", "full": "Children couldn't have done all this damage.\n→ All this damage couldn't have been done by children.", "opts": [["couldn't have been done by children", "couldn't have done by children", "couldn't be done by children"]], "ok": [[0]], "why": ["[[(a) couldn't have been done by children:]] Modal + perfect passive infinitive: couldn't have been + past participle."]}}, "da": {"1": {"gap": "De fodrer sælerne i zoo to gange om dagen.\n→ Sælerne i zoo ___ to gange om dagen.", "full": "De fodrer sælerne i zoo to gange om dagen.\n→ Sælerne i zoo fodres to gange om dagen.", "opts": [["fodres", "fodrer", "fodret"]], "ok": [[0]], "why": ["[[(a) fodres:]] Danish s-passive."]}, "2": {"gap": "Hvem skrev den?\n→ Hvem ___?", "full": "Hvem skrev den?\n→ Hvem blev den skrevet af?", "opts": [["blev den skrevet af", "skrev den af", "blev den skrive af"]], "ok": [[0]], "why": ["[[(a) blev den skrevet af:]] Danish: agent with af."]}, "3": {"gap": "Sammenlign tøj, som vi har vasket, med tøj, som ethvert andet vaskeri har vasket.\n→ Sammenlign tøj, som ___, med tøj, som ___.", "full": "Sammenlign tøj, som vi har vasket, med tøj, som ethvert andet vaskeri har vasket.\n→ Sammenlign tøj, som er blevet vasket af os, med tøj, som er blevet vasket af ethvert andet vaskeri.", "opts": [["er blevet vasket af os", "har vasket af os", "er blevet vaske af os"], ["er blevet vasket af ethvert andet vaskeri", "har vasket af ethvert andet vaskeri", "er blevet vaske af ethvert andet vaskeri"]], "ok": [[0], [0]], "why": ["[[(a) er blevet vasket af os:]] Danish: agent with af.", "[[(b) er blevet vasket af ethvert andet vaskeri:]] Danish: agent with af."]}, "4": {"gap": "Han forventede, at vi ville tilbyde ham jobbet.\n→ Han forventede ___ jobbet.", "full": "Han forventede, at vi ville tilbyde ham jobbet.\n→ Han forventede at få tilbudt jobbet.", "opts": [["at få tilbudt", "at tilbyde", "at tilbudt"]], "ok": [[0]], "why": ["[[(a) at få tilbudt:]] Danish: få (få tilbudt, fik enkelthederne)."]}, "5": {"gap": "De viste hende den letteste måde at gøre det på.\n→ Hun ___ den letteste måde at gøre det på.", "full": "De viste hende den letteste måde at gøre det på.\n→ Hun blev vist den letteste måde at gøre det på.", "opts": [["blev vist", "viste", "blev vise"]], "ok": [[0]], "why": ["[[(a) blev vist:]] Danish: blive + past participle."]}, "6": {"gap": "Lynet slog ned i den gamle eg.\n→ Den gamle eg ___.", "full": "Lynet slog ned i den gamle eg.\n→ Den gamle eg blev ramt af lynet.", "opts": [["blev ramt af lynet", "ramte lynet", "blev ramme af lynet"]], "ok": [[0]], "why": ["[[(a) blev ramt af lynet:]] Danish: agent with af."]}, "7": {"gap": "Tizian kan ikke have malet det, da man ikke bar den slags dragt før efter hans død.\n→ Det ___, da den slags dragt ikke ___ før efter hans død.", "full": "Tizian kan ikke have malet det, da man ikke bar den slags dragt før efter hans død.\n→ Det kan ikke være malet af Tizian, da den slags dragt ikke blev båret før efter hans død.", "opts": [["kan ikke være malet af Tizian", "kan ikke have malet af Tizian", "kan ikke male af Tizian"], ["blev båret", "bar", "blev bære"]], "ok": [[0], [0]], "why": ["[[(a) kan ikke være malet af Tizian:]] Danish: agent with af.", "[[(b) blev båret:]] Danish: blive + past participle."]}, "8": {"gap": "En vandmand brændte hende.\n→ Hun ___.", "full": "En vandmand brændte hende.\n→ Hun blev brændt af en vandmand.", "opts": [["blev brændt af en vandmand", "brændte en vandmand", "blev brænde af en vandmand"]], "ok": [[0]], "why": ["[[(a) blev brændt af en vandmand:]] Danish: agent with af."]}, "9": {"gap": "Forfatteren har skrevet en særudgave for børn.\n→ Der ___ for børn af forfatteren.", "full": "Forfatteren har skrevet en særudgave for børn.\n→ Der er blevet skrevet en særudgave for børn af forfatteren.", "opts": [["er blevet skrevet en særudgave", "har skrevet en særudgave", "er blevet skrive en særudgave"]], "ok": [[0]], "why": ["[[(a) er blevet skrevet en særudgave:]] Danish: er blevet + past participle."]}, "10": {"gap": "Dommere plejede at bære duftende urter som beskyttelse mod fængselsfeber.\n→ Duftende urter ___ som beskyttelse mod fængselsfeber.", "full": "Dommere plejede at bære duftende urter som beskyttelse mod fængselsfeber.\n→ Duftende urter blev tidligere båret af dommere som beskyttelse mod fængselsfeber.", "opts": [["blev tidligere båret af dommere", "bar tidligere dommere", "blev tidligere bære af dommere"]], "ok": [[0]], "why": ["[[(a) blev tidligere båret af dommere:]] Danish: agent with af."]}, "11": {"gap": "Hvad skrev han det med?\n— Han skrev det med en tændstik dyppet i blod.\n→ Hvad ___?\n— Det ___ dyppet i blod.", "full": "Hvad skrev han det med?\n— Han skrev det med en tændstik dyppet i blod.\n→ Hvad blev det skrevet med?\n— Det blev skrevet med en tændstik dyppet i blod.", "opts": [["blev det skrevet med", "skrev det med", "blev det skrive med"], ["blev skrevet med en tændstik", "skrev med en tændstik", "blev skrive med en tændstik"]], "ok": [[0], [0]], "why": ["[[(a) blev det skrevet med:]] Danish: blive + past participle.", "[[(b) blev skrevet med en tændstik:]] Danish: blive + past participle."]}, "12": {"gap": "En ubehagelig tavshed fulgte efter skuddet.\n→ Skuddet ___.", "full": "En ubehagelig tavshed fulgte efter skuddet.\n→ Skuddet blev efterfulgt af en ubehagelig tavshed.", "opts": [["blev efterfulgt af en ubehagelig tavshed", "efterfulgte en ubehagelig tavshed", "blev efterfølge af en ubehagelig tavshed"]], "ok": [[0]], "why": ["[[(a) blev efterfulgt af en ubehagelig tavshed:]] Danish: agent with af."]}, "13": {"gap": "Interesserede idéen dig?\n→ ___?", "full": "Interesserede idéen dig?\n→ Var du interesseret i idéen?", "opts": [["Var du interesseret i idéen", "Interesserede du i idéen", "Var du interessere i idéen"]], "ok": [[0]], "why": ["[[(a) Var du interesseret i idéen:]] Danish: være interesseret i."]}, "14": {"gap": "Advokaten gav ham enkelthederne i hans onkels testamente.\n→ Han ___ enkelthederne i sin onkels testamente af advokaten.", "full": "Advokaten gav ham enkelthederne i hans onkels testamente.\n→ Han fik enkelthederne i sin onkels testamente af advokaten.", "opts": [["fik", "gav", "blev give"]], "ok": [[0]], "why": ["[[(a) fik:]] Danish: få (få tilbudt, fik enkelthederne)."]}, "15": {"gap": "Bævere bygger disse dæmninger.\n→ Disse dæmninger ___.", "full": "Bævere bygger disse dæmninger.\n→ Disse dæmninger bygges af bævere.", "opts": [["bygges af bævere", "bygger af bævere", "bygget af bævere"]], "ok": [[0]], "why": ["[[(a) bygges af bævere:]] Danish: agent with af."]}, "16": {"gap": "Man plejede at starte disse motorer med håndkraft. Nu starter man dem med elektricitet.\n→ Disse motorer ___ med håndkraft. Nu ___ med elektricitet.", "full": "Man plejede at starte disse motorer med håndkraft. Nu starter man dem med elektricitet.\n→ Disse motorer blev tidligere startet med håndkraft. Nu startes de med elektricitet.", "opts": [["blev tidligere startet", "startede tidligere", "blev tidligere starte"], ["startes de", "starter de", "startet de"]], "ok": [[0], [0]], "why": ["[[(a) blev tidligere startet:]] Danish: blive + past participle.", "[[(b) startes de:]] Danish s-passive."]}, "17": {"gap": "De fleste mennesker var imod dette.\n→ Dette ___.", "full": "De fleste mennesker var imod dette.\n→ Dette blev modarbejdet af de fleste.", "opts": [["blev modarbejdet af de fleste", "modarbejdede de fleste", "blev modarbejde af de fleste"]], "ok": [[0]], "why": ["[[(a) blev modarbejdet af de fleste:]] Danish: agent with af."]}, "18": {"gap": "Studerende udfører meget af arbejdet.\n→ Meget af arbejdet ___.", "full": "Studerende udfører meget af arbejdet.\n→ Meget af arbejdet bliver udført af studerende.", "opts": [["bliver udført af studerende", "udfører af studerende", "bliver udføre af studerende"]], "ok": [[0]], "why": ["[[(a) bliver udført af studerende:]] Danish: agent with af."]}, "19": {"gap": "Statsministeren skulle have åbnet tørdokken.\n→ Tørdokken ___.", "full": "Statsministeren skulle have åbnet tørdokken.\n→ Tørdokken skulle have været åbnet af statsministeren.", "opts": [["skulle have været åbnet af statsministeren", "skulle have åbnet af statsministeren", "skulle åbne af statsministeren"]], "ok": [[0]], "why": ["[[(a) skulle have været åbnet af statsministeren:]] Danish: skulle have været + participle."]}, "20": {"gap": "De anbefalede at åbne nye fabrikker i det kriseramte område.\n→ De anbefalede, at der ___ nye fabrikker i det kriseramte område.", "full": "De anbefalede at åbne nye fabrikker i det kriseramte område.\n→ De anbefalede, at der blev åbnet nye fabrikker i det kriseramte område.", "opts": [["blev åbnet", "åbnede", "blev åbne"]], "ok": [[0]], "why": ["[[(a) blev åbnet:]] Danish: blive + past participle."]}, "21": {"gap": "Lukningen af værkstederne vil gøre mange mænd arbejdsløse.\n→ Mange mænd ___ af lukningen af værkstederne.", "full": "Lukningen af værkstederne vil gøre mange mænd arbejdsløse.\n→ Mange mænd vil blive gjort arbejdsløse af lukningen af værkstederne.", "opts": [["vil blive gjort arbejdsløse", "vil gøre arbejdsløse", "vil blive gøre arbejdsløse"]], "ok": [[0]], "why": ["[[(a) vil blive gjort arbejdsløse:]] Danish: vil blive + past participle."]}, "22": {"gap": "Enhver med den mindste intelligens kunne forstå disse instruktioner.\n→ Disse instruktioner ___ af enhver med den mindste intelligens.", "full": "Enhver med den mindste intelligens kunne forstå disse instruktioner.\n→ Disse instruktioner kunne forstås af enhver med den mindste intelligens.", "opts": [["kunne forstås", "kunne forstå", "kunne forstået"]], "ok": [[0]], "why": ["[[(a) kunne forstås:]] Danish: modal + s-passive."]}, "23": {"gap": "Vi vil ikke lukke børn under seksten ind.\n→ Børn under seksten ___ ind.", "full": "Vi vil ikke lukke børn under seksten ind.\n→ Børn under seksten vil ikke blive lukket ind.", "opts": [["vil ikke blive lukket", "vil ikke lukke", "vil ikke blive lukke"]], "ok": [[0]], "why": ["[[(a) vil ikke blive lukket:]] Danish: vil blive + past participle."]}, "24": {"gap": "Drenge på seksten til atten skal bemande dette skoleskib.\n→ Dette skoleskib ___ af drenge på seksten til atten.", "full": "Drenge på seksten til atten skal bemande dette skoleskib.\n→ Dette skoleskib skal bemandes af drenge på seksten til atten.", "opts": [["skal bemandes", "skal bemande", "skal bemandet"]], "ok": [[0]], "why": ["[[(a) skal bemandes:]] Danish: modal + s-passive."]}, "25": {"gap": "Et skybrud oversvømmede sigøjnernes lejr.\n→ Sigøjnernes lejr ___.", "full": "Et skybrud oversvømmede sigøjnernes lejr.\n→ Sigøjnernes lejr blev oversvømmet af et skybrud.", "opts": [["blev oversvømmet af et skybrud", "oversvømmede et skybrud", "blev oversvømme af et skybrud"]], "ok": [[0]], "why": ["[[(a) blev oversvømmet af et skybrud:]] Danish: agent with af."]}, "26": {"gap": "Ulvenes hylen holdt ham vågen hele natten.\n→ Han ___ hele natten af ulvenes hylen.", "full": "Ulvenes hylen holdt ham vågen hele natten.\n→ Han blev holdt vågen hele natten af ulvenes hylen.", "opts": [["blev holdt vågen", "holdt vågen", "blev holde vågen"]], "ok": [[0]], "why": ["[[(a) blev holdt vågen:]] Danish: agent with af."]}, "27": {"gap": "De foreslog at gøre prøverne lettere.\n→ De foreslog, at prøverne ___ lettere.", "full": "De foreslog at gøre prøverne lettere.\n→ De foreslog, at prøverne blev gjort lettere.", "opts": [["blev gjort", "gjorde", "blev gøre"]], "ok": [[0]], "why": ["[[(a) blev gjort:]] Danish: blive + past participle."]}, "28": {"gap": "Børn kan ikke have forvoldt al denne skade.\n→ Al denne skade ___.", "full": "Børn kan ikke have forvoldt al denne skade.\n→ Al denne skade kan ikke være forvoldt af børn.", "opts": [["kan ikke være forvoldt af børn", "kan ikke have forvoldt af børn", "kan ikke forvolde af børn"]], "ok": [[0]], "why": ["[[(a) kan ikke være forvoldt af børn:]] Danish: agent with af."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdefghijklmnop'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdefghijklmnop'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+<script>(function(){var h=document.querySelector('h1 .s');if(!h)return;function f(){if(h.querySelector('.blu'))return;var t=h.textContent,m=t.match(/^(.*\s)(to|at)$/);if(m){h.innerHTML='';h.appendChild(document.createTextNode(m[1]));var b=document.createElement('span');b.className='blu';b.style.color='#1d4ed8';b.textContent=m[2];h.appendChild(b);}}f();new MutationObserver(f).observe(h,{childList:true,characterData:true,subtree:true});})();</script>
+</body>
+</html>
