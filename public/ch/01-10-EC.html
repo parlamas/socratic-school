@@ -386,6 +386,16 @@ p.item > .s.da { padding-top: 11px !important; }
 .radical-note>div{margin-top:5px}
 </style>
 
+
+<style>
+/* Self-test view: hide reading aids in exercise sentences and answer choices,
+   leaving pinyin in the explicit study panels and stroke-order window. */
+body.no-pinyin .entry .item .s rt,
+body.no-pinyin .entry .ch rt{display:none!important}
+.gbar #noPinyinBtn.on{background:#1b2a49;color:#fff;border-color:#1b2a49;outline:2px solid #1b2a49;outline-offset:1px}
+body.no-pinyin .sentence-tooltip .tip-en{margin-bottom:0}
+</style>
+
 </head><body>
 <div class="wrap"><div class="promo">
     <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
@@ -400,7 +410,7 @@ p.item > .s.da { padding-top: 11px !important; }
 <div class="row"><button id="enFlag" class="flag" aria-label="English" title="English exercise"><svg viewBox="0 0 60 30"><rect width="60" height="30" fill="#17457e"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="7"/><path d="M0 0L60 30M60 0L0 30" stroke="#c62834" stroke-width="3"/><path d="M30 0V30M0 15H60" stroke="white" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#c62834" stroke-width="6"/></svg></button><button id="zhFlag" class="flag" aria-label="中文" title="中文练习"><svg viewBox="0 0 60 40"><path fill="#de2910" d="M0 0h60v40H0z"/><path fill="#ffde00" d="m10 4 1.8 5.5h5.8l-4.7 3.4 1.8 5.5-4.7-3.4-4.7 3.4 1.8-5.5-4.7-3.4h5.8z"/><g fill="#ffde00"><path id="star" d="m19 3 0.6 1.8h1.9L20 5.9l.6 1.8L19 6.6l-1.6 1.1.6-1.8-1.6-1.1h1.9z"/><use href="#star" transform="translate(4 4)"/><use href="#star" transform="translate(4 10)"/><use href="#star" transform="translate(0 14)"/></g></svg></button></div>
 <div class="row nav"><button id="topBtn" title="Top">⬆</button><button id="midBtn" title="Middle">↕</button><button id="endBtn" title="End">⬇</button></div>
 <button class="theoryBtn" data-action="theory">Theory</button><button class="whyBtn" data-action="why">Which word?</button>
-<button data-action="mood">Mood</button><button data-action="diath">Diathesis</button><button data-action="aspect">Aspect</button><button data-action="pos">Parts of speech</button><button data-action="clause">Clauses</button><button data-action="syntax">Syntax</button><button data-action="voice">🔊</button><button data-action="voc">Voc</button><button data-action="pinyin">Pinyin</button><button data-action="radicals">Radicals</button><button class="involBtn" data-action="invol">Invol</button>
+<button data-action="mood">Mood</button><button data-action="diath">Diathesis</button><button data-action="aspect">Aspect</button><button data-action="pos">Parts of speech</button><button data-action="clause">Clauses</button><button data-action="syntax">Syntax</button><button data-action="voice">🔊</button><button data-action="voc">Voc</button><button data-action="pinyin">Pinyin</button><button type="button" id="noPinyinBtn" aria-pressed="false" title="Test yourself without pinyin">No pinyin</button><button data-action="radicals">Radicals</button><button class="involBtn" data-action="invol">Invol</button>
 <input autocomplete="off" id="goN" type="number" min="1" max="159" placeholder="Go to #" aria-label="Go to sentence number">
 <input autocomplete="off" id="findW" type="search" placeholder="Find word" aria-label="Find word">
 <div id="findNav" class="findNav" hidden><button id="findPrev">◀</button><button id="findNext">▶</button></div><div class="findInfo" id="findInfo"></div>
@@ -546,15 +556,22 @@ const ORIGINAL_GROUPS_Z=[['我','你','他'],['好','饿','累','走'],['不','�
 const ORIGINAL_GROUPS_E=[['Hello','Oh','No','Yes','Well','So'],['hungry','tired','good','here'],['not',"don't","isn't","aren't","haven't"],['go','eat','buy','want','know','seen','met','have'],['soup','bread','dish','books','pens','newspaper','newspapers','magazines','trousers','father','bookshop','post office'],['What','Who','How','Where'],['I','you','he','it'],['Are','Do','Have','Is'],['too','either','here','before'],['father','him'],['excuse me','thank you','good morning','hello']];
 function options(answer,n,k,lg){let gs=n<=78?(lg==='zh'?ORIGINAL_GROUPS_Z:ORIGINAL_GROUPS_E):(lg==='zh'?GROUPS_Z:GROUPS_E);let group=gs.find(g=>g.includes(answer))||gs.find(g=>g.some(x=>x.toLowerCase()===answer.toLowerCase()))||[];let pool=[...new Set(group.concat(lg==='zh'?['不','有','要','谁','什么','吗','好']:['not','you','want','here','too','books','know']))].filter(x=>x.toLowerCase()!==answer.toLowerCase());let start=(n*7+k*3)%pool.length;let arr=[answer,pool[start],pool[(start+1)%pool.length],pool[(start+2)%pool.length]];let shift=(n*3+k)%4;return arr.slice(shift).concat(arr.slice(0,shift))}
 let mode='en', selected=0, activePanel='', state={en:{},zh:{}}, flipped={}, hits=[],hitIndex=-1;
+let noPinyin=false;
 // Exercise progress is held only in memory and resets on page refresh.
 function rowState(n){return state[mode][n]||{}}
 function completed(n){return gaps(DATA[n-1][mode]).every((a,i)=>rowState(n)[i]===a)}
 function score(){let right=0,attempt=0;Object.entries(state[mode]).forEach(([n,r])=>{let gs=gaps(DATA[n-1][mode]);Object.entries(r).forEach(([i,val])=>{if(val){attempt++;if(val===gs[i])right++}})});$('#score').textContent=right+' / '+attempt;$('#score').title=langText('Correct gaps / attempted gaps','正确答案／已尝试答案')}
 function sectionName(s){return ({D:langText('Dialogue','对话 / Dialogue'),A:langText('Exercise 1 — Translation','练习一 — 翻译 / Exercise 1 — Translation'),B:langText('Exercise 2 — Complete the sentences','练习二 — 完成句子 / Exercise 2 — Complete the sentences'),N:langText('Additional examples from the notes','注释中的补充例句 / Additional examples from the notes')})[s]}
+function updateExerciseInstructions(){
+ $('#instructions').textContent=langText('Restore the original wording by choosing the missing words. Select a sentence to study it. Once all its gaps are correct, tap again to switch languages. Hover over the number to see the Chinese characters and pinyin; in Chinese mode, the English translation is also shown.','选择缺失的词，恢复原句。点击句子可查看语法分析。全部填对后，再点击即可切换语言。将鼠标悬停在句子编号上，可查看汉字和拼音；中文练习还会显示英文翻译。\nRestore the original wording by choosing the missing words. Select a sentence to study it. Once all its gaps are correct, tap again to switch languages. Hover over the number to see the Chinese characters and pinyin; in Chinese mode, the English translation is also shown.');
+ if(noPinyin){
+  $('#instructions').textContent=langText('Choose the missing words without pinyin. Select a sentence to study it. Once all its gaps are correct, tap again to switch languages. Hover over the number to see only the English translation.','选择缺失的词，恢复原句。练习不显示拼音。点击句子可查看语法分析。全部填对后，再点击即可切换语言。将鼠标悬停在句子编号上，只显示英文翻译。\nChoose the missing words without pinyin. Select a sentence to study it. Once all its gaps are correct, tap again to switch languages. Hover over the number to see only the English translation.');
+ }
+ $('#instructions').textContent+=' '+langText('Click a Chinese character to see its stroke order; click the rest of the sentence to study or switch languages.','点击句中的汉字查看笔顺。Click a Chinese character to see its stroke order; click the rest of the sentence to study or switch languages.');
+}
 function render(){document.documentElement.lang=mode==='zh'?'zh-Hans':'en';document.body.classList.toggle('mode-da',mode==='zh');$('#enFlag').classList.toggle('on',mode==='en');$('#zhFlag').classList.toggle('on',mode==='zh');
  $('#heading').textContent=langText('Mandarin Chinese — Lessons 1–10','汉语 — 第一至第十课 / Mandarin Chinese — Lessons 1–10');
- $('#instructions').textContent=langText('Restore the original wording by choosing the missing words. Select a sentence to study it. Once all its gaps are correct, tap again to switch languages. Hover over the number to see the Chinese characters and pinyin; in Chinese mode, the English translation is also shown.','选择缺失的词，恢复原句。点击句子可查看语法分析。全部填对后，再点击即可切换语言。将鼠标悬停在句子编号上，可查看汉字和拼音；中文练习还会显示英文翻译。\nRestore the original wording by choosing the missing words. Select a sentence to study it. Once all its gaps are correct, tap again to switch languages. Hover over the number to see the Chinese characters and pinyin; in Chinese mode, the English translation is also shown.');
- $('#instructions').textContent+=' '+langText('Click a Chinese character to see its stroke order; click the rest of the sentence to study or switch languages.','点击句中的汉字查看笔顺。Click a Chinese character to see its stroke order; click the rest of the sentence to study or switch languages.');
+ updateExerciseInstructions();
  $('#lessonNav').innerHTML=Array.from({length:10},(_,i)=>'<a class="navlink" href="#lesson'+(i+1)+'">'+langText('Lesson '+(i+1),'第'+['一','二','三','四','五','六','七','八','九','十'][i]+'课 / Lesson '+(i+1))+'</a>').join('');
  let out='', lastL=0,lastS='',count=0;
  const repeated=REPEAT_LINKS;
@@ -573,6 +590,13 @@ function render(){document.documentElement.lang=mode==='zh'?'zh-Hans':'en';docum
  });
  $('#items').innerHTML=out;DATA.forEach((_,i)=>update(i+1));score(); if(selected&&activePanel)showPanel(activePanel,false);
 }
+function updateSentenceTooltip(n){
+ const d=DATA[n-1],entry=$('#item'+n),num=entry.querySelector('.snum'),tip=entry.querySelector('.sentence-tooltip');
+ const english=clean(d.en),showEnglish=noPinyin||mode==='zh';
+ num.dataset.translation=noPinyin?english:(showEnglish?english+'\n':'')+clean(d.zh)+'\n'+d.py;
+ num.setAttribute('aria-label',langText('Sentence '+n+' translation: ','第'+n+'句翻译：')+num.dataset.translation);
+ tip.innerHTML='<span class="sentence-tooltip-inner" style="display:block">'+(showEnglish?'<span class="tip-en" style="display:block">'+E(english)+'</span>':'')+(noPinyin?'':'<span class="tip-han" style="display:block">'+strokeSentenceText(clean(d.zh))+'</span><span class="tip-pinyin" style="display:block" lang="zh-Latn">'+E(d.py)+'</span>')+'</span>';
+}
 function update(n){let d=DATA[n-1], entry=$('#item'+n),s=entry.querySelector('.s'),done=completed(n),isFlip=done&&flipped[n],r=rowState(n),g=gaps(d[mode]),j=0;let txt=d[mode];
  if(isFlip){s.innerHTML=mode==='en'?pinyinSourceHTML(clean(d.zh),0,clean(d.zh).length):E(clean(d.en));}else{
  let offset=0,full=clean(txt),readings=mode==='zh'?sourceReadingPositions(full):null;
@@ -586,9 +610,7 @@ function update(n){let d=DATA[n-1], entry=$('#item'+n),s=entry.querySelector('.s
  if(done&&(isFlip?mode==='en':mode==='zh'))s.insertAdjacentHTML('beforeend',' <span class="sentence-switch" title="Switch language" aria-label="Switch language">⇄</span>');
  s.classList.toggle('da',isFlip?(mode==='en'):mode==='zh');s.classList.toggle('sel',selected===n);s.classList.toggle('hit',hits.includes(n));
  s.title=done?langText('Click to switch to the translation','点击切换翻译 — Click to switch to the translation'):langText('Complete all gaps first','请先填完所有空格 — Complete all gaps first');
- let num=entry.querySelector('.snum');num.dataset.translation=(mode==='zh'?clean(d.en)+'\n':'')+clean(d.zh)+'\n'+d.py;num.setAttribute('aria-label',langText('Sentence '+n+' translation: ','第'+n+'句翻译：')+num.dataset.translation);
- let tip=entry.querySelector('.sentence-tooltip');
- tip.innerHTML='<span class="sentence-tooltip-inner" style="display:block">'+(mode==='zh'?'<span class="tip-en" style="display:block">'+E(clean(d.en))+'</span>':'')+'<span class="tip-han" style="display:block">'+strokeSentenceText(clean(d.zh))+'</span><span class="tip-pinyin" style="display:block" lang="zh-Latn">'+E(d.py)+'</span></span>';
+ updateSentenceTooltip(n);
 
  let ch=entry.querySelector('.ch');ch.innerHTML=g.map((a,i)=>'<span class="gp"><b>'+(i+1)+'</b>'+options(a,n,i,mode).map(x=>'<button data-n="'+n+'" data-i="'+i+'" data-v="'+E(x)+'" class="'+(r[i]===x?(x===a?'right':'wrong'):(r[i]&&r[i]!==a&&x===a?'alsoright':''))+'" '+(r[i]===a?'disabled':'')+'>'+E(x)+'</button>').join('')+'</span>').join('');ch.classList.toggle('hide',done);
 }
@@ -883,6 +905,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('.snum-wrap'))$$('.sn
 $('#items').addEventListener('keydown',e=>{if(e.target.matches('.stroke-char')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openStroke(e.target);return}if(e.target.matches('.s')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}});
 $('#enFlag').onclick=()=>switchMode('en');$('#zhFlag').onclick=()=>switchMode('zh');
 function toggleAction(a){
+ // While self-testing, Pinyin restores the normal exercise view.
+ if(a==='pinyin'&&noPinyin){setNoPinyin(false);return}
  if(a==='theory'){
   if($('#theoryBox').classList.contains('open'))closeTheory();else openTheory();
   return;
@@ -896,6 +920,19 @@ function toggleAction(a){
  showPanel(a);
 }
 $$('[data-action]').forEach(b=>b.onclick=()=>toggleAction(b.dataset.action));
+function setNoPinyin(enabled){
+ noPinyin=Boolean(enabled);
+ document.body.classList.toggle('no-pinyin',noPinyin);
+ const button=$('#noPinyinBtn');
+ button.classList.toggle('on',noPinyin);
+ button.setAttribute('aria-pressed',String(noPinyin));
+ button.title=noPinyin?'Show pinyin again':'Test yourself without pinyin';
+ $('[data-action="pinyin"]').title=noPinyin?'Restore pinyin in the exercise':'Study the selected sentence’s pinyin';
+ updateExerciseInstructions();
+ DATA.forEach((_,i)=>updateSentenceTooltip(i+1));
+}
+$('#noPinyinBtn').onclick=()=>setNoPinyin(!noPinyin);
+
 $('#closeTheory').onclick=closeTheory;document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#strokeDialog').open)return;if($('#theoryBox').classList.contains('open'))closeTheory();else if(activePanel&&selected){$('#item'+selected+' .panel').classList.remove('open');activePanel=''}}});
 $('#topBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('#midBtn').onclick=()=>select(Math.ceil(DATA.length/2),true);$('#endBtn').onclick=()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
 $('#goN').addEventListener('change',()=>{let n=+$('#goN').value;if(n>=1&&n<=DATA.length){$('#goN').classList.remove('bad');select(n,true)}else $('#goN').classList.add('bad')});$('#goN').addEventListener('keydown',e=>{if(e.key==='Enter')$('#goN').dispatchEvent(new Event('change'))});
