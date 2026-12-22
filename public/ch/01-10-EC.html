@@ -476,6 +476,21 @@ p.item{display:flex;align-items:center;gap:8px}
 p.item>.s{flex:1 1 auto;min-width:0}
 p.item>.sentence-voice{display:none;flex:0 0 auto;align-self:center;background:#fff;border:1px solid #91a1af;border-radius:6px;padding:4px 7px;font:18px/1.2 system-ui,sans-serif;cursor:pointer}
 p.item>.s.sel+.sentence-voice{display:inline-block}
+p.item>.sentence-mic{display:none;flex:0 0 auto;align-self:center;background:#fff;border:1px solid #91a1af;border-radius:6px;padding:4px 7px;font:18px/1.2 system-ui,sans-serif;cursor:pointer}
+p.item>.s.sel~.sentence-mic{display:inline-block}
+p.item>.sentence-mic:hover,p.item>.sentence-mic:focus-visible{background:#e5efff;outline:2px solid #42658c}
+p.item>.sentence-mic[aria-pressed="true"]{color:#b91c1c;background:#fee2e2;border-color:#b91c1c}
+.pron-panel{margin:8px 0 14px;padding:12px 14px;border:1px solid #91a1af;border-radius:9px;background:#fff;color:#222;font:15px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+.pron-panel[hidden]{display:none}
+.pron-panel .pron-close{float:right;padding:0 7px;margin:0 0 0 8px;cursor:pointer;font-size:19px}
+.pron-label{display:block;font-size:12px;font-weight:600;color:#536174;margin-top:8px}
+.pron-text{display:block;font-size:18px;white-space:pre-wrap}
+.pron-status{display:block;margin-top:8px;font-weight:600}
+.pron-status.match{color:#146c35}
+.pron-status.different{color:#9b3417}
+.pron-note{display:block;margin-top:8px;font-size:12px;color:#536174}
+.pron-retry{padding:4px 10px;margin:8px 0 0;cursor:pointer}
+@media(max-width:500px){p.item{gap:5px}p.item>.sentence-voice,p.item>.sentence-mic{padding:3px 4px;font-size:16px}}
 p.item>.sentence-voice:hover,p.item>.sentence-voice:focus-visible{background:#e5efff;outline:2px solid #42658c}
 </style></head><body>
 <div class="wrap"><div class="promo">
@@ -670,7 +685,7 @@ function updateExerciseInstructions(){
  }
  $('#instructions').textContent+=' '+langText('Click a Chinese character to see its stroke order; click the rest of the sentence to study or switch languages.','点击句中的汉字查看笔顺。Click a Chinese character to see its stroke order; click the rest of the sentence to study or switch languages.');
 }
-function render(){document.documentElement.lang=mode==='zh'?'zh-Hans':'en';document.body.classList.toggle('mode-da',mode==='zh');$('#enFlag').classList.toggle('on',mode==='en');$('#zhFlag').classList.toggle('on',mode==='zh');
+function render(){cancelPron(true);document.documentElement.lang=mode==='zh'?'zh-Hans':'en';document.body.classList.toggle('mode-da',mode==='zh');$('#enFlag').classList.toggle('on',mode==='en');$('#zhFlag').classList.toggle('on',mode==='zh');
  $('#heading').textContent=langText('Mandarin Chinese — Lessons 1–10','汉语 — 第一至第十课 / Mandarin Chinese — Lessons 1–10');
  updateExerciseInstructions();
  $('#lessonNav').innerHTML=Array.from({length:10},(_,i)=>'<a class="navlink" href="#lesson'+(i+1)+'">'+langText('Lesson '+(i+1),'第'+['一','二','三','四','五','六','七','八','九','十'][i]+'课 / Lesson '+(i+1))+'</a>').join('');
@@ -687,7 +702,7 @@ function render(){document.documentElement.lang=mode==='zh'?'zh-Hans':'en';docum
   if(d.lesson===7)out+='<p class="repeat-refs">'+langText('Revision and translation practice. Sentences already included in previous lessons are linked below.','复习与翻译练习。已收录的句子见下方链接。 / Revision and translation practice. Sentences already included in previous lessons are linked below.')+'</p>';
  }
  if(d.section!==lastS){lastS=d.section;count=0;if(d.section!=='N'||d.lesson>=6)out+='<h3>'+sectionName(d.section)+'</h3>';out+=linkRefs(d)}count++;
- out+='<div class="entry" id="item'+n+'"><p class="item"><span class="snum-wrap"><button type="button" class="snum" data-n="'+n+'">'+n+'</button><span class="sentence-tooltip" data-no-pinyin></span></span><span tabindex="0" role="button" class="s" data-n="'+n+'"></span><button type="button" class="sentence-voice" data-n="'+n+'" title="Listen to the displayed sentence" aria-label="Listen to the displayed sentence">🔊</button></p><div class="ch"></div><div class="panel"></div></div>';
+ out+='<div class="entry" id="item'+n+'"><p class="item"><span class="snum-wrap"><button type="button" class="snum" data-n="'+n+'">'+n+'</button><span class="sentence-tooltip" data-no-pinyin></span></span><span tabindex="0" role="button" class="s" data-n="'+n+'"></span><button type="button" class="sentence-voice" data-n="'+n+'" title="Listen to the displayed sentence" aria-label="Listen to the displayed sentence">🔊</button><button type="button" class="sentence-mic" data-n="'+n+'" title="Read aloud and check speech recognition" aria-label="Read aloud and check speech recognition" aria-pressed="false">🎙</button></p><div class="ch"></div><div class="panel"></div></div>';
  });
  $('#items').innerHTML=out;DATA.forEach((_,i)=>update(i+1));score(); if(selected&&activePanel)showPanel(activePanel,false);
 }
@@ -729,7 +744,7 @@ function update(n){if(mode==='en'){updateEnglishTranslation(n);return}let d=DATA
 
  let ch=entry.querySelector('.ch'),gapStarts=Array.from(txt.matchAll(/\{[^}]+\}/g),(m,i)=>m.index-2*i),fullSentence=clean(txt);ch.innerHTML=g.map((a,i)=>'<span class="gp"><b>'+(i+1)+'</b>'+options(a,n,i,mode).map(x=>'<button data-n="'+n+'" data-i="'+i+'" data-v="'+E(x)+'" class="'+(r[i]===x?(x===a?'right':'wrong'):(r[i]&&r[i]!==a&&x===a?'alsoright':''))+'" '+(r[i]===a?'disabled':'')+'>'+pinyinSourceHTML(fullSentence.slice(0,gapStarts[i])+x+fullSentence.slice(gapStarts[i]+a.length),gapStarts[i],x.length,undefined,false)+'</button>').join('')+'</span>').join('');ch.classList.toggle('hide',done);
 }
-function select(n,scroll=false){if(selected&&selected!==n){$('#item'+selected)?.querySelector('.panel').classList.remove('open');let old=selected;selected=n;update(old)}else selected=n;update(n);if(scroll)$('#item'+n).scrollIntoView({block:'center',behavior:'smooth'});if(activePanel)showPanel(activePanel,false)}
+function select(n,scroll=false){if(selected!==n)cancelPron(true);if(selected&&selected!==n){$('#item'+selected)?.querySelector('.panel').classList.remove('open');let old=selected;selected=n;update(old)}else selected=n;update(n);if(scroll)$('#item'+n).scrollIntoView({block:'center',behavior:'smooth'});if(activePanel)showPanel(activePanel,false)}
 function choose(n,i,v){select(n);let r=state[mode][n]||(state[mode][n]={});r[i]=v;update(n);score();if(activePanel)showPanel(activePanel,false)}
 function switchMode(m){if(mode===m)return;mode=m;flipped={};hits=[];hitIndex=-1;$('#findW').value='';$('#findNav').hidden=true;$('#findInfo').textContent='';render();if(selected)select(selected,true);if($('#theoryBox').classList.contains('open'))openTheory()}
 const KIND={
@@ -1027,8 +1042,81 @@ const theoryZH=`<h1>汉语第一至第十课 — 理论</h1>
 function bilingualTheory(){let zh=[...theoryZH.matchAll(/<(h1|h2|p)>([\s\S]*?)<\/\1>/g)],en=[...theoryEN.matchAll(/<(h1|h2|p)>([\s\S]*?)<\/\1>/g)];return zh.map((x,i)=>'<'+x[1]+' lang="zh-Hans">'+x[2]+'</'+x[1]+'><'+x[1]+' lang="en" class="theory-en">'+en[i][2]+'</'+x[1]+'>').join('')}
 function openTheory(){$('#theoryContent').innerHTML=mode==='zh'?bilingualTheory():theoryEN;$('#closeTheory').textContent=langText('✕ Back to the exercise','✕ 返回练习 / Back to the exercise');$('#theoryBox').classList.add('open');$('#theoryBox').scrollTop=0;document.body.style.overflow='hidden';document.body.classList.add('theory-open')}
 function closeTheory(){$('#theoryBox').classList.remove('open');document.body.style.overflow='';document.body.classList.remove('theory-open')}
+
+// Speech recognition is independent of the translation/gap exercise.
+let pronRecognition=null,pronNumber=0,pronPanel=null;
+function pronNormalize(text,chinese){
+ let t=text.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'");
+ if(chinese)return t.replace(/[^\p{L}\p{N}]/gu,'');
+ return t.replace(/[^\p{L}\p{N}'\s]/gu,' ').replace(/\s+/g,' ').trim();
+}
+function pronControls(active){
+ if(pronNumber){
+  let mic=$('#item'+pronNumber+' .sentence-mic');
+  if(mic){mic.setAttribute('aria-pressed',String(active));mic.title=active?'Stop listening':'Read aloud and check speech recognition';mic.setAttribute('aria-label',mic.title)}
+ }
+ if(pronPanel)pronPanel.querySelector('.pron-retry').disabled=active;
+}
+function cancelPron(hide){
+ const old=pronRecognition;pronRecognition=null;
+ if(old){try{old.abort()}catch(e){}}
+ pronControls(false);
+ if(hide&&pronPanel){pronPanel.hidden=true;pronPanel.remove();pronNumber=0}
+}
+function pronStatus(text,style=''){
+ const status=pronPanel.querySelector('.pron-status');status.textContent=text;status.className='pron-status'+(style?' '+style:'');
+}
+function startPron(n){
+ if(!n||selected!==n)return;
+ if(pronRecognition){try{pronRecognition.stop();if(pronRecognition)pronStatus('Finishing…')}catch(e){cancelPron(false)}return}
+ const d=DATA[n-1],displayed=$('#item'+n+' .s'),chinese=displayed.classList.contains('da');
+ const original=clean(chinese?d.zh:d.en),language=chinese?'zh-CN':'en-US';
+ if(!pronPanel){
+  pronPanel=document.createElement('div');pronPanel.className='pron-panel';
+  pronPanel.setAttribute('data-no-pinyin','');
+  pronPanel.innerHTML='<button type="button" class="pron-close" aria-label="Close pronunciation check">×</button><strong>Pronunciation practice</strong><span class="pron-label">Original sentence</span><span class="pron-text pron-original"></span><span class="pron-label">Recognized speech</span><span class="pron-text pron-heard" aria-live="polite">—</span><span class="pron-status" role="status"></span><button type="button" class="pron-retry">Try again</button><span class="pron-note">Speech recognition checks intelligibility, not pronunciation accuracy or individual tones. Your browser may send audio to its speech recognition service.</span>';
+  pronPanel.addEventListener('click',e=>e.stopPropagation());
+  pronPanel.querySelector('.pron-close').onclick=()=>cancelPron(true);
+  pronPanel.querySelector('.pron-retry').onclick=()=>startPron(pronNumber);
+ }
+ pronNumber=n;
+ $('#item'+n+' p.item').after(pronPanel);pronPanel.hidden=false;
+ const originalEl=pronPanel.querySelector('.pron-original'),heardEl=pronPanel.querySelector('.pron-heard');
+ originalEl.lang=heardEl.lang=language;
+ originalEl.textContent=original;
+ heardEl.textContent='—';
+ pronStatus('Requesting microphone access…');
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){pronStatus('Speech recognition is not available in this browser. Try Chrome over HTTPS.','different');return}
+ if('speechSynthesis' in window)speechSynthesis.cancel();
+ let r,heard='';
+ try{
+  r=new SR();pronRecognition=r;r.lang=language;r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  pronControls(true);
+  r.onstart=()=>{if(pronRecognition===r)pronStatus('Listening… Read the original sentence aloud.')};
+  r.onresult=e=>{
+   if(pronRecognition!==r)return;
+   heard=Array.from(e.results,v=>v[0].transcript).join(' ').trim();heardEl.textContent=heard||'—';
+  };
+  r.onerror=e=>{
+   if(pronRecognition!==r)return;
+   const messages={'not-allowed':'Microphone access was denied. Allow it in your browser and try again.','service-not-allowed':'The speech recognition service is blocked in this browser.','audio-capture':'No working microphone was found.','no-speech':'No speech was detected. Try again.','network':'Could not reach the speech recognition service. Check your internet connection.','language-not-supported':'The chosen language is not supported.','aborted':'Listening was canceled.'};
+   pronStatus(messages[e.error]||'Speech recognition could not complete. Try again.','different');pronRecognition=null;pronControls(false);
+  };
+  r.onend=()=>{
+   if(pronRecognition!==r)return;
+   pronRecognition=null;pronControls(false);
+   if(!heard){pronStatus('No speech was recognized. Try again.','different');return}
+   if(pronNormalize(heard,chinese)===pronNormalize(original,chinese))pronStatus('Recognized text matches the original.','match');
+   else pronStatus('Recognized text differs. Compare the two sentences and try again.','different');
+  };
+  r.start();
+ }catch(e){pronRecognition=null;pronControls(false);pronStatus('Could not start speech recognition. Check microphone permissions and try again.','different')}
+}
+
 function voice(n){
  if(!n||selected!==n)return;
+ cancelPron(true);
  if(!('speechSynthesis' in window)){alert(langText('Speech is not available in this browser.','此浏览器不支持语音。 / Speech is not available in this browser.'));return}
  const d=DATA[n-1],displayed=$('#item'+n+' .s'),chinese=displayed.classList.contains('da');
  const utterance=new SpeechSynthesisUtterance(clean(chinese?d.zh:d.en));
@@ -1041,7 +1129,7 @@ function voice(n){
 }
 function find(){let q=$('#findW').value.trim().toLowerCase(),prior=hits;hits=q?DATA.flatMap((d,i)=>[clean(d.en),clean(d.zh),d.py].some(t=>t.toLowerCase().includes(q))?[i+1]:[]):[];hitIndex=hits.length?0:-1;new Set([...prior,...hits]).forEach(n=>update(n));$('#findNav').hidden=!hits.length;$('#findInfo').textContent=q?(hits.length?'1 / '+hits.length:langText('No matches','无结果')):'';if(hits.length)select(hits[0],true)}
 function stepFind(delta){if(!hits.length)return;hitIndex=(hitIndex+delta+hits.length)%hits.length;$('#findInfo').textContent=(hitIndex+1)+' / '+hits.length;select(hits[hitIndex],true)}
-$('#items').addEventListener('click',e=>{let speaker=e.target.closest('button.sentence-voice');if(speaker){e.preventDefault();voice(+speaker.dataset.n);return}let char=e.target.closest('.stroke-char[data-stroke]');if(char){e.preventDefault();openStroke(char);return}let b=e.target.closest('button[data-v]');if(b){choose(+b.dataset.n,+b.dataset.i,b.dataset.v);return}let s=e.target.closest('.s');if(s){let n=+s.dataset.n;if(mode==='zh'&&selected===n&&completed(n)){flipped[n]=!flipped[n];update(n)}else select(n);return}let num=e.target.closest('.snum');if(num){let was=num.classList.contains('tip-open');$$('.snum.tip-open').forEach(x=>x.classList.remove('tip-open'));num.classList.toggle('tip-open',!was);return}if(e.target.closest('.panel .x')){e.target.closest('.panel').classList.remove('open');activePanel=''}});
+$('#items').addEventListener('click',e=>{let mic=e.target.closest('button.sentence-mic');if(mic){e.preventDefault();startPron(+mic.dataset.n);return}let speaker=e.target.closest('button.sentence-voice');if(speaker){e.preventDefault();voice(+speaker.dataset.n);return}let char=e.target.closest('.stroke-char[data-stroke]');if(char){e.preventDefault();openStroke(char);return}let b=e.target.closest('button[data-v]');if(b){choose(+b.dataset.n,+b.dataset.i,b.dataset.v);return}let s=e.target.closest('.s');if(s){let n=+s.dataset.n;if(mode==='zh'&&selected===n&&completed(n)){cancelPron(true);flipped[n]=!flipped[n];update(n)}else select(n);return}let num=e.target.closest('.snum');if(num){let was=num.classList.contains('tip-open');$$('.snum.tip-open').forEach(x=>x.classList.remove('tip-open'));num.classList.toggle('tip-open',!was);return}if(e.target.closest('.panel .x')){e.target.closest('.panel').classList.remove('open');activePanel=''}});
 document.addEventListener('click',e=>{if(!e.target.closest('.snum-wrap'))$$('.snum.tip-open').forEach(x=>x.classList.remove('tip-open'))});
 $('#items').addEventListener('keydown',e=>{if(e.target.matches('.stroke-char')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openStroke(e.target);return}if(e.target.matches('.s')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}});
 $('#enFlag').onclick=()=>switchMode('en');$('#zhFlag').onclick=()=>switchMode('zh');
@@ -1079,6 +1167,7 @@ $('#goN').addEventListener('change',()=>{let n=+$('#goN').value;if(n>=1&&n<=DATA
 $('#findW').addEventListener('keydown',e=>{if(e.key==='Enter')find()});$('#findW').addEventListener('search',find);$('#findW').addEventListener('input',()=>{if(!$('#findW').value)find()});$('#findPrev').onclick=()=>stepFind(-1);$('#findNext').onclick=()=>stepFind(1);
 $('#bmGo').onclick=()=>{let n=+$('#bmN').value;if(n>=1&&n<=DATA.length)select(n,true);else if(selected){$('#bmN').value=selected;$('#bmN').dispatchEvent(new Event('change'))}};
 function resetExercise(){
+ cancelPron(true);
  // Keep the flag, display preferences and scroll position; clear all progress in the current exercise.
  state[mode]={};
  flipped={};
