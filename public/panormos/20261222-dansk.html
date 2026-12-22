@@ -59,13 +59,13 @@
   .s.sel {
     outline: 2px solid #1b2a49; outline-offset: 2px;
     position: relative; display: inline-block; box-sizing: border-box;
-    max-width: calc(100% - 44px); margin-right: 44px;
+    max-width: calc(100% - 82px); margin-right: 82px;
     vertical-align: middle; overflow: visible;
   }
-  p > .s.sel { display: block; width: auto; margin-right: 44px; }
+  p > .s.sel { display: block; width: auto; margin-right: 82px; }
   p.opt > .s.sel, p.q > .s.sel:first-of-type { display: inline-block; }
   .line .s.sel { text-indent: 0; }
-  .sentenceSpeaker {
+  .sentenceSpeaker, .sentenceMic {
     position: absolute; left: calc(100% + 8px); top: 50%;
     transform: translateY(-50%);
     display: inline-flex; align-items: center; justify-content: center;
@@ -74,7 +74,19 @@
     color: #1b2a49; font: 17px/1.2 system-ui, sans-serif;
     text-indent: 0; cursor: pointer;
   }
-  .sentenceSpeaker:hover, .sentenceSpeaker:focus-visible { background: #e5efff; outline: 2px solid #42658c; }
+  .sentenceSpeaker:hover, .sentenceSpeaker:focus-visible, .sentenceMic:hover, .sentenceMic:focus-visible { background: #e5efff; outline: 2px solid #42658c; }
+  .sentenceMic { left: calc(100% + 46px); }
+  .sentenceMic[aria-pressed="true"] { color: #b91c1c; background: #fee2e2; border-color: #b91c1c; }
+  .pronPanel { display: block; margin: 8px 0 16px; padding: 12px 14px; border: 1px solid #91a1af; border-radius: 9px; background: white; text-indent: 0; font: 15px/1.5 system-ui, sans-serif; color: #222; text-align: left; overflow-wrap: anywhere; }
+  .pronPanel[hidden] { display: none; }
+  .pronPanel .pronClose { float: right; padding: 0 7px; margin: 0 0 0 8px; font-size: 19px; line-height: 1.3; cursor: pointer; }
+  .pronPanel .pronLabel { display: block; font-size: 12px; font-weight: 600; color: #536174; margin-top: 7px; }
+  .pronPanel .pronText { display: block; font-size: 17px; }
+  .pronPanel .pronStatus { display: block; margin-top: 8px; font-weight: 600; }
+  .pronPanel .pronStatus.match { color: #146c35; }
+  .pronPanel .pronStatus.different { color: #9b3417; }
+  .pronPanel .pronNote { display: block; margin-top: 8px; font-size: 12px; color: #536174; }
+  .pronPanel .pronRetry { display: inline-block; margin: 8px 0 0; padding: 4px 10px; cursor: pointer; }
   .gbar {
     position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
     width: 74px; display: flex; flex-direction: column; gap: 4px;
@@ -144,7 +156,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="hint">Tap a sentence to select it. Tap again to switch languages. Click the speaker to hear the selected sentence.</div>
+  <div class="hint">Tap a sentence to select it. Tap again to switch languages. Click the speaker to listen, or the microphone to read the sentence aloud and see what the browser recognizes.</div>
   <div id="top"></div>
 <div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
   <h1><span class="s" data-da="Mængdetal">Cardinal numbers</span></h1>
@@ -3962,10 +3974,128 @@
     e.stopPropagation();
     if (!selEl) return;
     var isDa = selEl.classList.contains('da');
+    cancelPronunciation(true);
     speak(isDa ? selEl.dataset.da : selEl.dataset.en, !isDa);
   });
+  // The microphone follows the same selection as the speaker.
+  var sentenceMic = document.createElement('button');
+  sentenceMic.type = 'button';
+  sentenceMic.className = 'sentenceMic';
+  sentenceMic.textContent = '🎙';
+  sentenceMic.title = 'Read aloud and check speech recognition';
+  sentenceMic.setAttribute('aria-label', sentenceMic.title);
+  sentenceMic.setAttribute('aria-pressed', 'false');
+  var pronPanel = document.createElement('span');
+  pronPanel.className = 'pronPanel';
+  pronPanel.hidden = true;
+  pronPanel.innerHTML = '<button type="button" class="pronClose" aria-label="Close pronunciation check">×</button><strong>Pronunciation practice</strong><span class="pronLabel">Original sentence</span><span class="pronText pronOriginal"></span><span class="pronLabel">Recognized speech</span><span class="pronText pronHeard" aria-live="polite">—</span><span class="pronStatus" role="status"></span><button type="button" class="pronRetry">Try again</button><span class="pronNote">Speech recognition checks intelligibility, not pronunciation accuracy. Your browser may send audio to its speech recognition service.</span>';
+  var pronOriginal = pronPanel.querySelector('.pronOriginal');
+  var pronHeard = pronPanel.querySelector('.pronHeard');
+  var pronStatus = pronPanel.querySelector('.pronStatus');
+  var pronRetry = pronPanel.querySelector('.pronRetry');
+  var recognition = null, pronTarget = null, pronLanguage = null;
+  function setPronStatus(message, style) {
+    pronStatus.textContent = message;
+    pronStatus.className = 'pronStatus' + (style ? ' ' + style : '');
+  }
+  function micActive(active) {
+    sentenceMic.setAttribute('aria-pressed', String(active));
+    sentenceMic.title = active ? 'Stop listening' : 'Read aloud and check speech recognition';
+    sentenceMic.setAttribute('aria-label', sentenceMic.title);
+    pronRetry.disabled = active;
+  }
+  function cancelPronunciation(hide) {
+    var old = recognition;
+    recognition = null;
+    if (old) { try { old.abort(); } catch (e) {} }
+    micActive(false);
+    if (hide) { pronPanel.hidden = true; pronTarget = null; pronLanguage = null; }
+  }
+  function normalizePron(text) {
+    return text.normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'").replace(/[^\p{L}\p{N}'\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function startPronunciation() {
+    if (!selEl) return;
+    if (recognition) {
+      try { recognition.stop(); setPronStatus('Finishing…'); } catch (e) { cancelPronunciation(false); }
+      return;
+    }
+    var isDa = selEl.classList.contains('da');
+    var original = isDa ? selEl.dataset.da : selEl.dataset.en;
+    pronTarget = selEl;
+    pronLanguage = isDa;
+    (selEl.closest('h1') || selEl).after(pronPanel);
+    pronPanel.hidden = false;
+    pronOriginal.textContent = original;
+    pronHeard.textContent = '—';
+    pronOriginal.lang = pronHeard.lang = isDa ? 'da-DK' : 'en-GB';
+    setPronStatus('Requesting microphone access…');
+    var SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognitionAPI) {
+      setPronStatus('Speech recognition is not available in this browser. Try Chrome over HTTPS.', 'different');
+      return;
+    }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    var r, heard = '', failed = false;
+    try {
+      r = new SpeechRecognitionAPI();
+      recognition = r;
+      r.lang = isDa ? 'da-DK' : 'en-GB';
+      r.interimResults = true;
+      r.continuous = false;
+      r.maxAlternatives = 1;
+      micActive(true);
+      r.onstart = function () {
+        if (recognition !== r) return;
+        setPronStatus('Listening… Read the original sentence aloud.');
+      };
+      r.onresult = function (event) {
+        if (recognition !== r) return;
+        heard = Array.from(event.results).map(function (result) { return result[0].transcript; }).join(' ').trim();
+        pronHeard.textContent = heard || '—';
+      };
+      r.onerror = function (event) {
+        if (recognition !== r) return;
+        failed = true;
+        var errors = {
+          'not-allowed': 'Microphone access was denied. Allow it in your browser and try again.',
+          'service-not-allowed': 'The speech recognition service is blocked in this browser.',
+          'audio-capture': 'No working microphone was found.',
+          'no-speech': 'No speech was detected. Try again.',
+          'network': 'The speech recognition service could not be reached. Check your internet connection.',
+          'language-not-supported': 'The selected language is not supported by this browser.',
+          'aborted': 'Listening was canceled.'
+        };
+        setPronStatus(errors[event.error] || 'Speech recognition could not complete. Try again.', 'different');
+        recognition = null;
+        micActive(false);
+      };
+      r.onend = function () {
+        if (recognition !== r) return;
+        recognition = null;
+        micActive(false);
+        if (failed) return;
+        if (!heard) { setPronStatus('No speech was recognized. Try again.', 'different'); return; }
+        if (normalizePron(heard) === normalizePron(original)) {
+          setPronStatus('Recognized text matches the original.', 'match');
+        } else {
+          setPronStatus('Recognized text differs. Compare the two sentences and try again.', 'different');
+        }
+      };
+      r.start();
+    } catch (e) {
+      recognition = null;
+      micActive(false);
+      setPronStatus('Could not start speech recognition. Check microphone permissions and try again.', 'different');
+    }
+  }
+  sentenceMic.addEventListener('click', function (e) { e.stopPropagation(); startPronunciation(); });
+  pronPanel.addEventListener('click', function (e) { e.stopPropagation(); });
+  pronRetry.addEventListener('click', startPronunciation);
+  pronPanel.querySelector('.pronClose').addEventListener('click', function () { cancelPronunciation(true); });
   function placeSpeaker(el) {
     el.appendChild(sentenceSpeaker);
+    el.appendChild(sentenceMic);
   }
   var enVoice = null;
   function pickEn() {
@@ -3985,6 +4115,7 @@
     speechSynthesis.speak(u);
   }
   function show(el, danish) {
+    if (el === pronTarget && pronLanguage !== danish) cancelPronunciation(true);
     el.textContent = danish ? el.dataset.da : el.dataset.en;
     el.classList.toggle('da', danish);
     if (el === selEl) placeSpeaker(el);
@@ -322889,6 +323020,7 @@ var GRAM_EN = {
   function selectSentence(el) {
     var n = numbered.indexOf(el) + 1;
     if (!n) return;
+    if (selEl !== el) cancelPronunciation(true);
     if (selEl) selEl.classList.remove('sel');
     selEl = el; selN = n; el.classList.add('sel');
     placeSpeaker(el);
