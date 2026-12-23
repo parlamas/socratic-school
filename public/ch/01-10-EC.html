@@ -1045,6 +1045,15 @@ function closeTheory(){$('#theoryBox').classList.remove('open');document.body.st
 
 // Speech recognition is independent of the translation/gap exercise.
 let pronRecognition=null,pronNumber=0,pronPanel=null;
+const pronIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const pronIOSChrome=pronIOS&&/CriOS\//i.test(navigator.userAgent);
+const pronSafariAdvice='For speech recognition on your iPhone or iPad, please open this page in Safari. You can also use keyboard dictation below.';
+function pronCompare(heard,original,chinese){
+ pronPanel.querySelector('.pron-heard').textContent=heard||'—';
+ if(!heard.trim()){pronStatus('Waiting for dictated speech…');return}
+ const match=pronNormalize(heard,chinese)===pronNormalize(original,chinese);
+ pronStatus(match?'Recognized text matches the original.':'Recognized text differs. Compare the two sentences and try again.',match?'match':'different');
+}
 function pronNormalize(text,chinese){
  let t=text.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'");
  if(chinese)return t.replace(/[^\p{L}\p{N}]/gu,'');
@@ -1078,6 +1087,13 @@ function startPron(n){
   pronPanel.addEventListener('click',e=>e.stopPropagation());
   pronPanel.querySelector('.pron-close').onclick=()=>cancelPron(true);
   pronPanel.querySelector('.pron-retry').onclick=()=>startPron(pronNumber);
+  const dict=document.createElement('textarea');dict.className='pron-dictation';dict.rows=3;dict.hidden=true;
+  dict.style.cssText='width:100%;box-sizing:border-box;font-size:16px;margin:6px 0;color:#111;background:#fff;border-radius:6px;padding:8px;';
+  dict.setAttribute('aria-label','Dictated speech');dict.placeholder='Tap the microphone on your keyboard and read aloud.';
+  const button=document.createElement('button');button.type='button';button.textContent='Use keyboard dictation';button.style.margin='6px';
+  pronPanel.querySelector('.pron-retry').after(button,dict);
+  dict.addEventListener('input',()=>{const target=pronPanel.querySelector('.pron-original');pronCompare(dict.value,target.textContent,target.lang==='zh-CN')});
+  button.onclick=()=>{cancelPron(false);const target=pronPanel.querySelector('.pron-original');dict.hidden=false;dict.value='';dict.lang=target.lang;pronPanel.querySelector('.pron-heard').textContent='—';pronStatus('Select the '+(target.lang==='zh-CN'?'Mandarin Chinese':'English')+' keyboard, then tap its dictation microphone and read aloud.');dict.focus()};
  }
  pronNumber=n;
  $('#item'+n+' p.item').after(pronPanel);pronPanel.hidden=false;
@@ -1085,13 +1101,14 @@ function startPron(n){
  originalEl.lang=heardEl.lang=language;
  originalEl.textContent=original;
  heardEl.textContent='—';
+ const dict=pronPanel.querySelector('.pron-dictation');dict.hidden=true;dict.value='';
  pronStatus('Requesting microphone access…');
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){pronStatus('Speech recognition is not available in this browser. Try Chrome over HTTPS.','different');return}
- if('speechSynthesis' in window)speechSynthesis.cancel();
+ if(!SR){pronStatus(pronIOSChrome?pronSafariAdvice:'Speech recognition is not available in this browser. Use keyboard dictation or a supported browser over HTTPS.','different');return}
+ if('speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();
  let r,heard='';
  try{
-  r=new SR();pronRecognition=r;r.lang=language;r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  r=new SR();pronRecognition=r;r.lang=language;r.interimResults=!pronIOS;r.continuous=false;r.maxAlternatives=1;
   pronControls(true);
   r.onstart=()=>{if(pronRecognition===r)pronStatus('Listening… Read the original sentence aloud.')};
   r.onresult=e=>{
@@ -1101,17 +1118,17 @@ function startPron(n){
   r.onerror=e=>{
    if(pronRecognition!==r)return;
    const messages={'not-allowed':'Microphone access was denied. Allow it in your browser and try again.','service-not-allowed':'The speech recognition service is blocked in this browser.','audio-capture':'No working microphone was found.','no-speech':'No speech was detected. Try again.','network':'Could not reach the speech recognition service. Check your internet connection.','language-not-supported':'The chosen language is not supported.','aborted':'Listening was canceled.'};
-   pronStatus(messages[e.error]||'Speech recognition could not complete. Try again.','different');pronRecognition=null;pronControls(false);
+   if(heard)pronCompare(heard,original,chinese);else pronStatus((pronIOSChrome?pronSafariAdvice:(messages[e.error]||'Speech recognition could not complete. Try again.')+' You can also use keyboard dictation below.')+' ['+e.error+']','different');pronRecognition=null;pronControls(false);
   };
   r.onend=()=>{
    if(pronRecognition!==r)return;
    pronRecognition=null;pronControls(false);
-   if(!heard){pronStatus('No speech was recognized. Try again.','different');return}
+   if(!heard){pronStatus(pronIOSChrome?pronSafariAdvice:'No speech was recognized. Try again or use keyboard dictation.','different');return}
    if(pronNormalize(heard,chinese)===pronNormalize(original,chinese))pronStatus('Recognized text matches the original.','match');
    else pronStatus('Recognized text differs. Compare the two sentences and try again.','different');
   };
   r.start();
- }catch(e){pronRecognition=null;pronControls(false);pronStatus('Could not start speech recognition. Check microphone permissions and try again.','different')}
+ }catch(e){pronRecognition=null;pronControls(false);pronStatus(pronIOSChrome?pronSafariAdvice:'Could not start speech recognition. Check microphone permissions or use keyboard dictation.','different')}
 }
 
 function voice(n){
