@@ -493,7 +493,7 @@ p.item>.sentence-mic[aria-pressed="true"]{color:#b91c1c;background:#fee2e2;borde
 @media(max-width:500px){p.item{gap:5px}p.item>.sentence-voice,p.item>.sentence-mic{padding:3px 4px;font-size:16px}}
 p.item>.sentence-voice:hover,p.item>.sentence-voice:focus-visible{background:#e5efff;outline:2px solid #42658c}
 </style><style>.pron-panel .pron-hit{color:#1b5e20}.pron-panel .pron-miss{color:#c0392b;font-weight:bold;text-decoration:underline}</style>
-</head><body>
+<style>.pron-panel{margin:0 0 6px;padding:0 0 0 30px;border:0;background:none;font:14px/1.3 system-ui,sans-serif;color:#1b2a49}.pron-panel .pron-status{display:block;margin-top:4px;color:#1b2a49}.pron-panel .pron-status.different,.pron-panel .pron-status.match{color:#1b2a49}.pron-panel .pron-hit{color:#1b5e20;font-weight:normal;text-decoration:none}.pron-panel .pron-miss{color:#c0392b;font-weight:bold;text-decoration:underline}</style><style>/* equal boxes: the sandhi tone number sits on the same line as the pinyin, with no extra space above */.entry .ch button .sandhi-pinyin-unit,.entry .ch button .sandhi-reading,.entry .ch button .lexical-reading{display:inline;line-height:inherit}.entry .ch button .sandhi-pinyin-unit{margin:0}.entry .ch button .sandhi-reading{margin-right:1px}body.mode-da:not(.no-pinyin) .entry .ch .gp button:has(.sandhi-reading){padding-top:13px}.entry .ch.translation-choices .translation-choice:has(.sandhi-reading){padding-top:10px}</style></head><body>
 <div class="wrap"><div class="promo">
     <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
     <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback $31.00</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle $13.75</a></p>
@@ -1072,7 +1072,7 @@ function pronControls(active){
   let mic=$('#item'+pronNumber+' .sentence-mic');
   if(mic){mic.setAttribute('aria-pressed',String(active));mic.title=active?'Stop listening':'Read aloud and check speech recognition';mic.setAttribute('aria-label',mic.title)}
  }
- if(pronPanel)pronPanel.querySelector('.pron-retry').disabled=active;
+
 }
 function cancelPron(hide){
  const old=pronRecognition;pronRecognition=null;
@@ -1081,56 +1081,64 @@ function cancelPron(hide){
  if(hide&&pronPanel){pronPanel.hidden=true;pronPanel.remove();pronNumber=0}
 }
 function pronStatus(text,style=''){
- const status=pronPanel.querySelector('.pron-status');status.textContent=text;status.className='pron-status'+(style?' '+style:'');
+ const status=pronPanel.querySelector('.pron-status');status.innerHTML=text;status.className='pron-status'+(style?' '+style:'');
 }
 function startPron(n){
  if(!n||selected!==n)return;
  if(pronRecognition){try{pronRecognition.stop();if(pronRecognition)pronStatus('Finishing…')}catch(e){cancelPron(false)}return}
  const d=DATA[n-1],displayed=$('#item'+n+' .s'),chinese=displayed.classList.contains('da');
  const original=clean(chinese?d.zh:d.en),language=chinese?'zh-CN':'en-US';
+ const mustFill=mode==='zh'&&!completed(n);
  if(!pronPanel){
   pronPanel=document.createElement('div');pronPanel.className='pron-panel';
   pronPanel.setAttribute('data-no-pinyin','');
-  pronPanel.innerHTML='<button type="button" class="pron-close" aria-label="Close pronunciation check">×</button><strong>Pronunciation practice</strong><span class="pron-label">Original sentence</span><span class="pron-text pron-original"></span><span class="pron-label">Recognized speech</span><span class="pron-text pron-heard" aria-live="polite">—</span><span class="pron-status" role="status"></span><button type="button" class="pron-retry">Try again</button><span class="pron-note">Speech recognition checks intelligibility, not pronunciation accuracy or individual tones. Your browser may send audio to its speech recognition service.</span>';
+  pronPanel.innerHTML='<span class="pron-status" role="status"></span>';
   pronPanel.addEventListener('click',e=>e.stopPropagation());
-  pronPanel.querySelector('.pron-close').onclick=()=>cancelPron(true);
-  pronPanel.querySelector('.pron-retry').onclick=()=>startPron(pronNumber);
  }
  pronNumber=n;
  $('#item'+n+' p.item').after(pronPanel);pronPanel.hidden=false;
- const originalEl=pronPanel.querySelector('.pron-original'),heardEl=pronPanel.querySelector('.pron-heard');
+ if(mustFill){pronStatus(langText('Fill in all the gaps first.','请先填完所有空格。<br>Fill in all the gaps first.'),'different');return}
+ const originalEl=document.createElement('span'),heardEl=document.createElement('span');
  originalEl.lang=heardEl.lang=language;
  originalEl.textContent=original;
  heardEl.textContent='—';
- pronStatus('Requesting microphone access…');
+ pronStatus(langText('Requesting microphone access…','正在请求使用麦克风…<br>Requesting microphone access…'));
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){pronStatus('Speech recognition is not available in this browser. Try another browser, such as Firefox.','different');return}
  if('speechSynthesis' in window)speechSynthesis.cancel();
- let r,heard='';
+ let r,heard='',finals='',interim='',got=false,quiet=null,timer=null,cap=null;
+ const noBackend='This browser listens but cannot understand speech here. Try another browser, such as Firefox.';
+ const clearTimers=()=>{clearTimeout(quiet);clearTimeout(timer);clearTimeout(cap)};
  try{
-  r=new SR();pronRecognition=r;r.lang=language;r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  // keep listening through pauses; stop after 2.5 seconds of quiet, or a second tap on the microphone
+  r=new SR();pronRecognition=r;r.lang=language;r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
   pronControls(true);
-  r.onstart=()=>{if(pronRecognition===r)pronStatus('Listening… Read the original sentence aloud.')};
+  r.onstart=()=>{if(pronRecognition===r)pronStatus(langText('Listening ... say the sentence now. Tap 🎤 again when you have finished.','正在听……请说出句子。说完后再点 🎤。<br>Listening ... say the sentence now. Tap 🎤 again when you have finished.'))};
   r.onresult=e=>{
    if(pronRecognition!==r)return;
-   heard=Array.from(e.results,v=>v[0].transcript).join(' ').trim();heardEl.textContent=heard||'—';
+   got=true;interim='';
+   for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finals+=' '+t;else interim+=' '+t}
+   heard=(finals+' '+interim).replace(/\s+/g,' ').trim();heardEl.textContent=heard||'—';
+   clearTimeout(quiet);quiet=setTimeout(()=>{if(pronRecognition===r)try{r.stop()}catch(x){}},2500);
   };
   r.onerror=e=>{
    if(pronRecognition!==r)return;
-   const messages={'not-allowed':'Microphone access was denied. Allow it in your browser and try again.','service-not-allowed':'The speech recognition service is blocked in this browser.','audio-capture':'No working microphone was found.','no-speech':'No speech was detected. Try again.','network':'This browser listens but cannot understand speech here. Try another browser, such as Firefox.','language-not-supported':'The chosen language is not supported.','aborted':'Listening was canceled.'};
+   if(e.error==='no-speech'&&heard)return;
+   clearTimers();
+   const messages={'not-allowed':'Microphone access was denied. Allow it in your browser and try again.','service-not-allowed':'The speech recognition service is blocked in this browser.','audio-capture':'No working microphone was found.','no-speech':'No speech was detected. Try again.','network':noBackend,'language-not-supported':'The chosen language is not supported.','aborted':'Listening was canceled.'};
    pronStatus(messages[e.error]||'Speech recognition could not complete. Try again.','different');pronRecognition=null;pronControls(false);
   };
   r.onend=()=>{
    if(pronRecognition!==r)return;
-   pronRecognition=null;pronControls(false);
-   if(!heard){pronStatus('No speech was recognized. Try again.','different');return}
+   clearTimers();pronRecognition=null;pronControls(false);
+   if(!heard){pronStatus(langText('Nothing was heard. Try again, or try another browser.','没有听到声音。请再试一次，或换一个浏览器。<br>Nothing was heard. Try again, or try another browser.'),'different');return}
    const sc=pronScore(original,heard,chinese);
-   originalEl.innerHTML=sc.html;
-   if(sc.score===100)pronStatus('100%: every word was recognized.','match');
-   else pronStatus(sc.score+'%: the '+(chinese?'characters':'words')+' in red were not recognized. Tap 🔊, listen, and try again.','different');
+   const st=pronPanel.querySelector('.pron-status');st.className='pron-status';
+   st.innerHTML='<b>'+sc.score+'%</b> · <span lang="'+language+'">'+sc.html+'</span><br>'+langText('You said: ','你说的是 / You said: ')+'<i lang="'+language+'">'+E(heard)+'</i>'+(sc.score<100?'<br>'+(chinese?langText('The characters in red were not heard. Tap 🔊 and try again.','红色的字没有被听到。点 🔊 听一听，再试一次。<br>The characters in red were not heard. Tap 🔊 and try again.'):langText('The words in red were not heard. Tap 🔊 and try again.','红色的词没有被听到。点 🔊 听一听，再试一次。<br>The words in red were not heard. Tap 🔊 and try again.')):'');
   };
   r.start();
-  setTimeout(()=>{if(pronRecognition===r&&!heard){cancelPron(false);pronStatus('This browser listens but cannot understand speech here. Try another browser, such as Firefox.','different')}},12000);
+  timer=setTimeout(()=>{if(pronRecognition===r&&!got){cancelPron(false);pronStatus(noBackend,'different')}},15000);
+  cap=setTimeout(()=>{if(pronRecognition===r)try{r.stop()}catch(x){}},30000);
  }catch(e){pronRecognition=null;pronControls(false);pronStatus('Could not start speech recognition. Check microphone permissions and try again.','different')}
 }
 
