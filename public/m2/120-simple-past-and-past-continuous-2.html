@@ -3522,7 +3522,7 @@ setAll = function (dk) {
   function stopRec() { if (rec) { try { rec.abort(); } catch (e) {} rec = null; } micBtn.classList.remove('rec'); }
   micBtn.addEventListener('click', function () {
     if (!selEl) return;
-    if (rec) { stopRec(); return; }
+    if (rec) { try { rec.stop(); } catch (e) { stopRec(); } return; }
     var dk = MODE === 'da';
     if (!SR) { res.textContent = dk ? 'Talegenkendelse virker ikke i denne browser. Prøv en anden browser, fx Firefox.' : 'Speech recognition does not work in this browser. Try another browser, such as Firefox.'; return; }
     var s = shownText(selEl);
@@ -3530,32 +3530,45 @@ setAll = function (dk) {
     if (window.speechSynthesis) speechSynthesis.cancel();
     rec = new SR();
     rec.lang = s.lang === 'en' ? 'en-GB' : 'da-DK';
-    rec.interimResults = false; rec.maxAlternatives = 3;
+    // keep listening through pauses and collect every piece of text, final or not
+    rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
     micBtn.classList.add('rec');
-    res.textContent = dk ? 'Lyt ... sig sætningen nu.' : 'Listening ... say the sentence now.';
-    var target = s.text, got = false, failed = false;
+    res.textContent = dk ? 'Lyt ... sig sætningen nu. Tryk 🎤 igen, når du er færdig.' : 'Listening ... say the sentence now. Tap 🎤 again when you have finished.';
+    var target = s.text, got = false, failed = false, finals = '', interim = '', me = rec, quiet = null;
     var noBackend = dk ? 'Denne browser lytter, men forstår ikke tale her. Prøv en anden browser, fx Firefox.' : 'This browser listens but cannot understand speech here. Try another browser, such as Firefox.';
-    var timer = setTimeout(function () { if (!got) { stopRec(); res.textContent = noBackend; } }, 12000);
-    rec.onresult = function (e) {
-      got = true; clearTimeout(timer);
-      var best = null;
-      for (var i = 0; i < e.results[0].length; i++) {
-        var c = compare(target, e.results[0][i].transcript);
-        if (!best || c.score > best.c.score) best = { c: c, t: e.results[0][i].transcript };
-      }
-      var html = '<b>' + best.c.score + '%</b> · ' + best.c.a.map(function (w, i) { return '<span class="' + (best.c.ok[i] ? 'hitw' : 'miss') + '">' + _escS(w) + '</span>'; }).join(' ');
-      html += '<br>' + (dk ? 'Du sagde: ' : 'You said: ') + '<i>' + _escS(best.t) + '</i>';
-      if (best.c.score < 100) html += '<br>' + (dk ? 'Ordene med rødt blev ikke hørt. Tryk 🔊 og prøv igen.' : 'The words in red were not heard. Tap 🔊 and try again.');
+    var timer = setTimeout(function () { if (!got && rec === me) { stopRec(); res.textContent = noBackend; } }, 15000);
+    var cap = setTimeout(function () { if (rec === me) try { me.stop(); } catch (e) {} }, 30000);
+    function heardText() { return (finals + ' ' + interim).replace(/\s+/g, ' ').trim(); }
+    function finish() {
+      clearTimeout(timer); clearTimeout(cap); clearTimeout(quiet);
+      var h = heardText();
+      if (!h) { if (!failed) res.textContent = dk ? 'Jeg hørte ingenting. Prøv igen, eller prøv en anden browser.' : 'Nothing was heard. Try again, or try another browser.'; return; }
+      var c = compare(target, h);
+      var html = '<b>' + c.score + '%</b> · ' + c.a.map(function (w, i) { return '<span class="' + (c.ok[i] ? 'hitw' : 'miss') + '">' + _escS(w) + '</span>'; }).join(' ');
+      html += '<br>' + (dk ? 'Du sagde: ' : 'You said: ') + '<i>' + _escS(h) + '</i>';
+      if (c.score < 100) html += '<br>' + (dk ? 'Ordene med rødt blev ikke hørt. Tryk 🔊 og prøv igen.' : 'The words in red were not heard. Tap 🔊 and try again.');
       res.innerHTML = html;
+    }
+    rec.onresult = function (e) {
+      if (rec !== me) return;
+      got = true; clearTimeout(timer);
+      interim = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        var t = e.results[i][0].transcript;
+        if (e.results[i].isFinal) finals += ' ' + t; else interim += ' ' + t;
+      }
+      res.innerHTML = '<i>' + _escS(heardText()) + '</i>';
+      // stop by itself after 2.5 seconds without new words
+      clearTimeout(quiet); quiet = setTimeout(function () { if (rec === me) try { me.stop(); } catch (e) {} }, 2500);
     };
     rec.onerror = function (e) {
+      if (e.error === 'no-speech' || e.error === 'aborted') return;
       failed = true; clearTimeout(timer);
       res.textContent = e.error === 'network' ? noBackend : e.error === 'not-allowed' || e.error === 'service-not-allowed'
         ? (dk ? 'Mikrofonen er ikke tilladt. Giv browseren lov til at bruge mikrofonen.' : 'The microphone is not allowed. Let the browser use the microphone.')
-        : e.error === 'no-speech' ? (dk ? 'Jeg hørte ingenting. Prøv igen.' : 'Nothing was heard. Try again.')
         : (dk ? 'Talegenkendelsen gik galt: ' : 'Speech recognition failed: ') + e.error;
     };
-    rec.onend = function () { rec = null; micBtn.classList.remove('rec'); if (!got && !failed) { clearTimeout(timer); res.textContent = dk ? 'Jeg hørte ingenting. Prøv igen, eller prøv en anden browser.' : 'Nothing was heard. Try again, or try another browser.'; } };
+    rec.onend = function () { if (rec === me) { rec = null; micBtn.classList.remove('rec'); } if (!failed) finish(); };
     try { rec.start(); } catch (err) { stopRec(); res.textContent = String(err); }
   });
   function _escS(x) { var d = document.createElement('div'); d.textContent = x; return d.innerHTML; }
