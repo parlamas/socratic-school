@@ -9819,8 +9819,9 @@ setAll = function (dk) {
     if (ex) return { lang: MODE, ex: true, text: EX[MODE][k].full };
     return { lang: MODE === 'en' ? 'da' : 'en', ex: false, text: MODE === 'en' ? el.dataset.en : el.dataset.da };
   }
-  bar.querySelector('.sayBtn').addEventListener('click', function () {
+    bar.querySelector('.sayBtn').addEventListener('click', function () {
     if (!selEl) return;
+    if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); return; }
     var s = shownText(selEl);
     sayNow(function () { if (s.ex) sayDa(selEl); else speak(s.text, s.lang === 'en'); });
   });
