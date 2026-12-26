@@ -123,6 +123,8 @@
   .sayBar .sayRes { display: block; margin-top: 4px; color: #1b2a49; }
   .sayBar .sayRes .miss { color: #c0392b; font-weight: bold; text-decoration: underline; }
   .sayBar .sayRes .hitw { color: #1b5e20; }
+  .sayBar button { position: relative; }
+  .sayBar button:not(.on):not(.rec)::after { content: ''; position: absolute; left: 4px; right: 4px; top: 50%; border-top: 2px solid #c0392b; transform: rotate(-35deg); pointer-events: none; }
 </style>
 
 <style>
@@ -2700,8 +2702,13 @@ setAll = function (dk) {
   }
   bar.querySelector('.sayBtn').addEventListener('click', function () {
     if (!selEl) return;
+    var sb = this;
+    if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); sb.classList.remove('on'); return; }
     var s = shownText(selEl);
     sayNow(function () { if (s.ex) sayDa(selEl); else speak(s.text, s.lang === 'en'); });
+    if (!window.speechSynthesis) return;
+    sb.classList.add('on');
+    var t = setInterval(function () { if (!speechSynthesis.speaking && !speechSynthesis.pending) { sb.classList.remove('on'); clearInterval(t); } }, 250);
   });
   function words(t) {
     return String(t).replace(/†/g, '').toLowerCase().replace(/[’‘]/g, "'").replace(/(\d)[.:](\d)/g, '$1$2')

@@ -123,6 +123,8 @@
   .sayBar .sayRes { display: block; margin-top: 4px; color: #1b2a49; }
   .sayBar .sayRes .miss { color: #c0392b; font-weight: bold; text-decoration: underline; }
   .sayBar .sayRes .hitw { color: #1b5e20; }
+  .sayBar button { position: relative; }
+  .sayBar button:not(.on):not(.rec)::after { content: ''; position: absolute; left: 4px; right: 4px; top: 50%; border-top: 2px solid #c0392b; transform: rotate(-35deg); pointer-events: none; }
 </style>
 
 <style>
@@ -5620,8 +5622,13 @@ setAll = function (dk) {
   }
   bar.querySelector('.sayBtn').addEventListener('click', function () {
     if (!selEl) return;
+    var sb = this;
+    if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); sb.classList.remove('on'); return; }
     var s = shownText(selEl);
     sayNow(function () { if (s.ex) sayDa(selEl); else speak(s.text, s.lang === 'en'); });
+    if (!window.speechSynthesis) return;
+    sb.classList.add('on');
+    var t = setInterval(function () { if (!speechSynthesis.speaking && !speechSynthesis.pending) { sb.classList.remove('on'); clearInterval(t); } }, 250);
   });
   function words(t) {
     return String(t).replace(/†/g, '').toLowerCase().replace(/[’‘]/g, "'").replace(/(\d)[.:](\d)/g, '$1$2')
@@ -5641,7 +5648,7 @@ setAll = function (dk) {
     if (!selEl) return;
     if (rec) { try { rec.stop(); } catch (e) { stopRec(); } return; }
     var dk = MODE === 'da';
-    if (!SR) { res.textContent = dk ? 'Talegenkendelse virker ikke i denne browser. Prøv en anden browser, fx Firefox.' : 'Speech recognition does not work in this browser. Try another browser, such as Firefox.'; return; }
+    if (!SR) { res.textContent = dk ? 'Talegenkendelse virker ikke i denne browser. Prøv Chrome eller Edge.' : 'Speech recognition does not work in this browser. Try Chrome or Edge.'; return; }
     var s = shownText(selEl);
     if (s.ex && !allDone(selN)) { res.textContent = dk ? 'Udfyld alle hullerne først.' : 'Fill in all the gaps first.'; return; }
     if (window.speechSynthesis) speechSynthesis.cancel();
@@ -5652,7 +5659,7 @@ setAll = function (dk) {
     micBtn.classList.add('rec');
     res.textContent = dk ? 'Lyt ... sig sætningen nu. Tryk 🎤 igen, når du er færdig.' : 'Listening ... say the sentence now. Tap 🎤 again when you have finished.';
     var target = s.text, got = false, failed = false, finals = '', interim = '', me = rec, quiet = null;
-    var noBackend = dk ? 'Denne browser lytter, men forstår ikke tale her. Prøv en anden browser, fx Firefox.' : 'This browser listens but cannot understand speech here. Try another browser, such as Firefox.';
+    var noBackend = dk ? 'Denne browser lytter, men forstår ikke tale her. Prøv Chrome eller Edge.' : 'This browser listens but cannot understand speech here. Try Chrome or Edge.';
     var timer = setTimeout(function () { if (!got && rec === me) { stopRec(); res.textContent = noBackend; } }, 15000);
     var cap = setTimeout(function () { if (rec === me) try { me.stop(); } catch (e) {} }, 30000);
     function heardText() { return (finals + ' ' + interim).replace(/\s+/g, ' ').trim(); }

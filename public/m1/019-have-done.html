@@ -123,6 +123,8 @@
   .sayBar .sayRes { display: block; margin-top: 4px; color: #1b2a49; }
   .sayBar .sayRes .miss { color: #c0392b; font-weight: bold; text-decoration: underline; }
   .sayBar .sayRes .hitw { color: #1b5e20; }
+  .sayBar button { position: relative; }
+  .sayBar button:not(.on):not(.rec)::after { content: ''; position: absolute; left: 4px; right: 4px; top: 50%; border-top: 2px solid #c0392b; transform: rotate(-35deg); pointer-events: none; }
 </style>
 
 <style>
@@ -169,7 +171,7 @@
     <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
     <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
   </div>
-  <div class="hint">Choose the right form for each gap. Tap a sentence to select it. Tap again to see the translation. Hover over a sentence number to see the sentence in the other language. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back. Tap Invol to show the daggers †. A dagger marks an involuntary meaning of a verb (a state, not a voluntary action). Tap 🔊 next to the selected sentence to hear it, and 🎤 to say it yourself and test your pronunciation.</div>
+  <div class="hint">Choose the right form for each gap. Tap a sentence to select it. Tap again to see the translation. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back. Tap Invol to show the daggers †. A dagger marks an involuntary meaning of a verb (a state, not a voluntary action). Tap 🔊 next to the selected sentence to hear it, and 🎤 to say it yourself and test your pronunciation.</div>
   <div id="top"></div>
 <div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
   <h1><span class="s" data-da="have something done" data-dk="få noget gjort" data-gap="have something done">have something done (få noget gjort)</span></h1>
@@ -236,6 +238,7 @@
   <button onclick="showG('pos')">Parts of speech</button>
   <button onclick="showG('clause')">Clauses</button>
   <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
   <button onclick="showG('voc')">Voc</button>
   <button class="involBtn" onclick="toggleInvol()" title="Show the daggers: involuntary meanings">Invol</button>
   <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
@@ -502,7 +505,7 @@ var GRAM = {
    ],
    [
     "looks",
-    "verb"
+    "noun"
    ],
    [
     "dreadful",
@@ -3790,8 +3793,13 @@ setAll = function (dk) {
   }
   bar.querySelector('.sayBtn').addEventListener('click', function () {
     if (!selEl) return;
+    var sb = this;
+    if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); sb.classList.remove('on'); return; }
     var s = shownText(selEl);
     sayNow(function () { if (s.ex) sayDa(selEl); else speak(s.text, s.lang === 'en'); });
+    if (!window.speechSynthesis) return;
+    sb.classList.add('on');
+    var t = setInterval(function () { if (!speechSynthesis.speaking && !speechSynthesis.pending) { sb.classList.remove('on'); clearInterval(t); } }, 250);
   });
   function words(t) {
     return String(t).replace(/†/g, '').toLowerCase().replace(/[’‘]/g, "'").replace(/(\d)[.:](\d)/g, '$1$2')
@@ -3811,29 +3819,29 @@ setAll = function (dk) {
     if (!selEl) return;
     if (rec) { try { rec.stop(); } catch (e) { stopRec(); } return; }
     var dk = MODE === 'da';
-    if (!SR) { res.textContent = dk ? 'Talegenkendelse virker ikke i denne browser. Prøv en anden browser, fx Firefox.' : 'Speech recognition does not work in this browser. Try another browser, such as Firefox.'; return; }
+    if (!SR) { res.textContent = dk ? 'Talegenkendelse virker ikke i denne browser. Prøv Chrome eller Edge.' : 'Speech recognition does not work in this browser. Try Chrome or Edge.'; return; }
     var s = shownText(selEl);
-    if (s.ex && !allDone(selN)) { res.textContent = dk ? 'Udfyld alle hullerne først.' : 'Fill in all the gaps first.'; return; }
+    if (s.ex && !allDone(selN)) { res.textContent = dk ? 'Udfyld først alle hullerne.' : 'Fill in all the gaps first.'; return; }
     if (window.speechSynthesis) speechSynthesis.cancel();
     rec = new SR();
     rec.lang = s.lang === 'en' ? 'en-GB' : 'da-DK';
     // keep listening through pauses and collect every piece of text, final or not
     rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
     micBtn.classList.add('rec');
-    res.textContent = dk ? 'Lyt ... sig sætningen nu. Tryk 🎤 igen, når du er færdig.' : 'Listening ... say the sentence now. Tap 🎤 again when you have finished.';
+    res.textContent = dk ? 'Jeg lytter ... sig sætningen nu. Tryk på 🎤 igen, når du er færdig.' : 'Listening ... say the sentence now. Tap 🎤 again when you have finished.';
     var target = s.text, got = false, failed = false, finals = '', interim = '', me = rec, quiet = null;
-    var noBackend = dk ? 'Denne browser lytter, men forstår ikke tale her. Prøv en anden browser, fx Firefox.' : 'This browser listens but cannot understand speech here. Try another browser, such as Firefox.';
+    var noBackend = dk ? 'Denne browser lytter, men kan ikke forstå tale her. Prøv Chrome eller Edge.' : 'This browser listens but cannot understand speech here. Try Chrome or Edge.';
     var timer = setTimeout(function () { if (!got && rec === me) { stopRec(); res.textContent = noBackend; } }, 15000);
     var cap = setTimeout(function () { if (rec === me) try { me.stop(); } catch (e) {} }, 30000);
     function heardText() { return (finals + ' ' + interim).replace(/\s+/g, ' ').trim(); }
     function finish() {
       clearTimeout(timer); clearTimeout(cap); clearTimeout(quiet);
       var h = heardText();
-      if (!h) { if (!failed) res.textContent = dk ? 'Jeg hørte ingenting. Prøv igen, eller prøv en anden browser.' : 'Nothing was heard. Try again, or try another browser.'; return; }
+      if (!h) { if (!failed) res.textContent = dk ? 'Der blev ikke hørt noget. Prøv igen, eller prøv en anden browser.' : 'Nothing was heard. Try again, or try another browser.'; return; }
       var c = compare(target, h);
       var html = '<b>' + c.score + '%</b> · ' + c.a.map(function (w, i) { return '<span class="' + (c.ok[i] ? 'hitw' : 'miss') + '">' + _escS(w) + '</span>'; }).join(' ');
       html += '<br>' + (dk ? 'Du sagde: ' : 'You said: ') + '<i>' + _escS(h) + '</i>';
-      if (c.score < 100) html += '<br>' + (dk ? 'Ordene med rødt blev ikke hørt. Tryk 🔊 og prøv igen.' : 'The words in red were not heard. Tap 🔊 and try again.');
+      if (c.score < 100) html += '<br>' + (dk ? 'De røde ord blev ikke hørt. Tryk på 🔊, og prøv igen.' : 'The words in red were not heard. Tap 🔊 and try again.');
       res.innerHTML = html;
     }
     rec.onresult = function (e) {
@@ -3852,7 +3860,7 @@ setAll = function (dk) {
       if (e.error === 'no-speech' || e.error === 'aborted') return;
       failed = true; clearTimeout(timer);
       res.textContent = e.error === 'network' ? noBackend : e.error === 'not-allowed' || e.error === 'service-not-allowed'
-        ? (dk ? 'Mikrofonen er ikke tilladt. Giv browseren lov til at bruge mikrofonen.' : 'The microphone is not allowed. Let the browser use the microphone.')
+        ? (dk ? 'Mikrofonen er blokeret. Giv browseren lov til at bruge mikrofonen.' : 'The microphone is not allowed. Let the browser use the microphone.')
         : (dk ? 'Talegenkendelsen gik galt: ' : 'Speech recognition failed: ') + e.error;
     };
     rec.onend = function () { if (rec === me) { rec = null; micBtn.classList.remove('rec'); } if (!failed) finish(); };

@@ -124,6 +124,8 @@
   .sayBar .sayRes { display: block; margin-top: 4px; color: #1b2a49; }
   .sayBar .sayRes .miss { color: #c0392b; font-weight: bold; text-decoration: underline; }
   .sayBar .sayRes .hitw { color: #1b5e20; }
+  .sayBar button { position: relative; }
+  .sayBar button:not(.on):not(.rec)::after { content: ''; position: absolute; left: 4px; right: 4px; top: 50%; border-top: 2px solid #c0392b; transform: rotate(-35deg); pointer-events: none; }
 </style>
 
 <style>
@@ -6553,13 +6555,18 @@ var DAX = {"1": {"gap": "Der blev banket på ___. Jeg åbnede, og der stod ___ i
   function shownText(el) {
     // the sentence as it is on the screen: the exercise (with the gaps) or the translation
     var ex = el.classList.contains('da'), k = el.dataset.k;
-    if (ex) return { lang: MODE, ex: true, text: EX[MODE][k].full };
+    if (ex) return { lang: MODE, ex: true, text: MODE === 'da' ? DAX[k].full : el.dataset.da };
     return { lang: MODE === 'en' ? 'da' : 'en', ex: false, text: MODE === 'en' ? el.dataset.en : el.dataset.da };
   }
   bar.querySelector('.sayBtn').addEventListener('click', function () {
     if (!selEl) return;
+    var sb = this;
+    if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); sb.classList.remove('on'); return; }
     var s = shownText(selEl);
     sayNow(function () { if (s.ex) sayDa(selEl); else speak(s.text, s.lang === 'en'); });
+    if (!window.speechSynthesis) return;
+    sb.classList.add('on');
+    var t = setInterval(function () { if (!speechSynthesis.speaking && !speechSynthesis.pending) { sb.classList.remove('on'); clearInterval(t); } }, 250);
   });
   function words(t) {
     return String(t).replace(/†/g, '').toLowerCase().replace(/[’‘]/g, "'").replace(/(\d)[.:](\d)/g, '$1$2')
