@@ -1,0 +1,3971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A or an?</title>
+<meta property="og:title" content="A or an?">
+<meta property="og:description" content="Choose a or an. Tap each sentence to hear it and see it in Polish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p.item > .s { position: relative; padding-left: 34px; }
+  p.item > .s::before { position: absolute; left: 0; top: 0.25em; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .dag { color: #8a2be2; font-weight: bold; }
+  body:not(.show-dag) .dag { display: none; }
+  .gbar button.involBtn { font-weight: bold; color: #8a2be2; }
+  .gbar button.involBtn.on { background: #8a2be2; color: #fff; border-color: #8a2be2; }
+  .sayBar { display: block; padding-left: 30px; margin: 0 0 6px; font: 14px/1.3 system-ui, sans-serif; }
+  .sayBar button { padding: 2px 8px; font-size: 17px; margin: 0 6px 0 0; line-height: 1.2; }
+  .sayBar button.rec { background: #fdecea; border-color: #c0392b; }
+  .sayBar .sayRes { display: block; margin-top: 4px; color: #1b2a49; }
+  .sayBar .sayRes .miss { color: #c0392b; font-weight: bold; text-decoration: underline; }
+  .sayBar .sayRes .hitw { color: #1b5e20; }
+  .sayBar button { position: relative; }
+  .sayBar button:not(.on):not(.rec)::after { content: ''; position: absolute; left: 4px; right: 4px; top: 50%; border-top: 2px solid #c0392b; transform: rotate(-35deg); pointer-events: none; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 4px 16px; font-size: 16px; margin: 0 8px 0 0; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p>Buy the book on prosopocracy, <b>The Story Of Prosopocracy at 6 Homer St.</b>, and get the 200-page grammar pdf, with theory and exercises, for free. Email me your Amazon receipt, and I will email you the grammar pdf: <a class="inl" href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+    <p class="links"><a href="https://www.amazon.com/dp/8797568856" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0HS6S6KZM" target="_blank" rel="noopener">Kindle</a></p>
+    <p>Read the preface and the first chapter for free at <a class="inl" href="https://www.prosopocracy.com" target="_blank" rel="noopener">prosopocracy.com</a>.</p>
+  </div>
+  <div class="hint">Choose "a" or "an" under each sentence. Tap a sentence to select it. Tap again to see the translation. Tap the Polish flag to see the instructions and the A / an explanations in Polish, and the British flag to come back. Tap Invol to show the daggers †. A dagger marks an involuntary meaning of a verb (a state, not a voluntary action). Tap 🔊 next to the selected sentence to hear it, and 🎤 to say it yourself and test your pronunciation.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-dk="A czy an?" data-da="A or an?" data-gap="A or an?">A czy an?</span></h1>
+
+  <div class="instrbox"><span class="s" data-dk="Ćwiczenie 1. Wybierz a lub an." data-da="Exercise 1. Choose a or an." data-gap="Exercise 1. Choose a or an.">Ćwiczenie 1. Wybierz a lub an.</span></div>
+
+  <p class="item"><span class="s" data-k="1" data-gap="She is ___ teacher." data-da="She is a teacher." data-ans="a">Ona jest nauczycielką.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="2" data-gap="I ate ___ apple." data-da="I ate an apple." data-ans="an">Zjadłem jabłko.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="3" data-gap="He bought ___ new car." data-da="He bought a new car." data-ans="a">Kupił nowy samochód.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="4" data-gap="We saw† ___ elephant at the zoo." data-da="We saw† an elephant at the zoo." data-ans="an">Widzieliśmy† słonia w zoo.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="There is ___ egg in the fridge." data-da="There is an egg in the fridge." data-ans="an">W lodówce jest jajko.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="6" data-gap="My brother has† ___ dog." data-da="My brother has† a dog." data-ans="a">Mój brat ma† psa.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="7" data-gap="It was ___ easy question." data-da="It was an easy question." data-ans="an">To było łatwe pytanie.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="8" data-gap="She lives in ___ small village." data-da="She lives in a small village." data-ans="a">Ona mieszka w małej wsi.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="Take ___ umbrella with you." data-da="Take an umbrella with you." data-ans="an">Weź ze sobą parasol.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="10" data-gap="I need† ___ pen." data-da="I need† a pen." data-ans="a">Potrzebuję† długopisu.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="11" data-gap="He told us ___ interesting story." data-da="He told us an interesting story." data-ans="an">Opowiedział nam ciekawą historię.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="12" data-gap="They live in ___ old house." data-da="They live in an old house." data-ans="an">Oni mieszkają w starym domu.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="Can you lend me ___ book?" data-da="Can you lend me a book?" data-ans="a">Możesz pożyczyć mi książkę?</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="14" data-gap="She wrote ___ email to her boss." data-da="She wrote an email to her boss." data-ans="an">Napisała e-mail do swojego szefa.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="15" data-gap="We had ___ lovely evening." data-da="We had a lovely evening." data-ans="a">Mieliśmy uroczy wieczór.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="He is ___ engineer." data-da="He is an engineer." data-ans="an">On jest inżynierem.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="17" data-gap="I saw† ___ owl in the garden last night." data-da="I saw† an owl in the garden last night." data-ans="an">Wczoraj w nocy widziałem† sowę w ogrodzie.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="18" data-gap="It must be ___ mistake." data-da="It must be a mistake." data-ans="a">To musi być pomyłka.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="19" data-gap="She ordered ___ orange juice." data-da="She ordered an orange juice." data-ans="an">Zamówiła sok pomarańczowy.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="There was ___ accident on the motorway." data-da="There was an accident on the motorway." data-ans="an">Na autostradzie był wypadek.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <hr>
+  <h1><span class="s" data-dk="Trudne przypadki" data-da="Tricky cases" data-gap="Tricky cases">Trudne przypadki</span></h1>
+  <div class="instrbox"><span class="s" data-dk="Ćwiczenie 2. Słuchaj pierwszego dźwięku, nie pierwszej litery. Wybierz a lub an." data-da="Exercise 2. Listen to the first sound, not the first letter. Choose a or an." data-gap="Exercise 2. Listen to the first sound, not the first letter. Choose a or an.">Ćwiczenie 2. Słuchaj pierwszego dźwięku, nie pierwszej litery. Wybierz a lub an.</span></div>
+  <p class="item"><span class="s" data-k="21" data-gap="We waited for ___ hour." data-da="We waited for an hour." data-ans="an">Czekaliśmy godzinę.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="22" data-gap="She is ___ honest woman." data-da="She is an honest woman." data-ans="an">Ona jest uczciwą kobietą.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="23" data-gap="He studies at ___ university in Aarhus." data-da="He studies at a university in Aarhus." data-ans="a">Studiuje na uniwersytecie w Aarhus.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="It was ___ unusual day." data-da="It was an unusual day." data-ans="an">To był niezwykły dzień.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="25" data-gap="She bought ___ one-way ticket." data-da="She bought a one-way ticket." data-ans="a">Kupiła bilet w jedną stronę.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="26" data-gap="He has† ___ MBA." data-da="He has† an MBA." data-ans="an">Ma† dyplom MBA.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="27" data-gap="They stayed in ___ hotel near the station." data-da="They stayed in a hotel near the station." data-ans="a">Zatrzymali się w hotelu niedaleko dworca.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="It is ___ honour to meet you." data-da="It is an honour to meet you." data-ans="an">To zaszczyt cię poznać.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="29" data-gap="She has† ___ European passport." data-da="She has† a European passport." data-ans="a">Ma† europejski paszport.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="30" data-gap="He is ___ FBI agent." data-da="He is an FBI agent." data-ans="an">Jest agentem FBI.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="31" data-gap="I need† ___ X-ray of my knee." data-da="I need† an X-ray of my knee." data-ans="an">Potrzebuję† prześwietlenia kolana.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="32" data-gap="That is ___ useful tool." data-da="That is a useful tool." data-ans="a">To przydatne narzędzie.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="33" data-gap="She drew ___ unicorn." data-da="She drew a unicorn." data-ans="a">Narysowała jednorożca.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="34" data-gap="He is ___ heir to a large fortune." data-da="He is an heir to a large fortune." data-ans="an">Jest spadkobiercą dużej fortuny.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="35" data-gap="We saw† ___ UFO over the lake." data-da="We saw† a UFO over the lake." data-ans="a">Widzieliśmy† UFO nad jeziorem.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="36" data-gap="It was ___ eight-hour flight." data-da="It was an eight-hour flight." data-ans="an">To był ośmiogodzinny lot.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="37" data-gap="He drives ___ used car." data-da="He drives a used car." data-ans="a">Jeździ używanym samochodem.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="38" data-gap="She found ___ unopened letter." data-da="She found an unopened letter." data-ans="an">Znalazła nieotwarty list.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="39" data-gap="That was ___ historic moment." data-da="That was a historic moment." data-ans="a">To była historyczna chwila.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="40" data-gap="I got ___ SMS from the bank." data-da="I got an SMS from the bank." data-ans="an">Dostałem SMS-a z banku.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="41" data-gap="He is ___ only child." data-da="He is an only child." data-ans="an">Jest jedynakiem.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="42" data-gap="They live in ___ one-room flat." data-da="They live in a one-room flat." data-ans="a">Mieszkają w jednopokojowym mieszkaniu.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="43" data-gap="It was ___ hard decision." data-da="It was a hard decision." data-ans="a">To była trudna decyzja.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="44" data-gap="He is ___ NATO officer." data-da="He is a NATO officer." data-ans="a">Jest oficerem NATO.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="45" data-gap="We need† ___ U-turn here." data-da="We need† a U-turn here." data-ans="a">Musimy tu zawrócić.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="46" data-gap="There is ___ hourly bus to Vejle." data-da="There is an hourly bus to Vejle." data-ans="an">Do Vejle co godzinę jeździ autobus.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="47" data-gap="She got ___ euro coin as change." data-da="She got a euro coin as change." data-ans="a">Dostała monetę euro jako resztę.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="48" data-gap="He is ___ 11-year-old boy." data-da="He is an 11-year-old boy." data-ans="an">Jest 11-letnim chłopcem.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="49" data-gap="I have† ___ idea!" data-da="I have† an idea!" data-ans="an">Mam† pomysł!</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+  <p class="item"><span class="s" data-k="50" data-gap="He wore ___ uniform." data-da="He wore a uniform." data-ans="a">Miał na sobie mundur.</span><span class="ch"><button data-w="a">a</button><button data-w="an">an</button></span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(true)" title="All English" aria-label="All English"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(false)" title="Polski" aria-label="Polski"><svg width="21" height="14" viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="10" fill="#DC143C"/><rect width="16" height="5" fill="#fff"/><rect x="0.25" y="0.25" width="15.5" height="9.5" fill="none" stroke="#999" stroke-width="0.5"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">A / an?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button class="voiceBtn" data-short="1" onclick="toggleVoice()">🔊</button>
+  <button onclick="showG('voc')">Voc</button>
+  <button class="involBtn" onclick="toggleInvol()" title="Show the daggers: involuntary meanings">Invol</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  // new order on every visit, separately within each exercise (1-20 and 21-50)
+  (function () {
+    var all = [].slice.call(document.querySelectorAll('p.item'));
+    [all.filter(function (p) { return +p.querySelector('.s').dataset.k <= 20; }),
+     all.filter(function (p) { return +p.querySelector('.s').dataset.k > 20; })].forEach(function (grp) {
+      var slots = grp.map(function (p) { var m = document.createComment(''); p.before(m); return m; });
+      var mixed = grp.slice();
+      for (var i = mixed.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = mixed[i]; mixed[i] = mixed[j]; mixed[j] = t; }
+      slots.forEach(function (m, i) { m.replaceWith(mixed[i]); });
+    });
+  })();
+
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {}, answersDa = {}, MODE = 'en';
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'), true);
+    else speak(el.dataset.da, true);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('pl') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    text = String(text).replace(/†/g, '');
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'pl-PL';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "why": [
+   "The next word: [[teacher]].",
+   "Its first sound: [[a consonant sound, /t/]].",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] She is an English teacher. — Now the next word is \"English\", which begins with the vowel sound /ɪ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] She is a teacher — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She is a teacher — [[passive (a post: a status given from outside)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She is a teacher — [[situational, identifying]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She is a teacher",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "teacher",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Copular verb:]] is · [[Subject predicative:]] a teacher"
+  ]
+ },
+ "2": {
+  "why": [
+   "The next word: [[apple]].",
+   "Its first sound: [[a vowel sound, /æ/]].",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] I ate a red apple. — Now the next word is \"red\", which begins with the consonant sound /r/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] I ate an apple — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I ate an apple — [[middle (eating: the energy goes out to the food and returns to the subject as nourishment)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I ate an apple — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I ate an apple",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "ate",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "apple",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] ate · [[Direct object:]] an apple"
+  ]
+ },
+ "3": {
+  "why": [
+   "The next word: [[new]].",
+   "Its first sound: [[a consonant sound, /n/]].",
+   "The article goes with \"new\", not with \"car\".",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] He bought an old car. — Now the next word is \"old\", which begins with the vowel sound /əʊ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] He bought a new car — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He bought a new car — [[middle (buying: possession that comes from social interaction)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He bought a new car — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He bought a new car",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "bought",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "new",
+    "adjective"
+   ],
+   [
+    "car",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] bought · [[Direct object:]] a new car"
+  ]
+ },
+ "4": {
+  "why": [
+   "The next word: [[elephant]].",
+   "Its first sound: [[a vowel sound, /e/]].",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] We saw a huge elephant at the zoo. — Now the next word is \"huge\", which begins with the consonant sound /h/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] We saw an elephant at the zoo — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We saw an elephant at the zoo — [[receptive (seeing: the light reaches the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We saw an elephant at the zoo — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We saw an elephant at the zoo",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "saw",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "elephant",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "zoo",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] saw · [[Direct object:]] an elephant · [[Adverb:]] at the zoo"
+  ]
+ },
+ "5": {
+  "why": [
+   "The next word: [[egg]].",
+   "Its first sound: [[a vowel sound, /e/]].",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] There is a boiled egg in the fridge. — Now the next word is \"boiled\", which begins with the consonant sound /b/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] There is an egg in the fridge — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There is an egg in the fridge — [[internal (existence: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There is an egg in the fridge — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There is an egg in the fridge",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "egg",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "fridge",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] There · [[Verb:]] is · [[Subject:]] an egg · [[Adverb:]] in the fridge"
+  ]
+ },
+ "6": {
+  "why": [
+   "The next word: [[dog]].",
+   "Its first sound: [[a consonant sound, /d/]].",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] My brother has an old dog. — Now the next word is \"old\", which begins with the vowel sound /əʊ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] My brother has a dog — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] My brother has a dog — [[middle (possession: comes from social interaction and returns to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] My brother has a dog — [[situational, possessive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] My brother has a dog",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "My",
+    "pronoun"
+   ],
+   [
+    "brother",
+    "noun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "dog",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] My brother · [[Verb:]] has · [[Direct object:]] a dog"
+  ]
+ },
+ "7": {
+  "why": [
+   "The next word: [[easy]].",
+   "Its first sound: [[a vowel sound, /iː/]].",
+   "The article goes with \"easy\", not with \"question\".",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] It was a difficult question. — Now the next word is \"difficult\", which begins with the consonant sound /d/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] It was an easy question — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It was an easy question — [[internal (a quality: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It was an easy question — [[synoptic past, evaluative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It was an easy question",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "easy",
+    "adjective"
+   ],
+   [
+    "question",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] It · [[Copular verb:]] was · [[Subject predicative:]] an easy question"
+  ]
+ },
+ "8": {
+  "why": [
+   "The next word: [[small]].",
+   "Its first sound: [[a consonant sound, /s/]].",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] She lives in an old village. — Now the next word is \"old\", which begins with the vowel sound /əʊ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] She lives in a small village — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She lives in a small village — [[internal (living somewhere: the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She lives in a small village — [[situational, durative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She lives in a small village",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "lives",
+    "verb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "small",
+    "adjective"
+   ],
+   [
+    "village",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] lives · [[Adverb:]] in a small village"
+  ]
+ },
+ "9": {
+  "why": [
+   "The next word: [[umbrella]].",
+   "Its first sound: [[a vowel sound, /ʌ/]].",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] Take a big umbrella with you. — Now the next word is \"big\", which begins with the consonant sound /b/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] Take an umbrella with you — [[subjunctive (advice: a suggestion, unverified)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Take an umbrella with you — [[receptive (advice to \"you\": the subject receives it)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Take an umbrella with you — [[prospective, advisory]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Take an umbrella with you",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "Take",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "umbrella",
+    "noun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "you",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject (implied):]] you · [[Verb:]] Take · [[Direct object:]] an umbrella · [[Adverb:]] with you"
+  ]
+ },
+ "10": {
+  "why": [
+   "The next word: [[pen]].",
+   "Its first sound: [[a consonant sound, /p/]].",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] I need an extra pen. — Now the next word is \"extra\", which begins with the vowel sound /e/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] I need a pen — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I need a pen — [[internal (a need: the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I need a pen — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I need a pen",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "pen",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] need · [[Direct object:]] a pen"
+  ]
+ },
+ "11": {
+  "why": [
+   "The next word: [[interesting]].",
+   "Its first sound: [[a vowel sound, /ɪ/]].",
+   "The article goes with \"interesting\", not with \"story\".",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] He told us a funny story. — Now the next word is \"funny\", which begins with the consonant sound /f/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] He told us an interesting story — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He told us an interesting story — [[active (telling: the energy goes to the listeners)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He told us an interesting story — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He told us an interesting story",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "told",
+    "verb"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "interesting",
+    "adjective"
+   ],
+   [
+    "story",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] told · [[Indirect object:]] us · [[Direct object:]] an interesting story"
+  ]
+ },
+ "12": {
+  "why": [
+   "The next word: [[old]].",
+   "Its first sound: [[a vowel sound, /əʊ/]].",
+   "The article goes with \"old\", not with \"house\".",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] They live in a big house. — Now the next word is \"big\", which begins with the consonant sound /b/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] They live in an old house — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They live in an old house — [[internal (living somewhere: the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They live in an old house — [[situational, durative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They live in an old house",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "live",
+    "verb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "old",
+    "adjective"
+   ],
+   [
+    "house",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] live · [[Adverb:]] in an old house"
+  ]
+ },
+ "13": {
+  "why": [
+   "The next word: [[book]].",
+   "Its first sound: [[a consonant sound, /b/]].",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] Can you lend me an old book? — Now the next word is \"old\", which begins with the vowel sound /əʊ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] Can you lend me a book — [[optative (hope: a request)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] Can you lend me a book — [[receptive (a request: the subject \"you\" receives it)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] Can you lend me a book — [[prospective, requestive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] Can you lend me a book",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "Can",
+    "verb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "lend",
+    "noun (infinitive)"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "book",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Verb:]] Can … lend · [[Subject:]] you · [[Indirect object:]] me · [[Direct object:]] a book"
+  ]
+ },
+ "14": {
+  "why": [
+   "The next word: [[email]].",
+   "Its first sound: [[a vowel sound, /iː/]].",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] She wrote a long email to her boss. — Now the next word is \"long\", which begins with the consonant sound /l/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] She wrote an email to her boss — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She wrote an email to her boss — [[active (writing: the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She wrote an email to her boss — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She wrote an email to her boss",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "wrote",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "email",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "boss",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] wrote · [[Direct object:]] an email · [[Indirect object:]] to her boss"
+  ]
+ },
+ "15": {
+  "why": [
+   "The next word: [[lovely]].",
+   "Its first sound: [[a consonant sound, /l/]].",
+   "The article goes with \"lovely\", not with \"evening\". Before \"evening\" alone it would be \"an\".",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] We had an evening at home. — Now the next word is \"evening\", which begins with the vowel sound /iː/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] We had a lovely evening — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We had a lovely evening — [[receptive (experiencing: the evening reaches the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We had a lovely evening — [[synoptic past, evaluative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We had a lovely evening",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "had",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "lovely",
+    "adjective"
+   ],
+   [
+    "evening",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] had · [[Direct object:]] a lovely evening"
+  ]
+ },
+ "16": {
+  "why": [
+   "The next word: [[engineer]].",
+   "Its first sound: [[a vowel sound, /e/]].",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] He is a good engineer. — Now the next word is \"good\", which begins with the consonant sound /g/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] He is an engineer — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He is an engineer — [[passive (a post: a status given from outside)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He is an engineer — [[situational, identifying]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He is an engineer",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "engineer",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Copular verb:]] is · [[Subject predicative:]] an engineer"
+  ]
+ },
+ "17": {
+  "why": [
+   "The next word: [[owl]].",
+   "Its first sound: [[a vowel sound, /aʊ/]].",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] I saw a white owl in the garden last night. — Now the next word is \"white\", which begins with the consonant sound /w/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] I saw an owl in the garden last night — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I saw an owl in the garden last night — [[receptive (seeing: the light reaches the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I saw an owl in the garden last night — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I saw an owl in the garden last night",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "saw",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "owl",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "garden",
+    "noun"
+   ],
+   [
+    "last",
+    "adjective"
+   ],
+   [
+    "night",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] saw · [[Direct object:]] an owl · [[Adverb:]] in the garden · [[Adverb:]] last night"
+  ]
+ },
+ "18": {
+  "why": [
+   "The next word: [[mistake]].",
+   "Its first sound: [[a consonant sound, /m/]].",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] It must be an error. — Now the next word is \"error\", which begins with the vowel sound /e/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] It must be a mistake — [[subjunctive (unverified: a conclusion)]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It must be a mistake — [[internal (identifying)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It must be a mistake — [[situational, inferential]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It must be a mistake",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "must",
+    "verb"
+   ],
+   [
+    "be",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "mistake",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] It · [[Copular verb:]] must be · [[Subject predicative:]] a mistake"
+  ]
+ },
+ "19": {
+  "why": [
+   "The next word: [[orange]].",
+   "Its first sound: [[a vowel sound, /ɒ/]].",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] She ordered a large orange juice. — Now the next word is \"large\", which begins with the consonant sound /l/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] She ordered an orange juice — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She ordered an orange juice — [[middle (ordering: it goes out as a request and returns to the subject as the juice)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She ordered an orange juice — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She ordered an orange juice",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "ordered",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "orange",
+    "adjective"
+   ],
+   [
+    "juice",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] ordered · [[Direct object:]] an orange juice"
+  ]
+ },
+ "20": {
+  "why": [
+   "The next word: [[accident]].",
+   "Its first sound: [[a vowel sound, /æ/]].",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] There was a bad accident on the motorway. — Now the next word is \"bad\", which begins with the consonant sound /b/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] There was an accident on the motorway — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There was an accident on the motorway — [[internal (existence: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There was an accident on the motorway — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There was an accident on the motorway",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "accident",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "motorway",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] There · [[Verb:]] was · [[Subject:]] an accident · [[Adverb:]] on the motorway"
+  ]
+ },
+ "21": {
+  "why": [
+   "The next word: [[hour]].",
+   "Its first sound: [[a vowel sound, /aʊ/]].",
+   "The letter is a consonant (h), but the h is silent. The first sound is a vowel sound. The sound decides, not the letter.",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] We waited for a whole hour. — Now the next word is \"whole\", which begins with the consonant sound /h/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] We waited for an hour — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We waited for an hour — [[internal (waiting is no action: the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We waited for an hour — [[synoptic past, durative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We waited for an hour",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "waited",
+    "verb"
+   ],
+   [
+    "for",
+    "preposition"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "hour",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] waited · [[Adverb:]] for an hour"
+  ]
+ },
+ "22": {
+  "why": [
+   "The next word: [[honest]].",
+   "Its first sound: [[a vowel sound, /ɒ/]].",
+   "The h in \"honest\" is silent, so the first sound is a vowel sound.",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] She is a hard-working woman. — Now the next word is \"hard-working\", where the h is pronounced: /h/, a consonant sound. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] She is an honest woman — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She is an honest woman — [[internal (a quality: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She is an honest woman — [[general, attributive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She is an honest woman",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "honest",
+    "adjective"
+   ],
+   [
+    "woman",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Copular verb:]] is · [[Subject predicative:]] an honest woman"
+  ]
+ },
+ "23": {
+  "why": [
+   "The next word: [[university]].",
+   "Its first sound: [[a consonant sound, /j/]].",
+   "The letter is a vowel (u), but the first sound is /j/, as in \"you\": a consonant sound.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] He studies at an old university in Aarhus. — Now the next word is \"old\", which begins with the vowel sound /əʊ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] He studies at a university in Aarhus — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He studies at a university in Aarhus — [[middle (studying: the effort goes out and returns to the subject as knowledge)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He studies at a university in Aarhus — [[situational, durative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He studies at a university in Aarhus",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "studies",
+    "verb"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "university",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "Aarhus",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] studies · [[Adverb:]] at a university · [[Adverb:]] in Aarhus"
+  ]
+ },
+ "24": {
+  "why": [
+   "The next word: [[unusual]].",
+   "Its first sound: [[a vowel sound, /ʌ/]].",
+   "Compare \"a university\": both begin with the letter u, but here the first sound is /ʌ/, a vowel sound.",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] It was a usual day. — Now the next word is \"usual\", which begins with /j/, as in \"you\": a consonant sound. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] It was an unusual day — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It was an unusual day — [[internal (a quality: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It was an unusual day — [[synoptic past, evaluative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It was an unusual day",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "unusual",
+    "adjective"
+   ],
+   [
+    "day",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] It · [[Copular verb:]] was · [[Subject predicative:]] an unusual day"
+  ]
+ },
+ "25": {
+  "why": [
+   "The next word: [[one-way]].",
+   "Its first sound: [[a consonant sound, /w/]].",
+   "The letter is a vowel (o), but \"one\" begins with /w/: a consonant sound.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] She bought an expensive ticket. — Now the next word is \"expensive\", which begins with the vowel sound /ɪ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] She bought a one-way ticket — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She bought a one-way ticket — [[middle (buying: possession that comes from social interaction)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She bought a one-way ticket — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She bought a one-way ticket",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "bought",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "one-way",
+    "adjective"
+   ],
+   [
+    "ticket",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] bought · [[Direct object:]] a one-way ticket"
+  ]
+ },
+ "26": {
+  "why": [
+   "The next word: [[MBA]].",
+   "Its first sound: [[a vowel sound, /e/ (the letter name \"em\")]].",
+   "An abbreviation said letter by letter takes the article by the sound of the first letter's name: M is said \"em\", which begins with a vowel sound.",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] He has a master's degree. — Now the next word is \"master's\", which begins with the consonant sound /m/. The same letter, but now it is said as a sound, not as a letter name. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] He has an MBA — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He has an MBA — [[middle (an education: acquired through study, returns to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He has an MBA — [[perfect, possessive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He has an MBA",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "MBA",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] has · [[Direct object:]] an MBA"
+  ]
+ },
+ "27": {
+  "why": [
+   "The next word: [[hotel]].",
+   "Its first sound: [[a consonant sound, /h/]].",
+   "The h in \"hotel\" is pronounced, so the first sound is a consonant sound. Older British English sometimes said \"an hotel\", when the h was not pronounced.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] They stayed in an old hotel near the station. — Now the next word is \"old\", which begins with the vowel sound /əʊ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] They stayed in a hotel near the station — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They stayed in a hotel near the station — [[internal (staying is no action: the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They stayed in a hotel near the station — [[synoptic past, durative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They stayed in a hotel near the station",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "stayed",
+    "verb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "hotel",
+    "noun"
+   ],
+   [
+    "near",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "station",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] stayed · [[Adverb:]] in a hotel · [[Adverb:]] near the station"
+  ]
+ },
+ "28": {
+  "why": [
+   "The next word: [[honour]].",
+   "Its first sound: [[a vowel sound, /ɒ/]].",
+   "The h in \"honour\" is silent, so the first sound is a vowel sound.",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] It is a great honour to meet you. — Now the next word is \"great\", which begins with the consonant sound /g/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] It is an honour to meet you — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It is an honour to meet you — [[internal (a quality: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It is an honour to meet you — [[situational, evaluative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It is an honour to meet you",
+   "to meet you — [[expandable infinitive clause: the subject that \"It\" points to]]",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "honour",
+    "noun"
+   ],
+   [
+    "to",
+    "particle (fits none of the ten parts of speech)"
+   ],
+   [
+    "meet",
+    "noun (infinitive)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] It (= to meet you) · [[Copular verb:]] is · [[Subject predicative:]] an honour"
+  ]
+ },
+ "29": {
+  "why": [
+   "The next word: [[European]].",
+   "Its first sound: [[a consonant sound, /j/]].",
+   "The letter is a vowel (e), but \"European\" begins with /j/, as in \"you\": a consonant sound.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] She has an American passport. — Now the next word is \"American\", which begins with the vowel sound /ə/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] She has a European passport — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She has a European passport — [[middle (possession: comes from social interaction and returns to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She has a European passport — [[situational, possessive]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She has a European passport",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "has",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "European",
+    "adjective"
+   ],
+   [
+    "passport",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] has · [[Direct object:]] a European passport"
+  ]
+ },
+ "30": {
+  "why": [
+   "The next word: [[FBI]].",
+   "Its first sound: [[a vowel sound, /e/ (the letter name \"ef\")]].",
+   "The letter is a consonant (F), but its name is said \"ef\", which begins with a vowel sound.",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] He is a federal agent. — Now the next word is \"federal\", which begins with the consonant sound /f/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] He is an FBI agent — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He is an FBI agent — [[passive (a post: a status given from outside)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He is an FBI agent — [[situational, identifying]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He is an FBI agent",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "FBI",
+    "adjective"
+   ],
+   [
+    "agent",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Copular verb:]] is · [[Subject predicative:]] an FBI agent"
+  ]
+ },
+ "31": {
+  "why": [
+   "The next word: [[X-ray]].",
+   "Its first sound: [[a vowel sound, /e/ (the letter name \"ex\")]].",
+   "The letter X is said \"ex\", which begins with a vowel sound.",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] I need a new X-ray of my knee. — Now the next word is \"new\", which begins with the consonant sound /n/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] I need an X-ray of my knee — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I need an X-ray of my knee — [[internal (a need: the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I need an X-ray of my knee — [[situational, prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I need an X-ray of my knee",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "X-ray",
+    "noun"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "my",
+    "pronoun"
+   ],
+   [
+    "knee",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] need · [[Direct object:]] an X-ray of my knee"
+  ]
+ },
+ "32": {
+  "why": [
+   "The next word: [[useful]].",
+   "Its first sound: [[a consonant sound, /j/]].",
+   "The letter is a vowel (u), but \"useful\" begins with /j/, as in \"you\": a consonant sound.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] That is an unusual tool. — Now the next word is \"unusual\", which begins with the vowel sound /ʌ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] That is a useful tool — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] That is a useful tool — [[internal (identifying)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] That is a useful tool — [[general, evaluative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] That is a useful tool",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "That",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "useful",
+    "adjective"
+   ],
+   [
+    "tool",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] That · [[Copular verb:]] is · [[Subject predicative:]] a useful tool"
+  ]
+ },
+ "33": {
+  "why": [
+   "The next word: [[unicorn]].",
+   "Its first sound: [[a consonant sound, /j/]].",
+   "The letter is a vowel (u), but \"unicorn\" begins with /j/, as in \"you\": a consonant sound.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] She drew an elephant. — Now the next word is \"elephant\", which begins with the vowel sound /e/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] She drew a unicorn — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She drew a unicorn — [[active (drawing: the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She drew a unicorn — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She drew a unicorn",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "drew",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "unicorn",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] drew · [[Direct object:]] a unicorn"
+  ]
+ },
+ "34": {
+  "why": [
+   "The next word: [[heir]].",
+   "Its first sound: [[a vowel sound, /e/]].",
+   "The h in \"heir\" is silent, so the first sound is a vowel sound. \"Heir\" sounds like \"air\".",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] He is a happy heir. — Now the next word is \"happy\", which begins with the consonant sound /h/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] He is an heir to a large fortune — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He is an heir to a large fortune — [[passive (an inheritance: a status given from outside)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He is an heir to a large fortune — [[situational, prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He is an heir to a large fortune",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "heir",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "large",
+    "adjective"
+   ],
+   [
+    "fortune",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Copular verb:]] is · [[Subject predicative:]] an heir to a large fortune"
+  ]
+ },
+ "35": {
+  "why": [
+   "The next word: [[UFO]].",
+   "Its first sound: [[a consonant sound, /j/ (the letter name \"you\")]].",
+   "UFO is said letter by letter. The letter U is said \"you\", which begins with a consonant sound.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] We saw an object over the lake. — Now the next word is \"object\", which begins with the vowel sound /ɒ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] We saw a UFO over the lake — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We saw a UFO over the lake — [[receptive (seeing: the light reaches the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We saw a UFO over the lake — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We saw a UFO over the lake",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "saw",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "UFO",
+    "noun"
+   ],
+   [
+    "over",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "lake",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] saw · [[Direct object:]] a UFO · [[Adverb:]] over the lake"
+  ]
+ },
+ "36": {
+  "why": [
+   "The next word: [[eight-hour]].",
+   "Its first sound: [[a vowel sound, /eɪ/]].",
+   "A number takes the article by the sound of the number word: \"eight\" begins with a vowel sound.",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] It was a ten-hour flight. — Now the next word is \"ten-hour\", which begins with the consonant sound /t/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] It was an eight-hour flight — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It was an eight-hour flight — [[internal (identifying)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It was an eight-hour flight — [[synoptic past, durative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It was an eight-hour flight",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "eight-hour",
+    "adjective"
+   ],
+   [
+    "flight",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] It · [[Copular verb:]] was · [[Subject predicative:]] an eight-hour flight"
+  ]
+ },
+ "37": {
+  "why": [
+   "The next word: [[used]].",
+   "Its first sound: [[a consonant sound, /j/]].",
+   "The letter is a vowel (u), but \"used\" begins with /j/, as in \"you\": a consonant sound.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] He drives an unused car. — Now the next word is \"unused\", which begins with the vowel sound /ʌ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] He drives a used car — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He drives a used car — [[active (driving: the energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He drives a used car — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He drives a used car",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "drives",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "used",
+    "participle"
+   ],
+   [
+    "car",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] drives · [[Direct object:]] a used car"
+  ]
+ },
+ "38": {
+  "why": [
+   "The next word: [[unopened]].",
+   "Its first sound: [[a vowel sound, /ʌ/]].",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] She found a letter. — Now the next word is \"letter\", which begins with the consonant sound /l/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] She found an unopened letter — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She found an unopened letter — [[receptive (finding: the letter comes to the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She found an unopened letter — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She found an unopened letter",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "found",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "unopened",
+    "participle"
+   ],
+   [
+    "letter",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] found · [[Direct object:]] an unopened letter"
+  ]
+ },
+ "39": {
+  "why": [
+   "The next word: [[historic]].",
+   "Its first sound: [[a consonant sound, /h/]].",
+   "The h in \"historic\" is pronounced, so the first sound is a consonant sound. Older British English sometimes said \"an historic\".",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] That was an important moment. — Now the next word is \"important\", which begins with the vowel sound /ɪ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] That was a historic moment — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] That was a historic moment — [[internal (a quality: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] That was a historic moment — [[synoptic past, evaluative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] That was a historic moment",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "That",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "historic",
+    "adjective"
+   ],
+   [
+    "moment",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] That · [[Copular verb:]] was · [[Subject predicative:]] a historic moment"
+  ]
+ },
+ "40": {
+  "why": [
+   "The next word: [[SMS]].",
+   "Its first sound: [[a vowel sound, /e/ (the letter name \"es\")]].",
+   "The letter is a consonant (S), but its name is said \"es\", which begins with a vowel sound.",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] I got a text message from the bank. — Now the next word is \"text\", which begins with the consonant sound /t/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] I got an SMS from the bank — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I got an SMS from the bank — [[receptive (the message reaches the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I got an SMS from the bank — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I got an SMS from the bank",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "got",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "SMS",
+    "noun"
+   ],
+   [
+    "from",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "bank",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] got · [[Direct object:]] an SMS · [[Adverb:]] from the bank"
+  ]
+ },
+ "41": {
+  "why": [
+   "The next word: [[only]].",
+   "Its first sound: [[a vowel sound, /əʊ/]].",
+   "The article goes with \"only\", not with \"child\".",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] He is a child. — Now the next word is \"child\", which begins with the consonant sound /tʃ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] He is an only child — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He is an only child — [[internal (a state: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He is an only child — [[general, identifying]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He is an only child",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "only",
+    "adjective"
+   ],
+   [
+    "child",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Copular verb:]] is · [[Subject predicative:]] an only child"
+  ]
+ },
+ "42": {
+  "why": [
+   "The next word: [[one-room]].",
+   "Its first sound: [[a consonant sound, /w/]].",
+   "The letter is a vowel (o), but \"one\" begins with /w/: a consonant sound.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] They live in an old flat. — Now the next word is \"old\", which begins with the vowel sound /əʊ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] They live in a one-room flat — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] They live in a one-room flat — [[internal (living somewhere: the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] They live in a one-room flat — [[situational, durative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] They live in a one-room flat",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "live",
+    "verb"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "one-room",
+    "adjective"
+   ],
+   [
+    "flat",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] They · [[Verb:]] live · [[Adverb:]] in a one-room flat"
+  ]
+ },
+ "43": {
+  "why": [
+   "The next word: [[hard]].",
+   "Its first sound: [[a consonant sound, /h/]].",
+   "Here the h is pronounced, so the first sound is a consonant sound. Compare \"an honest\" and \"an hour\", where the h is silent.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] It was an easy decision. — Now the next word is \"easy\", which begins with the vowel sound /iː/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] It was a hard decision — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] It was a hard decision — [[internal (a quality: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] It was a hard decision — [[synoptic past, evaluative]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] It was a hard decision",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "It",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "hard",
+    "adjective"
+   ],
+   [
+    "decision",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] It · [[Copular verb:]] was · [[Subject predicative:]] a hard decision"
+  ]
+ },
+ "44": {
+  "why": [
+   "The next word: [[NATO]].",
+   "Its first sound: [[a consonant sound, /n/]].",
+   "NATO is said as a word (\"nay-toe\"), not letter by letter, so the first sound is /n/: a consonant sound. Compare \"an MBA\" and \"an FBI agent\", which are said letter by letter.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] He is an army officer. — Now the next word is \"army\", which begins with the vowel sound /ɑː/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] He is a NATO officer — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He is a NATO officer — [[passive (a post: a status given from outside)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He is a NATO officer — [[situational, identifying]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He is a NATO officer",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "NATO",
+    "adjective"
+   ],
+   [
+    "officer",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Copular verb:]] is · [[Subject predicative:]] a NATO officer"
+  ]
+ },
+ "45": {
+  "why": [
+   "The next word: [[U-turn]].",
+   "Its first sound: [[a consonant sound, /j/ (the letter name \"you\")]].",
+   "The letter U is said \"you\", which begins with a consonant sound.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] We need an extra turn here. — Now the next word is \"extra\", which begins with the vowel sound /e/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] We need a U-turn here — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] We need a U-turn here — [[internal (a need: the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] We need a U-turn here — [[situational, prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] We need a U-turn here",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "need",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "U-turn",
+    "noun"
+   ],
+   [
+    "here",
+    "adverb"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] We · [[Verb:]] need · [[Direct object:]] a U-turn · [[Adverb:]] here"
+  ]
+ },
+ "46": {
+  "why": [
+   "The next word: [[hourly]].",
+   "Its first sound: [[a vowel sound, /aʊ/]].",
+   "\"Hourly\" comes from \"hour\": the h is silent, so the first sound is a vowel sound.",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] There is a daily bus to Vejle. — Now the next word is \"daily\", which begins with the consonant sound /d/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] There is an hourly bus to Vejle — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] There is an hourly bus to Vejle — [[internal (existence: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] There is an hourly bus to Vejle — [[general, habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] There is an hourly bus to Vejle",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "There",
+    "adverb (place: presence)"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "hourly",
+    "adjective"
+   ],
+   [
+    "bus",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "Vejle",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Adverb:]] There · [[Verb:]] is · [[Subject:]] an hourly bus · [[Adverb:]] to Vejle"
+  ]
+ },
+ "47": {
+  "why": [
+   "The next word: [[euro]].",
+   "Its first sound: [[a consonant sound, /j/]].",
+   "The letter is a vowel (e), but \"euro\" begins with /j/, as in \"you\": a consonant sound.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] She got an old coin as change. — Now the next word is \"old\", which begins with the vowel sound /əʊ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] She got a euro coin as change — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] She got a euro coin as change — [[receptive (the coin reaches the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] She got a euro coin as change — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] She got a euro coin as change",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "She",
+    "pronoun"
+   ],
+   [
+    "got",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "euro",
+    "adjective"
+   ],
+   [
+    "coin",
+    "noun"
+   ],
+   [
+    "as",
+    "preposition"
+   ],
+   [
+    "change",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] She · [[Verb:]] got · [[Direct object:]] a euro coin · [[Adverb:]] as change"
+  ]
+ },
+ "48": {
+  "why": [
+   "The next word: [[11-year-old]].",
+   "Its first sound: [[a vowel sound, /ɪ/ (\"eleven\")]].",
+   "A number takes the article by the sound of the number word: \"eleven\" begins with a vowel sound.",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] He is a 12-year-old boy. — Now the next word is \"12-year-old\", said \"twelve\", which begins with the consonant sound /t/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] He is an 11-year-old boy — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He is an 11-year-old boy — [[internal (a state: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He is an 11-year-old boy — [[situational, identifying]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He is an 11-year-old boy",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "11-year-old",
+    "adjective"
+   ],
+   [
+    "boy",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Copular verb:]] is · [[Subject predicative:]] an 11-year-old boy"
+  ]
+ },
+ "49": {
+  "why": [
+   "The next word: [[idea]].",
+   "Its first sound: [[a vowel sound, /aɪ/]].",
+   "[[an]]: \"an\" comes before a vowel sound.",
+   "Not [[a]]: \"a\" before a vowel sound would put two vowels side by side.",
+   "[[When \"a\" would be right:]] I have a good idea! — Now the next word is \"good\", which begins with the consonant sound /g/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] I have an idea — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] I have an idea — [[internal (a thought: the energy stays in the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] I have an idea — [[situational, immediate]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] I have an idea",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "have",
+    "verb"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "idea",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] I · [[Verb:]] have · [[Direct object:]] an idea"
+  ]
+ },
+ "50": {
+  "why": [
+   "The next word: [[uniform]].",
+   "Its first sound: [[a consonant sound, /j/]].",
+   "The letter is a vowel (u), but \"uniform\" begins with /j/, as in \"you\": a consonant sound.",
+   "[[a]]: \"a\" comes before a consonant sound.",
+   "Not [[an]]: \"an\" comes only before a vowel sound.",
+   "[[When \"an\" would be right:]] He wore an old uniform. — Now the next word is \"old\", which begins with the vowel sound /əʊ/. The noun can stay the same: the article goes with the next word."
+  ],
+  "mood": [
+   "[[Clause 1:]] He wore a uniform — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1:]] He wore a uniform — [[internal (wearing: no energy leaves the subject)]]"
+  ],
+  "aspect": [
+   "[[Clause 1:]] He wore a uniform — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1:]] He wore a uniform",
+   "[[One clause:]] [[no relationship between clauses]]"
+  ],
+  "pos": [
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "wore",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "uniform",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1]] — [[Subject:]] He · [[Verb:]] wore · [[Direct object:]] a uniform"
+  ]
+ }
+};
+
+  var GNAME = { why: 'A or an?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "teacher",
+   "nauczycielka"
+  ]
+ ],
+ "2": [
+  [
+   "ate (to eat)",
+   "zjadłem (zjeść)"
+  ],
+  [
+   "apple",
+   "jabłko"
+  ]
+ ],
+ "3": [
+  [
+   "bought (to buy)",
+   "kupił (kupić)"
+  ],
+  [
+   "new",
+   "nowy"
+  ]
+ ],
+ "4": [
+  [
+   "saw† (to see)",
+   "widzieliśmy† (widzieć)"
+  ],
+  [
+   "elephant",
+   "słoń"
+  ],
+  [
+   "the zoo",
+   "zoo"
+  ]
+ ],
+ "5": [
+  [
+   "egg",
+   "jajko"
+  ],
+  [
+   "the fridge",
+   "lodówka"
+  ]
+ ],
+ "6": [
+  [
+   "brother",
+   "brat"
+  ],
+  [
+   "dog",
+   "pies"
+  ]
+ ],
+ "7": [
+  [
+   "easy",
+   "łatwy"
+  ],
+  [
+   "question",
+   "pytanie"
+  ]
+ ],
+ "8": [
+  [
+   "lives (to live)",
+   "mieszka (mieszkać)"
+  ],
+  [
+   "small",
+   "mały"
+  ],
+  [
+   "village",
+   "wieś"
+  ]
+ ],
+ "9": [
+  [
+   "take ... with you",
+   "weź ze sobą"
+  ],
+  [
+   "umbrella",
+   "parasol"
+  ]
+ ],
+ "10": [
+  [
+   "need†",
+   "potrzebuję† (potrzebować)"
+  ],
+  [
+   "pen",
+   "długopis"
+  ]
+ ],
+ "11": [
+  [
+   "told (to tell)",
+   "opowiedział (opowiedzieć)"
+  ],
+  [
+   "interesting",
+   "ciekawy"
+  ],
+  [
+   "story",
+   "historia"
+  ]
+ ],
+ "12": [
+  [
+   "old",
+   "stary"
+  ],
+  [
+   "house",
+   "dom"
+  ]
+ ],
+ "13": [
+  [
+   "lend",
+   "pożyczyć"
+  ],
+  [
+   "book",
+   "książka"
+  ]
+ ],
+ "14": [
+  [
+   "wrote (to write)",
+   "napisała (napisać)"
+  ],
+  [
+   "boss",
+   "szef"
+  ]
+ ],
+ "15": [
+  [
+   "lovely",
+   "uroczy"
+  ],
+  [
+   "evening",
+   "wieczór"
+  ]
+ ],
+ "16": [
+  [
+   "engineer",
+   "inżynier"
+  ]
+ ],
+ "17": [
+  [
+   "owl",
+   "sowa"
+  ],
+  [
+   "garden",
+   "ogród"
+  ],
+  [
+   "last night",
+   "wczoraj w nocy"
+  ]
+ ],
+ "18": [
+  [
+   "must be",
+   "musi być"
+  ],
+  [
+   "mistake",
+   "pomyłka"
+  ]
+ ],
+ "19": [
+  [
+   "ordered (to order)",
+   "zamówiła (zamówić)"
+  ],
+  [
+   "orange juice",
+   "sok pomarańczowy"
+  ]
+ ],
+ "20": [
+  [
+   "accident",
+   "wypadek"
+  ],
+  [
+   "motorway",
+   "autostrada"
+  ]
+ ],
+ "21": [
+  [
+   "waited (to wait)",
+   "czekaliśmy (czekać)"
+  ],
+  [
+   "hour",
+   "godzina"
+  ]
+ ],
+ "22": [
+  [
+   "honest",
+   "uczciwy"
+  ],
+  [
+   "woman",
+   "kobieta"
+  ]
+ ],
+ "23": [
+  [
+   "studies (to study)",
+   "studiuje (studiować)"
+  ],
+  [
+   "university",
+   "uniwersytet"
+  ]
+ ],
+ "24": [
+  [
+   "unusual",
+   "niezwykły"
+  ],
+  [
+   "day",
+   "dzień"
+  ]
+ ],
+ "25": [
+  [
+   "one-way ticket",
+   "bilet w jedną stronę"
+  ]
+ ],
+ "26": [
+  [
+   "MBA (Master of Business Administration)",
+   "MBA (studia magisterskie z zarządzania)"
+  ]
+ ],
+ "27": [
+  [
+   "stayed (to stay)",
+   "zatrzymali się (zatrzymać się)"
+  ],
+  [
+   "near",
+   "niedaleko"
+  ],
+  [
+   "station",
+   "dworzec"
+  ]
+ ],
+ "28": [
+  [
+   "honour",
+   "zaszczyt"
+  ],
+  [
+   "meet",
+   "poznać"
+  ]
+ ],
+ "29": [
+  [
+   "European",
+   "europejski"
+  ],
+  [
+   "passport",
+   "paszport"
+  ]
+ ],
+ "30": [
+  [
+   "agent",
+   "agent"
+  ]
+ ],
+ "31": [
+  [
+   "X-ray",
+   "prześwietlenie"
+  ],
+  [
+   "knee",
+   "kolano"
+  ]
+ ],
+ "32": [
+  [
+   "useful",
+   "przydatny"
+  ],
+  [
+   "tool",
+   "narzędzie"
+  ]
+ ],
+ "33": [
+  [
+   "drew (to draw)",
+   "narysowała (narysować)"
+  ],
+  [
+   "unicorn",
+   "jednorożec"
+  ]
+ ],
+ "34": [
+  [
+   "heir",
+   "spadkobierca"
+  ],
+  [
+   "fortune",
+   "fortuna"
+  ]
+ ],
+ "35": [
+  [
+   "UFO",
+   "UFO"
+  ],
+  [
+   "lake",
+   "jezioro"
+  ]
+ ],
+ "36": [
+  [
+   "flight",
+   "lot"
+  ]
+ ],
+ "37": [
+  [
+   "drives (to drive)",
+   "jeździ (jeździć)"
+  ],
+  [
+   "used",
+   "używany"
+  ]
+ ],
+ "38": [
+  [
+   "found (to find)",
+   "znalazła (znaleźć)"
+  ],
+  [
+   "unopened",
+   "nieotwarty"
+  ],
+  [
+   "letter",
+   "list"
+  ]
+ ],
+ "39": [
+  [
+   "historic",
+   "historyczny"
+  ],
+  [
+   "moment",
+   "chwila"
+  ]
+ ],
+ "40": [
+  [
+   "got (to get)",
+   "dostałem (dostać)"
+  ],
+  [
+   "SMS",
+   "SMS"
+  ]
+ ],
+ "41": [
+  [
+   "only child",
+   "jedynak"
+  ]
+ ],
+ "42": [
+  [
+   "one-room flat",
+   "mieszkanie jednopokojowe"
+  ]
+ ],
+ "43": [
+  [
+   "hard",
+   "trudny"
+  ],
+  [
+   "decision",
+   "decyzja"
+  ]
+ ],
+ "44": [
+  [
+   "officer",
+   "oficer"
+  ]
+ ],
+ "45": [
+  [
+   "U-turn",
+   "zawracanie"
+  ]
+ ],
+ "46": [
+  [
+   "hourly",
+   "co godzinę"
+  ],
+  [
+   "bus",
+   "autobus"
+  ]
+ ],
+ "47": [
+  [
+   "coin",
+   "moneta"
+  ],
+  [
+   "change",
+   "reszta"
+  ]
+ ],
+ "48": [
+  [
+   "boy",
+   "chłopiec"
+  ],
+  [
+   "11-year-old",
+   "11-letni"
+  ]
+ ],
+ "49": [
+  [
+   "idea",
+   "pomysł"
+  ]
+ ],
+ "50": [
+  [
+   "wore (to wear)",
+   "miał na sobie (mieć na sobie)"
+  ],
+  [
+   "uniform",
+   "mundur"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + ((MODE === 'da' && area === 'why') ? 'A czy an?' : GNAME[area]) + (selN ? (MODE === 'da' ? ' — zdanie ' : ' — sentence ') + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>' + (MODE === 'da' ? 'Najpierw stuknij zdanie.' : 'Tap a sentence first.') + '</p>';
+    } else if (!answers[selN] && area !== 'voc') {
+      h += '<p>' + (MODE === 'da' ? 'Najpierw wybierz "a" lub "an".' : 'Choose "a" or "an" first.') + '</p>';
+    } else {
+      h += '<p class="da">' + esc(selEl.dataset.da) + '</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why' && MODE === 'da') h += '<ul class="aspectNote">' + [
+        "\"a\" i \"an\" to jedno słowo, przedimek nieokreślony, o tym samym znaczeniu. Wybór to forma (paragramatyka), nie znaczenie.",
+        "\"an\" stoi przed dźwiękiem samogłoskowym; \"a\" przed dźwiękiem spółgłoskowym.",
+        "Decyduje dźwięk, nie litera: an hour, a university.",
+        "Przedimek idzie z następnym słowem, nie z rzeczownikiem: a car, an old car.",
+        "Polski nie ma przedimków. Tak samo działa \"w\" / \"we\" i \"z\" / \"ze\": jedno słowo, dwie formy, a decyduje dźwięk następnego słowa (w domu, we Wrocławiu)."
+      ].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      else if (area === 'why') h += '<ul class="aspectNote">' + [
+        "\"a\" and \"an\" are one word, the indefinite article, with the same meaning. The choice is form (paragrammar), not meaning.",
+        "\"an\" comes before a vowel sound; \"a\" comes before a consonant sound.",
+        "The sound decides, not the letter: an hour, a university.",
+        "The article goes with the next word, not with the noun: a car, an old car."
+      ].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g) h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + ((area === 'why' && MODE === 'da') ? WHY_PL[selEl.dataset.k] : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>"A" and "an" in English</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .a { color:var(--a); font-weight:bold; }
+  .an { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.a-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.an-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>"A" and "an" in English</h1>
+<p class="sub">One word with two forms: how to choose between them</p>
+
+<h2>1. The principle</h2>
+
+<p>"A" and "an" are the same word: the indefinite article. They have the same meaning: one thing of a kind, not yet identified. So the grammar is the same. Only the form differs, and form is paragrammar.</p>
+
+<p>This works like "w" and "we" in Polish: one word with two forms, and the sound of the next word decides: "w domu", but "we Wrocławiu". The same holds for "z" and "ze". In both cases one concept has two forms, so the choice is paragrammar, and nothing in the meaning can decide it. Only the sound of the next word decides it.</p>
+
+<div class="principle">
+  <div class="box a-box">
+    <h3><span class="a">a</span> = before a consonant sound</h3>
+    <p class="ex">a teacher, a new car, a university, a one-way ticket</p>
+  </div>
+  <div class="box an-box">
+    <h3><span class="an">an</span> = before a vowel sound</h3>
+    <p class="ex">an apple, an old car, an hour, an MBA</p>
+  </div>
+</div>
+
+<p>Why two forms? "An" is the older form. It meant "one". Before a consonant sound the n was dropped. Before a vowel sound it stayed, so that the two vowels do not run together: "an apple" is easier to say than "a apple".</p>
+
+<h2>2. The sound, not the letter</h2>
+
+<p>The rule is about the first <b>sound</b> of the next word, not its first letter. Usually the letter and the sound agree. When they do not, the sound decides.</p>
+
+<table>
+  <tr><th>Case</th><th>The first sound</th><th>Examples</th></tr>
+  <tr><td>Silent h</td><td>a vowel sound</td><td><span class="an">an</span> hour, <span class="an">an</span> honest woman, <span class="an">an</span> honour, <span class="an">an</span> heir, <span class="an">an</span> hourly bus</td></tr>
+  <tr><td>Pronounced h</td><td>/h/, a consonant sound</td><td><span class="a">a</span> hotel, <span class="a">a</span> historic moment, <span class="a">a</span> hard decision</td></tr>
+  <tr><td>u, eu said "you"</td><td>/j/, a consonant sound</td><td><span class="a">a</span> university, <span class="a">a</span> useful tool, <span class="a">a</span> unicorn, <span class="a">a</span> uniform, <span class="a">a</span> European, <span class="a">a</span> euro</td></tr>
+  <tr><td>u said /ʌ/</td><td>a vowel sound</td><td><span class="an">an</span> umbrella, <span class="an">an</span> unusual day, <span class="an">an</span> unopened letter</td></tr>
+  <tr><td>"one"</td><td>/w/, a consonant sound</td><td><span class="a">a</span> one-way ticket, <span class="a">a</span> one-room flat</td></tr>
+  <tr><td>Letters said by name</td><td>the sound of the letter's name</td><td><span class="an">an</span> MBA ("em"), <span class="an">an</span> FBI agent ("ef"), <span class="an">an</span> SMS ("es"), <span class="an">an</span> X-ray ("ex"), <span class="a">a</span> UFO ("you"), <span class="a">a</span> U-turn ("you")</td></tr>
+  <tr><td>Abbreviations said as a word</td><td>the first sound of that word</td><td><span class="a">a</span> NATO officer ("nay-toe")</td></tr>
+  <tr><td>Numbers</td><td>the first sound of the number word</td><td><span class="an">an</span> eight-hour flight, <span class="an">an</span> 11-year-old boy ("eleven"), <span class="a">a</span> 12-year-old boy ("twelve")</td></tr>
+</table>
+
+<h2>3. Three tests</h2>
+
+<table>
+  <tr><th>Test</th><th>What to do</th><th>Example</th></tr>
+  <tr><td>Find the next word</td><td>The article goes with the word right after it, which is often an adjective, not the noun.</td><td>"an old car" but "a car"; "a lovely evening" but "an evening"</td></tr>
+  <tr><td>Say it aloud</td><td>Say the next word and listen to its first sound. Do not look at the first letter.</td><td>"hour" begins with /aʊ/: "an hour"</td></tr>
+  <tr><td>Letters or a word?</td><td>For an abbreviation, ask how it is said: letter by letter, or as a word.</td><td>"an MBA" (em-bee-ay), "a NATO officer" (nay-toe)</td></tr>
+</table>
+
+<div class="note">
+  <b>For Polish speakers.</b> Polish has no articles at all: "Mam psa" means "I have a dog". English needs an article before a singular countable noun: "I have a dog", never "I have dog". The choice between "a" and "an" is only form: it follows the sound of the next word, as "w" and "we" do in Polish.
+</div>
+
+<div class="note">
+  <b>Older British English.</b> You may meet "an hotel" or "an historic event" in older texts. Then the h was not pronounced. Today it is, so today it is "a hotel" and "a historic event".
+</div>
+
+<h2>4. Summary</h2>
+
+<table>
+  <tr><th>The next word begins with</th><th>Article</th><th>Example</th></tr>
+  <tr><td>a consonant sound</td><td class="a">a</td><td>a dog, a hotel, a university, a one-way ticket, a UFO</td></tr>
+  <tr><td>a vowel sound</td><td class="an">an</td><td>an apple, an hour, an umbrella, an MBA, an 11-year-old</td></tr>
+</table>
+
+<div class="note">
+  <b>The rule in one line.</b> Say the next word: if it begins with a vowel sound, it is "an"; if it begins with a consonant sound, it is "a". The sound decides, not the letter and not the noun.
+</div>
+
+
+<h2>5. Voluntary and involuntary meanings †</h2>
+<p>A verb can have a voluntary meaning (something we do or choose to do) or an involuntary meaning (something that happens to us or is simply so: a state). In these exercises a dagger † marks every involuntary meaning, so that you get used to noticing it.</p>
+<table>
+  <tr><th>Involuntary †</th><th>Voluntary</th></tr>
+  <tr><td><span class="ex" style="color:#1f5fbf">I have† a dog.</span> (possession)</td><td><span style="color:#1f5fbf">I have a bath every morning.</span> (an action)</td></tr>
+  <tr><td><span style="color:#1f5fbf">I see† the sea.</span> (my eyes perceive it)</td><td><span style="color:#1f5fbf">I am seeing Tom tomorrow.</span> (meeting)</td></tr>
+  <tr><td><span style="color:#1f5fbf">I think† it is cheap.</span> (= believe)</td><td><span style="color:#1f5fbf">I am thinking about the problem.</span></td></tr>
+  <tr><td><span style="color:#1f5fbf">The milk smells† sour.</span></td><td><span style="color:#1f5fbf">She is smelling the milk.</span></td></tr>
+</table>
+<p>Typical involuntary meanings: have (possession), have got, want, like, love, dislike, need, know, believe, understand, remember, mean, mind, seem, cost, hear, see (perceive), think (= believe), expect (= suppose), belong, owe, matter.</p>
+<div class="note"><b>Why it matters.</b> Involuntary meanings are not used in the continuous tenses: "I know† him", never "I am knowing him". The same verb with a voluntary meaning can be continuous: "We are having dinner."</div>
+
+<footer>Horistics · mind@horistics.com</footer>
+
+</main>
+</body>
+</html>
+
+</script>
+<script type="text/html" id="theorySrc2">
+
+<h1>"A" i "an" w języku angielskim</h1>
+<p class="sub">Jedno słowo, dwie formy: jak wybrać między nimi</p>
+
+<h2>1. Zasada</h2>
+
+<p>"A" i "an" to to samo słowo: przedimek nieokreślony. Mają to samo znaczenie: jedna rzecz danego rodzaju, jeszcze niezidentyfikowana. Gramatyka jest więc ta sama. Różni się tylko forma, a forma to paragramatyka.</p>
+
+<p>Działa to tak jak polskie "w" i "we": jedno słowo, dwie formy, a decyduje dźwięk następnego słowa: "w domu", ale "we Wrocławiu". Tak samo jest z "z" i "ze". W obu przypadkach jedno pojęcie ma dwie formy, więc wybór to paragramatyka i nic w znaczeniu nie może go rozstrzygnąć. Rozstrzyga go tylko dźwięk następnego słowa.</p>
+
+<div class="principle">
+  <div class="box a-box">
+    <h3><span class="a">a</span> = przed dźwiękiem spółgłoskowym</h3>
+    <p class="ex">a teacher, a new car, a university, a one-way ticket</p>
+  </div>
+  <div class="box an-box">
+    <h3><span class="an">an</span> = przed dźwiękiem samogłoskowym</h3>
+    <p class="ex">an apple, an old car, an hour, an MBA</p>
+  </div>
+</div>
+
+<p>Dlaczego dwie formy? "An" to starsza forma. Znaczyła "jeden". Przed dźwiękiem spółgłoskowym n odpadło. Przed dźwiękiem samogłoskowym zostało, żeby dwie samogłoski nie zlewały się ze sobą: "an apple" łatwiej powiedzieć niż "a apple".</p>
+
+<h2>2. Dźwięk, nie litera</h2>
+
+<p>Zasada dotyczy pierwszego <b>dźwięku</b> następnego słowa, a nie jego pierwszej litery. Zwykle litera i dźwięk się zgadzają. Gdy się nie zgadzają, decyduje dźwięk.</p>
+
+<table>
+  <tr><th>Przypadek</th><th>Pierwszy dźwięk</th><th>Przykłady</th></tr>
+  <tr><td>Nieme h</td><td>dźwięk samogłoskowy</td><td><span class="an">an</span> hour, <span class="an">an</span> honest woman, <span class="an">an</span> honour, <span class="an">an</span> heir, <span class="an">an</span> hourly bus</td></tr>
+  <tr><td>Wymawiane h</td><td>/h/, dźwięk spółgłoskowy</td><td><span class="a">a</span> hotel, <span class="a">a</span> historic moment, <span class="a">a</span> hard decision</td></tr>
+  <tr><td>u, eu wymawiane "ju"</td><td>/j/, dźwięk spółgłoskowy</td><td><span class="a">a</span> university, <span class="a">a</span> useful tool, <span class="a">a</span> unicorn, <span class="a">a</span> uniform, <span class="a">a</span> European, <span class="a">a</span> euro</td></tr>
+  <tr><td>u wymawiane /ʌ/</td><td>dźwięk samogłoskowy</td><td><span class="an">an</span> umbrella, <span class="an">an</span> unusual day, <span class="an">an</span> unopened letter</td></tr>
+  <tr><td>"one"</td><td>/w/, dźwięk spółgłoskowy</td><td><span class="a">a</span> one-way ticket, <span class="a">a</span> one-room flat</td></tr>
+  <tr><td>Litery wymawiane jako nazwy</td><td>dźwięk nazwy litery</td><td><span class="an">an</span> MBA ("em"), <span class="an">an</span> FBI agent ("ef"), <span class="an">an</span> SMS ("es"), <span class="an">an</span> X-ray ("eks"), <span class="a">a</span> UFO ("ju"), <span class="a">a</span> U-turn ("ju")</td></tr>
+  <tr><td>Skróty wymawiane jako słowo</td><td>pierwszy dźwięk tego słowa</td><td><span class="a">a</span> NATO officer ("nej-tou")</td></tr>
+  <tr><td>Liczby</td><td>pierwszy dźwięk liczebnika</td><td><span class="an">an</span> eight-hour flight, <span class="an">an</span> 11-year-old boy ("eleven"), <span class="a">a</span> 12-year-old boy ("twelve")</td></tr>
+</table>
+
+<h2>3. Trzy testy</h2>
+
+<table>
+  <tr><th>Test</th><th>Co zrobić</th><th>Przykład</th></tr>
+  <tr><td>Znajdź następne słowo</td><td>Przedimek idzie ze słowem tuż po nim, a to często przymiotnik, nie rzeczownik.</td><td>"an old car", ale "a car"; "a lovely evening", ale "an evening"</td></tr>
+  <tr><td>Powiedz to na głos</td><td>Powiedz następne słowo i posłuchaj jego pierwszego dźwięku. Nie patrz na pierwszą literę.</td><td>"hour" zaczyna się od /aʊ/: "an hour"</td></tr>
+  <tr><td>Litery czy słowo?</td><td>Przy skrócie zapytaj, jak się go wymawia: litera po literze czy jako słowo.</td><td>"an MBA" (em-bi-ej), "a NATO officer" (nej-tou)</td></tr>
+</table>
+
+<div class="note">
+  <b>Dla Polaków.</b> Polski w ogóle nie ma przedimków: "Mam psa" znaczy "I have a dog". Angielski potrzebuje przedimka przed rzeczownikiem policzalnym w liczbie pojedynczej: "I have a dog", nigdy "I have dog". Wybór między "a" i "an" to tylko forma: idzie za dźwiękiem następnego słowa, tak jak polskie "w" i "we".
+</div>
+
+<div class="note">
+  <b>Starsza angielszczyzna brytyjska.</b> W starszych tekstach można spotkać "an hotel" albo "an historic event". Wtedy h nie było wymawiane. Dziś jest, więc dziś mówi się "a hotel" i "a historic event".
+</div>
+
+<h2>4. Podsumowanie</h2>
+
+<table>
+  <tr><th>Następne słowo zaczyna się od</th><th>Przedimek</th><th>Przykład</th></tr>
+  <tr><td>dźwięku spółgłoskowego</td><td class="a">a</td><td>a dog, a hotel, a university, a one-way ticket, a UFO</td></tr>
+  <tr><td>dźwięku samogłoskowego</td><td class="an">an</td><td>an apple, an hour, an umbrella, an MBA, an 11-year-old</td></tr>
+</table>
+
+<div class="note">
+  <b>Zasada w jednym zdaniu.</b> Powiedz następne słowo: jeśli zaczyna się od dźwięku samogłoskowego, jest "an"; jeśli od dźwięku spółgłoskowego, jest "a". Decyduje dźwięk, nie litera i nie rzeczownik.
+</div>
+<h2>5. Znaczenia zamierzone i mimowolne †</h2>
+<p>Czasownik może mieć znaczenie zamierzone (coś, co robimy albo postanawiamy zrobić) albo mimowolne (coś, co nam się przydarza albo po prostu jest: stan). W tych ćwiczeniach krzyżyk † oznacza każde znaczenie mimowolne, żebyś przyzwyczaił się je zauważać.</p>
+<table>
+  <tr><th>Mimowolne †</th><th>Zamierzone</th></tr>
+  <tr><td><span style="color:#1f5fbf">Mam† psa.</span> (posiadanie)</td><td><span style="color:#1f5fbf">Codziennie rano biorę kąpiel.</span> (działanie)</td></tr>
+  <tr><td><span style="color:#1f5fbf">Widzę† morze.</span> (oczy je postrzegają)</td><td><span style="color:#1f5fbf">Jutro widzę się z Tomem.</span> (spotkanie)</td></tr>
+  <tr><td><span style="color:#1f5fbf">Myślę†, że to tanie.</span> (= sądzę)</td><td><span style="color:#1f5fbf">Zastanawiam się nad problemem.</span></td></tr>
+  <tr><td><span style="color:#1f5fbf">Mleko kwaśno pachnie†.</span></td><td><span style="color:#1f5fbf">Ona wącha mleko.</span></td></tr>
+</table>
+<p>Typowe znaczenia mimowolne: mieć (posiadanie), chcieć, lubić, kochać, nie lubić, potrzebować, wiedzieć, znać, wierzyć, rozumieć, pamiętać, znaczyć, mieć coś przeciwko, wydawać się, kosztować, słyszeć, widzieć (postrzegać), myśleć (= sądzić), należeć, być winnym.</p>
+<div class="note"><b>Dlaczego to ważne.</b> W angielskim znaczeń mimowolnych nie używa się w czasach ciągłych (continuous): "I know† him", nigdy "I am knowing him". Ten sam czasownik w znaczeniu zamierzonym może stać w continuous: "We are having dinner."</div>
+
+
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var WHY_PL = {"1": ["Następne słowo: [[teacher]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /t/]].", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] She is an English teacher. — Teraz następnym słowem jest \"English\", które zaczyna się od dźwięku samogłoskowego /ɪ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "2": ["Następne słowo: [[apple]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /æ/]].", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] I ate a red apple. — Teraz następnym słowem jest \"red\", które zaczyna się od dźwięku spółgłoskowego /r/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "3": ["Następne słowo: [[new]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /n/]].", "Przedimek idzie z \"new\", nie z \"car\".", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] He bought an old car. — Teraz następnym słowem jest \"old\", które zaczyna się od dźwięku samogłoskowego /əʊ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "4": ["Następne słowo: [[elephant]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /e/]].", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] We saw a huge elephant at the zoo. — Teraz następnym słowem jest \"huge\", które zaczyna się od dźwięku spółgłoskowego /h/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "5": ["Następne słowo: [[egg]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /e/]].", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] There is a boiled egg in the fridge. — Teraz następnym słowem jest \"boiled\", które zaczyna się od dźwięku spółgłoskowego /b/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "6": ["Następne słowo: [[dog]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /d/]].", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] My brother has an old dog. — Teraz następnym słowem jest \"old\", które zaczyna się od dźwięku samogłoskowego /əʊ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "7": ["Następne słowo: [[easy]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /iː/]].", "Przedimek idzie z \"easy\", nie z \"question\".", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] It was a difficult question. — Teraz następnym słowem jest \"difficult\", które zaczyna się od dźwięku spółgłoskowego /d/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "8": ["Następne słowo: [[small]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /s/]].", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] She lives in an old village. — Teraz następnym słowem jest \"old\", które zaczyna się od dźwięku samogłoskowego /əʊ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "9": ["Następne słowo: [[umbrella]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /ʌ/]].", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] Take a big umbrella with you. — Teraz następnym słowem jest \"big\", które zaczyna się od dźwięku spółgłoskowego /b/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "10": ["Następne słowo: [[pen]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /p/]].", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] I need an extra pen. — Teraz następnym słowem jest \"extra\", które zaczyna się od dźwięku samogłoskowego /e/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "11": ["Następne słowo: [[interesting]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /ɪ/]].", "Przedimek idzie z \"interesting\", nie z \"story\".", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] He told us a funny story. — Teraz następnym słowem jest \"funny\", które zaczyna się od dźwięku spółgłoskowego /f/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "12": ["Następne słowo: [[old]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /əʊ/]].", "Przedimek idzie z \"old\", nie z \"house\".", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] They live in a big house. — Teraz następnym słowem jest \"big\", które zaczyna się od dźwięku spółgłoskowego /b/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "13": ["Następne słowo: [[book]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /b/]].", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] Can you lend me an old book? — Teraz następnym słowem jest \"old\", które zaczyna się od dźwięku samogłoskowego /əʊ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "14": ["Następne słowo: [[email]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /iː/]].", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] She wrote a long email to her boss. — Teraz następnym słowem jest \"long\", które zaczyna się od dźwięku spółgłoskowego /l/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "15": ["Następne słowo: [[lovely]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /l/]].", "Przedimek idzie z \"lovely\", nie z \"evening\". Przed samym \"evening\" byłoby \"an\".", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] We had an evening at home. — Teraz następnym słowem jest \"evening\", które zaczyna się od dźwięku samogłoskowego /iː/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "16": ["Następne słowo: [[engineer]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /e/]].", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] He is a good engineer. — Teraz następnym słowem jest \"good\", które zaczyna się od dźwięku spółgłoskowego /g/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "17": ["Następne słowo: [[owl]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /aʊ/]].", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] I saw a white owl in the garden last night. — Teraz następnym słowem jest \"white\", które zaczyna się od dźwięku spółgłoskowego /w/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "18": ["Następne słowo: [[mistake]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /m/]].", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] It must be an error. — Teraz następnym słowem jest \"error\", które zaczyna się od dźwięku samogłoskowego /e/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "19": ["Następne słowo: [[orange]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /ɒ/]].", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] She ordered a large orange juice. — Teraz następnym słowem jest \"large\", które zaczyna się od dźwięku spółgłoskowego /l/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "20": ["Następne słowo: [[accident]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /æ/]].", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] There was a bad accident on the motorway. — Teraz następnym słowem jest \"bad\", które zaczyna się od dźwięku spółgłoskowego /b/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "21": ["Następne słowo: [[hour]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /aʊ/]].", "Litera to spółgłoska (h), ale h jest nieme. Pierwszy dźwięk jest samogłoskowy. Decyduje dźwięk, nie litera.", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] We waited for a whole hour. — Teraz następnym słowem jest \"whole\", które zaczyna się od dźwięku spółgłoskowego /h/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "22": ["Następne słowo: [[honest]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /ɒ/]].", "H w \"honest\" jest nieme, więc pierwszy dźwięk jest samogłoskowy.", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] She is a hard-working woman. — Teraz następnym słowem jest \"hard-working\", w którym h jest wymawiane: /h/, dźwięk spółgłoskowy. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "23": ["Następne słowo: [[university]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /j/]].", "Litera to samogłoska (u), ale pierwszy dźwięk to /j/, jak w \"you\": dźwięk spółgłoskowy.", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] He studies at an old university in Aarhus. — Teraz następnym słowem jest \"old\", które zaczyna się od dźwięku samogłoskowego /əʊ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "24": ["Następne słowo: [[unusual]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /ʌ/]].", "Porównaj \"a university\": oba słowa zaczynają się od litery u, ale tu pierwszy dźwięk to /ʌ/, dźwięk samogłoskowy.", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] It was a usual day. — Teraz następnym słowem jest \"usual\", które zaczyna się od /j/, jak w \"you\": dźwięk spółgłoskowy. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "25": ["Następne słowo: [[one-way]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /w/]].", "Litera to samogłoska (o), ale \"one\" zaczyna się od /w/: dźwięk spółgłoskowy.", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] She bought an expensive ticket. — Teraz następnym słowem jest \"expensive\", które zaczyna się od dźwięku samogłoskowego /ɪ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "26": ["Następne słowo: [[MBA]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /e/ (nazwa litery \"em\")]].", "Skrót wymawiany litera po literze dostaje przedimek według dźwięku nazwy pierwszej litery: M wymawia się \"em\", a to zaczyna się od dźwięku samogłoskowego.", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] He has a master's degree. — Teraz następnym słowem jest \"master's\", które zaczyna się od dźwięku spółgłoskowego /m/. Ta sama litera, ale teraz wymawia się ją jako dźwięk, a nie jako nazwę litery. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "27": ["Następne słowo: [[hotel]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /h/]].", "H w \"hotel\" jest wymawiane, więc pierwszy dźwięk jest spółgłoskowy. Starsza angielszczyzna brytyjska mówiła czasem \"an hotel\", gdy h nie było wymawiane.", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] They stayed in an old hotel near the station. — Teraz następnym słowem jest \"old\", które zaczyna się od dźwięku samogłoskowego /əʊ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "28": ["Następne słowo: [[honour]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /ɒ/]].", "H w \"honour\" jest nieme, więc pierwszy dźwięk jest samogłoskowy.", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] It is a great honour to meet you. — Teraz następnym słowem jest \"great\", które zaczyna się od dźwięku spółgłoskowego /g/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "29": ["Następne słowo: [[European]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /j/]].", "Litera to samogłoska (e), ale \"European\" zaczyna się od /j/, jak w \"you\": dźwięk spółgłoskowy.", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] She has an American passport. — Teraz następnym słowem jest \"American\", które zaczyna się od dźwięku samogłoskowego /ə/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "30": ["Następne słowo: [[FBI]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /e/ (nazwa litery \"ef\")]].", "Litera to spółgłoska (F), ale jej nazwę wymawia się \"ef\", a to zaczyna się od dźwięku samogłoskowego.", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] He is a federal agent. — Teraz następnym słowem jest \"federal\", które zaczyna się od dźwięku spółgłoskowego /f/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "31": ["Następne słowo: [[X-ray]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /e/ (nazwa litery \"ex\")]].", "Literę X wymawia się \"eks\", a to zaczyna się od dźwięku samogłoskowego.", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] I need a new X-ray of my knee. — Teraz następnym słowem jest \"new\", które zaczyna się od dźwięku spółgłoskowego /n/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "32": ["Następne słowo: [[useful]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /j/]].", "Litera to samogłoska (u), ale \"useful\" zaczyna się od /j/, jak w \"you\": dźwięk spółgłoskowy.", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] That is an unusual tool. — Teraz następnym słowem jest \"unusual\", które zaczyna się od dźwięku samogłoskowego /ʌ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "33": ["Następne słowo: [[unicorn]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /j/]].", "Litera to samogłoska (u), ale \"unicorn\" zaczyna się od /j/, jak w \"you\": dźwięk spółgłoskowy.", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] She drew an elephant. — Teraz następnym słowem jest \"elephant\", które zaczyna się od dźwięku samogłoskowego /e/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "34": ["Następne słowo: [[heir]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /e/]].", "H w \"heir\" jest nieme, więc pierwszy dźwięk jest samogłoskowy. \"Heir\" brzmi jak \"air\".", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] He is a happy heir. — Teraz następnym słowem jest \"happy\", które zaczyna się od dźwięku spółgłoskowego /h/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "35": ["Następne słowo: [[UFO]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /j/ (nazwa litery \"you\")]].", "UFO wymawia się litera po literze. Literę U wymawia się \"ju\", a to zaczyna się od dźwięku spółgłoskowego.", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] We saw an object over the lake. — Teraz następnym słowem jest \"object\", które zaczyna się od dźwięku samogłoskowego /ɒ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "36": ["Następne słowo: [[eight-hour]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /eɪ/]].", "Liczba dostaje przedimek według dźwięku liczebnika: \"eight\" zaczyna się od dźwięku samogłoskowego.", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] It was a ten-hour flight. — Teraz następnym słowem jest \"ten-hour\", które zaczyna się od dźwięku spółgłoskowego /t/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "37": ["Następne słowo: [[used]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /j/]].", "Litera to samogłoska (u), ale \"used\" zaczyna się od /j/, jak w \"you\": dźwięk spółgłoskowy.", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] He drives an unused car. — Teraz następnym słowem jest \"unused\", które zaczyna się od dźwięku samogłoskowego /ʌ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "38": ["Następne słowo: [[unopened]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /ʌ/]].", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] She found a letter. — Teraz następnym słowem jest \"letter\", które zaczyna się od dźwięku spółgłoskowego /l/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "39": ["Następne słowo: [[historic]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /h/]].", "H w \"historic\" jest wymawiane, więc pierwszy dźwięk jest spółgłoskowy. Starsza angielszczyzna brytyjska mówiła czasem \"an historic\".", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] That was an important moment. — Teraz następnym słowem jest \"important\", które zaczyna się od dźwięku samogłoskowego /ɪ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "40": ["Następne słowo: [[SMS]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /e/ (nazwa litery \"es\")]].", "Litera to spółgłoska (S), ale jej nazwę wymawia się \"es\", a to zaczyna się od dźwięku samogłoskowego.", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] I got a text message from the bank. — Teraz następnym słowem jest \"text\", które zaczyna się od dźwięku spółgłoskowego /t/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "41": ["Następne słowo: [[only]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /əʊ/]].", "Przedimek idzie z \"only\", nie z \"child\".", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] He is a child. — Teraz następnym słowem jest \"child\", które zaczyna się od dźwięku spółgłoskowego /tʃ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "42": ["Następne słowo: [[one-room]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /w/]].", "Litera to samogłoska (o), ale \"one\" zaczyna się od /w/: dźwięk spółgłoskowy.", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] They live in an old flat. — Teraz następnym słowem jest \"old\", które zaczyna się od dźwięku samogłoskowego /əʊ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "43": ["Następne słowo: [[hard]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /h/]].", "Tu h jest wymawiane, więc pierwszy dźwięk jest spółgłoskowy. Porównaj \"an honest\" i \"an hour\", gdzie h jest nieme.", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] It was an easy decision. — Teraz następnym słowem jest \"easy\", które zaczyna się od dźwięku samogłoskowego /iː/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "44": ["Następne słowo: [[NATO]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /n/]].", "NATO wymawia się jako słowo (\"nej-tou\"), a nie litera po literze, więc pierwszy dźwięk to /n/: dźwięk spółgłoskowy. Porównaj \"an MBA\" i \"an FBI agent\", które wymawia się litera po literze.", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] He is an army officer. — Teraz następnym słowem jest \"army\", które zaczyna się od dźwięku samogłoskowego /ɑː/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "45": ["Następne słowo: [[U-turn]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /j/ (nazwa litery \"you\")]].", "Literę U wymawia się \"ju\", a to zaczyna się od dźwięku spółgłoskowego.", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] We need an extra turn here. — Teraz następnym słowem jest \"extra\", które zaczyna się od dźwięku samogłoskowego /e/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "46": ["Następne słowo: [[hourly]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /aʊ/]].", "\"Hourly\" pochodzi od \"hour\": h jest nieme, więc pierwszy dźwięk jest samogłoskowy.", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] There is a daily bus to Vejle. — Teraz następnym słowem jest \"daily\", które zaczyna się od dźwięku spółgłoskowego /d/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "47": ["Następne słowo: [[euro]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /j/]].", "Litera to samogłoska (e), ale \"euro\" zaczyna się od /j/, jak w \"you\": dźwięk spółgłoskowy.", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] She got an old coin as change. — Teraz następnym słowem jest \"old\", które zaczyna się od dźwięku samogłoskowego /əʊ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "48": ["Następne słowo: [[11-year-old]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /ɪ/ (\"eleven\")]].", "Liczba dostaje przedimek według dźwięku liczebnika: \"eleven\" zaczyna się od dźwięku samogłoskowego.", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] He is a 12-year-old boy. — Teraz następnym słowem jest \"12-year-old\", wymawiane \"twelve\", które zaczyna się od dźwięku spółgłoskowego /t/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "49": ["Następne słowo: [[idea]].", "Jego pierwszy dźwięk: [[dźwięk samogłoskowy, /aɪ/]].", "[[an]]: \"an\" stoi przed dźwiękiem samogłoskowym.", "Nie [[a]]: \"a\" przed dźwiękiem samogłoskowym postawiłoby dwie samogłoski obok siebie.", "[[Kiedy \"a\" byłoby poprawne:]] I have a good idea! — Teraz następnym słowem jest \"good\", które zaczyna się od dźwięku spółgłoskowego /g/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."], "50": ["Następne słowo: [[uniform]].", "Jego pierwszy dźwięk: [[dźwięk spółgłoskowy, /j/]].", "Litera to samogłoska (u), ale \"uniform\" zaczyna się od /j/, jak w \"you\": dźwięk spółgłoskowy.", "[[a]]: \"a\" stoi przed dźwiękiem spółgłoskowym.", "Nie [[an]]: \"an\" stoi tylko przed dźwiękiem samogłoskowym.", "[[Kiedy \"an\" byłoby poprawne:]] He wore an old uniform. — Teraz następnym słowem jest \"old\", które zaczyna się od dźwięku samogłoskowego /əʊ/. Rzeczownik może zostać ten sam: przedimek idzie z następnym słowem."]};
+// Polish flag: the same English exercise, with the instructions, the hint and the A / an panel in Polish
+(function () {
+  var origDaHTML = daHTML;
+  daHTML = function (el) {
+    if (!numOf(el) && MODE === 'da') return esc(el.dataset.dk || el.dataset.da);
+    return origDaHTML(el);
+  };
+  show = function (el, ex) {
+    if (ex) el.innerHTML = daHTML(el);
+    else el.textContent = (!numOf(el) && MODE === 'da') ? el.dataset.da : el.dataset.en;
+    el.classList.toggle('da', ex);
+    hilite(el);
+  };
+  var hint = document.querySelector('.hint'), hintEn = hint.textContent;
+  var hintPl = "Wybierz \"a\" lub \"an\" pod każdym zdaniem. Stuknij zdanie, aby je zaznaczyć. Stuknij jeszcze raz, aby zobaczyć tłumaczenie. Stuknij flagę brytyjską, aby wrócić do instrukcji po angielsku. Stuknij Invol, aby pokazać krzyżyki †. Krzyżyk oznacza mimowolne znaczenie czasownika (stan, a nie zamierzone działanie). Stuknij 🔊 obok zaznaczonego zdania, aby je usłyszeć, i 🎤, aby powiedzieć je samemu i sprawdzić wymowę.";
+  setAll = function (isEn) {
+    MODE = isEn ? 'en' : 'da';
+    document.body.classList.toggle('mode-da', !isEn);
+    var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+    fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+    hint.textContent = isEn ? hintEn : hintPl;
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  };
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+<script>
+// daggers † (involuntary meanings) are hidden until the Invol button is pressed
+(function () {
+  var _esc = esc;
+  esc = function (t) { return _esc(t).replace(/†/g, '<span class="dag">†</span>'); };
+  var _show = show;
+  show = function (el, ex) {
+    _show(el, ex);
+    if (el.innerHTML.indexOf('†') >= 0 && !el.querySelector('.dag')) el.innerHTML = el.innerHTML.replace(/†/g, '<span class="dag">†</span>');
+  };
+  window.toggleInvol = function () {
+    var on = document.body.classList.toggle('show-dag');
+    document.querySelectorAll('.involBtn').forEach(function (b) { b.classList.toggle('on', on); });
+  };
+  spans.forEach(function (el) { show(el, el.classList.contains('da')); });
+  if (openArea && selEl) showG(openArea, true);
+})();
+</script>
+<script>
+// speaker and microphone next to the selected sentence; nothing is spoken unless the speaker is tapped
+(function () {
+  voiceOn = true;
+  var allow = false, _speak = speak;
+  speak = function (text, en) { if (allow) _speak(text, en); };
+  function sayNow(fn) { allow = true; try { fn(); } finally { allow = false; } }
+  var bar = document.createElement('span');
+  bar.className = 'sayBar';
+  bar.innerHTML = '<button type="button" class="sayBtn" title="Listen" aria-label="Listen">🔊</button><button type="button" class="micBtn" title="Say it: test your pronunciation" aria-label="Say it">🎤</button><span class="sayRes"></span>';
+  var res = bar.querySelector('.sayRes'), micBtn = bar.querySelector('.micBtn');
+  bar.addEventListener('click', function (e) { e.stopPropagation(); });
+  var _sel = selectSentence;
+  selectSentence = function (el) {
+    var changed = el !== selEl;
+    _sel(el);
+    if (numOf(el) && (changed || !bar.parentNode)) { el.after(bar); res.textContent = ''; stopRec(); }
+  };
+  function shownText(el) {
+    // the sentence as it is on the screen: the exercise (with the gap) or the translation
+    var ex = el.classList.contains('da'), k = el.dataset.k;
+    if (ex) return { lang: 'en', ex: true, text: el.dataset.da };
+    return { lang: 'pl', ex: false, text: el.dataset.en };
+  }
+  bar.querySelector('.sayBtn').addEventListener('click', function () {
+    if (!selEl) return;
+    var sb = this;
+    if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); sb.classList.remove('on'); return; }
+    var s = shownText(selEl);
+    sayNow(function () { if (s.ex) sayDa(selEl); else speak(s.text, s.lang === 'en'); });
+    if (!window.speechSynthesis) return;
+    sb.classList.add('on');
+    var t = setInterval(function () { if (!speechSynthesis.speaking && !speechSynthesis.pending) { sb.classList.remove('on'); clearInterval(t); } }, 250);
+  });
+  function words(t) {
+    return String(t).replace(/†/g, '').toLowerCase().replace(/[’‘]/g, "'").replace(/(\d)[.:](\d)/g, '$1$2')
+      .replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(function (w) { return w && w !== "'"; });
+  }
+  function compare(target, heard) {
+    var a = words(target), b = words(heard), n = a.length, m = b.length, L = [];
+    for (var i = 0; i <= n; i++) { L.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) for (var j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    var ok = new Array(n).fill(false); i = 0; j = 0;
+    while (i < n && j < m) { if (a[i] === b[j]) { ok[i] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+    return { a: a, ok: ok, score: n ? Math.round(100 * L[0][0] / n) : 0 };
+  }
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
+  function stopRec() { if (rec) { try { rec.abort(); } catch (e) {} rec = null; } micBtn.classList.remove('rec'); }
+  micBtn.addEventListener('click', function () {
+    if (!selEl) return;
+    if (rec) { try { rec.stop(); } catch (e) { stopRec(); } return; }
+    var dk = MODE === 'da';
+    if (!SR) { res.textContent = dk ? 'Rozpoznawanie mowy nie działa w tej przeglądarce. Spróbuj Chrome lub Edge.' : 'Speech recognition does not work in this browser. Try Chrome or Edge.'; return; }
+    var s = shownText(selEl);
+    if (s.ex && !answers[selN]) { res.textContent = dk ? 'Najpierw uzupełnij lukę.' : 'Fill in the gap first.'; return; }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    rec = new SR();
+    rec.lang = s.lang === 'en' ? 'en-GB' : 'pl-PL';
+    // keep listening through pauses and collect every piece of text, final or not
+    rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+    micBtn.classList.add('rec');
+    res.textContent = dk ? 'Słucham ... powiedz teraz zdanie. Gdy skończysz, stuknij 🎤 jeszcze raz.' : 'Listening ... say the sentence now. Tap 🎤 again when you have finished.';
+    var target = s.text, got = false, failed = false, finals = '', interim = '', me = rec, quiet = null;
+    var noBackend = dk ? 'Ta przeglądarka słucha, ale nie rozumie tu mowy. Spróbuj Chrome lub Edge.' : 'This browser listens but cannot understand speech here. Try Chrome or Edge.';
+    var timer = setTimeout(function () { if (!got && rec === me) { stopRec(); res.textContent = noBackend; } }, 15000);
+    var cap = setTimeout(function () { if (rec === me) try { me.stop(); } catch (e) {} }, 30000);
+    function heardText() { return (finals + ' ' + interim).replace(/\s+/g, ' ').trim(); }
+    function finish() {
+      clearTimeout(timer); clearTimeout(cap); clearTimeout(quiet);
+      var h = heardText();
+      if (!h) { if (!failed) res.textContent = dk ? 'Nic nie usłyszano. Spróbuj ponownie albo użyj innej przeglądarki.' : 'Nothing was heard. Try again, or try another browser.'; return; }
+      var c = compare(target, h);
+      var html = '<b>' + c.score + '%</b> · ' + c.a.map(function (w, i) { return '<span class="' + (c.ok[i] ? 'hitw' : 'miss') + '">' + _escS(w) + '</span>'; }).join(' ');
+      html += '<br>' + (dk ? 'Usłyszano: ' : 'You said: ') + '<i>' + _escS(h) + '</i>';
+      if (c.score < 100) html += '<br>' + (dk ? 'Słowa zaznaczone na czerwono nie zostały usłyszane. Stuknij 🔊 i spróbuj ponownie.' : 'The words in red were not heard. Tap 🔊 and try again.');
+      res.innerHTML = html;
+    }
+    rec.onresult = function (e) {
+      if (rec !== me) return;
+      got = true; clearTimeout(timer);
+      interim = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        var t = e.results[i][0].transcript;
+        if (e.results[i].isFinal) finals += ' ' + t; else interim += ' ' + t;
+      }
+      res.innerHTML = '<i>' + _escS(heardText()) + '</i>';
+      // stop by itself after 2.5 seconds without new words
+      clearTimeout(quiet); quiet = setTimeout(function () { if (rec === me) try { me.stop(); } catch (e) {} }, 2500);
+    };
+    rec.onerror = function (e) {
+      if (e.error === 'no-speech' || e.error === 'aborted') return;
+      failed = true; clearTimeout(timer);
+      res.textContent = e.error === 'network' ? noBackend : e.error === 'not-allowed' || e.error === 'service-not-allowed'
+        ? (dk ? 'Mikrofon jest zablokowany. Pozwól przeglądarce używać mikrofonu.' : 'The microphone is not allowed. Let the browser use the microphone.')
+        : (dk ? 'Rozpoznawanie mowy nie powiodło się: ' : 'Speech recognition failed: ') + e.error;
+    };
+    rec.onend = function () { if (rec === me) { rec = null; micBtn.classList.remove('rec'); } if (!failed) finish(); };
+    try { rec.start(); } catch (err) { stopRec(); res.textContent = String(err); }
+  });
+  function _escS(x) { var d = document.createElement('div'); d.textContent = x; return d.innerHTML; }
+  if (selEl) selEl.after(bar);
+})();
+</script>
+</body>
+</html>
