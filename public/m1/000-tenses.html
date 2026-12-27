@@ -11,6 +11,9 @@ header h1{font-size:20px;margin:0;font-weight:600}.flag{width:36px;height:22px;b
 #bmb.on{background:#fef3c7;border-color:#f59e0b}
 .row{grid-template-columns:44px 1fr auto !important}
 .side{display:flex;gap:4px}.ib{border:none;background:none;font-size:17px;cursor:pointer;padding:2px 4px;color:#9ca3af;line-height:1}.ib:hover{color:var(--acc)}.ib.bm.on{color:#f59e0b}
+.ib.sp,#mute{position:relative}.ib.sp.play{color:var(--acc)}
+body.muted .ib.sp::after,body.muted #mute::after{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:#dc2626;transform:rotate(-45deg);pointer-events:none}
+body.muted #mute::after{left:9px;right:9px}
 .row.flash{background:#fef9c3;transition:background .3s}.row.hide{display:none}
 mark{background:#fde68a;padding:0 1px}
 .score{margin-left:auto;font-family:system-ui,sans-serif;font-size:14px}
@@ -46,11 +49,11 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:30px}
 <svg class="flag" viewBox="0 0 60 30" aria-label="English"><clipPath id="c"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><g clip-path="url(#c)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>
 <h1>The tenses: forming the 36 forms</h1>
 <button id="refb">Forms</button>
-<span class="tools"><input id="go" type="number" min="1" max="326" placeholder="Go to #"><input id="find" type="search" placeholder="Find word"><span id="fc"></span><button id="bmb" title="Go to the bookmarked item">&#9733; Bookmark</button></span><button id="reset">Start again</button>
+<span class="tools"><input id="go" type="number" min="1" max="326" placeholder="Go to #"><input id="find" type="search" placeholder="Find word"><span id="fc"></span><button id="bmb" title="Go to the bookmarked item">&#9733; Bookmark</button></span><button id="mute" title="Sound on / off">&#128264;</button><button id="reset">Start again</button>
 <span class="score" id="score">0 / 200</span>
 </header>
 <main>
-<p class="ins">Each item gives a verb with its forms, a subject and the name of a form. † marks an irregular verb. Hover over the number (or tap it) to see the forms of the verb (36; 22 for a verb without a passive, such as go or sleep; 16 for be), and click the one that matches the name. The forms of the passive periphrasis are in bold. Use the speaker to hear the item, the star to set your bookmark (the Bookmark button takes you back to it), and Go to # or Find word to move around. 16 tenses and 4 infinitives and 2 participles in the active periphrasis; 10 tenses and 2 infinitives and 2 participles in the passive periphrasis.</p>
+<p class="ins">Each item gives a verb with its forms, a subject and the name of a form. † marks an irregular verb. Hover over the number (or tap it) to see the forms of the verb (36; 22 for a verb without a passive, such as go or sleep; 16 for be), and click the one that matches the name. The forms of the passive periphrasis are in bold. Use the speaker to hear the item (click it again to stop; the speaker at the top turns the sound off and on), the star to set your bookmark (the Bookmark button takes you back to it), and Go to # or Find word to move around. 16 tenses and 4 infinitives and 2 participles in the active periphrasis; 10 tenses and 2 infinitives and 2 participles in the passive periphrasis.</p>
 <div id="ref"></div>
 <div id="list"></div>
 <footer>Horistics · mind@horistics.com</footer>
@@ -122,8 +125,27 @@ document.getElementById('reset').onclick = () => { st.forEach(s => { s.done = fa
   document.getElementById('refb').onclick = () => { const r = document.getElementById('ref'); r.style.display = r.style.display === 'block' ? 'none' : 'block'; };
 })();
 // speaker
-function say(t){ try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = 0.9;
-  const v = speechSynthesis.getVoices().find(v => v.lang === 'en-GB') || speechSynthesis.getVoices().find(v => /^en/.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {} }
+let MUTED = false; try { MUTED = localStorage.getItem('tenses-mute') === '1'; } catch (e) {}
+function setMute(m){ MUTED = m; document.body.classList.toggle('muted', m); try { localStorage.setItem('tenses-mute', m ? '1' : '0'); } catch (e) {} if (m) stopSay(); }
+document.getElementById('mute').onclick = () => setMute(!MUTED);
+setMute(MUTED);
+let VOICE = null, UTT = null, PLAYK = -1;
+function pickVoice(){ const vs = window.speechSynthesis ? speechSynthesis.getVoices() : []; VOICE = vs.find(v => v.lang === 'en-GB') || vs.find(v => /^en[-_]GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; }
+if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function markPlay(k){ document.querySelectorAll('.ib.sp.play').forEach(b => b.classList.remove('play')); PLAYK = k; if (k >= 0) { const b = document.querySelector('.ib.sp[data-k="' + k + '"]'); if (b) b.classList.add('play'); } }
+function stopSay(){ try { speechSynthesis.cancel(); } catch (e) {} markPlay(-1); }
+function say(t, k){
+  if (MUTED || !window.speechSynthesis) return;
+  if (k === PLAYK && speechSynthesis.speaking) { stopSay(); return; }
+  speechSynthesis.cancel();
+  // Chrome drops an utterance spoken in the same tick as cancel(), so speak a moment later
+  setTimeout(() => {
+    if (!VOICE) pickVoice();
+    UTT = new SpeechSynthesisUtterance(t); UTT.lang = 'en-GB'; UTT.rate = 0.9; if (VOICE) UTT.voice = VOICE;
+    UTT.onend = UTT.onerror = () => { if (PLAYK === k) markPlay(-1); };
+    markPlay(k); speechSynthesis.resume(); speechSynthesis.speak(UTT);
+  }, 60);
+}
 // bookmarks
 let BM = -1; try { const v = localStorage.getItem('tenses-bm1'); if (v !== null) BM = +v; } catch (e) {}
 function saveBM(){ try { localStorage.setItem('tenses-bm1', String(BM)); } catch (e) {} }
@@ -131,7 +153,7 @@ function markBM(){ document.querySelectorAll('.ib.bm').forEach(b => b.classList.
 markBM();
 list.addEventListener('click', e => {
   const sp = e.target.closest('.sp'); if (sp) { const k = +sp.dataset.k, it = D.items[k];
-    say('To ' + it.v + '. ' + (it.s ? 'Subject: ' + it.s + '. ' : '') + it.n + '.' + (st[k].done ? ' ' + it.f[it.ok] + '.' : '')); return; }
+    say('To ' + it.v + '. ' + (it.s ? 'Subject: ' + it.s + '. ' : '') + it.n + '.' + (st[k].done ? ' ' + it.f[it.ok] + '.' : ''), k); return; }
   const bm = e.target.closest('.bm'); if (bm) { const k = +bm.dataset.k; BM = (BM === k) ? -1 : k; markBM(); saveBM(); }
 });
 // go to #
