@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggestions. English–Danish sample</title>
+<meta property="og:title" content="Suggestions">
+<meta property="og:description" content="Suggestions. In English and in Danish.">
+<style>
+  body {
+    font-family: -apple-system, Georgia, serif;
+    background: #faf8f3;
+    color: #222;
+    margin: 0;
+    padding: 20px 88px 60px 16px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .hint { font-size: 14px; color: #888; text-align: center; margin-bottom: 18px; }
+  h1, p { margin: 0 0 18px; }
+  h1 { font-size: 24px; text-align: center; }
+  p { font-size: 19px; }
+  .s {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px 2px;
+    transition: background 0.2s;
+  }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .btns { text-align: center; margin-bottom: 20px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  .line { font-size: 19px; margin: 0 0 12px; padding-left: 32px; text-indent: -32px; }
+  .who { display: inline-block; width: 32px; text-indent: 0; font-weight: bold; color: #555; }
+  .narr { font-style: italic; }
+  p.opt { margin-left: 18px; }
+  p.opt > .s, p.q > .s:first-of-type { display: inline; }
+  p > .s { display: block; margin: 0 0 12px; }
+  .who.nm { width: auto; margin-right: 6px; }
+  .wrap { counter-reset: sn; }
+  p .s, .line .s { counter-increment: sn; }
+  p.item > .s { position: relative; padding-left: 34px; }
+  p.item > .s::before { position: absolute; left: 0; top: 0.25em; }
+  p .s::before, .line .s::before {
+    content: counter(sn);
+    font-size: 12px;
+    font-weight: bold;
+    font-style: normal;
+    color: #fff;
+    background: #8a8a8a;
+    border-radius: 9px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    vertical-align: 2px;
+  }
+  .s.sel { outline: 2px solid #1b2a49; outline-offset: 2px; }
+  .gbar {
+    position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 74px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .gbar input { width: 100%; box-sizing: border-box; margin: 0; padding: 4px 2px; font-size: 16px; text-align: center;
+    border: 1px solid #ccc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); -moz-appearance: textfield; }
+  .gbar input::-webkit-outer-spin-button, .gbar input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gbar input::placeholder { font-size: 11px; }
+  .gbar input.bad { border-color: #c0392b; background: #fdecea; }
+  .gbar .row { display: flex; gap: 4px; }
+  .gbar .row button { flex: 1; padding: 3px 0; font-size: 15px; min-width: 0; }
+  .gbar .row button svg { display: block; margin: 0 auto; }
+  .gbar button {
+    margin: 0; padding: 4px 2px; font-size: 12px; line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .panel {
+    margin: 8px 0 14px; text-indent: 0; font-style: normal;
+    background: #fff; border: 1px solid #a8832f; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 14px 16px; font-size: 17px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel h4 { margin: 0 0 6px; font-size: 17px; color: #1f5fbf; }
+  .panel .da { color: #222; margin: 0 0 10px; }
+  .panel .term { color: #1f5fbf; }
+  .panel table.voc td:first-child { white-space: normal; }
+  .panel table.voc td:last-child { color: #222; }
+  .panel .sameNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 10px 0 0; }
+  .panel .aspectNote { font-size: 14px; color: #1f5fbf; font-style: italic; margin: 0 0 10px; }
+  .panel td:last-child { color: #1f5fbf; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 6px; }
+  .panel table { border-collapse: collapse; width: 100%; }
+  .panel td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+  .panel td:first-child { font-weight: bold; white-space: nowrap; }
+  .panel .x { float: right; border: none; background: none; font-size: 22px; padding: 0 4px; margin: -4px -6px 0 0; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .clockimg { margin: 10px 0 16px; }
+  .clockimg img { width: 290px; max-width: 100%; height: auto; }
+  p.instr { font-weight: bold; font-size: 1.05em; margin: 18px 0 8px; }
+  .gbar #findW { font-size: 16px; text-align: left; padding: 4px 5px; margin-top: 0; }
+  .gbar .findNav { display: flex; gap: 4px; }
+  .gbar .findNav[hidden] { display: none; }
+  .gbar .findNav button { flex: 1; padding: 4px 0; font-size: 15px; min-width: 0; }
+  .s.hit { background: #fff3a8 !important; border-radius: 4px; }
+  .s .fw { color: #1f5fbf; font-weight: bold; }
+  .gbar .findInfo:empty { display: none; }
+  .gbar .ribbon { display: flex; gap: 2px; margin-top: 0; }
+  .gbar .ribbon input { flex: 1; min-width: 0; border-color: #b8860b; background: #fff8e6; }
+  .gbar .ribbon button { padding: 2px 3px; min-width: 0; font-size: 12px; line-height: 1; }
+  .gbar .findInfo { font: 11px/1.2 system-ui, sans-serif; color: #555; text-align: center; min-height: 13px; }
+  .dag { color: #8a2be2; font-weight: bold; }
+  body:not(.show-dag) .dag { display: none; }
+  .gbar button.involBtn { font-weight: bold; color: #8a2be2; }
+  .gbar button.involBtn.on { background: #8a2be2; color: #fff; border-color: #8a2be2; }
+  .sayBar { display: block; padding-left: 30px; margin: 0 0 6px; font: 14px/1.3 system-ui, sans-serif; }
+  .sayBar button { padding: 2px 8px; font-size: 17px; margin: 0 6px 0 0; line-height: 1.2; }
+  .sayBar button.rec { background: #fdecea; border-color: #c0392b; }
+  .sayBar .sayRes { display: block; margin-top: 4px; color: #1b2a49; }
+  .sayBar .sayRes .miss { color: #c0392b; font-weight: bold; text-decoration: underline; }
+  .sayBar .sayRes .hitw { color: #1b5e20; }
+</style>
+
+<style>
+  p.item { margin: 0 0 22px; }
+  p.item > .s { margin-bottom: 6px; }
+  .ch { display: block; padding-left: 30px; }
+  .ch button { padding: 3px 9px; font-size: 16px; margin: 0 3px 4px 0; }
+  .ch .gp { display: inline-block; margin: 0 12px 6px 0; }
+  .ch .gp b { font: bold 11px/1 system-ui, sans-serif; color: #fff; background: #a3241b; border-radius: 8px; padding: 2px 5px; margin-right: 4px; vertical-align: 2px; }
+  .s, #panel p.da { white-space: pre-line; }
+  .gap sup { font: bold 10px/1 system-ui, sans-serif; color: #a3241b; }
+  body.mode-da .ch.en, body:not(.mode-da) .ch.dk { display: none; }
+  .gbar .row button.on { outline: 2px solid #1b2a49; }
+  .ch button.alsoright { outline: 2px solid #2e7d32; outline-offset: -2px; color: #2e7d32; opacity: 1; }
+  .ch button.right { background: #e3f4e5; border-color: #2e7d32; color: #1b5e20; font-weight: bold; }
+  .ch button.wrong { background: #fdecea; border-color: #c0392b; color: #a3241b; text-decoration: line-through; }
+  .ch button:disabled { cursor: default; }
+  .gap { display: inline-block; min-width: 48px; border-bottom: 2px solid #a3241b; text-align: center; }
+  .gap.right { border: none; color: #1b5e20; font-weight: bold; background: #e3f4e5; border-radius: 4px; padding: 0 3px; }
+  .gap.wrong { border: none; color: #fff; font-weight: bold; background: #c0392b; border-radius: 4px; padding: 0 3px; }
+  .s.da { color: #a3241b; background: #fbe9e6; }
+  .promo { background: #fff; border: 1px solid #a8832f; border-radius: 12px; padding: 14px 18px; margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+  .promo p { font-size: 17px; margin: 0 0 10px; }
+  .promo p:last-child { margin-bottom: 0; }
+  .promo .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 14px; border: 1px solid #a3241b; border-radius: 8px; color: #a3241b; text-decoration: none; font-weight: bold; }
+  .promo .links a:hover { background: #fbe9e6; }
+  .promo a.inl { color: #a3241b; }
+  .src { display: block; padding-left: 30px; margin-top: 4px; font: 12px/1.3 system-ui, sans-serif; color: #888; }
+  .instrbox { font-weight: bold; font-size: 1.05em; margin: 18px 0 18px; }
+  .instrbox .s { cursor: pointer; }
+  .gbar #score { font: bold 13px/1.2 system-ui, sans-serif; color: #1b2a49; text-align: center; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px 2px; }
+  .gbar button.whyBtn { font-weight: bold; color: #a3241b; }
+  .gbar button.theoryBtn { font-weight: bold; color: #fff; background: #1b2a49; border-color: #1b2a49; }
+  #theoryBox { display: none; position: fixed; inset: 0; z-index: 60; background: #fbfaf7; }
+  #theoryBox.open { display: block; }
+  #theoryBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #theoryBox .tclose { position: fixed; top: 10px; right: 12px; z-index: 61; font-size: 15px; padding: 8px 14px; background: #1b2a49; color: #fff; border-color: #1b2a49; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="promo">
+    <p><b>Sample.</b> This is a sample of 8 sentences from a 28-sentence exercise. The full set is available to schools.</p>
+    <p class="links"><a href="/for-schools">The exercises for schools</a><a href="mailto:mind@horistics.com">mind@horistics.com</a></p>
+  </div>
+  <div class="hint">Choose the correct form for each gap. Tap a sentence to select it. Tap again to see the translation. Hover over a sentence number to see the sentence in the other language. Tap the Danish flag to do the same exercise in Danish, and the British flag to come back. Tap Invol to show the daggers †. A dagger marks an involuntary meaning of a verb (a state, not a voluntary action). Tap 🔊 next to the selected sentence to hear it, and 🎤 to say it yourself and test your pronunciation.</div>
+  <div id="top"></div>
+<div style="font-size:10pt; font-weight:bold; color:blue; text-align:center;"><sup>&copy;</sup>Isidoros Parlamas</div>
+  <h1><span class="s" data-da="Suggestions" data-dk="Forslag" data-gap="Suggestions">Forslag</span></h1>
+  <div class="instrbox"><span class="s" data-da="Write the following in indirect speech, in ordinary narrative form (1-14), and put the following into indirect speech (15-28)." data-dk="Vælg den rigtige form." data-gap="Write the following in indirect speech, in ordinary narrative form (1-14), and put the following into indirect speech (15-28).">Gengiv sætningerne i indirekte tale som almindelig fortælling.</span></div>
+  <p class="item"><span class="s" data-k="1" data-gap="Ann: &quot;What about having a party on Saturday?&quot;
+→ Ann ___ a party on ___." data-da="Ann: &quot;What about having a party on Saturday?&quot;
+→ Ann suggested having a party on the next Saturday.">Ann: &quot;Hvad med at holde en fest på lørdag?&quot;
+→ Ann foreslog, at de skulle holde en fest den følgende lørdag.</span></p>
+  <p class="item"><span class="s" data-k="5" data-gap="Ann: &quot;Suppose we ask everybody to bring a bottle?&quot;
+→ Ann ___ everybody to bring a bottle." data-da="Ann: &quot;Suppose we ask everybody to bring a bottle?&quot;
+→ Ann suggested asking everybody to bring a bottle.">Ann: &quot;Hvad nu hvis vi beder alle om at tage en flaske med?&quot;
+→ Ann foreslog, at de skulle bede alle om at tage en flaske med.</span></p>
+  <p class="item"><span class="s" data-k="9" data-gap="Ann: &quot;Why not? We could ask Paul to do the cooking.&quot;
+→ Ann ___ and said that they ___ ask Paul to do the cooking." data-da="Ann: &quot;Why not? We could ask Paul to do the cooking.&quot;
+→ Ann agreed and said that they could ask Paul to do the cooking.">Ann: &quot;Hvorfor ikke? Vi kunne bede Paul om at stå for madlavningen.&quot;
+→ Ann var enig og sagde, at de kunne bede Paul om at stå for madlavningen.</span></p>
+  <p class="item"><span class="s" data-k="13" data-gap="Ann: &quot;What a clever idea! Shall we start ringing everyone up tonight?&quot;
+→ Ann said that it ___ a clever idea ___ ___ to ring everyone up ___." data-da="Ann: &quot;What a clever idea! Shall we start ringing everyone up tonight?&quot;
+→ Ann said that it was a clever idea and suggested starting to ring everyone up that night.">Ann: &quot;Sikke en god idé! Skal vi begynde at ringe til alle i aften?&quot;
+→ Ann sagde, at det var en god idé, og foreslog, at de skulle begynde at ringe til alle samme aften.</span></p>
+  <p class="item"><span class="s" data-k="16" data-gap="&quot;Suppose you complain, Ann?&quot; I said. &quot;The boss is more likely to listen to you than to any of us.&quot;
+→ I ___ ___ the boss ___ more likely to listen to her than to any of us." data-da="&quot;Suppose you complain, Ann?&quot; I said. &quot;The boss is more likely to listen to you than to any of us.&quot;
+→ I suggested that Ann should complain as the boss was more likely to listen to her than to any of us.">&quot;Hvad hvis du klager, Ann?&quot; sagde jeg. &quot;Chefen lytter nok hellere til dig end til nogen af os.&quot;
+→ Jeg foreslog, at Ann skulle klage, da chefen nok hellere ville lytte til hende end til nogen af os.</span></p>
+  <p class="item"><span class="s" data-k="20" data-gap="&quot;Let&#x27;s organize a sponsored cycle race,&quot; said the children.
+&quot;What about a sponsored silence?&quot; said the teacher with a grin.
+→ The children ___ a sponsored cycle race ___ the teacher, with a grin, suggested a sponsored silence." data-da="&quot;Let&#x27;s organize a sponsored cycle race,&quot; said the children.
+&quot;What about a sponsored silence?&quot; said the teacher with a grin.
+→ The children suggested organizing a sponsored cycle race but the teacher, with a grin, suggested a sponsored silence.">&quot;Lad os arrangere et sponsoreret cykelløb,&quot; sagde børnene.
+&quot;Hvad med en sponsoreret tavshed?&quot; sagde læreren med et grin.
+→ Børnene foreslog, at de skulle arrangere et sponsoreret cykelløb, men læreren foreslog med et grin en sponsoreret tavshed.</span></p>
+  <p class="item"><span class="s" data-k="24" data-gap="&quot;Let&#x27;s leave the washing-up till tomorrow,&quot; he suggested. &quot;I hate† washing up last thing at night.&quot;
+→ He ___ the washing-up till ___ ___ he ___† washing up last thing at night." data-da="&quot;Let&#x27;s leave the washing-up till tomorrow,&quot; he suggested. &quot;I hate† washing up last thing at night.&quot;
+→ He suggested leaving the washing-up till the next day as he hated† washing up last thing at night.">&quot;Lad os lade opvasken stå til i morgen,&quot; foreslog han. &quot;Jeg hader† at vaske op sidst på aftenen.&quot;
+→ Han foreslog, at vi skulle lade opvasken stå til dagen efter, da han hadede† at vaske op sidst på aftenen.</span></p>
+  <p class="item"><span class="s" data-k="28" data-gap="&quot;Why don&#x27;t you put an advertisement in the local paper?&quot; they suggested to me.
+→ They ___ an advertisement in the local paper." data-da="&quot;Why don&#x27;t you put an advertisement in the local paper?&quot; they suggested to me.
+→ They suggested that I should put an advertisement in the local paper.">&quot;Hvorfor sætter du ikke en annonce i den lokale avis?&quot; foreslog de mig.
+→ De foreslog, at jeg skulle sætte en annonce i den lokale avis.</span></p>
+
+  <div id="end"></div>
+</div>
+
+<div class="panel" id="panel"></div>
+<div class="gbar">
+  <div class="row"><button onclick="setAll(false)" title="English exercise" aria-label="English exercise"><svg width="21" height="14" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button><button onclick="setAll(true)" title="Danish exercise" aria-label="Danish exercise"><svg width="19" height="14" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#C8102E"/><path d="M14 0v28M0 14h37" stroke="#fff" stroke-width="4"/></svg></button></div>
+  <div class="row"><button onclick="toTop()" title="Top" aria-label="Top">⬆</button><button onclick="toMiddle()" title="Middle" aria-label="Middle">↕</button><button onclick="toEnd()" title="End" aria-label="End">⬇</button></div>
+  <button class="theoryBtn" onclick="openTheory()">Theory</button>
+  <button class="whyBtn" onclick="showG('why')">Which word?</button>
+  <button onclick="showG('mood')">Mood</button>
+  <button onclick="showG('diath')">Diathesis</button>
+  <button onclick="showG('aspect')">Aspect</button>
+  <button onclick="showG('pos')">Parts of speech</button>
+  <button onclick="showG('clause')">Clauses</button>
+  <button onclick="showG('syntax')">Syntax</button>
+  <button onclick="showG('voc')">Voc</button>
+  <button class="involBtn" onclick="toggleInvol()" title="Show the daggers: involuntary meanings">Invol</button>
+  <input id="goN" type="number" inputmode="numeric" min="1" placeholder="Go to #" aria-label="Go to sentence number">
+  <input id="findW" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Find word" aria-label="Find a word" enterkeyhint="search">
+  <div id="findNav" class="findNav" hidden><button id="findPrev" aria-label="Previous">◀</button><button id="findNext" aria-label="Next">▶</button></div>
+  <div id="findInfo" class="findInfo"></div>
+  <div class="ribbon"><input id="bmN" type="number" inputmode="numeric" min="1" placeholder="Bookmark #" aria-label="Bookmark: where I left off" enterkeyhint="go"><button id="bmGo" aria-label="Go to bookmark">🔖</button></div>
+  <div id="score" title="Right / answered">0 / 0</div>
+  <button onclick="resetAll()">Reset</button>
+</div>
+
+
+<script>
+  var spans = document.querySelectorAll('.s');
+  var numbered = [].slice.call(document.querySelectorAll('p.item .s'));
+  var answers = {};
+  var selEl = null, selN = 0, openArea = null;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function numOf(el) { return numbered.indexOf(el) + 1; }
+
+  // Danish view: gapped sentence until answered, then the chosen word in place
+  function daHTML(el) {
+    var n = numOf(el), g = el.dataset.gap;
+    if (!n) return esc(el.dataset.da);
+    var a = answers[n], parts = g.split('___');
+    if (!a) return esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts[1]);
+    var ok = a.toLowerCase() === el.dataset.ans.toLowerCase();
+    var w = ok ? el.dataset.ans : el.dataset.ans;
+    return esc(parts[0]) + '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(w) + '</span>' + esc(parts[1]);
+  }
+  var findRe = null;
+  function wordRe(q) {
+    var e = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + e + ')(?=[^\\p{L}\\p{N}]|$)', 'iu');
+  }
+  function hilite(el) {
+    if (!findRe || !el.classList.contains('hit')) return;
+    var re = new RegExp(findRe.source, 'giu');
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var s = tn.nodeValue, out = '', last = 0, m, hit = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        var start = m.index + m[1].length;
+        out += esc(s.slice(last, start)) + '<span class="fw">' + esc(m[2]) + '</span>';
+        last = start + m[2].length; re.lastIndex = last; hit = true;
+      }
+      if (!hit) return;
+      out += esc(s.slice(last));
+      var tmp = document.createElement('span'); tmp.innerHTML = out;
+      while (tmp.firstChild) tn.parentNode.insertBefore(tmp.firstChild, tn);
+      tn.parentNode.removeChild(tn);
+    });
+  }
+  function show(el, danish) {
+    if (danish) el.innerHTML = daHTML(el); else el.textContent = el.dataset.en;
+    el.classList.toggle('da', danish);
+    hilite(el);
+  }
+  function sayDa(el) {
+    var n = numOf(el);
+    if (n && !answers[n]) speak(el.dataset.gap.replace('___', ', ... ,'));
+    else speak(el.dataset.da);
+  }
+
+  spans.forEach(function (el) {
+    el.dataset.en = el.textContent;
+    el.addEventListener('click', function () {
+      if (numbered.indexOf(el) >= 0 && el !== selEl) {
+        selectSentence(el);
+        if (openArea) showG(openArea, true);
+        return;
+      }
+      selectSentence(el);
+      var toDanish = !el.classList.contains('da');
+      show(el, toDanish);
+      if (openArea) showG(openArea, true);
+      if (toDanish) sayDa(el); else speak(MODE === 'da' ? el.dataset.da : el.dataset.en, MODE === 'da');
+    });
+  });
+
+  // choice buttons
+  numbered.forEach(function (el) {
+    var n = numOf(el);
+    var btns = el.parentNode.querySelectorAll('.ch button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (answers[n]) return;
+        answers[n] = b.dataset.w;
+        var right = el.dataset.ans.toLowerCase();
+        btns.forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.w === right) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        selectSentence(el);
+        show(el, true);
+        sayDa(el);
+        updateScore();
+        if (openArea) showG(openArea, true);
+      });
+    });
+  });
+
+  function updateScore() {
+    var done = 0, right = 0;
+    numbered.forEach(function (el) {
+      var n = numOf(el), a = answers[n];
+      if (a) { done++; if (a.toLowerCase() === el.dataset.ans.toLowerCase()) right++; }
+    });
+    document.getElementById('score').textContent = right + ' / ' + done + (done < numbered.length ? '' : ' ✓');
+  }
+  function resetAll() {
+    answers = {};
+    document.querySelectorAll('.ch button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong'); });
+    spans.forEach(function (el) { show(el, true); });
+    updateScore();
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  var daVoice = null;
+  function pickVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    for (var i = 0; i < vs.length; i++) {
+      if (vs[i].lang && vs[i].lang.toLowerCase().indexOf('da') === 0) { daVoice = vs[i]; break; }
+    }
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function toMiddle() {
+    var h = document.documentElement.scrollHeight;
+    window.scrollTo({ top: Math.max(0, h / 2 - window.innerHeight / 2), behavior: 'smooth' });
+  }
+  function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toEnd() { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }
+  var voiceOn = true;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.querySelectorAll('.voiceBtn').forEach(function (b) {
+      b.textContent = b.dataset.short ? (voiceOn ? '🔊' : '🔇') : (voiceOn ? '🔊 Voice on' : '🔇 Voice off');
+    });
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  var enVoice = null;
+  function pickEn() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    enVoice = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().replace('_', '-') === 'en-gb'; })[0] || vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; })[0] || null;
+  }
+  pickEn();
+  if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', pickEn);
+  function speak(text, en) {
+    text = String(text).replace(/†/g, '');
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(en ? text.replace(/["]/g, '') : text.replace(/['"]/g, ''));
+    u.lang = en ? 'en-GB' : 'da-DK';
+    var v = en ? enVoice : daVoice;
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+var GRAM = {
+ "1": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] What about having a party on Saturday? — [[subjunctive (unverified: a suggestion)]]",
+   "[[Clause 2 (main):]] Ann suggested having a party on the next Saturday — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] What about having a party on Saturday? — [[receptive (energy from outside reaches the subject): a suggestion to the people addressed]]",
+   "[[Clause 2 (main):]] Ann suggested having a party on the next Saturday — [[active (the energy leaves the subject): suggesting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] What about having a party on Saturday? — [[prospective]]",
+   "[[Clause 2 (main):]] Ann suggested having a party on the next Saturday — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] What about having a party on Saturday?",
+   "[[Clause 2 (main):]] Ann suggested having a party on the next Saturday"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "What",
+    "pronoun"
+   ],
+   [
+    "about",
+    "preposition"
+   ],
+   [
+    "having",
+    "noun (gerund)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "party",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "Saturday",
+    "noun"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "suggested",
+    "verb"
+   ],
+   [
+    "having",
+    "noun (gerund)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "party",
+    "noun"
+   ],
+   [
+    "on",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "next",
+    "adjective"
+   ],
+   [
+    "Saturday",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] Ann · [[Verb:]] suggested · [[Direct object:]] having a party on the next Saturday"
+  ]
+ },
+ "5": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Suppose we ask everybody to bring a bottle? — [[subjunctive (unverified: a suggestion)]]",
+   "[[Clause 2 (main):]] Ann suggested asking everybody to bring a bottle — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Suppose we ask everybody to bring a bottle? — [[receptive (energy from outside reaches the subject): a suggestion to the people addressed]]",
+   "[[Clause 2 (main):]] Ann suggested asking everybody to bring a bottle — [[active (the energy leaves the subject): suggesting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Suppose we ask everybody to bring a bottle? — [[prospective]]",
+   "[[Clause 2 (main):]] Ann suggested asking everybody to bring a bottle — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Suppose we ask everybody to bring a bottle?",
+   "[[Clause 2 (main):]] Ann suggested asking everybody to bring a bottle"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "Suppose",
+    "verb (imperative)"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "ask",
+    "verb"
+   ],
+   [
+    "everybody",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "bring",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "bottle",
+    "noun"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "suggested",
+    "verb"
+   ],
+   [
+    "asking",
+    "noun (gerund)"
+   ],
+   [
+    "everybody",
+    "pronoun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "bring",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "bottle",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] Ann · [[Verb:]] suggested · [[Direct object:]] asking everybody to bring a bottle"
+  ]
+ },
+ "9": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Why not? — [[optative (a wish)]]",
+   "[[Clause 2 (direct speech):]] We could ask Paul to do the cooking. — [[subjunctive (unverified: a suggestion)]]",
+   "[[Clause 3 (main):]] Ann agreed — [[indicative]]",
+   "[[Clause 4 (main):]] and said — [[indicative]]",
+   "[[Clause 5 (nominal (that)):]] that they could ask Paul to do the cooking — [[subjunctive (unverified: a suggestion)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Why not? — [[active (the energy leaves the subject): agreeing]]",
+   "[[Clause 2 (direct speech):]] We could ask Paul to do the cooking. — [[receptive (energy from outside reaches the subject): a suggestion to the people addressed]]",
+   "[[Clause 3 (main):]] Ann agreed — [[active (the energy leaves the subject): agreeing]]",
+   "[[Clause 4 (main):]] and said — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 5 (nominal (that)):]] that they could ask Paul to do the cooking — [[active (the energy leaves the subject): asking]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Why not? — [[prospective]]",
+   "[[Clause 2 (direct speech):]] We could ask Paul to do the cooking. — [[prospective]]",
+   "[[Clause 3 (main):]] Ann agreed — [[synoptic past]]",
+   "[[Clause 4 (main):]] and said — [[synoptic past]]",
+   "[[Clause 5 (nominal (that)):]] that they could ask Paul to do the cooking — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Why not?",
+   "[[Clause 2 (direct speech):]] We could ask Paul to do the cooking.",
+   "[[Clause 3 (main):]] Ann agreed",
+   "[[Clause 4 (main):]] and said",
+   "[[Clause 5 (nominal (that)):]] that they could ask Paul to do the cooking"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "not",
+    "adverb"
+   ],
+   [
+    "We",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "ask",
+    "noun (infinitive)"
+   ],
+   [
+    "Paul",
+    "noun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "cooking",
+    "noun"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "agreed",
+    "verb"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "could",
+    "verb"
+   ],
+   [
+    "ask",
+    "noun (infinitive)"
+   ],
+   [
+    "Paul",
+    "noun"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "do",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "cooking",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 3 (main):]] — [[Subject:]] Ann · [[Verb:]] agreed",
+   "[[Clause 4 (main):]] — [[Conjunction:]] and · [[Verb:]] said",
+   "[[Clause 5 (nominal (that)):]] — [[Conjunction:]] that · [[Subject:]] they · [[Verb:]] could ask · [[Direct object:]] Paul · [[Object predicative:]] to do the cooking"
+  ]
+ },
+ "13": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] What a clever idea! Shall we start ringing everyone up tonight? — [[subjunctive (unverified: a suggestion)]]",
+   "[[Clause 2 (main):]] Ann said — [[indicative]]",
+   "[[Clause 3 (nominal (that)):]] that it was a clever idea — [[indicative]]",
+   "[[Clause 4 (main):]] and suggested starting to ring everyone up that night — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] What a clever idea! Shall we start ringing everyone up tonight? — [[receptive (energy from outside reaches the subject): a suggestion to the people addressed]]",
+   "[[Clause 2 (main):]] Ann said — [[active (the energy leaves the subject): saying]]",
+   "[[Clause 3 (nominal (that)):]] that it was a clever idea — [[internal (the energy never leaves the subject): a quality]]",
+   "[[Clause 4 (main):]] and suggested starting to ring everyone up that night — [[active (the energy leaves the subject): suggesting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] What a clever idea! Shall we start ringing everyone up tonight? — [[prospective]]",
+   "[[Clause 2 (main):]] Ann said — [[synoptic past]]",
+   "[[Clause 3 (nominal (that)):]] that it was a clever idea — [[situational]]",
+   "[[Clause 4 (main):]] and suggested starting to ring everyone up that night — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] What a clever idea! Shall we start ringing everyone up tonight?",
+   "[[Clause 2 (main):]] Ann said",
+   "[[Clause 3 (nominal (that)):]] that it was a clever idea",
+   "[[Clause 4 (main):]] and suggested starting to ring everyone up that night"
+  ],
+  "pos": [
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "What",
+    "pronoun"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "clever",
+    "adjective"
+   ],
+   [
+    "idea",
+    "noun"
+   ],
+   [
+    "Shall",
+    "verb"
+   ],
+   [
+    "we",
+    "pronoun"
+   ],
+   [
+    "start",
+    "noun (infinitive)"
+   ],
+   [
+    "ringing",
+    "noun (gerund)"
+   ],
+   [
+    "everyone",
+    "pronoun"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "tonight",
+    "adverb"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "it",
+    "pronoun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "clever",
+    "adjective"
+   ],
+   [
+    "idea",
+    "noun"
+   ],
+   [
+    "and",
+    "conjunction"
+   ],
+   [
+    "suggested",
+    "verb"
+   ],
+   [
+    "starting",
+    "noun (gerund)"
+   ],
+   [
+    "to",
+    "particle"
+   ],
+   [
+    "ring",
+    "noun (infinitive)"
+   ],
+   [
+    "everyone",
+    "pronoun"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "that",
+    "determiner"
+   ],
+   [
+    "night",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] Ann · [[Verb:]] said",
+   "[[Clause 3 (nominal (that)):]] — [[Conjunction:]] that · [[Subject:]] it · [[Copular verb:]] was · [[Subject predicative:]] a clever idea",
+   "[[Clause 4 (main):]] — [[Conjunction:]] and · [[Verb:]] suggested · [[Direct object:]] starting to ring everyone up that night"
+  ]
+ },
+ "16": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Suppose you complain, Ann? — [[subjunctive (unverified: a suggestion)]]",
+   "[[Clause 2 (main):]] I suggested — [[indicative]]",
+   "[[Clause 3 (nominal (that)):]] that Ann should complain — [[subjunctive (unverified: a suggestion)]]",
+   "[[Clause 4 (adverbial (cause: as)):]] as the boss was more likely to listen to her than to any of us — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Suppose you complain, Ann? — [[receptive (energy from outside reaches the subject): a suggestion to the people addressed]]",
+   "[[Clause 2 (main):]] I suggested — [[active (the energy leaves the subject): suggesting]]",
+   "[[Clause 3 (nominal (that)):]] that Ann should complain — [[active (the energy leaves the subject): complaining]]",
+   "[[Clause 4 (adverbial (cause: as)):]] as the boss was more likely to listen to her than to any of us — [[internal (the energy never leaves the subject): likelihood]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Suppose you complain, Ann? — [[prospective]]",
+   "[[Clause 2 (main):]] I suggested — [[synoptic past]]",
+   "[[Clause 3 (nominal (that)):]] that Ann should complain — [[prospective]]",
+   "[[Clause 4 (adverbial (cause: as)):]] as the boss was more likely to listen to her than to any of us — [[situational]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Suppose you complain, Ann?",
+   "[[Clause 2 (main):]] I suggested",
+   "[[Clause 3 (nominal (that)):]] that Ann should complain",
+   "[[Clause 4 (adverbial (cause: as)):]] as the boss was more likely to listen to her than to any of us"
+  ],
+  "pos": [
+   [
+    "Suppose",
+    "verb (imperative)"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "complain",
+    "verb"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "boss",
+    "noun"
+   ],
+   [
+    "is",
+    "verb"
+   ],
+   [
+    "more",
+    "adverb"
+   ],
+   [
+    "likely",
+    "adjective"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "listen",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "than",
+    "conjunction"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "us",
+    "pronoun"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "suggested",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "Ann",
+    "noun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "complain",
+    "noun (infinitive)"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "boss",
+    "noun"
+   ],
+   [
+    "was",
+    "verb"
+   ],
+   [
+    "more",
+    "adverb"
+   ],
+   [
+    "likely",
+    "adjective"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "listen",
+    "noun"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "her",
+    "pronoun"
+   ],
+   [
+    "than",
+    "conjunction"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "any",
+    "determiner"
+   ],
+   [
+    "of",
+    "preposition"
+   ],
+   [
+    "us",
+    "pronoun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] I · [[Verb:]] suggested",
+   "[[Clause 3 (nominal (that)):]] — [[Conjunction:]] that · [[Subject:]] Ann · [[Verb:]] should complain",
+   "[[Clause 4 (adverbial (cause: as)):]] — [[Conjunction:]] as · [[Subject:]] the boss · [[Copular verb:]] was · [[Subject predicative:]] more likely to listen to her than to any of us"
+  ]
+ },
+ "20": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Let's organize a sponsored cycle race. — [[subjunctive (unverified: a suggestion)]]",
+   "[[Clause 2 (direct speech):]] What about a sponsored silence? — [[subjunctive (unverified: a suggestion)]]",
+   "[[Clause 3 (main):]] The children suggested organizing a sponsored cycle race — [[indicative]]",
+   "[[Clause 4 (main):]] but the teacher, with a grin, suggested a sponsored silence — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Let's organize a sponsored cycle race. — [[receptive (energy from outside reaches the subject): a suggestion to the people addressed]]",
+   "[[Clause 2 (direct speech):]] What about a sponsored silence? — [[receptive (energy from outside reaches the subject): a suggestion to the people addressed]]",
+   "[[Clause 3 (main):]] The children suggested organizing a sponsored cycle race — [[active (the energy leaves the subject): suggesting]]",
+   "[[Clause 4 (main):]] but the teacher, with a grin, suggested a sponsored silence — [[active (the energy leaves the subject): suggesting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Let's organize a sponsored cycle race. — [[prospective]]",
+   "[[Clause 2 (direct speech):]] What about a sponsored silence? — [[prospective]]",
+   "[[Clause 3 (main):]] The children suggested organizing a sponsored cycle race — [[synoptic past]]",
+   "[[Clause 4 (main):]] but the teacher, with a grin, suggested a sponsored silence — [[synoptic past]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Let's organize a sponsored cycle race.",
+   "[[Clause 2 (direct speech):]] What about a sponsored silence?",
+   "[[Clause 3 (main):]] The children suggested organizing a sponsored cycle race",
+   "[[Clause 4 (main):]] but the teacher, with a grin, suggested a sponsored silence"
+  ],
+  "pos": [
+   [
+    "Let's",
+    "verb (imperative) + pronoun (let us)"
+   ],
+   [
+    "organize",
+    "noun (infinitive)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "sponsored",
+    "participle"
+   ],
+   [
+    "cycle",
+    "noun"
+   ],
+   [
+    "race",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "What",
+    "pronoun"
+   ],
+   [
+    "about",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "sponsored",
+    "participle"
+   ],
+   [
+    "silence",
+    "noun"
+   ],
+   [
+    "said",
+    "verb"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "teacher",
+    "noun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "grin",
+    "noun"
+   ],
+   [
+    "The",
+    "article"
+   ],
+   [
+    "children",
+    "noun"
+   ],
+   [
+    "suggested",
+    "verb"
+   ],
+   [
+    "organizing",
+    "noun (gerund)"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "sponsored",
+    "participle"
+   ],
+   [
+    "cycle",
+    "noun"
+   ],
+   [
+    "race",
+    "noun"
+   ],
+   [
+    "but",
+    "conjunction"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "teacher",
+    "noun"
+   ],
+   [
+    "with",
+    "preposition"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "grin",
+    "noun"
+   ],
+   [
+    "suggested",
+    "verb"
+   ],
+   [
+    "a",
+    "article"
+   ],
+   [
+    "sponsored",
+    "participle"
+   ],
+   [
+    "silence",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 3 (main):]] — [[Subject:]] The children · [[Verb:]] suggested · [[Direct object:]] organizing a sponsored cycle race",
+   "[[Clause 4 (main):]] — [[Conjunction:]] but · [[Subject:]] the teacher · [[Adverb:]] with a grin · [[Verb:]] suggested · [[Direct object:]] a sponsored silence"
+  ]
+ },
+ "24": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Let's leave the washing-up till tomorrow. — [[subjunctive (unverified: a suggestion)]]",
+   "[[Clause 2 (direct speech):]] I hate washing up last thing at night. — [[indicative]]",
+   "[[Clause 3 (main):]] He suggested leaving the washing-up till the next day — [[indicative]]",
+   "[[Clause 4 (adverbial (cause: as)):]] as he hated washing up last thing at night — [[indicative]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Let's leave the washing-up till tomorrow. — [[receptive (energy from outside reaches the subject): a suggestion to the people addressed]]",
+   "[[Clause 2 (direct speech):]] I hate washing up last thing at night. — [[internal (the energy never leaves the subject): hating]]",
+   "[[Clause 3 (main):]] He suggested leaving the washing-up till the next day — [[active (the energy leaves the subject): suggesting]]",
+   "[[Clause 4 (adverbial (cause: as)):]] as he hated washing up last thing at night — [[internal (the energy never leaves the subject): hating]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Let's leave the washing-up till tomorrow. — [[prospective]]",
+   "[[Clause 2 (direct speech):]] I hate washing up last thing at night. — [[habitual]]",
+   "[[Clause 3 (main):]] He suggested leaving the washing-up till the next day — [[synoptic past]]",
+   "[[Clause 4 (adverbial (cause: as)):]] as he hated washing up last thing at night — [[habitual]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Let's leave the washing-up till tomorrow.",
+   "[[Clause 2 (direct speech):]] I hate washing up last thing at night.",
+   "[[Clause 3 (main):]] He suggested leaving the washing-up till the next day",
+   "[[Clause 4 (adverbial (cause: as)):]] as he hated washing up last thing at night"
+  ],
+  "pos": [
+   [
+    "Let's",
+    "verb (imperative) + pronoun (let us)"
+   ],
+   [
+    "leave",
+    "noun (infinitive)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "washing-up",
+    "noun"
+   ],
+   [
+    "till",
+    "preposition"
+   ],
+   [
+    "tomorrow",
+    "adverb"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "suggested",
+    "verb"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "hate",
+    "verb"
+   ],
+   [
+    "washing",
+    "noun (gerund)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "last",
+    "adjective"
+   ],
+   [
+    "thing",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "night",
+    "noun"
+   ],
+   [
+    "He",
+    "pronoun"
+   ],
+   [
+    "suggested",
+    "verb"
+   ],
+   [
+    "leaving",
+    "noun (gerund)"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "washing-up",
+    "noun"
+   ],
+   [
+    "till",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "next",
+    "adjective"
+   ],
+   [
+    "day",
+    "noun"
+   ],
+   [
+    "as",
+    "conjunction"
+   ],
+   [
+    "he",
+    "pronoun"
+   ],
+   [
+    "hated",
+    "verb"
+   ],
+   [
+    "washing",
+    "noun (gerund)"
+   ],
+   [
+    "up",
+    "adverb"
+   ],
+   [
+    "last",
+    "adjective"
+   ],
+   [
+    "thing",
+    "noun"
+   ],
+   [
+    "at",
+    "preposition"
+   ],
+   [
+    "night",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 3 (main):]] — [[Subject:]] He · [[Verb:]] suggested · [[Direct object:]] leaving the washing-up till the next day",
+   "[[Clause 4 (adverbial (cause: as)):]] — [[Conjunction:]] as · [[Subject:]] he · [[Verb:]] hated · [[Direct object:]] washing up · [[Adverb:]] last thing at night"
+  ]
+ },
+ "28": {
+  "mood": [
+   "[[Clause 1 (direct speech):]] Why don't you put an advertisement in the local paper? — [[subjunctive (unverified: a suggestion)]]",
+   "[[Clause 2 (main):]] They suggested — [[indicative]]",
+   "[[Clause 3 (nominal (that)):]] that I should put an advertisement in the local paper — [[subjunctive (unverified: a suggestion)]]"
+  ],
+  "diath": [
+   "[[Clause 1 (direct speech):]] Why don't you put an advertisement in the local paper? — [[receptive (energy from outside reaches the subject): a suggestion to the people addressed]]",
+   "[[Clause 2 (main):]] They suggested — [[active (the energy leaves the subject): suggesting]]",
+   "[[Clause 3 (nominal (that)):]] that I should put an advertisement in the local paper — [[active (the energy leaves the subject): putting]]"
+  ],
+  "aspect": [
+   "[[Clause 1 (direct speech):]] Why don't you put an advertisement in the local paper? — [[prospective]]",
+   "[[Clause 2 (main):]] They suggested — [[synoptic past]]",
+   "[[Clause 3 (nominal (that)):]] that I should put an advertisement in the local paper — [[prospective]]"
+  ],
+  "clause": [
+   "[[Clause 1 (direct speech):]] Why don't you put an advertisement in the local paper?",
+   "[[Clause 2 (main):]] They suggested",
+   "[[Clause 3 (nominal (that)):]] that I should put an advertisement in the local paper"
+  ],
+  "pos": [
+   [
+    "Why",
+    "adverb"
+   ],
+   [
+    "do",
+    "verb"
+   ],
+   [
+    "n't",
+    "adverb"
+   ],
+   [
+    "you",
+    "pronoun"
+   ],
+   [
+    "put",
+    "noun (infinitive)"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "advertisement",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "local",
+    "adjective"
+   ],
+   [
+    "paper",
+    "noun"
+   ],
+   [
+    "they",
+    "pronoun"
+   ],
+   [
+    "suggested",
+    "verb"
+   ],
+   [
+    "to",
+    "preposition"
+   ],
+   [
+    "me",
+    "pronoun"
+   ],
+   [
+    "They",
+    "pronoun"
+   ],
+   [
+    "suggested",
+    "verb"
+   ],
+   [
+    "that",
+    "conjunction"
+   ],
+   [
+    "I",
+    "pronoun"
+   ],
+   [
+    "should",
+    "verb"
+   ],
+   [
+    "put",
+    "noun (infinitive)"
+   ],
+   [
+    "an",
+    "article"
+   ],
+   [
+    "advertisement",
+    "noun"
+   ],
+   [
+    "in",
+    "preposition"
+   ],
+   [
+    "the",
+    "article"
+   ],
+   [
+    "local",
+    "adjective"
+   ],
+   [
+    "paper",
+    "noun"
+   ]
+  ],
+  "syntax": [
+   "[[Clause 1 (direct speech):]] — [[Subject:]] —",
+   "[[Clause 2 (main):]] — [[Subject:]] They · [[Verb:]] suggested",
+   "[[Clause 3 (nominal (that)):]] — [[Conjunction:]] that · [[Subject:]] I · [[Verb:]] should put · [[Direct object:]] an advertisement · [[Adverb:]] in the local paper"
+  ]
+ }
+};
+
+  var GNAME = { why: 'Which word?', mood: 'Mood', diath: 'Diathesis', aspect: 'Aspect', pos: 'Parts of speech', clause: 'Clauses', syntax: 'Syntax', voc: 'Vocabulary' };
+  var VOC = {
+ "1": [
+  [
+   "what about",
+   "hvad med"
+  ],
+  [
+   "have a party",
+   "holde en fest"
+  ],
+  [
+   "Saturday",
+   "lørdag"
+  ],
+  [
+   "suggest",
+   "foreslå"
+  ]
+ ],
+ "5": [
+  [
+   "suppose",
+   "hvad nu hvis"
+  ],
+  [
+   "ask",
+   "bede"
+  ],
+  [
+   "bring",
+   "tage med"
+  ],
+  [
+   "bottle",
+   "flaske"
+  ]
+ ],
+ "9": [
+  [
+   "could",
+   "kunne"
+  ],
+  [
+   "do the cooking",
+   "stå for madlavningen"
+  ]
+ ],
+ "13": [
+  [
+   "clever",
+   "god"
+  ],
+  [
+   "idea",
+   "idé"
+  ],
+  [
+   "start",
+   "begynde"
+  ],
+  [
+   "ring up",
+   "ringe til"
+  ],
+  [
+   "tonight",
+   "i aften"
+  ]
+ ],
+ "16": [
+  [
+   "complain",
+   "klage"
+  ],
+  [
+   "boss",
+   "chef"
+  ],
+  [
+   "more likely",
+   "mere sandsynligt"
+  ],
+  [
+   "listen to",
+   "lytte til"
+  ]
+ ],
+ "20": [
+  [
+   "organize",
+   "arrangere"
+  ],
+  [
+   "sponsored",
+   "sponsoreret"
+  ],
+  [
+   "cycle race",
+   "cykelløb"
+  ],
+  [
+   "silence",
+   "tavshed"
+  ],
+  [
+   "with a grin",
+   "med et grin"
+  ]
+ ],
+ "24": [
+  [
+   "leave",
+   "lade stå"
+  ],
+  [
+   "washing-up",
+   "opvask"
+  ],
+  [
+   "till tomorrow",
+   "til i morgen"
+  ],
+  [
+   "hate†",
+   "hade†"
+  ],
+  [
+   "last thing at night",
+   "sidst på aftenen"
+  ]
+ ],
+ "28": [
+  [
+   "put",
+   "sætte"
+  ],
+  [
+   "advertisement",
+   "annonce"
+  ],
+  [
+   "local paper",
+   "lokal avis"
+  ]
+ ]
+};
+
+  function selectSentence(el) {
+    var n = numOf(el);
+    if (!n) return;
+    if (selEl) selEl.classList.remove('sel');
+    selEl = el; selN = n; el.classList.add('sel');
+  }
+  function synFmt(t) {
+    var head = '', m = t.match(/^(\[\[Clause [^\]]*\]\]) — (.*)$/);
+    if (m) { head = '<span class="term">' + m[1].slice(2, -2) + '</span>'; t = m[2]; }
+    var parts = t.split(' · ').map(function (pt) {
+      var r = pt.match(/^\[\[([^\]]+?):\]\]\s*(.*)$/);
+      if (!r) return mark(pt);
+      var rest = r[2], note = '';
+      var nm = rest.match(/^(.*?)\s*(\[\[\(.*\)\]\])\s*$/);
+      if (nm) { rest = nm[1]; note = ' ' + mark(nm[2]); }
+      return mark(rest) + ': <span class="term">' + esc(r[1]) + '</span>' + note;
+    });
+    return (head ? head + '<br>' : '') + parts.join('<br>');
+  }
+  function mark(t) { return esc(t).replace(/\[\[(.*?)\]\]/g, '<span class="term">$1</span>'); }
+  function showG(area, keep) {
+    var p = document.getElementById('panel');
+    if (!keep && openArea === area && p.classList.contains('open')) { closeG(); return; }
+    openArea = area;
+    var h = '<button class="x" onclick="closeG()">×</button><h4>' + GNAME[area] + (selN ? ' — sentence ' + selN : '') + '</h4>';
+    if (!selN) {
+      h += '<p>Tap a sentence first.</p>';
+    } else if (!allDone(selN) && area !== 'voc') {
+      h += '<p>Fill in all the gaps first.</p>';
+    } else {
+      if (area === 'voc') ['en', 'da'].forEach(function (lg) {
+        // the sentence in both languages: full once its gaps are answered, otherwise with the gaps
+        var d = EX[lg][selEl.dataset.k], a = ANS[lg][selN] || [];
+        var done = d.opts.every(function (_, i) { return a[i] != null; });
+        h += '<p class="da"><b>' + (lg === 'en' ? 'English' : 'Dansk') + ':</b> ' + esc(done ? d.full : d.gap) + '</p>';
+      });
+      else h += '<p class="da">' + esc(EX[MODE][selEl.dataset.k].full) + '</p>';
+      if (MODE === 'da' && area !== 'why' && area !== 'voc') h += '<p class="aspectNote">This analysis is of the English sentence. Mood, diathesis and aspect are meaning, so they are the same in the Danish sentence.</p>';
+      var g = GRAM[selEl.dataset.k];
+      if (area === 'syntax') h += '<p class="aspectNote">Subject: what instantiates the occurrence the verb expresses. We follow the meaning, not the form: in &quot;I like fish&quot; and &quot;Me gusta el pescado&quot; the subject is I / me.</p>';
+      if (area === 'aspect') h += '<p class="aspectNote">' + "Aspect is the way the speaker chooses to relate an occurrence to reality. Unlike mood and diathesis, aspects have no closed list: anyone may coin an aspect, as long as it follows logically from the meaning, and a clause may have more than one. So the aspects below are one reasonable reading, not the only one." + '</p>';
+      if (area === 'why') h += '<ul class="aspectNote">' + (MODE === 'da' ? [
+        "Danish: foreslog, at vi / de / han skulle ...; var enig."
+      ] : [
+        "Suggestions: suggest + gerund or suggest that ... should + infinitive. suggest is never followed by a person + to-infinitive.",
+        "Report Why don't we ...? as a suggestion, Why don't you ...? as a suggestion or advice, and Why not? (an answer) as agreed."
+            ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      if (area === 'voc') {
+        var v = VOC[selEl.dataset.k];
+        h += v ? '<table class="voc">' + v.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' : '<p>No vocabulary yet.</p>';
+      }
+      else if (!g && area !== 'why') h += '<p>Not analysed yet.</p>';
+      else if (area === 'pos') {
+        h += '<table>' + g.pos.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>';
+      } else {
+        h += '<ul>' + (area === 'why' ? EX[MODE][selEl.dataset.k].why : g[area]).map(function (t) { return '<li>' + (area === 'syntax' ? synFmt(t) : mark(t)) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    p.innerHTML = h;
+    if (selEl) selEl.parentNode.after(p); else document.getElementById('top').after(p);
+    p.classList.add('open');
+    p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function closeG() { document.getElementById('panel').classList.remove('open'); openArea = null; }
+  function setAll(danish) {
+    spans.forEach(function (el) { show(el, danish); });
+    if (openArea && selEl) showG(openArea, true);
+  }
+
+  (function () {
+    var box = document.getElementById('goN');
+    box.max = numbered.length;
+    function go() {
+      var n = parseInt(box.value, 10);
+      if (!n || n < 1 || n > numbered.length) { box.classList.add('bad'); return; }
+      box.classList.remove('bad');
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      box.value = ''; box.blur();
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    box.addEventListener('change', go);
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+  })();
+
+  (function () {
+    var box = document.getElementById('findW'), info = document.getElementById('findInfo'), nav = document.getElementById('findNav');
+    var last = '', hits = [], pos = -1;
+    function norm(t) { return (t || '').toLowerCase(); }
+    function clear() { findRe = null; hits.forEach(function (el) { el.classList.remove('hit'); show(el, el.classList.contains('da')); }); hits = []; pos = -1; nav.hidden = true; }
+    function goTo(i) {
+      pos = (i + hits.length) % hits.length;
+      var el = hits[pos];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+      info.textContent = (pos + 1) + ' / ' + hits.length + ' · #' + numOf(el);
+    }
+    function search() {
+      var q = norm(box.value.trim());
+      clear(); last = q;
+      if (!q) { info.textContent = ''; return; }
+      var re = wordRe(q);
+      hits = numbered.filter(function (el) { return re.test(el.dataset.gap) || re.test(el.dataset.en); });
+      if (!hits.length) { info.textContent = 'not found'; return; }
+      findRe = re;
+      hits.forEach(function (el) { el.classList.add('hit'); show(el, el.classList.contains('da')); });
+      nav.hidden = hits.length < 2;
+      box.blur();
+      goTo(0);
+    }
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); if (norm(box.value.trim()) === last && hits.length) goTo(pos + 1); else search(); }
+    });
+    box.addEventListener('input', function () { if (!box.value) { clear(); info.textContent = ''; last = ''; } });
+    document.getElementById('findNext').addEventListener('click', function () { if (hits.length) goTo(pos + 1); });
+    document.getElementById('findPrev').addEventListener('click', function () { if (hits.length) goTo(pos - 1); });
+  })();
+
+  (function () {
+    var box = document.getElementById('bmN'), KEY = 'bookmark:' + location.pathname.split('/').pop();
+    function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function save(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    box.value = load();
+    function jump() {
+      var n = parseInt(box.value, 10);
+      if (!(n >= 1 && n <= numbered.length)) { box.classList.add('bad'); return; }
+      box.classList.remove('bad'); save(String(n)); box.blur();
+      var el = numbered[n - 1];
+      selectSentence(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (openArea) showG(openArea, true);
+    }
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); jump(); } });
+    box.addEventListener('change', function () { var n = parseInt(box.value, 10); if (n >= 1 && n <= numbered.length) save(String(n)); else if (!box.value) save(''); });
+    box.addEventListener('input', function () { box.classList.remove('bad'); });
+    document.getElementById('bmGo').addEventListener('click', jump);
+  })();
+
+  // start in Danish, with the gaps showing
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+</script>
+<div id="theoryBox"><button class="tclose" onclick="closeTheory()">✕ Back to the exercise</button></div>
+<script type="text/html" id="theorySrc">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suggestions</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dcdcdc; --paper:#fbfaf7;
+    --a:#8a3b12; --a-bg:#fbeee6; --an:#1f4e79; --an-bg:#e8f0f8; --note-bg:#f3f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:32px; }
+  .t { color:var(--a); font-weight:bold; }
+  .z { color:var(--an); font-weight:bold; }
+  .principle { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .box { padding:16px 18px; border-radius:6px; }
+  .box.t-box { background:var(--a-bg); border-left:4px solid var(--a); }
+  .box.z-box { background:var(--an-bg); border-left:4px solid var(--an); }
+  .box p:last-child { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#efede6; font-weight:bold; }
+  .note { background:var(--note-bg); padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .ex { font-style:italic; }
+  ul { margin:0 0 12px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  footer { margin-top:56px; color:var(--muted); font-size:0.9rem; }
+  @media (max-width:640px) { .principle { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Suggestions</h1>
+<p class="sub">He told me to go away., in English and in Danish</p>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Direct</span></h3>
+    <p class="ex">He said, "Go away."</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Indirect</span></h3>
+    <p class="ex">He told me (Tom / us / them) to go away.</p>
+  </div>
+</div>
+<h2>The pattern</h2>
+<p><span style="color:#1d4ed8">tell, ask, order, beg, advise, urge, warn, remind</span> + person + <span style="color:#1d4ed8">to</span> + infinitive. The person addressed is often not mentioned in a direct command, but must be mentioned in an indirect command.</p>
+<table>
+  <tr><th>direct</th><th>indirect</th></tr>
+  <tr><td>"Switch off the TV," he said to her.</td><td>He told her to switch off the TV.</td></tr>
+  <tr><td>"Please fill up this form."</td><td>The secretary asked me to fill up the form.</td></tr>
+  <tr><td>"Don't watch horror movies," I warned them.</td><td>I warned them not to watch horror movies.</td></tr>
+  <tr><td>"Buy a new car," I advised him.</td><td>I advised him to buy a new car.</td></tr>
+  <tr><td>"Open the safe!"</td><td>The raiders ordered the clerk to open the safe.</td></tr>
+  <tr><td>"Remember to write to your mother."</td><td>I reminded them to write to their mother.</td></tr>
+</table>
+<h2>Negative</h2>
+<p><span style="color:#1d4ed8">not to</span>: <span style="color:#1d4ed8">I warned them not to watch late-night horror movies.</span> Not <span style="color:#1d4ed8">to not watch</span> or <span style="color:#1d4ed8">don't watch</span>.</p>
+<h2>Choosing the verb</h2>
+<p><span style="color:#1d4ed8">ask</span> for requests (please), <span style="color:#1d4ed8">beg</span> for urgent requests, <span style="color:#1d4ed8">order</span> for orders, <span style="color:#1d4ed8">advise</span> for advice, <span style="color:#1d4ed8">warn</span> for warnings, <span style="color:#1d4ed8">remind</span> for remember to ..., <span style="color:#1d4ed8">urge</span> for do + imperative (Do sing it again!).</p>
+<h2>Supplying the person</h2>
+<p>The person addressed must be supplied: <span style="color:#1d4ed8">He said, "Get out of my way." = He told me to get out of his way.</span> <span style="color:#1d4ed8">"Search the house," said the police sergeant. = The police sergeant told his men to search the house.</span></p>
+<p>Two commands are joined with and: <span style="color:#1d4ed8">Her solicitor told Mrs Pitt not to worry about anything and to leave it all to him.</span> Don't forget to ... is often reported with remind: <span style="color:#1d4ed8">Mary reminded her brother to feed the goldfish.</span></p>
+<h2>Suggestions</h2>
+<table>
+  <tr><th>direct</th><th>indirect</th></tr>
+  <tr><td>Let's have a party. / Shall we have a party? / What about having a party? / How about having a party? / Suppose we have a party? / Why not have a party? / Why don't we have a party?</td><td>Ann suggested having a party.</td></tr>
+  <tr><td>Let's not make a list.</td><td>She suggested not making a list.</td></tr>
+  <tr><td>What about the hotel?</td><td>Bill suggested the hotel.</td></tr>
+  <tr><td>Suppose you complain, Ann? / Why don't you complain?</td><td>I suggested that Ann should complain.</td></tr>
+  <tr><td>Yes, let's. / Why not? (as an answer)</td><td>Mary agreed.</td></tr>
+</table>
+<p><span style="color:#1d4ed8">suggest</span> + gerund or <span style="color:#1d4ed8">suggest that ... should</span> + infinitive; never <span style="color:#1d4ed8">suggested to have</span> or <span style="color:#1d4ed8">suggested Ann to complain</span>.</p>
+<p><span style="color:#1d4ed8">Why don't we ...?</span> is a suggestion; <span style="color:#1d4ed8">Why don't you ...?</span> is a suggestion or advice.</p>
+<h2>If- clauses and time clauses</h2>
+<p>Questions with if- clauses and time clauses are reported with the if- or time clause last: <span style="color:#1d4ed8">"When / If I see him, what shall I say?" she asked. = She asked what she should say when / if she saw him.</span></p>
+<p>Commands can be reported by tell + infinitive + if- clause / time clause: <span style="color:#1d4ed8">She told me to sit down if I felt faint.</span></p>
+<p>When this would be clumsy, use said that + if- clause / time clause + was to / should + infinitive: <span style="color:#1d4ed8">"If / When you see him, ask him to ring me," she said. = She said that if / when I saw him I was to ask him to ring her.</span></p>
+<p><span style="color:#1d4ed8">was to</span> expresses a definite command; <span style="color:#1d4ed8">should</span> implies advice.</p>
+<h2>Questions and Shall I ...?</h2>
+<table>
+  <tr><th>direct</th><th>indirect</th></tr>
+  <tr><td>Could you get there in one day?</td><td>I asked if he could get there in one day.</td></tr>
+  <tr><td>Shall I do it for you? (offer)</td><td>He offered to do it for her.</td></tr>
+  <tr><td>Shall I tell him? / Where shall I hang it? (advice)</td><td>She asked if she should tell him. / He asked where he should hang it.</td></tr>
+  <tr><td>Shall we ever meet again? (future)</td><td>He wondered whether they would ever meet again.</td></tr>
+  <tr><td>Can I have a sweet?</td><td>He asked if he could have a sweet.</td></tr>
+</table>
+<p>Indirect questions have statement order and no question mark: <span style="color:#1d4ed8">asked if he could</span>, not <span style="color:#1d4ed8">asked could he</span>.</p>
+<p><span style="color:#1d4ed8">Why don't you ...?</span> can be advice or an ordinary question. As advice: <span style="color:#1d4ed8">My friends advised me to take up the oboe again.</span> As a question about a reason: <span style="color:#1d4ed8">The teenagers asked him why he didn't like pop music.</span></p>
+<h2>Which verb?</h2>
+<table>
+  <tr><th>direct</th><th>indirect</th></tr>
+  <tr><td>Would you like to have lunch with me?</td><td>He invited me to have lunch with him.</td></tr>
+  <tr><td>Would you like a cigarette?</td><td>He offered me a cigarette.</td></tr>
+  <tr><td>I'll wait for you.</td><td>She offered to wait for me.</td></tr>
+  <tr><td>Would you mind not smoking?</td><td>She asked them not to smoke.</td></tr>
+  <tr><td>You'd better ... / Why don't you ...? / If I were you ...</td><td>He advised me to ...</td></tr>
+  <tr><td>Remember to ...</td><td>He reminded me to ...</td></tr>
+  <tr><td>Don't ... (danger)</td><td>He warned me not to ...</td></tr>
+  <tr><td>You must see this!</td><td>They urged me to see it.</td></tr>
+</table>
+<p><span style="color:#1d4ed8">offer</span> + to-infinitive has no person: <span style="color:#1d4ed8">She offered to wait for me</span>, not <span style="color:#1d4ed8">offered me to wait</span>.</p>
+<h2>Joining the sentences</h2>
+<p><span style="color:#1d4ed8">as</span> (= because) for a reason: <span style="color:#1d4ed8">He told us to make good use of our time as we wouldn't get such an opportunity again.</span></p>
+<p><span style="color:#1d4ed8">and</span> for a second command or a statement: <span style="color:#1d4ed8">He said that he couldn't open it and told Peter to have a try.</span></p>
+<p><span style="color:#1d4ed8">but</span> for a contrast: <span style="color:#1d4ed8">The advertisement told readers not to wait till the next day but to post the coupon at once.</span></p>
+<h2>Danish</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>He told her to switch off the TV.</td><td>Han sagde til hende, at hun skulle slukke for fjernsynet.</td></tr>
+  <tr><td>I asked Mary to lend me her pen.</td><td>Jeg bad Mary om at låne mig sin kuglepen.</td></tr>
+  <tr><td>I warned them not to watch ...</td><td>Jeg advarede dem mod at se ...</td></tr>
+  <tr><td>I advised him to buy a new car.</td><td>Jeg rådede ham til at købe en ny bil.</td></tr>
+</table>
+<div class="note"><b>For Danish speakers.</b> Danish often uses a clause with skulle (<span style="color:#1d4ed8">sagde til hende, at hun skulle ...</span>) or a preposition + at (<span style="color:#1d4ed8">bad hende om at, advarede dem mod at, rådede ham til at</span>). English uses the person directly + to + infinitive, with no preposition: <span style="color:#1d4ed8">He told her to ..., He asked her to ..., I warned them not to ...</span></div>
+
+</main>
+</body>
+</html>
+<h2>Voluntary and involuntary meanings †</h2>
+<p>A verb can have a voluntary meaning (something we do or choose to do) or an involuntary meaning (something that happens to us or is simply so: a state). In these exercises a dagger † marks every involuntary meaning, so that you get used to noticing it.</p>
+<table>
+  <tr><th>Involuntary †</th><th>Voluntary</th></tr>
+  <tr><td><span class="ex" style="color:#1f5fbf">I have† a dog.</span> (possession)</td><td><span style="color:#1f5fbf">I have a bath every morning.</span> (an action)</td></tr>
+  <tr><td><span style="color:#1f5fbf">I see† the sea.</span> (my eyes perceive it)</td><td><span style="color:#1f5fbf">I am seeing Tom tomorrow.</span> (meeting)</td></tr>
+  <tr><td><span style="color:#1f5fbf">I think† it is cheap.</span> (= believe)</td><td><span style="color:#1f5fbf">I am thinking about the problem.</span></td></tr>
+  <tr><td><span style="color:#1f5fbf">The milk smells† sour.</span></td><td><span style="color:#1f5fbf">She is smelling the milk.</span></td></tr>
+</table>
+<p>Typical involuntary meanings: have (possession), have got, want, like, love, dislike, need, know, believe, understand, remember, mean, mind, seem, cost, hear, see (perceive), think (= believe), expect (= suppose), belong, owe, matter.</p>
+<div class="note"><b>Why it matters.</b> Involuntary meanings are not used in the continuous tenses: "I know† him", never "I am knowing him". The same verb with a voluntary meaning can be continuous: "We are having dinner."</div>
+
+
+
+</script>
+<script type="text/html" id="theorySrc2">
+<h1>Forslag</h1>
+<p class="sub">He told me to go away., på engelsk og på dansk</p>
+<div class="principle">
+  <div class="box t-box">
+    <h3><span class="t">Direkte</span></h3>
+    <p class="ex">He said, "Go away."</p>
+  </div>
+  <div class="box z-box">
+    <h3><span class="z">Indirekte</span></h3>
+    <p class="ex">He told me (Tom / us / them) to go away.</p>
+  </div>
+</div>
+<h2>Mønstret</h2>
+<p><span style="color:#1d4ed8">tell, ask, order, beg, advise, urge, warn, remind</span> + person + <span style="color:#1d4ed8">to</span> + navnemåde. Den tiltalte nævnes ofte ikke i en direkte befaling, men skal nævnes i en indirekte.</p>
+<table>
+  <tr><th>direkte</th><th>indirekte</th></tr>
+  <tr><td>"Switch off the TV," he said to her.</td><td>He told her to switch off the TV.</td></tr>
+  <tr><td>"Please fill up this form."</td><td>The secretary asked me to fill up the form.</td></tr>
+  <tr><td>"Don't watch horror movies," I warned them.</td><td>I warned them not to watch horror movies.</td></tr>
+  <tr><td>"Buy a new car," I advised him.</td><td>I advised him to buy a new car.</td></tr>
+  <tr><td>"Open the safe!"</td><td>The raiders ordered the clerk to open the safe.</td></tr>
+  <tr><td>"Remember to write to your mother."</td><td>I reminded them to write to their mother.</td></tr>
+</table>
+<h2>Nægtende</h2>
+<p><span style="color:#1d4ed8">not to</span>: <span style="color:#1d4ed8">I warned them not to watch late-night horror movies.</span> Ikke <span style="color:#1d4ed8">to not watch</span> eller <span style="color:#1d4ed8">don't watch</span>.</p>
+<h2>Valg af verbum</h2>
+<p><span style="color:#1d4ed8">ask</span> for anmodninger (please), <span style="color:#1d4ed8">beg</span> for indtrængende bønner, <span style="color:#1d4ed8">order</span> for ordrer, <span style="color:#1d4ed8">advise</span> for råd, <span style="color:#1d4ed8">warn</span> for advarsler, <span style="color:#1d4ed8">remind</span> for remember to ..., <span style="color:#1d4ed8">urge</span> for do + bydemåde (Do sing it again!).</p>
+<h2>Indsætte personen</h2>
+<p>Den tiltalte skal indsættes: <span style="color:#1d4ed8">He said, "Get out of my way." = He told me to get out of his way.</span> <span style="color:#1d4ed8">"Search the house," said the police sergeant. = The police sergeant told his men to search the house.</span></p>
+<p>To befalinger forbindes med and: <span style="color:#1d4ed8">Her solicitor told Mrs Pitt not to worry about anything and to leave it all to him.</span> Don't forget to ... gengives ofte med remind: <span style="color:#1d4ed8">Mary reminded her brother to feed the goldfish.</span></p>
+<h2>Forslag</h2>
+<table>
+  <tr><th>direkte</th><th>indirekte</th></tr>
+  <tr><td>Let's have a party. / Shall we have a party? / What about having a party? / How about having a party? / Suppose we have a party? / Why not have a party? / Why don't we have a party?</td><td>Ann suggested having a party.</td></tr>
+  <tr><td>Let's not make a list.</td><td>She suggested not making a list.</td></tr>
+  <tr><td>What about the hotel?</td><td>Bill suggested the hotel.</td></tr>
+  <tr><td>Suppose you complain, Ann? / Why don't you complain?</td><td>I suggested that Ann should complain.</td></tr>
+  <tr><td>Yes, let's. / Why not? (as an answer)</td><td>Mary agreed.</td></tr>
+</table>
+<p><span style="color:#1d4ed8">suggest</span> + gerundium eller <span style="color:#1d4ed8">suggest that ... should</span> + navnemåde; aldrig <span style="color:#1d4ed8">suggested to have</span> eller <span style="color:#1d4ed8">suggested Ann to complain</span>.</p>
+<p><span style="color:#1d4ed8">Why don't we ...?</span> er et forslag; <span style="color:#1d4ed8">Why don't you ...?</span> er et forslag eller et råd.</p>
+<h2>Hvis- og tidsbisætninger</h2>
+<p>Spørgsmål med hvis- og tidsbisætninger gengives med hvis- eller tidsbisætningen til sidst: <span style="color:#1d4ed8">"When / If I see him, what shall I say?" she asked. = She asked what she should say when / if she saw him.</span></p>
+<p>Befalinger kan gengives med tell + navnemåde + hvis- / tidsbisætning: <span style="color:#1d4ed8">She told me to sit down if I felt faint.</span></p>
+<p>Når det ville blive klodset, bruges said that + hvis- / tidsbisætning + was to / should + navnemåde: <span style="color:#1d4ed8">"If / When you see him, ask him to ring me," she said. = She said that if / when I saw him I was to ask him to ring her.</span></p>
+<p><span style="color:#1d4ed8">was to</span> udtrykker en bestemt befaling; <span style="color:#1d4ed8">should</span> antyder et råd.</p>
+<h2>Spørgsmål og Shall I ...?</h2>
+<table>
+  <tr><th>direkte</th><th>indirekte</th></tr>
+  <tr><td>Could you get there in one day?</td><td>I asked if he could get there in one day.</td></tr>
+  <tr><td>Shall I do it for you? (offer)</td><td>He offered to do it for her.</td></tr>
+  <tr><td>Shall I tell him? / Where shall I hang it? (advice)</td><td>She asked if she should tell him. / He asked where he should hang it.</td></tr>
+  <tr><td>Shall we ever meet again? (future)</td><td>He wondered whether they would ever meet again.</td></tr>
+  <tr><td>Can I have a sweet?</td><td>He asked if he could have a sweet.</td></tr>
+</table>
+<p>Indirekte spørgsmål har ligefrem ordstilling og intet spørgsmålstegn: <span style="color:#1d4ed8">asked if he could</span>, ikke <span style="color:#1d4ed8">asked could he</span>.</p>
+<p><span style="color:#1d4ed8">Why don't you ...?</span> kan være et råd eller et almindeligt spørgsmål. Som råd: <span style="color:#1d4ed8">My friends advised me to take up the oboe again.</span> Som spørgsmål om en grund: <span style="color:#1d4ed8">The teenagers asked him why he didn't like pop music.</span></p>
+<h2>Hvilket verbum?</h2>
+<table>
+  <tr><th>direkte</th><th>indirekte</th></tr>
+  <tr><td>Would you like to have lunch with me?</td><td>He invited me to have lunch with him.</td></tr>
+  <tr><td>Would you like a cigarette?</td><td>He offered me a cigarette.</td></tr>
+  <tr><td>I'll wait for you.</td><td>She offered to wait for me.</td></tr>
+  <tr><td>Would you mind not smoking?</td><td>She asked them not to smoke.</td></tr>
+  <tr><td>You'd better ... / Why don't you ...? / If I were you ...</td><td>He advised me to ...</td></tr>
+  <tr><td>Remember to ...</td><td>He reminded me to ...</td></tr>
+  <tr><td>Don't ... (danger)</td><td>He warned me not to ...</td></tr>
+  <tr><td>You must see this!</td><td>They urged me to see it.</td></tr>
+</table>
+<p><span style="color:#1d4ed8">offer</span> + to + navnemåde har ingen person: <span style="color:#1d4ed8">She offered to wait for me</span>, ikke <span style="color:#1d4ed8">offered me to wait</span>.</p>
+<h2>Sætningerne forbindes</h2>
+<p><span style="color:#1d4ed8">as</span> (= fordi) for en grund: <span style="color:#1d4ed8">He told us to make good use of our time as we wouldn't get such an opportunity again.</span></p>
+<p><span style="color:#1d4ed8">and</span> for en anden befaling eller et udsagn: <span style="color:#1d4ed8">He said that he couldn't open it and told Peter to have a try.</span></p>
+<p><span style="color:#1d4ed8">but</span> for en modsætning: <span style="color:#1d4ed8">The advertisement told readers not to wait till the next day but to post the coupon at once.</span></p>
+<h2>Dansk</h2>
+<table>
+  <tr><th>English</th><th>Danish</th></tr>
+  <tr><td>He told her to switch off the TV.</td><td>Han sagde til hende, at hun skulle slukke for fjernsynet.</td></tr>
+  <tr><td>I asked Mary to lend me her pen.</td><td>Jeg bad Mary om at låne mig sin kuglepen.</td></tr>
+  <tr><td>I warned them not to watch ...</td><td>Jeg advarede dem mod at se ...</td></tr>
+  <tr><td>I advised him to buy a new car.</td><td>Jeg rådede ham til at købe en ny bil.</td></tr>
+</table>
+<div class="note"><b>For dansktalende.</b> Dansk bruger ofte en ledsætning med skulle (<span style="color:#1d4ed8">sagde til hende, at hun skulle ...</span>) eller et forholdsord + at (<span style="color:#1d4ed8">bad hende om at, advarede dem mod at, rådede ham til at</span>). Engelsk bruger personen direkte + to + navnemåde uden forholdsord: <span style="color:#1d4ed8">He told her to ..., He asked her to ..., I warned them not to ...</span></div>
+<h2>Viljebestemte og ufrivillige betydninger †</h2>
+<p>Et udsagnsord kan have en viljebestemt betydning (noget vi gør eller vælger at gøre) eller en ufrivillig betydning (noget der sker for os eller bare er sådan: en tilstand). I disse øvelser markerer en dolk † hver ufrivillig betydning, så du vænner dig til at lægge mærke til den.</p>
+<table>
+  <tr><th>Ufrivillig †</th><th>Viljebestemt</th></tr>
+  <tr><td><span style="color:#1f5fbf">Jeg har† en hund.</span> (besiddelse)</td><td><span style="color:#1f5fbf">Jeg tager et bad hver morgen.</span> (en handling)</td></tr>
+  <tr><td><span style="color:#1f5fbf">Jeg ser† havet.</span> (øjnene opfatter det)</td><td><span style="color:#1f5fbf">Jeg ser Tom i morgen.</span> (et møde)</td></tr>
+  <tr><td><span style="color:#1f5fbf">Jeg tror†, det er billigt.</span></td><td><span style="color:#1f5fbf">Jeg tænker over problemet.</span></td></tr>
+  <tr><td><span style="color:#1f5fbf">Mælken lugter† surt.</span></td><td><span style="color:#1f5fbf">Hun lugter til mælken.</span></td></tr>
+</table>
+<p>Typiske ufrivillige betydninger: have (besiddelse), ville have, kunne lide, elske, have brug for, vide, kende, tro, forstå, huske, mene, have noget imod, synes, koste, høre, se (opfatte), behøve, trænge til.</p>
+<div class="note"><b>Hvorfor det er vigtigt.</b> På engelsk bruges ufrivillige betydninger ikke i de udvidede tider (continuous): "I know† him", aldrig "I am knowing him". Det samme udsagnsord med en viljebestemt betydning kan godt stå i continuous: "We are having dinner."</div>
+
+
+
+</script>
+<script>
+  function openTheory() {
+    var b = document.getElementById('theoryBox');
+    var old = b.querySelector('iframe'); if (old) old.remove();
+    var en = document.getElementById('theorySrc').textContent;
+    var i0 = en.indexOf('<main>') + 6, i1 = en.indexOf('</main>');
+    var ft = (en.slice(i0, i1).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    var one = en.slice(i0, i1).replace(ft, ''), two = document.getElementById('theorySrc2').textContent;
+    var first = MODE === 'da' ? two : one, second = MODE === 'da' ? one : two;
+    var f = document.createElement('iframe');
+    f.title = 'Theory';
+    f.srcdoc = en.slice(0, i0) + first + '<hr style="margin:56px 0 8px; border:0; border-top:2px solid #1b2a49">' + second + ft + en.slice(i1);
+    b.appendChild(f);
+    b.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeTheory() { document.getElementById('theoryBox').classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTheory(); });
+</script>
+<script>
+var EX = {"en": {"1": {"gap": "Ann: \"What about having a party on Saturday?\"\n→ Ann ___ a party on ___.", "full": "Ann: \"What about having a party on Saturday?\"\n→ Ann suggested having a party on the next Saturday.", "opts": [["suggested having", "suggested to have", "suggested us to have"], ["the next Saturday", "this Saturday", "last Saturday"]], "ok": [[0], [0]], "why": ["[[(a) suggested having:]] Let's ... / Shall we ...? / What about ...? / How about ...? / Suppose we ...? / Why not ...? / Why don't we ...? → suggested + gerund (suggested having a party), or suggested + noun (suggested the hotel). Never suggested to + infinitive, never suggested + person + to-infinitive. Negative: suggested not + gerund.", "[[(b) the next Saturday:]] Tenses, pronouns and time words change as in statements (Saturday → the next Saturday, tonight → that night, tomorrow → the next day, our → their)."]}, "5": {"gap": "Ann: \"Suppose we ask everybody to bring a bottle?\"\n→ Ann ___ everybody to bring a bottle.", "full": "Ann: \"Suppose we ask everybody to bring a bottle?\"\n→ Ann suggested asking everybody to bring a bottle.", "opts": [["suggested asking", "suggested to ask", "suggested us to ask"]], "ok": [[0]], "why": ["[[(a) suggested asking:]] Let's ... / Shall we ...? / What about ...? / How about ...? / Suppose we ...? / Why not ...? / Why don't we ...? → suggested + gerund (suggested having a party), or suggested + noun (suggested the hotel). Never suggested to + infinitive, never suggested + person + to-infinitive. Negative: suggested not + gerund."]}, "9": {"gap": "Ann: \"Why not? We could ask Paul to do the cooking.\"\n→ Ann ___ and said that they ___ ask Paul to do the cooking.", "full": "Ann: \"Why not? We could ask Paul to do the cooking.\"\n→ Ann agreed and said that they could ask Paul to do the cooking.", "opts": [["agreed", "agreed to", "agreed it"], ["could", "can", "could have"]], "ok": [[0], [0]], "why": ["[[(a) agreed:]] Yes, let's. / Why not? (as an answer) → agreed. Not agreed to or agreed it here.", "[[(b) could:]] Tenses, pronouns and time words change as in statements (Saturday → the next Saturday, tonight → that night, tomorrow → the next day, our → their)."]}, "13": {"gap": "Ann: \"What a clever idea! Shall we start ringing everyone up tonight?\"\n→ Ann said that it ___ a clever idea ___ ___ to ring everyone up ___.", "full": "Ann: \"What a clever idea! Shall we start ringing everyone up tonight?\"\n→ Ann said that it was a clever idea and suggested starting to ring everyone up that night.", "opts": [["was", "is", "had been"], ["and", "but", "as"], ["suggested starting", "suggested to start", "suggested them to start"], ["that night", "tonight", "last night"]], "ok": [[0], [0], [0], [0]], "why": ["[[(a) was:]] Tenses, pronouns and time words change as in statements (Saturday → the next Saturday, tonight → that night, tomorrow → the next day, our → their).", "[[(b) and:]] Join the sentences: and for a second statement or question, but for a contrast, as for a reason.", "[[(c) suggested starting:]] Let's ... / Shall we ...? / What about ...? / How about ...? / Suppose we ...? / Why not ...? / Why don't we ...? → suggested + gerund (suggested having a party), or suggested + noun (suggested the hotel). Never suggested to + infinitive, never suggested + person + to-infinitive. Negative: suggested not + gerund.", "[[(d) that night:]] Tenses, pronouns and time words change as in statements (Saturday → the next Saturday, tonight → that night, tomorrow → the next day, our → their)."]}, "16": {"gap": "\"Suppose you complain, Ann?\" I said. \"The boss is more likely to listen to you than to any of us.\"\n→ I ___ ___ the boss ___ more likely to listen to her than to any of us.", "full": "\"Suppose you complain, Ann?\" I said. \"The boss is more likely to listen to you than to any of us.\"\n→ I suggested that Ann should complain as the boss was more likely to listen to her than to any of us.", "opts": [["suggested that Ann should complain", "suggested Ann to complain", "suggested to Ann to complain"], ["as", "but", "or"], ["was", "is", "had been"]], "ok": [[0], [0], [0]], "why": ["[[(a) suggested that Ann should complain:]] When the suggestion is for another person (Suppose you ...? / Why don't you ...? / What about ...ing? to you): suggested that + person + should + infinitive (suggested that Ann should complain). Never suggested + person + to-infinitive.", "[[(b) as:]] Join the sentences: and for a second statement or question, but for a contrast, as for a reason.", "[[(c) was:]] Tenses, pronouns and time words change as in statements (Saturday → the next Saturday, tonight → that night, tomorrow → the next day, our → their)."]}, "20": {"gap": "\"Let's organize a sponsored cycle race,\" said the children.\n\"What about a sponsored silence?\" said the teacher with a grin.\n→ The children ___ a sponsored cycle race ___ the teacher, with a grin, suggested a sponsored silence.", "full": "\"Let's organize a sponsored cycle race,\" said the children.\n\"What about a sponsored silence?\" said the teacher with a grin.\n→ The children suggested organizing a sponsored cycle race but the teacher, with a grin, suggested a sponsored silence.", "opts": [["suggested organizing", "suggested to organize", "suggested us to organize"], ["but", "and", "as"]], "ok": [[0], [0]], "why": ["[[(a) suggested organizing:]] Let's ... / Shall we ...? / What about ...? / How about ...? / Suppose we ...? / Why not ...? / Why don't we ...? → suggested + gerund (suggested having a party), or suggested + noun (suggested the hotel). Never suggested to + infinitive, never suggested + person + to-infinitive. Negative: suggested not + gerund.", "[[(b) but:]] Join the sentences: and for a second statement or question, but for a contrast, as for a reason."]}, "24": {"gap": "\"Let's leave the washing-up till tomorrow,\" he suggested. \"I hate† washing up last thing at night.\"\n→ He ___ the washing-up till ___ ___ he ___† washing up last thing at night.", "full": "\"Let's leave the washing-up till tomorrow,\" he suggested. \"I hate† washing up last thing at night.\"\n→ He suggested leaving the washing-up till the next day as he hated† washing up last thing at night.", "opts": [["suggested leaving", "suggested to leave", "suggested us to leave"], ["the next day", "tomorrow", "yesterday"], ["as", "but", "or"], ["hated", "hates", "had hated"]], "ok": [[0], [0], [0], [0]], "why": ["[[(a) suggested leaving:]] Let's ... / Shall we ...? / What about ...? / How about ...? / Suppose we ...? / Why not ...? / Why don't we ...? → suggested + gerund (suggested having a party), or suggested + noun (suggested the hotel). Never suggested to + infinitive, never suggested + person + to-infinitive. Negative: suggested not + gerund.", "[[(b) the next day:]] Tenses, pronouns and time words change as in statements (Saturday → the next Saturday, tonight → that night, tomorrow → the next day, our → their).", "[[(c) as:]] Join the sentences: and for a second statement or question, but for a contrast, as for a reason.", "[[(d) hated:]] Tenses, pronouns and time words change as in statements (Saturday → the next Saturday, tonight → that night, tomorrow → the next day, our → their)."]}, "28": {"gap": "\"Why don't you put an advertisement in the local paper?\" they suggested to me.\n→ They ___ an advertisement in the local paper.", "full": "\"Why don't you put an advertisement in the local paper?\" they suggested to me.\n→ They suggested that I should put an advertisement in the local paper.", "opts": [["suggested that I should put", "suggested me to put", "suggested to me to put"]], "ok": [[0]], "why": ["[[(a) suggested that I should put:]] When the suggestion is for another person (Suppose you ...? / Why don't you ...? / What about ...ing? to you): suggested that + person + should + infinitive (suggested that Ann should complain). Never suggested + person + to-infinitive."]}}, "da": {"1": {"gap": "Ann: \"Hvad med at holde en fest på lørdag?\"\n→ Ann ___ en fest den følgende lørdag.", "full": "Ann: \"Hvad med at holde en fest på lørdag?\"\n→ Ann foreslog, at de skulle holde en fest den følgende lørdag.", "opts": [["foreslog, at de skulle holde", "foreslog at de holde", "foreslog dem at holde"]], "ok": [[0]], "why": ["[[(a) foreslog, at de skulle holde:]] Danish: foreslog, at X skulle + infinitive (or foreslog + noun)."]}, "5": {"gap": "Ann: \"Hvad nu hvis vi beder alle om at tage en flaske med?\"\n→ Ann ___ alle om at tage en flaske med.", "full": "Ann: \"Hvad nu hvis vi beder alle om at tage en flaske med?\"\n→ Ann foreslog, at de skulle bede alle om at tage en flaske med.", "opts": [["foreslog, at de skulle bede", "foreslog at de bede", "foreslog dem at bede"]], "ok": [[0]], "why": ["[[(a) foreslog, at de skulle bede:]] Danish: foreslog, at X skulle + infinitive (or foreslog + noun)."]}, "9": {"gap": "Ann: \"Hvorfor ikke? Vi kunne bede Paul om at stå for madlavningen.\"\n→ Ann ___ og sagde, at de kunne bede Paul om at stå for madlavningen.", "full": "Ann: \"Hvorfor ikke? Vi kunne bede Paul om at stå for madlavningen.\"\n→ Ann var enig og sagde, at de kunne bede Paul om at stå for madlavningen.", "opts": [["var enig", "var enig til", "enige"]], "ok": [[0]], "why": ["[[(a) var enig:]] Danish: var enig."]}, "13": {"gap": "Ann: \"Sikke en god idé! Skal vi begynde at ringe til alle i aften?\"\n→ Ann sagde, at det var en god idé, og ___ at ringe til alle samme aften.", "full": "Ann: \"Sikke en god idé! Skal vi begynde at ringe til alle i aften?\"\n→ Ann sagde, at det var en god idé, og foreslog, at de skulle begynde at ringe til alle samme aften.", "opts": [["foreslog, at de skulle begynde", "foreslog at de begynde", "foreslog dem at begynde"]], "ok": [[0]], "why": ["[[(a) foreslog, at de skulle begynde:]] Danish: foreslog, at X skulle + infinitive (or foreslog + noun)."]}, "16": {"gap": "\"Hvad hvis du klager, Ann?\" sagde jeg. \"Chefen lytter nok hellere til dig end til nogen af os.\"\n→ Jeg ___, da chefen nok hellere ville lytte til hende end til nogen af os.", "full": "\"Hvad hvis du klager, Ann?\" sagde jeg. \"Chefen lytter nok hellere til dig end til nogen af os.\"\n→ Jeg foreslog, at Ann skulle klage, da chefen nok hellere ville lytte til hende end til nogen af os.", "opts": [["foreslog, at Ann skulle klage", "foreslog Ann at klage", "foreslog til Ann at klage"]], "ok": [[0]], "why": ["[[(a) foreslog, at Ann skulle klage:]] Danish: foreslog, at X skulle + infinitive (or foreslog + noun)."]}, "20": {"gap": "\"Lad os arrangere et sponsoreret cykelløb,\" sagde børnene.\n\"Hvad med en sponsoreret tavshed?\" sagde læreren med et grin.\n→ Børnene ___ et sponsoreret cykelløb, men læreren foreslog med et grin en sponsoreret tavshed.", "full": "\"Lad os arrangere et sponsoreret cykelløb,\" sagde børnene.\n\"Hvad med en sponsoreret tavshed?\" sagde læreren med et grin.\n→ Børnene foreslog, at de skulle arrangere et sponsoreret cykelløb, men læreren foreslog med et grin en sponsoreret tavshed.", "opts": [["foreslog, at de skulle arrangere", "foreslog at de arrangere", "foreslog dem at arrangere"]], "ok": [[0]], "why": ["[[(a) foreslog, at de skulle arrangere:]] Danish: foreslog, at X skulle + infinitive (or foreslog + noun)."]}, "24": {"gap": "\"Lad os lade opvasken stå til i morgen,\" foreslog han. \"Jeg hader† at vaske op sidst på aftenen.\"\n→ Han ___ opvasken stå til dagen efter, da han hadede† at vaske op sidst på aftenen.", "full": "\"Lad os lade opvasken stå til i morgen,\" foreslog han. \"Jeg hader† at vaske op sidst på aftenen.\"\n→ Han foreslog, at vi skulle lade opvasken stå til dagen efter, da han hadede† at vaske op sidst på aftenen.", "opts": [["foreslog, at vi skulle lade", "foreslog at vi lade", "foreslog os at lade"]], "ok": [[0]], "why": ["[[(a) foreslog, at vi skulle lade:]] Danish: foreslog, at X skulle + infinitive (or foreslog + noun)."]}, "28": {"gap": "\"Hvorfor sætter du ikke en annonce i den lokale avis?\" foreslog de mig.\n→ De ___ en annonce i den lokale avis.", "full": "\"Hvorfor sætter du ikke en annonce i den lokale avis?\" foreslog de mig.\n→ De foreslog, at jeg skulle sætte en annonce i den lokale avis.", "opts": [["foreslog, at jeg skulle sætte", "foreslog mig at sætte", "foreslog til mig at sætte"]], "ok": [[0]], "why": ["[[(a) foreslog, at jeg skulle sætte:]] Danish: foreslog, at X skulle + infinitive (or foreslog + noun)."]}}};
+var ANS = { en: {}, da: {} }, MODE = 'en';
+function exOf(el) { return EX[MODE][el.dataset.k]; }
+function okIdx(d, g, i) { return d.ok[g].indexOf(i) >= 0; }
+allDone = function (n) {
+  var el = numbered[n - 1], d = exOf(el), a = ANS[MODE][n] || [];
+  return d.opts.every(function (_, i) { return a[i] != null; });
+};
+daHTML = function (el) {
+  var n = numOf(el);
+  if (!n) return esc(MODE === 'da' ? el.dataset.dk : el.dataset.da);
+  var d = exOf(el), parts = d.gap.split('___'), got = ANS[MODE][n] || [], out = esc(parts[0]);
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1];
+    if (w == null) out += '<span class="gap"><sup>' + 'abcdefghijklmnop'[i - 1] + '</sup>&nbsp;</span>';
+    else {
+      var ok = okIdx(d, i - 1, w), t = d.opts[i - 1][ok ? w : d.ok[i - 1][0]];
+      out += '<span class="gap ' + (ok ? 'right' : 'wrong') + '">' + esc(t === '0' ? '∅' : t) + '</span>';
+    }
+    out += esc(parts[i]);
+  }
+  return out;
+};
+show = function (el, ex) {
+  if (ex) el.innerHTML = daHTML(el);
+  else el.textContent = MODE === 'da' ? el.dataset.da : el.dataset.en;
+  el.classList.toggle('da', ex);
+  hilite(el);
+};
+sayDa = function (el) {
+  var en = MODE === 'en', n = numOf(el);
+  if (!n) { speak(en ? el.dataset.da : el.dataset.dk, en); return; }
+  var d = exOf(el);
+  if (allDone(n)) { speak(d.full, en); return; }
+  var parts = d.gap.split('___'), got = ANS[MODE][n] || [], t = parts[0];
+  for (var i = 1; i < parts.length; i++) {
+    var w = got[i - 1], x = w == null ? ', ... ,' : d.opts[i - 1][okIdx(d, i - 1, w) ? w : d.ok[i - 1][0]];
+    t += (x === '0' ? '' : x) + parts[i];
+  }
+  speak(t, en);
+};
+updateScore = function () {
+  var done = 0, right = 0, total = 0;
+  numbered.forEach(function (el) {
+    var n = numOf(el), a = ANS[MODE][n] || [], d = exOf(el);
+    d.opts.forEach(function (_, i) { total++; if (a[i] != null) { done++; if (okIdx(d, i, a[i])) right++; } });
+  });
+  document.getElementById('score').textContent = right + ' / ' + done + (done < total ? '' : ' ✓');
+};
+resetAll = function () {
+  ANS[MODE] = {};
+  document.querySelectorAll('.ch.' + (MODE === 'da' ? 'dk' : 'en') + ' button').forEach(function (x) { x.disabled = false; x.classList.remove('right', 'wrong', 'alsoright'); if (x.title === 'Også rigtigt' || x.title === 'Also right') x.title = ''; });
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+setAll = function (dk) {
+  var isEn = !dk;
+  MODE = isEn ? 'en' : 'da';
+  document.body.classList.toggle('mode-da', !isEn);
+  var fl = document.querySelectorAll('.gbar .row')[0].querySelectorAll('button');
+  fl[0].classList.toggle('on', isEn); fl[1].classList.toggle('on', !isEn);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+  if (openArea && selEl) showG(openArea, true);
+};
+(function () {
+  // the click handler on each sentence: speak the translation in the right language
+  numbered.forEach(function (el) {
+    var n = numOf(el), k = el.dataset.k, last = el.parentNode.querySelector('.s');
+    ['en', 'da'].forEach(function (lang) {
+      var d = EX[lang][k], box = document.createElement('span');
+      box.className = 'ch ' + (lang === 'da' ? 'dk' : 'en');
+      d.opts.forEach(function (o, g) {
+        var gp = document.createElement('span'); gp.className = 'gp';
+        gp.innerHTML = '<b>' + 'abcdefghijklmnop'[g] + '</b>';
+        o.forEach(function (t, i) {
+          var b = document.createElement('button'); b.textContent = t === '0' ? '∅' : t;
+          if (t === '0') b.title = lang === 'da' ? 'ingen artikel' : 'no article';
+          b.addEventListener('click', function () {
+            var st = ANS[lang]; st[n] = st[n] || [];
+            if (st[n][g] != null) return;
+            st[n][g] = i;
+            var multi = d.ok[g].length > 1, chosenOk = okIdx(d, g, i);
+            gp.querySelectorAll('button').forEach(function (x, j) {
+              x.disabled = true;
+              if (okIdx(d, g, j) && (!multi || j === i || !chosenOk)) x.classList.add('right');
+              else if (okIdx(d, g, j)) { x.classList.add('alsoright'); x.title = lang === 'da' ? 'Også rigtigt' : 'Also right'; }
+              else if (j === i) x.classList.add('wrong');
+            });
+            selectSentence(el);
+            show(el, true);
+            if (allDone(n)) sayDa(el);
+            updateScore();
+            if (openArea) showG(openArea, true);
+          });
+          gp.appendChild(b);
+        });
+        box.appendChild(gp);
+      });
+      if (!d.opts.length) { box.innerHTML = '<i style="font-size:14px;color:#888">' + (lang === 'da' ? 'Ingen huller i denne sætning (se forklaringen).' : 'No gap in this sentence (see the explanation).') + '</i>'; }
+      el.parentNode.appendChild(box);
+    });
+  });
+  document.querySelectorAll('.gbar .row')[0].querySelectorAll('button')[0].classList.add('on');
+  spans.forEach(function (el) { show(el, true); });
+  updateScore();
+})();
+</script>
+<script>
+// hover over a sentence number: the sentence shows in the other language while the pointer is there
+(function () {
+  var hov = null, orig = false;
+  function inNum(el, e) {
+    var c = el.firstChild, r;
+    if (!c) return false;
+    if (c.nodeType === 3) { var rg = document.createRange(); rg.selectNodeContents(c); r = rg.getClientRects()[0]; }
+    else r = c.getClientRects()[0];
+    if (!r) return false;
+    return e.clientX < r.left && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+  }
+  // the English sentence with every gap left blank
+  function blankEn(el) {
+    var m = MODE, hasANS = typeof ANS !== 'undefined', sA = hasANS ? ANS.en : null, sa = answers, h;
+    MODE = 'en'; if (hasANS) ANS.en = {}; answers = {};
+    try { h = daHTML(el); } finally { MODE = m; if (hasANS) ANS.en = sA; answers = sa; }
+    return h;
+  }
+  function enter(el) {
+    hov = el; orig = el.classList.contains('da');
+    if (MODE === 'da' && orig) el.innerHTML = blankEn(el);
+    else show(el, !orig);
+  }
+  function leave() {
+    if (!hov) return;
+    var el = hov; hov = null;
+    show(el, orig);
+  }
+  numbered.forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var z = inNum(el, e);
+      el.style.cursor = z ? 'help' : '';
+      if (z && hov !== el) { leave(); enter(el); }
+      else if (!z && hov === el) leave();
+    });
+    el.addEventListener('mouseleave', function () { el.style.cursor = ''; if (hov === el) leave(); });
+    el.addEventListener('click', function () { if (hov === el) leave(); }, true);
+  });
+})();
+</script>
+
+<script>(function(){var h=document.querySelector('h1 .s');if(!h)return;function f(){if(h.querySelector('.blu'))return;var t=h.textContent,m=t.match(/^(.*\s)(to|at)$/);if(m){h.innerHTML='';h.appendChild(document.createTextNode(m[1]));var b=document.createElement('span');b.className='blu';b.style.color='#1d4ed8';b.textContent=m[2];h.appendChild(b);}}f();new MutationObserver(f).observe(h,{childList:true,characterData:true,subtree:true});})();</script>
+<script>
+// daggers † (involuntary meanings) are hidden until the Invol button is pressed
+(function () {
+  var _esc = esc;
+  esc = function (t) { return _esc(t).replace(/†/g, '<span class="dag">†</span>'); };
+  var _show = show;
+  show = function (el, ex) {
+    _show(el, ex);
+    if (el.innerHTML.indexOf('†') >= 0 && !el.querySelector('.dag')) el.innerHTML = el.innerHTML.replace(/†/g, '<span class="dag">†</span>');
+  };
+  window.toggleInvol = function () {
+    var on = document.body.classList.toggle('show-dag');
+    document.querySelectorAll('.involBtn').forEach(function (b) { b.classList.toggle('on', on); });
+  };
+  spans.forEach(function (el) { show(el, el.classList.contains('da')); });
+  if (openArea && selEl) showG(openArea, true);
+})();
+</script>
+<script>
+// speaker and microphone next to the selected sentence; nothing is spoken unless the speaker is tapped
+(function () {
+  voiceOn = true;
+  var allow = false, _speak = speak;
+  speak = function (text, en) { if (allow) _speak(text, en); };
+  function sayNow(fn) { allow = true; try { fn(); } finally { allow = false; } }
+  var bar = document.createElement('span');
+  bar.className = 'sayBar';
+  bar.innerHTML = '<button type="button" class="sayBtn" title="Listen" aria-label="Listen">🔊</button><button type="button" class="micBtn" title="Say it: test your pronunciation" aria-label="Say it">🎤</button><span class="sayRes"></span>';
+  var res = bar.querySelector('.sayRes'), micBtn = bar.querySelector('.micBtn');
+  bar.addEventListener('click', function (e) { e.stopPropagation(); });
+  var _sel = selectSentence;
+  selectSentence = function (el) {
+    var changed = el !== selEl;
+    _sel(el);
+    if (numOf(el) && (changed || !bar.parentNode)) { el.after(bar); res.textContent = ''; stopRec(); }
+  };
+  function shownText(el) {
+    // the sentence as it is on the screen: the exercise (with the gaps) or the translation
+    var ex = el.classList.contains('da'), k = el.dataset.k;
+    if (ex) return { lang: MODE, ex: true, text: EX[MODE][k].full };
+    return { lang: MODE === 'en' ? 'da' : 'en', ex: false, text: MODE === 'en' ? el.dataset.en : el.dataset.da };
+  }
+  bar.querySelector('.sayBtn').addEventListener('click', function () {
+    if (!selEl) return;
+    var s = shownText(selEl);
+    sayNow(function () { if (s.ex) sayDa(selEl); else speak(s.text, s.lang === 'en'); });
+  });
+  function words(t) {
+    return String(t).replace(/†/g, '').toLowerCase().replace(/[’‘]/g, "'").replace(/(\d)[.:](\d)/g, '$1$2')
+      .replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(function (w) { return w && w !== "'"; });
+  }
+  function compare(target, heard) {
+    var a = words(target), b = words(heard), n = a.length, m = b.length, L = [];
+    for (var i = 0; i <= n; i++) { L.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) for (var j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    var ok = new Array(n).fill(false); i = 0; j = 0;
+    while (i < n && j < m) { if (a[i] === b[j]) { ok[i] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+    return { a: a, ok: ok, score: n ? Math.round(100 * L[0][0] / n) : 0 };
+  }
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
+  function stopRec() { if (rec) { try { rec.abort(); } catch (e) {} rec = null; } micBtn.classList.remove('rec'); }
+  micBtn.addEventListener('click', function () {
+    if (!selEl) return;
+    if (rec) { try { rec.stop(); } catch (e) { stopRec(); } return; }
+    var dk = MODE === 'da';
+    if (!SR) { res.textContent = dk ? 'Talegenkendelse virker ikke i denne browser. Prøv en anden browser, fx Firefox.' : 'Speech recognition does not work in this browser. Try another browser, such as Firefox.'; return; }
+    var s = shownText(selEl);
+    if (s.ex && !allDone(selN)) { res.textContent = dk ? 'Udfyld alle hullerne først.' : 'Fill in all the gaps first.'; return; }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    rec = new SR();
+    rec.lang = s.lang === 'en' ? 'en-GB' : 'da-DK';
+    // keep listening through pauses and collect every piece of text, final or not
+    rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+    micBtn.classList.add('rec');
+    res.textContent = dk ? 'Lyt ... sig sætningen nu. Tryk 🎤 igen, når du er færdig.' : 'Listening ... say the sentence now. Tap 🎤 again when you have finished.';
+    var target = s.text, got = false, failed = false, finals = '', interim = '', me = rec, quiet = null;
+    var noBackend = dk ? 'Denne browser lytter, men forstår ikke tale her. Prøv en anden browser, fx Firefox.' : 'This browser listens but cannot understand speech here. Try another browser, such as Firefox.';
+    var timer = setTimeout(function () { if (!got && rec === me) { stopRec(); res.textContent = noBackend; } }, 15000);
+    var cap = setTimeout(function () { if (rec === me) try { me.stop(); } catch (e) {} }, 30000);
+    function heardText() { return (finals + ' ' + interim).replace(/\s+/g, ' ').trim(); }
+    function finish() {
+      clearTimeout(timer); clearTimeout(cap); clearTimeout(quiet);
+      var h = heardText();
+      if (!h) { if (!failed) res.textContent = dk ? 'Jeg hørte ingenting. Prøv igen, eller prøv en anden browser.' : 'Nothing was heard. Try again, or try another browser.'; return; }
+      var c = compare(target, h);
+      var html = '<b>' + c.score + '%</b> · ' + c.a.map(function (w, i) { return '<span class="' + (c.ok[i] ? 'hitw' : 'miss') + '">' + _escS(w) + '</span>'; }).join(' ');
+      html += '<br>' + (dk ? 'Du sagde: ' : 'You said: ') + '<i>' + _escS(h) + '</i>';
+      if (c.score < 100) html += '<br>' + (dk ? 'Ordene med rødt blev ikke hørt. Tryk 🔊 og prøv igen.' : 'The words in red were not heard. Tap 🔊 and try again.');
+      res.innerHTML = html;
+    }
+    rec.onresult = function (e) {
+      if (rec !== me) return;
+      got = true; clearTimeout(timer);
+      interim = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        var t = e.results[i][0].transcript;
+        if (e.results[i].isFinal) finals += ' ' + t; else interim += ' ' + t;
+      }
+      res.innerHTML = '<i>' + _escS(heardText()) + '</i>';
+      // stop by itself after 2.5 seconds without new words
+      clearTimeout(quiet); quiet = setTimeout(function () { if (rec === me) try { me.stop(); } catch (e) {} }, 2500);
+    };
+    rec.onerror = function (e) {
+      if (e.error === 'no-speech' || e.error === 'aborted') return;
+      failed = true; clearTimeout(timer);
+      res.textContent = e.error === 'network' ? noBackend : e.error === 'not-allowed' || e.error === 'service-not-allowed'
+        ? (dk ? 'Mikrofonen er ikke tilladt. Giv browseren lov til at bruge mikrofonen.' : 'The microphone is not allowed. Let the browser use the microphone.')
+        : (dk ? 'Talegenkendelsen gik galt: ' : 'Speech recognition failed: ') + e.error;
+    };
+    rec.onend = function () { if (rec === me) { rec = null; micBtn.classList.remove('rec'); } if (!failed) finish(); };
+    try { rec.start(); } catch (err) { stopRec(); res.textContent = String(err); }
+  });
+  function _escS(x) { var d = document.createElement('div'); d.textContent = x; return d.innerHTML; }
+  if (selEl) selEl.after(bar);
+})();
+</script>
+</body>
+</html>
