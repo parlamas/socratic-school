@@ -117,7 +117,14 @@
   body:not(.show-dag) .dag { display: none; }
   .gbar button.involBtn { font-weight: bold; color: #8a2be2; }
   .gbar button.involBtn.on { background: #8a2be2; color: #fff; border-color: #8a2be2; }
+  .sayBtn { position: relative; }
+  .sayBtn.silenced::after { content: ''; position: absolute; left: 3px; right: 3px; top: 50%; height: 2px; background: #dc2626; transform: rotate(-45deg); pointer-events: none; }
   .sayBar { display: block; padding-left: 30px; margin: 0 0 6px; font: 14px/1.3 system-ui, sans-serif; }
+  p.item { position: relative; }
+  @media (min-width: 900px) {
+    p.item > .sayBar { position: absolute; top: 2px; left: calc(100% + 10px); padding: 0; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 150px; }
+    p.item > .sayBar .sayRes { font-size: 12.5px; }
+  }
   .sayBar button { padding: 2px 8px; font-size: 17px; margin: 0 6px 0 0; line-height: 1.2; }
   .sayBar button.rec { background: #fdecea; border-color: #c0392b; }
   .sayBar .sayRes { display: block; margin-top: 4px; color: #1b2a49; }
@@ -1764,7 +1771,7 @@ setAll = function (dk) {
   selectSentence = function (el) {
     var changed = el !== selEl;
     _sel(el);
-    if (numOf(el) && (changed || !bar.parentNode)) { el.after(bar); res.textContent = ''; stopRec(); }
+    if (numOf(el) && (changed || !bar.parentNode)) { el.after(bar); res.textContent = ''; stopRec(); if (changed) { sayReset(); if (window.speechSynthesis) speechSynthesis.cancel(); } }
   };
   function shownText(el) {
     // the sentence as it is on the screen: the exercise (with the gaps) or the translation
@@ -1772,10 +1779,26 @@ setAll = function (dk) {
     if (ex) return { lang: MODE, ex: true, text: EX[MODE][k].full };
     return { lang: MODE === 'en' ? 'da' : 'en', ex: false, text: MODE === 'en' ? el.dataset.en : el.dataset.da };
   }
-  bar.querySelector('.sayBtn').addEventListener('click', function () {
+  var sayBtn = bar.querySelector('.sayBtn'), sayPoll = null;
+  function sayReset() { clearInterval(sayPoll); sayBtn.classList.remove('playing', 'silenced'); }
+  sayBtn.addEventListener('click', function () {
     if (!selEl) return;
+    // a second click while it is speaking stops it and shows the red line
+    if (sayBtn.classList.contains('playing')) {
+      clearInterval(sayPoll);
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      sayBtn.classList.remove('playing'); sayBtn.classList.add('silenced');
+      return;
+    }
+    sayReset();
     var s = shownText(selEl);
     sayNow(function () { if (s.ex) sayDa(selEl); else speak(s.text, s.lang === 'en'); });
+    if (!window.speechSynthesis) return;
+    sayBtn.classList.add('playing');
+    var started = Date.now();
+    sayPoll = setInterval(function () {
+      if (Date.now() - started > 1500 && !speechSynthesis.speaking && !speechSynthesis.pending) { clearInterval(sayPoll); sayBtn.classList.remove('playing'); }
+    }, 200);
   });
   function words(t) {
     return String(t).replace(/†/g, '').toLowerCase().replace(/[’‘]/g, "'").replace(/(\d)[.:](\d)/g, '$1$2')
