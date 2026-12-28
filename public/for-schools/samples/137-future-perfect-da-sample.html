@@ -123,13 +123,13 @@
   p.item { position: relative; }
   @media (min-width: 900px) {
     p.item > .sayBar { position: absolute; top: 2px; left: calc(100% + 10px); padding: 0; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 150px; }
-    p.item > .sayBar .sayRes { font-size: 12.5px; }
   }
   .sayBar button { padding: 2px 8px; font-size: 17px; margin: 0 6px 0 0; line-height: 1.2; }
   .sayBar button.rec { background: #fdecea; border-color: #c0392b; }
-  .sayBar .sayRes { display: block; margin-top: 4px; color: #1b2a49; }
-  .sayBar .sayRes .miss { color: #c0392b; font-weight: bold; text-decoration: underline; }
-  .sayBar .sayRes .hitw { color: #1b5e20; }
+  .sayRes { display: block; padding-left: 30px; margin: 2px 0 6px; font: 14px/1.4 system-ui, sans-serif; color: #1b2a49; }
+  .sayRes:empty { display: none; }
+  .sayRes .miss { color: #c0392b; font-weight: bold; text-decoration: underline; }
+  .sayRes .hitw { color: #1b5e20; }
 </style>
 
 <style>
@@ -2132,7 +2132,7 @@ setAll = function (dk) {
   selectSentence = function (el) {
     var changed = el !== selEl;
     _sel(el);
-    if (numOf(el) && (changed || !bar.parentNode)) { el.after(bar); res.textContent = ''; stopRec(); if (changed) { sayReset(); if (window.speechSynthesis) speechSynthesis.cancel(); } }
+    if (numOf(el) && (changed || !bar.parentNode)) { el.after(bar); bar.after(res); res.textContent = ''; stopRec(); if (changed) { sayReset(); if (window.speechSynthesis) speechSynthesis.cancel(); } }
   };
   function shownText(el) {
     // the sentence as it is on the screen: the exercise (with the gaps) or the translation
@@ -2227,7 +2227,7 @@ setAll = function (dk) {
     try { rec.start(); } catch (err) { stopRec(); res.textContent = String(err); }
   });
   function _escS(x) { var d = document.createElement('div'); d.textContent = x; return d.innerHTML; }
-  if (selEl) selEl.after(bar);
+  if (selEl) { selEl.after(bar); bar.after(res); }
 })();
 </script>
 </body>
