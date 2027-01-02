@@ -402,7 +402,7 @@ function relabel() {
   if (t) { if (!t.dataset.en) t.dataset.en = t.textContent; t.textContent = MODE === 'pl' ? GN[TL].theory : t.dataset.en; }
 }
 var SCHOOL = true;
-var FILEVER = '1798885546439';
+var FILEVER = '1798891462351';
 function lsGet(key) { try { var o = JSON.parse(localStorage.getItem(key) || 'null'); return o && o.v === FILEVER && o.e ? o.e : {}; } catch (e) { return {}; } }
 function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify({ v: FILEVER, e: val })); } catch (e) {} }
 function newVer(t) { return t.replace(/var FILEVER = '\d+';/, "var FILEVER = '" + Date.now() + "';"); }
@@ -5511,11 +5511,11 @@ var MT = (function () {
   }
   function send(){if(ready&&active)frame.contentWindow.postMessage({type:'grammar-engine-load',id:active.id,edits:savedEdits,tl:TL,lang:MODE==='pl'?TL:'en'},'*')}
   window.grammarLang=function(){if(ready&&loaded)frame.contentWindow.postMessage({type:'grammar-engine-lang',tl:TL,lang:MODE==='pl'?TL:'en'},'*');title(MODE==='pl'?TL:'en')};
-  function title(l){var x=l!=='en'&&L10N[l];document.getElementById('grammarDemoTitle').textContent=x?x.anim:'Grammar animation';close.setAttribute('aria-label',x?x.close:'Close animation');downloadButton.textContent=x?x.dl:'Download edited HTML';}
+  function title(l){var x=l!=='en'&&L10N[l];document.getElementById('grammarDemoTitle').textContent=(active?active.id+'. ':'')+(x?x.anim:'Grammar animation');close.setAttribute('aria-label',x?x.close:'Close animation');downloadButton.textContent=x?x.dl:'Download edited HTML';}
   function show(entry){
     if(active)active.link.setAttribute('aria-expanded','false');
     active=entry;active.link.setAttribute('aria-expanded','true');
-    popup.hidden=false;position();close.focus();
+    popup.hidden=false;title(MODE==='pl'?TL:'en');position();close.focus();
     if(!loaded){
       loaded=true;frame.srcdoc=source;
     }else send();
