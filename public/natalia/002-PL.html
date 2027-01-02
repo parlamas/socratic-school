@@ -424,7 +424,7 @@ L10N.pl.why = "The czy ∅?"; L10N.pl.chooseFirst = L10N.pl.fill; L10N.pl.whyNot
 L10N.es.why = "¿The o ∅?"; L10N.es.chooseFirst = L10N.es.fill; L10N.es.whyNotes = ["Pregunta: ¿sabe el oyente cuál o cuáles? Si es así, \"the\".", "Un sustantivo en plural o incontable con sentido general no lleva artículo (∅).", "Usos fijos: comidas, idiomas, \"by bus\", \"go to school\" (sin artículo); \"in the morning\", \"play the piano\" (the)."]; L10N.es.sent = {"title": "Edit sentence", "eng": "Inglés, con ___ en cada hueco", "ans": "Respuestas, separadas por | (0 = sin artículo)", "tr": "Traducciones", "bad": "El inglés debe tener {n} huecos (___) y {n} respuestas.", "btn": "Edit sentence"};
 L10N.pt.why = "The ou ∅?"; L10N.pt.chooseFirst = L10N.pt.fill; L10N.pt.whyNotes = ["Pergunta: o ouvinte sabe qual ou quais? Se sim, \"the\".", "Um substantivo no plural ou incontável com sentido geral não leva artigo (∅).", "Usos fixos: refeições, línguas, \"by bus\", \"go to school\" (sem artigo); \"in the morning\", \"play the piano\" (the)."]; L10N.pt.sent = {"title": "Edit sentence", "eng": "Inglês, com ___ em cada espaço", "ans": "Respostas, separadas por | (0 = sem artigo)", "tr": "Traduções", "bad": "O inglês tem de ter {n} espaços (___) e {n} respostas.", "btn": "Edit sentence"};
 var SCHOOL = true;
-var FILEVER = '1798883386700';
+var FILEVER = '1798883734326';
 function lsGet(key) { try { var o = JSON.parse(localStorage.getItem(key) || 'null'); return o && o.v === FILEVER && o.e ? o.e : {}; } catch (e) { return {}; } }
 function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify({ v: FILEVER, e: val })); } catch (e) {} }
 function newVer(t) { return t.replace(/var FILEVER = '\d+';/, "var FILEVER = '" + Date.now() + "';"); }
@@ -6096,7 +6096,9 @@ try { if (localStorage.getItem('horistics-en')) setAll(true); } catch (e) {}
   window.grammarExportSchool=exportSchool;
   (function(){try{if(typeof TLS==='undefined')return;
     document.querySelectorAll('[data-tl]').forEach(function(b){if(TLS.indexOf(b.getAttribute('data-tl'))<0)b.remove()});
-    document.querySelectorAll('.flagrow').forEach(function(r){if(!r.children.length)r.remove()});
+    var rows=[].slice.call(document.querySelectorAll('.flagrow'));if(rows.length){var items=[];rows.forEach(function(r){[].slice.call(r.children).forEach(function(c){items.push(c)})});
+    var per=3;rows.forEach(function(r,i){r.innerHTML=''});
+    items.forEach(function(c,i){rows[Math.floor(i/per)].appendChild(c)});rows.forEach(function(r){if(!r.children.length)r.remove()});}
   }catch(e){}})();
 
   if(SCHOOL){window.grammarExport=function(){};}
